@@ -1,5 +1,9 @@
 # OrgResource — universal project context entry point
 
+## Current - Professor software projection and comment audit (2026-11-29 PHT)
+
+[Report189](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/189_PROFESSOR_SOFTWARE_PROJECTION_AND_COMMENT_AUDIT.md): Report189: S03/S04 VERIFIED_BOUNDED (29/69 complete,40 open). 1466 exact tree dispositions,291 candidate included,1173 excluded,2 held. Actual materialized projection/build/rights not done. Next G07 and D01/G10, G11/G12 complete C reference, S05 guarded projection plan/extraction without distribution, subject to dependency/rights gates. No redundant CI; L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged, no merge/deploy/release.
+
 ## Current - Course A API, scheduling, image and debug guide (2026-11-29 PHT)
 
 [Report188](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/188_COURSE_A_API_SCHEDULING_IMAGE_AND_DEBUG_GUIDE.md): Report188: G06/G08/G09/G13 VERIFIED_BOUNDED (27/69 complete,42 open). Full A28 API, reminder/Retrofit, image and DB/debug guide sections. FakeTwilio redirect claim qualified, standalone course simulator custody/availability unverified; no protected code change. Next S03/S04, G07 business rules, G11 C endpoint reference, G10 UI and D01 once dependencies met. No new CI, package/render/native/student/independent/rights acceptance; L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged, no merge/deploy/release.

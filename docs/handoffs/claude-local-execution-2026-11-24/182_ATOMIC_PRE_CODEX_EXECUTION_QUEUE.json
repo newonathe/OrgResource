@@ -407,12 +407,17 @@
         "S02"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Source/build/DB/IDE/UI/Postman/simulator/launcher/test assets and required notices; private/internal material excluded.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/189_PROFESSOR_SOFTWARE_PROJECTION_AND_COMMENT_AUDIT.md",
+        "blob": "9f2e9eb9180649bdb882375b0cc94b07b72f7a0a",
+        "scope": "Exact recursive tree dispositions and selected dependency review; candidate manifest, no build or rights clearance"
+      }
     },
     {
       "id": "S04",
@@ -422,12 +427,17 @@
         "S01"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Language-aware sample/actual findings; no frozen or third-party edits, no attribution removal.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/189_PROFESSOR_SOFTWARE_PROJECTION_AND_COMMENT_AUDIT.md",
+        "blob": "9f2e9eb9180649bdb882375b0cc94b07b72f7a0a",
+        "scope": "Language-aware actual comment and directive samples; conservative preservation, no edits; full lexical audit not claimed"
+      }
     },
     {
       "id": "S05",
@@ -1272,13 +1282,13 @@
     }
   ],
   "limits": "READ tasks finish source-bound technical outputs not external sign-off. GIT_CI needs authorized safe runner and exact receipt; RENDER requires actual artifact runtime and inspection. Container ClientError at intake. No final distribution or student certification. No duplicate verified work. If no material gap stop.",
-  "next": "Report188: G06/G08/G09/G13 VERIFIED_BOUNDED (27/69 complete,42 open). Full A28 API, reminder/Retrofit, image and DB/debug guide sections. FakeTwilio redirect claim qualified, standalone course simulator custody/availability unverified; no protected code change. Next S03/S04, G07 business rules, G11 C endpoint reference, G10 UI and D01 once dependencies met. No new CI, package/render/native/student/independent/rights acceptance; L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged, no merge/deploy/release.",
+  "next": "Report189: S03/S04 VERIFIED_BOUNDED (29/69 complete,40 open). 1466 exact tree dispositions,291 candidate included,1173 excluded,2 held. Actual materialized projection/build/rights not done. Next G07 and D01/G10, G11/G12 complete C reference, S05 guarded projection plan/extraction without distribution, subject to dependency/rights gates. No redundant CI; L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged, no merge/deploy/release.",
   "latest_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/188_COURSE_A_API_SCHEDULING_IMAGE_AND_DEBUG_GUIDE.md",
-    "blob": "84147fa79fefeb696fcb97b26d7b416b7b2da212",
-    "completed": 27,
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/189_PROFESSOR_SOFTWARE_PROJECTION_AND_COMMENT_AUDIT.md",
+    "blob": "9f2e9eb9180649bdb882375b0cc94b07b72f7a0a",
+    "completed": 29,
     "in_progress": 0,
-    "open": 42,
+    "open": 40,
     "candidate": "677e98f01e6d067350c1198790210925b2bb1e6f",
     "run": 46176848139
   }
