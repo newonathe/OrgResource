@@ -784,12 +784,17 @@
         "G11"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Known errors and safe fixes; no fictitious student certification.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md",
+        "blob": "f75c54fc4cc029cc8cdfa944f03a553ac7fae1f4",
+        "scope": "Troubleshooting/limitations/authorship instructions, explicit remaining gates"
+      }
     },
     {
       "id": "G15",
@@ -911,12 +916,17 @@
         "G12"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Real request/response, Autowired boundary and invalid input refusal.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md",
+        "blob": "f75c54fc4cc029cc8cdfa944f03a553ac7fae1f4",
+        "scope": "Five request/validation/JSON/Postman scene shots, exact source; rehearsal pending"
+      }
     },
     {
       "id": "D05",
@@ -992,12 +1002,17 @@
         "G11"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Actual beyond-course features and limitations; no production claims.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md",
+        "blob": "f75c54fc4cc029cc8cdfa944f03a553ac7fae1f4",
+        "scope": "Five separate C extension and closing shots, actual stock/receipt/security scope; rehearsal pending"
+      }
     },
     {
       "id": "D09",
@@ -1014,12 +1029,17 @@
         "A07"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "No missing CLO/required concept, no repeated lecture or gratuitous enterprise detail.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md",
+        "blob": "f75c54fc4cc029cc8cdfa944f03a553ac7fae1f4",
+        "scope": "Original assignment pp1–3, syllabus CLO1–10 mapped to all scenes and 28 definitions; no student acceptance"
+      }
     },
     {
       "id": "D10",
@@ -1029,12 +1049,19 @@
         "D09"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Spoken vs action text distinct, no unverified time limit; no fabricated recording.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md",
+        "blob": "f75c54fc4cc029cc8cdfa944f03a553ac7fae1f4",
+        "scope": "40 shot blocks in dependency-aware rehearsal order; expected and observed separated; manuscript only",
+        "manuscript": "docs/handoffs/claude-local-execution-2026-11-24/194_DEMONSTRATION_SCRIPT_MANUSCRIPT.md",
+        "manuscript_blob": "a90562d8e68fb9e3093b2d0a36f1e1ed73618f5e"
+      }
     },
     {
       "id": "D11",
@@ -1337,13 +1364,13 @@
     }
   ],
   "limits": "READ tasks finish source-bound technical outputs not external sign-off. GIT_CI needs authorized safe runner and exact receipt; RENDER requires actual artifact runtime and inspection. Container ClientError at intake. No final distribution or student certification. No duplicate verified work. If no material gap stop.",
-  "next": "Report193: G11/G12 VERIFIED_BOUNDED (40/69 complete,29 open); D04/D08/D09 next, S05 projection separately gated. No new runtime, actual package/recording/native/independent/rights/student acceptance; L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
+  "next": "Report194: D04/D08/D09/D10/G14 VERIFIED_BOUNDED (45/69 complete,24 open). 40-shot assembled manuscript, CLO1–10 and 28-operation mapping, troubleshooting and acknowledgment. Next G15 complete guide assembly; S05–S08 actual permitted projection/build; L and H independent tasks. No new runtime, recorded footage, package/rights/independent/student acceptance, merge/deploy/release. Canonical L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged.",
   "latest_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/193_EXTENDED_C_ENDPOINT_CONTRACTS_AND_POSTMAN_EVALUATION.md",
-    "blob": "617ddcc07ba81061f6b2f4976401e8666e42ba3a",
-    "completed": 40,
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md",
+    "blob": "f75c54fc4cc029cc8cdfa944f03a553ac7fae1f4",
+    "completed": 45,
     "in_progress": 0,
-    "open": 29,
+    "open": 24,
     "candidate": "677e98f01e6d067350c1198790210925b2bb1e6f",
     "run": 46176848139
   }

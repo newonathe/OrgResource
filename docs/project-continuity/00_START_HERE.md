@@ -1,5 +1,9 @@
 # OrgResource — universal project context entry point
 
+## Current - Complete demonstration manuscript and academic coverage (2026-11-29 PHT)
+
+[Report194](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md) · [Script manuscript](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/194_DEMONSTRATION_SCRIPT_MANUSCRIPT.md): Report194: D04/D08/D09/D10/G14 VERIFIED_BOUNDED (45/69 complete,24 open). 40-shot assembled manuscript, CLO1–10 and 28-operation mapping, troubleshooting and acknowledgment. Next G15 complete guide assembly; S05–S08 actual permitted projection/build; L and H independent tasks. No new runtime, recorded footage, package/rights/independent/student acceptance, merge/deploy/release. Canonical L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged.
+
 ## Current - Extended C endpoint contracts and Postman evaluation (2026-11-29 PHT)
 
 [Report193](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/193_EXTENDED_C_ENDPOINT_CONTRACTS_AND_POSTMAN_EVALUATION.md): Report193: G11/G12 VERIFIED_BOUNDED (40/69 complete,29 open); D04/D08/D09 next, S05 projection separately gated. No new runtime, actual package/recording/native/independent/rights/student acceptance; L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.

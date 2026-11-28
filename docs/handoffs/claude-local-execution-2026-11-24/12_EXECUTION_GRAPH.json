@@ -4403,9 +4403,9 @@
     "state": "OPEN",
     "unknown_dependencies": 0,
     "cycles": 0,
-    "next": "Report193: G11/G12 VERIFIED_BOUNDED (40/69 complete,29 open); D04/D08/D09 next, S05 projection separately gated. No new runtime, actual package/recording/native/independent/rights/student acceptance; L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
-    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/193_EXTENDED_C_ENDPOINT_CONTRACTS_AND_POSTMAN_EVALUATION.md",
-    "current_report_blob": "617ddcc07ba81061f6b2f4976401e8666e42ba3a",
+    "next": "Report194: D04/D08/D09/D10/G14 VERIFIED_BOUNDED (45/69 complete,24 open). 40-shot assembled manuscript, CLO1–10 and 28-operation mapping, troubleshooting and acknowledgment. Next G15 complete guide assembly; S05–S08 actual permitted projection/build; L and H independent tasks. No new runtime, recorded footage, package/rights/independent/student acceptance, merge/deploy/release. Canonical L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged.",
+    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md",
+    "current_report_blob": "f75c54fc4cc029cc8cdfa944f03a553ac7fae1f4",
     "completed": [
       "I01",
       "I02",
@@ -4441,18 +4441,23 @@
       "G11",
       "G12",
       "G13",
+      "G14",
       "D01",
       "D02",
       "D03",
+      "D04",
       "D05",
       "D06",
-      "D07"
+      "D07",
+      "D08",
+      "D09",
+      "D10"
     ],
     "pending": [],
-    "current_manifest_blob": "465520239632dadf1d4e6e5246364b1e8ef5d776",
+    "current_manifest_blob": "90a531e1e8f6f79716e9f39b9200c82d03bcdf62",
     "previous_checkpoint": {
-      "current_report": "docs/handoffs/claude-local-execution-2026-11-24/192_UI_NAVIGATION_CRUD_AND_IMAGE_DEMONSTRATION.md",
-      "current_report_blob": "5d7f84d19f9ea166634d3abbe7c854fb5c6bbc0e",
+      "current_report": "docs/handoffs/claude-local-execution-2026-11-24/193_EXTENDED_C_ENDPOINT_CONTRACTS_AND_POSTMAN_EVALUATION.md",
+      "current_report_blob": "617ddcc07ba81061f6b2f4976401e8666e42ba3a",
       "completed": [
         "I01",
         "I02",
@@ -4485,6 +4490,8 @@
         "G08",
         "G09",
         "G10",
+        "G11",
+        "G12",
         "G13",
         "D01",
         "D02",
@@ -4494,10 +4501,10 @@
         "D07"
       ],
       "pending": [],
-      "current_manifest_blob": "f4851a8ed89f5109c719e256445ce90589ad27a8",
-      "next": "Report192: G10/D05/D07 VERIFIED_BOUNDED (38/69 complete,31 open). All A/C routed screens and role-aware workflow guide, CRUD/inventory and image demonstration scenes. Next G11 exact C endpoint reference then G12/D04/D08/D09; S05 materialized projection/rights remain separate. Prior CI reused; no new browser/Java/MySQL run, recording, package, rights/independent/student acceptance. L06 HOLD/no WSL; frozen A/V1–V7/P0 unchanged; no merge/deploy/release."
+      "current_manifest_blob": "465520239632dadf1d4e6e5246364b1e8ef5d776",
+      "next": "Report193: G11/G12 VERIFIED_BOUNDED (40/69 complete,29 open); D04/D08/D09 next, S05 projection separately gated. No new runtime, actual package/recording/native/independent/rights/student acceptance; L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release."
     },
-    "open_count": 29
+    "open_count": 24
   },
   "pre_codex_integration_candidate": {
     "date": "2026-11-29 PHT",

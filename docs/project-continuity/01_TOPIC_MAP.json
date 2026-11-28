@@ -280,6 +280,22 @@
           "blob": "617ddcc07ba81061f6b2f4976401e8666e42ba3a",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "SOURCE_ONLY REST contracts and Postman workflow; prior actual CI receipts rechecked; independent acceptance pending"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f75c54fc4cc029cc8cdfa944f03a553ac7fae1f4",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "SOURCE_ONLY assignment/CLO coverage and troubleshooting, no student acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/194_DEMONSTRATION_SCRIPT_MANUSCRIPT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "a90562d8e68fb9e3093b2d0a36f1e1ed73618f5e",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL manuscript, 40 unique shot blocks; not recorded"
         }
       ]
     },
@@ -993,6 +1009,22 @@
           "blob": "617ddcc07ba81061f6b2f4976401e8666e42ba3a",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "SOURCE_ONLY REST contracts and Postman workflow; prior actual CI receipts rechecked; independent acceptance pending"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f75c54fc4cc029cc8cdfa944f03a553ac7fae1f4",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "SOURCE_ONLY assignment/CLO coverage and troubleshooting, no student acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/194_DEMONSTRATION_SCRIPT_MANUSCRIPT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "a90562d8e68fb9e3093b2d0a36f1e1ed73618f5e",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL manuscript, 40 unique shot blocks; not recorded"
         }
       ]
     },
@@ -1197,6 +1229,22 @@
           "blob": "617ddcc07ba81061f6b2f4976401e8666e42ba3a",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "SOURCE_ONLY REST contracts and Postman workflow; prior actual CI receipts rechecked; independent acceptance pending"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f75c54fc4cc029cc8cdfa944f03a553ac7fae1f4",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "SOURCE_ONLY assignment/CLO coverage and troubleshooting, no student acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/194_DEMONSTRATION_SCRIPT_MANUSCRIPT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "a90562d8e68fb9e3093b2d0a36f1e1ed73618f5e",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL manuscript, 40 unique shot blocks; not recorded"
         }
       ]
     },
@@ -4024,6 +4072,22 @@
           "blob": "617ddcc07ba81061f6b2f4976401e8666e42ba3a",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "SOURCE_ONLY REST contracts and Postman workflow; prior actual CI receipts rechecked; independent acceptance pending"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f75c54fc4cc029cc8cdfa944f03a553ac7fae1f4",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "SOURCE_ONLY assignment/CLO coverage and troubleshooting, no student acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/194_DEMONSTRATION_SCRIPT_MANUSCRIPT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "a90562d8e68fb9e3093b2d0a36f1e1ed73618f5e",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL manuscript, 40 unique shot blocks; not recorded"
         }
       ]
     },
