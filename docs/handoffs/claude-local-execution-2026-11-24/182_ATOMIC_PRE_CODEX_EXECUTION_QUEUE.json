@@ -1450,10 +1450,10 @@
       ],
       "receipt": {
         "report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
-        "blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
+        "blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
         "scope": "11-lane exact task source/test/evidence/permission map and 16 native pins; no native acceptance",
         "map": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_SPECIFIC_CODEX_DISPATCH.json",
-        "map_blob": "3b053fe34eecd4f94841051756ad0081e757c900"
+        "map_blob": "6b68cb2f15e7ad108ea3a89556e449f560af615d"
       }
     },
     {
@@ -1476,7 +1476,7 @@
       ],
       "receipt": {
         "report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
-        "blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
+        "blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
         "scope": "42 exact path counts,28 A/93 C route identities,40 shots and unobserved placeholders,136 refs; source-only, no render"
       }
     },
@@ -1520,7 +1520,7 @@
       ],
       "receipt": {
         "report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
-        "blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
+        "blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
         "scope": "30 recent terminal metadata at cutoff, actual older failure/later repeat, existing PR61 correction and actual restore; no new runtime",
         "failed_run": 46198984542,
         "failed_job": 141146654331,
@@ -1547,10 +1547,10 @@
       ],
       "receipt": {
         "report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
-        "blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
+        "blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
         "scope": "Current manual launch exact source and residuals; owner initiation NOT_RUN",
         "launch": "docs/handoffs/claude-local-execution-2026-11-24/208_CURRENT_CODEX_MASTER_LAUNCH.md",
-        "launch_blob": "6d0df1d1b814c0054b2f551727e4da8a91f2898a"
+        "launch_blob": "3dc877958d82e5016e2f33f8d6829474497764e8"
       }
     }
   ],
@@ -1558,7 +1558,7 @@
   "next": "Report207/208: H03/H04/H06/H07 VERIFIED_BOUNDED (66/69 complete; 3 artifact-runtime tasks OPEN). Exact 28/93 route identities,42 path counts,40 shots,136 refs; 11-lane source/evidence/test/permission map and native 16-pin overlay. Older handoff restore socket failure recorded; already corrected in exact PR61 with actual distinct restore/cleanup, no duplicate patch. Current single Codex launch Report208, owner manually starts M0/M1 and eligible M2/M3. G16 PDF, D11 DOCX, H05 actual layout OPEN; local tools ClientError. Native/private/off-host/rights/security/independent/student/P0 gates unchanged; no WSL/merge/deploy/release/submission; A/V1–V7 unchanged.",
   "latest_checkpoint": {
     "report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
-    "blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
+    "blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
     "completed": 66,
     "in_progress": 0,
     "open": 3,

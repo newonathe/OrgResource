@@ -4308,15 +4308,15 @@
       "original": "768418c9b503e280fa363668d5362fcce3cb6dba",
       "head": "62417864f54ce5ad9a5561a29553f41cfd090f20",
       "branch": "verify/windows-l06-portable-disposal-20261129",
-      "tree": "62417864f54ce5ad9a5561a29553f41cfd090f20",
+      "tree": "d98fe1838113847af6825589454a3965d9944a75",
       "native": "NOT_RUN"
     },
     "report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
-    "report_blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
+    "report_blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
     "map": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_SPECIFIC_CODEX_DISPATCH.json",
-    "map_blob": "3b053fe34eecd4f94841051756ad0081e757c900",
+    "map_blob": "6b68cb2f15e7ad108ea3a89556e449f560af615d",
     "launch": "docs/handoffs/claude-local-execution-2026-11-24/208_CURRENT_CODEX_MASTER_LAUNCH.md",
-    "launch_blob": "6d0df1d1b814c0054b2f551727e4da8a91f2898a",
+    "launch_blob": "3dc877958d82e5016e2f33f8d6829474497764e8",
     "private_l06_ready": false,
     "owner_start_required": true,
     "advisory_completed": 66,
@@ -4375,7 +4375,7 @@
     "cycles": 0,
     "next": "Report207/208: H03/H04/H06/H07 VERIFIED_BOUNDED (66/69 complete; 3 artifact-runtime tasks OPEN). Exact 28/93 route identities,42 path counts,40 shots,136 refs; 11-lane source/evidence/test/permission map and native 16-pin overlay. Older handoff restore socket failure recorded; already corrected in exact PR61 with actual distinct restore/cleanup, no duplicate patch. Current single Codex launch Report208, owner manually starts M0/M1 and eligible M2/M3. G16 PDF, D11 DOCX, H05 actual layout OPEN; local tools ClientError. Native/private/off-host/rights/security/independent/student/P0 gates unchanged; no WSL/merge/deploy/release/submission; A/V1–V7 unchanged.",
     "current_report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
-    "current_report_blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
+    "current_report_blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
     "completed": [
       "I01",
       "I02",
@@ -4445,7 +4445,7 @@
       "H07"
     ],
     "pending": [],
-    "current_manifest_blob": "4930716873259efd0cb65c0765b9f1f3997b0230",
+    "current_manifest_blob": "f719ba5cbcd1a5e74a280391f3a6c964806bb512",
     "previous_checkpoint": {
       "current_report": "docs/handoffs/claude-local-execution-2026-11-24/206_CPX_RECONCILIATION_AND_PORTABLE_DISPOSAL_RECEIPT.md",
       "current_report_blob": "a344196d4db5662a0c22077f2d830fef90e87591",
@@ -4760,7 +4760,7 @@
   },
   "final_pre_codex_receipt_reconciliation": {
     "report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
-    "report_blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
+    "report_blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
     "failed": {
       "run": 46198984542,
       "job": 141146654331,
