@@ -4172,5 +4172,18 @@
     "state": "VERIFIED_BOUNDED",
     "distribution": "BLOCKED",
     "next": "Report169: 88/96 initial upstream evidence, 8 unresolved (ANTLR2.7.7, converter-gson2.1.0, MIMEPull1.9.10, OkHttp3.14.9, Okio1.17.2, OSGi locator1.0.1, Retrofit2.4.0, SnakeYAML1.23). Prioritize those exact releases, then original/shaded ASM (HK2 6.0_ALPHA vs manifest5.1, Byte Buddy7.0 separate) and actual notices, DOM4J conflict, binary correspondence and rights. All96 distribution BLOCKED and binary correspondence NOT_RUN. Separate Extended actual inventory open. No redundant CI; private L06 HOLD/no WSL; native/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release."
+  },
+  "course_a_final_release_mapping_antlr_terms": {
+    "date": "2026-11-29 PHT",
+    "ref": "32d470749e3cb0369245294c6c85dc47fed3e1f0",
+    "main": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+    "pr59": "c868c90320539d29963f8ee063c7eaa9d9562a07",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/170_COURSE_A_FINAL_RELEASE_MAPPING_AND_ANTLR_COMPONENT_TERMS.md",
+    "report_blob": "b1f829f36a5429562c73fc18a5813e516f2019d5",
+    "map": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+    "map_blob": "e2a896c192084a77d1505ba1105c4eb8c6d0e2a6",
+    "state": "VERIFIED_BOUNDED",
+    "distribution": "BLOCKED",
+    "next": "Report170: 95/96 initial upstream evidence, one unresolved OSGi Resource Locator1.0.1 (third-party lead only; CDDL version conflict). Recover exact original POM/license, then original/shaded ASM (HK2 6.0_ALPHA vs manifest5.1; Byte Buddy7.0), actual packaged notices/binary correspondence, ANTLR exceptions/SnakeYAML external/DOM4J conflict, rights. Separate Extended actual inventory open. All96 distribution BLOCKED and binary correspondence NOT_RUN. No redundant CI; private L06 HOLD/no WSL; native/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release."
   }
 }

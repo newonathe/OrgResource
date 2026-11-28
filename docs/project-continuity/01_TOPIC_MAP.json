@@ -241,7 +241,7 @@
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
-      "next": "Report169: 88/96 initial upstream evidence, 8 unresolved (ANTLR2.7.7, converter-gson2.1.0, MIMEPull1.9.10, OkHttp3.14.9, Okio1.17.2, OSGi locator1.0.1, Retrofit2.4.0, SnakeYAML1.23). Prioritize those exact releases, then original/shaded ASM (HK2 6.0_ALPHA vs manifest5.1, Byte Buddy7.0 separate) and actual notices, DOM4J conflict, binary correspondence and rights. All96 distribution BLOCKED and binary correspondence NOT_RUN. Separate Extended actual inventory open. No redundant CI; private L06 HOLD/no WSL; native/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
+      "next": "Report170: 95/96 initial upstream evidence, one unresolved OSGi Resource Locator1.0.1 (third-party lead only; CDDL version conflict). Recover exact original POM/license, then original/shaded ASM (HK2 6.0_ALPHA vs manifest5.1; Byte Buddy7.0), actual packaged notices/binary correspondence, ANTLR exceptions/SnakeYAML external/DOM4J conflict, rights. Separate Extended actual inventory open. All96 distribution BLOCKED and binary correspondence NOT_RUN. No redundant CI; private L06 HOLD/no WSL; native/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/122_ACADEMIC_FIRST_EXTENDED_C_OBJECTIVE.md",
@@ -446,6 +446,18 @@
           "blob": "f75e9481d384f526832808e427ab0e6329a80f36",
           "ref": "bb39273bf584dd04e3d021ab3c730507b6ae574b",
           "review": "FULL 96-row join, 88 initial mappings, 8 unresolved"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/170_COURSE_A_FINAL_RELEASE_MAPPING_AND_ANTLR_COMPONENT_TERMS.md",
+          "blob": "b1f829f36a5429562c73fc18a5813e516f2019d5",
+          "ref": "32d470749e3cb0369245294c6c85dc47fed3e1f0",
+          "review": "FULL report; historical source POMs; ANTLR component terms; unresolved OSGi conflict"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+          "blob": "e2a896c192084a77d1505ba1105c4eb8c6d0e2a6",
+          "ref": "32d470749e3cb0369245294c6c85dc47fed3e1f0",
+          "review": "FULL 96-row join, 95 initial mappings, one unresolved"
         }
       ]
     },
@@ -490,7 +502,7 @@
         }
       ],
       "authority": "Immutable A 7f8c0746; actual course code and evidence separate from Extended.",
-      "next": "Report169: 88/96 initial upstream evidence, 8 unresolved (ANTLR2.7.7, converter-gson2.1.0, MIMEPull1.9.10, OkHttp3.14.9, Okio1.17.2, OSGi locator1.0.1, Retrofit2.4.0, SnakeYAML1.23). Prioritize those exact releases, then original/shaded ASM (HK2 6.0_ALPHA vs manifest5.1, Byte Buddy7.0 separate) and actual notices, DOM4J conflict, binary correspondence and rights. All96 distribution BLOCKED and binary correspondence NOT_RUN. Separate Extended actual inventory open. No redundant CI; private L06 HOLD/no WSL; native/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
+      "next": "Report170: 95/96 initial upstream evidence, one unresolved OSGi Resource Locator1.0.1 (third-party lead only; CDDL version conflict). Recover exact original POM/license, then original/shaded ASM (HK2 6.0_ALPHA vs manifest5.1; Byte Buddy7.0), actual packaged notices/binary correspondence, ANTLR exceptions/SnakeYAML external/DOM4J conflict, rights. Separate Extended actual inventory open. All96 distribution BLOCKED and binary correspondence NOT_RUN. No redundant CI; private L06 HOLD/no WSL; native/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -627,6 +639,18 @@
           "blob": "f75e9481d384f526832808e427ab0e6329a80f36",
           "ref": "bb39273bf584dd04e3d021ab3c730507b6ae574b",
           "review": "FULL 96-row join, 88 initial mappings, 8 unresolved"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/170_COURSE_A_FINAL_RELEASE_MAPPING_AND_ANTLR_COMPONENT_TERMS.md",
+          "blob": "b1f829f36a5429562c73fc18a5813e516f2019d5",
+          "ref": "32d470749e3cb0369245294c6c85dc47fed3e1f0",
+          "review": "FULL report; historical source POMs; ANTLR component terms; unresolved OSGi conflict"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+          "blob": "e2a896c192084a77d1505ba1105c4eb8c6d0e2a6",
+          "ref": "32d470749e3cb0369245294c6c85dc47fed3e1f0",
+          "review": "FULL 96-row join, 95 initial mappings, one unresolved"
         }
       ]
     },
@@ -848,7 +872,7 @@
         }
       ],
       "authority": "Parallel PR24 source inventory and publication vetoes; metadata != content inspection.",
-      "next": "Report169: 88/96 initial upstream evidence, 8 unresolved (ANTLR2.7.7, converter-gson2.1.0, MIMEPull1.9.10, OkHttp3.14.9, Okio1.17.2, OSGi locator1.0.1, Retrofit2.4.0, SnakeYAML1.23). Prioritize those exact releases, then original/shaded ASM (HK2 6.0_ALPHA vs manifest5.1, Byte Buddy7.0 separate) and actual notices, DOM4J conflict, binary correspondence and rights. All96 distribution BLOCKED and binary correspondence NOT_RUN. Separate Extended actual inventory open. No redundant CI; private L06 HOLD/no WSL; native/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
+      "next": "Report170: 95/96 initial upstream evidence, one unresolved OSGi Resource Locator1.0.1 (third-party lead only; CDDL version conflict). Recover exact original POM/license, then original/shaded ASM (HK2 6.0_ALPHA vs manifest5.1; Byte Buddy7.0), actual packaged notices/binary correspondence, ANTLR exceptions/SnakeYAML external/DOM4J conflict, rights. Separate Extended actual inventory open. All96 distribution BLOCKED and binary correspondence NOT_RUN. No redundant CI; private L06 HOLD/no WSL; native/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -1157,6 +1181,18 @@
           "blob": "f75e9481d384f526832808e427ab0e6329a80f36",
           "ref": "bb39273bf584dd04e3d021ab3c730507b6ae574b",
           "review": "FULL 96-row join, 88 initial mappings, 8 unresolved"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/170_COURSE_A_FINAL_RELEASE_MAPPING_AND_ANTLR_COMPONENT_TERMS.md",
+          "blob": "b1f829f36a5429562c73fc18a5813e516f2019d5",
+          "ref": "32d470749e3cb0369245294c6c85dc47fed3e1f0",
+          "review": "FULL report; historical source POMs; ANTLR component terms; unresolved OSGi conflict"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+          "blob": "e2a896c192084a77d1505ba1105c4eb8c6d0e2a6",
+          "ref": "32d470749e3cb0369245294c6c85dc47fed3e1f0",
+          "review": "FULL 96-row join, 95 initial mappings, one unresolved"
         }
       ]
     },
@@ -2263,7 +2299,7 @@
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Report169: 88/96 initial upstream evidence, 8 unresolved (ANTLR2.7.7, converter-gson2.1.0, MIMEPull1.9.10, OkHttp3.14.9, Okio1.17.2, OSGi locator1.0.1, Retrofit2.4.0, SnakeYAML1.23). Prioritize those exact releases, then original/shaded ASM (HK2 6.0_ALPHA vs manifest5.1, Byte Buddy7.0 separate) and actual notices, DOM4J conflict, binary correspondence and rights. All96 distribution BLOCKED and binary correspondence NOT_RUN. Separate Extended actual inventory open. No redundant CI; private L06 HOLD/no WSL; native/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
+      "next": "Report170: 95/96 initial upstream evidence, one unresolved OSGi Resource Locator1.0.1 (third-party lead only; CDDL version conflict). Recover exact original POM/license, then original/shaded ASM (HK2 6.0_ALPHA vs manifest5.1; Byte Buddy7.0), actual packaged notices/binary correspondence, ANTLR exceptions/SnakeYAML external/DOM4J conflict, rights. Separate Extended actual inventory open. All96 distribution BLOCKED and binary correspondence NOT_RUN. No redundant CI; private L06 HOLD/no WSL; native/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -3280,6 +3316,18 @@
           "blob": "f75e9481d384f526832808e427ab0e6329a80f36",
           "ref": "bb39273bf584dd04e3d021ab3c730507b6ae574b",
           "review": "FULL 96-row join, 88 initial mappings, 8 unresolved"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/170_COURSE_A_FINAL_RELEASE_MAPPING_AND_ANTLR_COMPONENT_TERMS.md",
+          "blob": "b1f829f36a5429562c73fc18a5813e516f2019d5",
+          "ref": "32d470749e3cb0369245294c6c85dc47fed3e1f0",
+          "review": "FULL report; historical source POMs; ANTLR component terms; unresolved OSGi conflict"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+          "blob": "e2a896c192084a77d1505ba1105c4eb8c6d0e2a6",
+          "ref": "32d470749e3cb0369245294c6c85dc47fed3e1f0",
+          "review": "FULL 96-row join, 95 initial mappings, one unresolved"
         }
       ]
     },
@@ -3426,7 +3474,7 @@
         }
       ],
       "authority": "Read exact current policy, user's latest request; no merge/deploy/host/later-phase without consent.",
-      "next": "Report169: 88/96 initial upstream evidence, 8 unresolved (ANTLR2.7.7, converter-gson2.1.0, MIMEPull1.9.10, OkHttp3.14.9, Okio1.17.2, OSGi locator1.0.1, Retrofit2.4.0, SnakeYAML1.23). Prioritize those exact releases, then original/shaded ASM (HK2 6.0_ALPHA vs manifest5.1, Byte Buddy7.0 separate) and actual notices, DOM4J conflict, binary correspondence and rights. All96 distribution BLOCKED and binary correspondence NOT_RUN. Separate Extended actual inventory open. No redundant CI; private L06 HOLD/no WSL; native/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
+      "next": "Report170: 95/96 initial upstream evidence, one unresolved OSGi Resource Locator1.0.1 (third-party lead only; CDDL version conflict). Recover exact original POM/license, then original/shaded ASM (HK2 6.0_ALPHA vs manifest5.1; Byte Buddy7.0), actual packaged notices/binary correspondence, ANTLR exceptions/SnakeYAML external/DOM4J conflict, rights. Separate Extended actual inventory open. All96 distribution BLOCKED and binary correspondence NOT_RUN. No redundant CI; private L06 HOLD/no WSL; native/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/72_STRUCTURED_PRIVACY_AND_CONTINUITY_INTEGRITY.md",
@@ -4211,6 +4259,18 @@
           "blob": "f75e9481d384f526832808e427ab0e6329a80f36",
           "ref": "bb39273bf584dd04e3d021ab3c730507b6ae574b",
           "review": "FULL 96-row join, 88 initial mappings, 8 unresolved"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/170_COURSE_A_FINAL_RELEASE_MAPPING_AND_ANTLR_COMPONENT_TERMS.md",
+          "blob": "b1f829f36a5429562c73fc18a5813e516f2019d5",
+          "ref": "32d470749e3cb0369245294c6c85dc47fed3e1f0",
+          "review": "FULL report; historical source POMs; ANTLR component terms; unresolved OSGi conflict"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+          "blob": "e2a896c192084a77d1505ba1105c4eb8c6d0e2a6",
+          "ref": "32d470749e3cb0369245294c6c85dc47fed3e1f0",
+          "review": "FULL 96-row join, 95 initial mappings, one unresolved"
         }
       ]
     }
