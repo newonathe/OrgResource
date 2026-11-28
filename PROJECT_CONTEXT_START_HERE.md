@@ -1,5 +1,9 @@
 # OrgResource — read first in every project chat
 
+## Current - Proposal and Extended C source crosswalk (2026-11-29 PHT)
+
+[Report186](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/186_PROPOSAL_AND_EXTENDED_ROUTE_CROSSWALK.md): Report186: A04/A05 VERIFIED_BOUNDED (18/69 complete, 51 open). Exact C93 source routes/15 registered classes and A28/25 proposal crosswalk; classification is pedagogical, not route-by-route runtime. Next G02 actual setup, A07 unified crosswalk, G04 data dictionary, then S02/G03 and dependencies. Report185 CI pin unchanged; no repeated CI. Final three-item package not built; L06 HOLD/no WSL, private/native/independent/rights/student/P0 gates unchanged. No merge/deploy/release.
+
 ## Current - Combined terminal receipt and A repository catalogue (2026-11-29 PHT)
 
 [Report185](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/185_COMBINED_TERMINAL_RECEIPT_AND_A_REPOSITORY_CATALOG.md): Report185: I08/I09/I10 and G05 VERIFIED_BOUNDED (16/69 completed, 53 open). PR61 exact combined pin 677e98f0, Verify46176848139 all four actual jobs success; prior Report184 A/React/guard receipts retained, C109 Maven/84 identity, 38 React, 110 Newman assertions,19 browser; fictional recovery/restart/cleanup receipts. No new fix or CI necessary. Next A05 original proposal/current model and operations, A04 exact C feature classification, G02 setup, then A07/S02/G03 and dependencies. G08/G09 wait for their listed prerequisites. No merge/deploy/release/distribution, no local/native/private/independent/student acceptance, L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged.

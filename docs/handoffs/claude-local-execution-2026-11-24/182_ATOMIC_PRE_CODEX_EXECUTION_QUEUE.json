@@ -283,12 +283,17 @@
         "A03"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Actual live route/source inventory, core relevance vs beyond-course extension; no proposed features presented as delivered.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/186_PROPOSAL_AND_EXTENDED_ROUTE_CROSSWALK.md",
+        "blob": "4a7473ca531bb5e3154f76c85b8bdacc896f1c22",
+        "scope": "93 unique source routes, 15 registered resources, pedagogical classification CSV"
+      }
     },
     {
       "id": "A05",
@@ -298,12 +303,17 @@
         "A03"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "25 original vs A28, current fields/rules and C differences; source-supported.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/186_PROPOSAL_AND_EXTENDED_ROUTE_CROSSWALK.md",
+        "blob": "4a7473ca531bb5e3154f76c85b8bdacc896f1c22",
+        "scope": "25 proposal to A28, C compatibility and actual field/rule differences; detailed G04/G07/G11 separate"
+      }
     },
     {
       "id": "A06",
@@ -1217,13 +1227,13 @@
     }
   ],
   "limits": "READ tasks finish source-bound technical outputs not external sign-off. GIT_CI needs authorized safe runner and exact receipt; RENDER requires actual artifact runtime and inspection. Container ClientError at intake. No final distribution or student certification. No duplicate verified work. If no material gap stop.",
-  "next": "Report185: I08/I09/I10 and G05 VERIFIED_BOUNDED (16/69 completed, 53 open). PR61 exact combined pin 677e98f0, Verify46176848139 all four actual jobs success; prior Report184 A/React/guard receipts retained, C109 Maven/84 identity, 38 React, 110 Newman assertions,19 browser; fictional recovery/restart/cleanup receipts. No new fix or CI necessary. Next A05 original proposal/current model and operations, A04 exact C feature classification, G02 setup, then A07/S02/G03 and dependencies. G08/G09 wait for their listed prerequisites. No merge/deploy/release/distribution, no local/native/private/independent/student acceptance, L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged.",
+  "next": "Report186: A04/A05 VERIFIED_BOUNDED (18/69 complete, 51 open). Exact C93 source routes/15 registered classes and A28/25 proposal crosswalk; classification is pedagogical, not route-by-route runtime. Next G02 actual setup, A07 unified crosswalk, G04 data dictionary, then S02/G03 and dependencies. Report185 CI pin unchanged; no repeated CI. Final three-item package not built; L06 HOLD/no WSL, private/native/independent/rights/student/P0 gates unchanged. No merge/deploy/release.",
   "latest_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/185_COMBINED_TERMINAL_RECEIPT_AND_A_REPOSITORY_CATALOG.md",
-    "blob": "be57c6da56cf188ad03d2e717fd1364e3b3c59cb",
-    "completed": 16,
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/186_PROPOSAL_AND_EXTENDED_ROUTE_CROSSWALK.md",
+    "blob": "4a7473ca531bb5e3154f76c85b8bdacc896f1c22",
+    "completed": 18,
     "in_progress": 0,
-    "open": 53,
+    "open": 51,
     "candidate": "677e98f01e6d067350c1198790210925b2bb1e6f",
     "run": 46176848139
   }
