@@ -1,0 +1,19 @@
+name: Embedded exact version supplement
+on:
+  push:
+    branches: [verify/embedded-dependency-provenance-20261129]
+    paths:
+      - 'docs/handoffs/claude-local-execution-2026-11-24/203_EMBEDDED_VERSION_SUPPLEMENT.py'
+      - '.github/workflows/embedded-version-supplement.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: python3 'docs/handoffs/claude-local-execution-2026-11-24/203_EMBEDDED_VERSION_SUPPLEMENT.py'
