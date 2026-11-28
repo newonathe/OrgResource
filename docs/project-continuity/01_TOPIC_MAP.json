@@ -149,7 +149,7 @@
         }
       ],
       "authority": "Parallel PR9 requirements research; course PDFs still primary.",
-      "next": "Report195: G15 VERIFIED_BOUNDED (46/69 complete,23 open). Single guide manuscript with G01–G14, candidate layout, academic crosswalk and exact C93 route index. Next S05–S08 materialized projection/inspection/build and eligible L/H tasks; G16/D11 depend on S08. Local container ClientError, no PDF/DOCX render, actual package, native/private/rights/independent/student acceptance. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report196: S05/S06 VERIFIED_BOUNDED (48/69 complete,21 open). Actual ephemeral source projection and ZIP inspection, 1466 exact source dispositions,291 regular byte/mode-matched files,12 observed refusals and cleanup. Next S07 actual extracted build/smoke for separate A/C, then S08 and G16/D11; independent eligible L/H tasks remain. No package distribution, rights/native/private/independent/student acceptance; L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -308,6 +308,18 @@
           "blob": "9146159deb749b478bf3d4245e070e5d03d3f282",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL assembled source-bound manuscript"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/196_EPHEMERAL_PROJECTION_ARCHIVE_RECEIPT.md",
+          "blob": "28ddb465af0b576d5803708ead78b829ee4c48dc",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL actual ephemeral projection/ZIP receipt"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/196_VERIFY_PROFESSOR_PROJECTION.py",
+          "blob": "ffa974584f087c6314b94fb82511f38b582a9d29",
+          "ref": "c9b85bc7ef77521429b1b568980b4ee938cc6c6f",
+          "review": "FULL source and actual CI receipt"
         }
       ]
     },
@@ -716,7 +728,7 @@
         }
       ],
       "authority": "Immutable A 7f8c0746; actual course code and evidence separate from Extended.",
-      "next": "Report195: G15 VERIFIED_BOUNDED (46/69 complete,23 open). Single guide manuscript with G01–G14, candidate layout, academic crosswalk and exact C93 route index. Next S05–S08 materialized projection/inspection/build and eligible L/H tasks; G16/D11 depend on S08. Local container ClientError, no PDF/DOCX render, actual package, native/private/rights/independent/student acceptance. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report196: S05/S06 VERIFIED_BOUNDED (48/69 complete,21 open). Actual ephemeral source projection and ZIP inspection, 1466 exact source dispositions,291 regular byte/mode-matched files,12 observed refusals and cleanup. Next S07 actual extracted build/smoke for separate A/C, then S08 and G16/D11; independent eligible L/H tasks remain. No package distribution, rights/native/private/independent/student acceptance; L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -1049,6 +1061,18 @@
           "blob": "9146159deb749b478bf3d4245e070e5d03d3f282",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL assembled source-bound manuscript"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/196_EPHEMERAL_PROJECTION_ARCHIVE_RECEIPT.md",
+          "blob": "28ddb465af0b576d5803708ead78b829ee4c48dc",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL actual ephemeral projection/ZIP receipt"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/196_VERIFY_PROFESSOR_PROJECTION.py",
+          "blob": "ffa974584f087c6314b94fb82511f38b582a9d29",
+          "ref": "c9b85bc7ef77521429b1b568980b4ee938cc6c6f",
+          "review": "FULL source and actual CI receipt"
         }
       ]
     },
@@ -1158,7 +1182,7 @@
         }
       ],
       "authority": "Actual exact-main integration and historical phase receipts; exact head and bounded scope only.",
-      "next": "Report195: G15 VERIFIED_BOUNDED (46/69 complete,23 open). Single guide manuscript with G01–G14, candidate layout, academic crosswalk and exact C93 route index. Next S05–S08 materialized projection/inspection/build and eligible L/H tasks; G16/D11 depend on S08. Local container ClientError, no PDF/DOCX render, actual package, native/private/rights/independent/student acceptance. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report196: S05/S06 VERIFIED_BOUNDED (48/69 complete,21 open). Actual ephemeral source projection and ZIP inspection, 1466 exact source dispositions,291 regular byte/mode-matched files,12 observed refusals and cleanup. Next S07 actual extracted build/smoke for separate A/C, then S08 and G16/D11; independent eligible L/H tasks remain. No package distribution, rights/native/private/independent/student acceptance; L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/129_PACKAGE_MIGRATION_BYTE_INTEGRITY_AND_OVERLAP.md",
@@ -1281,6 +1305,18 @@
           "blob": "9146159deb749b478bf3d4245e070e5d03d3f282",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL assembled source-bound manuscript"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/196_EPHEMERAL_PROJECTION_ARCHIVE_RECEIPT.md",
+          "blob": "28ddb465af0b576d5803708ead78b829ee4c48dc",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL actual ephemeral projection/ZIP receipt"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/196_VERIFY_PROFESSOR_PROJECTION.py",
+          "blob": "ffa974584f087c6314b94fb82511f38b582a9d29",
+          "ref": "c9b85bc7ef77521429b1b568980b4ee938cc6c6f",
+          "review": "FULL source and actual CI receipt"
         }
       ]
     },
@@ -2923,7 +2959,7 @@
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Report195: G15 VERIFIED_BOUNDED (46/69 complete,23 open). Single guide manuscript with G01–G14, candidate layout, academic crosswalk and exact C93 route index. Next S05–S08 materialized projection/inspection/build and eligible L/H tasks; G16/D11 depend on S08. Local container ClientError, no PDF/DOCX render, actual package, native/private/rights/independent/student acceptance. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report196: S05/S06 VERIFIED_BOUNDED (48/69 complete,21 open). Actual ephemeral source projection and ZIP inspection, 1466 exact source dispositions,291 regular byte/mode-matched files,12 observed refusals and cleanup. Next S07 actual extracted build/smoke for separate A/C, then S08 and G16/D11; independent eligible L/H tasks remain. No package distribution, rights/native/private/independent/student acceptance; L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -4136,6 +4172,18 @@
           "blob": "9146159deb749b478bf3d4245e070e5d03d3f282",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL assembled source-bound manuscript"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/196_EPHEMERAL_PROJECTION_ARCHIVE_RECEIPT.md",
+          "blob": "28ddb465af0b576d5803708ead78b829ee4c48dc",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL actual ephemeral projection/ZIP receipt"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/196_VERIFY_PROFESSOR_PROJECTION.py",
+          "blob": "ffa974584f087c6314b94fb82511f38b582a9d29",
+          "ref": "c9b85bc7ef77521429b1b568980b4ee938cc6c6f",
+          "review": "FULL source and actual CI receipt"
         }
       ]
     },

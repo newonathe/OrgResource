@@ -449,12 +449,20 @@
         "I10"
       ],
       "executor": "CHAT_GITHUB_GUARDED_CI",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Exact source trace, three-item layout candidate, required notices preserved, no final distribution.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/196_EPHEMERAL_PROJECTION_ARCHIVE_RECEIPT.md",
+        "blob": "28ddb465af0b576d5803708ead78b829ee4c48dc",
+        "scope": "Actual ephemeral CI projection/archive; 291 bytes/modes,12 refusals and cleanup",
+        "run": 46189852594,
+        "job": 141117931461,
+        "sha": "c9b85bc7ef77521429b1b568980b4ee938cc6c6f"
+      }
     },
     {
       "id": "S06",
@@ -464,12 +472,20 @@
         "S05"
       ],
       "executor": "CHAT_GITHUB_GUARDED_CI",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Actual archive or verified candidate inspection, no protected-content mutation.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/196_EPHEMERAL_PROJECTION_ARCHIVE_RECEIPT.md",
+        "blob": "28ddb465af0b576d5803708ead78b829ee4c48dc",
+        "scope": "Actual ephemeral CI projection/archive; 291 bytes/modes,12 refusals and cleanup",
+        "run": 46189852594,
+        "job": 141117931461,
+        "sha": "c9b85bc7ef77521429b1b568980b4ee938cc6c6f"
+      }
     },
     {
       "id": "S07",
@@ -1369,13 +1385,13 @@
     }
   ],
   "limits": "READ tasks finish source-bound technical outputs not external sign-off. GIT_CI needs authorized safe runner and exact receipt; RENDER requires actual artifact runtime and inspection. Container ClientError at intake. No final distribution or student certification. No duplicate verified work. If no material gap stop.",
-  "next": "Report195: G15 VERIFIED_BOUNDED (46/69 complete,23 open). Single guide manuscript with G01–G14, candidate layout, academic crosswalk and exact C93 route index. Next S05–S08 materialized projection/inspection/build and eligible L/H tasks; G16/D11 depend on S08. Local container ClientError, no PDF/DOCX render, actual package, native/private/rights/independent/student acceptance. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+  "next": "Report196: S05/S06 VERIFIED_BOUNDED (48/69 complete,21 open). Actual ephemeral source projection and ZIP inspection, 1466 exact source dispositions,291 regular byte/mode-matched files,12 observed refusals and cleanup. Next S07 actual extracted build/smoke for separate A/C, then S08 and G16/D11; independent eligible L/H tasks remain. No package distribution, rights/native/private/independent/student acceptance; L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
   "latest_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/195_COMPLETE_GUIDE_ASSEMBLY_AND_EDITORIAL_CHECK.md",
-    "blob": "0d11acfb5c2a225a49e3baa4ed538d77ab6d8cf3",
-    "completed": 46,
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/196_EPHEMERAL_PROJECTION_ARCHIVE_RECEIPT.md",
+    "blob": "28ddb465af0b576d5803708ead78b829ee4c48dc",
+    "completed": 48,
     "in_progress": 0,
-    "open": 23,
+    "open": 21,
     "candidate": "677e98f01e6d067350c1198790210925b2bb1e6f",
     "run": 46176848139
   }
