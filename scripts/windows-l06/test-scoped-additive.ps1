@@ -77,6 +77,9 @@ try {
     Assert-C9AdditiveDumpRows $tmp @('organization') @{organization=1}
     Refuses { Assert-C9AdditiveDumpRows $tmp @('organization') @{organization=2} } 'R06B2_ADDITIVE_DUMP_ROW_COUNT'
     Refuses { Assert-C9AdditiveDumpRows $tmp @('allocation') @{allocation=0} } 'R06B1_DOMAIN_DUMP_SCOPE'
+    # A scope refusal must release the actual reader before any later cleanup.
+    $exclusive=[IO.File]::Open($tmp,[IO.FileMode]::Open,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
+    $exclusive.Dispose()
     [IO.File]::WriteAllLines($tmp,@($insert,$insert))
     Refuses { Assert-C9AdditiveDumpRows $tmp @('organization') @{organization=1} } 'R06B2_ADDITIVE_DUMP_ROW_COUNT'
     [IO.File]::WriteAllText($tmp,'SET SQL_MODE=0;')

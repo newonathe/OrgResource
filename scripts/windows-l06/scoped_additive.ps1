@@ -63,13 +63,19 @@ function Assert-C9AdditiveDumpRows([string] $File,[string[]] $Selected,[System.C
     # table must match the independently observed count, even when the dump exits 0.
     $seen = @{}
     foreach ($name in $Selected) { $seen[$name] = [long]0 }
-    foreach ($line in [IO.File]::ReadLines($File)) {
-        if ($line.StartsWith('INSERT INTO ',[StringComparison]::Ordinal)) {
-            if ($line -cnotmatch '^INSERT INTO \x60([A-Za-z_]+)\x60 ' -or $Selected -cnotcontains $Matches[1]) {
-                Fail 'R06B1_DOMAIN_DUMP_SCOPE'
+    # Own and dispose the streaming reader even when a scope refusal throws.
+    $reader = [IO.File]::OpenText($File)
+    try {
+        while ($null -ne ($line = $reader.ReadLine())) {
+            if ($line.StartsWith('INSERT INTO ',[StringComparison]::Ordinal)) {
+                if ($line -cnotmatch '^INSERT INTO \x60([A-Za-z_]+)\x60 ' -or $Selected -cnotcontains $Matches[1]) {
+                    Fail 'R06B1_DOMAIN_DUMP_SCOPE'
+                }
+                $seen[$Matches[1]]++
             }
-            $seen[$Matches[1]]++
         }
+    } finally {
+        $reader.Dispose()
     }
     foreach ($name in $Selected) {
         if ($seen[$name] -ne $Counts[$name]) { Fail 'R06B2_ADDITIVE_DUMP_ROW_COUNT' }
