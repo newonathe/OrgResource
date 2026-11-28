@@ -1,0 +1,65 @@
+name: Bounded packaged dependency evidence
+on:
+  push:
+    branches: [verify/course-a-existing-artifact-bytes-20261128]
+    paths:
+      - '.github/workflows/packaged-dependency-evidence.yml'
+      - 'docs/handoffs/claude-local-execution-2026-11-24/inspect_packaged_dependency_evidence.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  course-a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inspect pinned existing artifact and compare selected publisher bytes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          archive="$(mktemp "$RUNNER_TEMP/course-a-evidence.XXXXXX")"
+          trap 'rm -f -- "$archive"' EXIT
+          curl --fail --silent --show-error --location --proto '=https' --max-time 90 \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "Accept: application/vnd.github+json" \
+            --output "$archive" \
+            'https://api.github.com/repos/newonathe/OrgResource/actions/artifacts/15256323196/zip'
+          unset GH_TOKEN
+          python3 docs/handoffs/claude-local-execution-2026-11-24/inspect_packaged_dependency_evidence.py --edition A --path "$archive"
+  extended-c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: evidence-tool
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c868c90320539d29963f8ee063c7eaa9d9562a07
+          path: extended-source
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build exact Extended C candidate for byte inventory only
+        working-directory: extended-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = c868c90320539d29963f8ee063c7eaa9d9562a07
+          javac -version 2>&1 | grep -Eq '^javac 21([.]|$)'
+          npm --prefix extended/frontend ci
+          npm --prefix extended/frontend run build
+          bash ./backend/mvnw -B -f extended/backend/pom.xml -DskipTests clean package
+          python3 "../evidence-tool/docs/handoffs/claude-local-execution-2026-11-24/inspect_packaged_dependency_evidence.py" --edition C --path extended/backend/target/extended-backend-0.1.0-SNAPSHOT.jar
