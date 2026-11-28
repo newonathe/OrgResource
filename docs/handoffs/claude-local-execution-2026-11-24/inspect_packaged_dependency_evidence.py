@@ -39,7 +39,17 @@ def digest(raw):
 def emit(marker, **data):
     print(marker + " " + json.dumps(data, sort_keys=True, ensure_ascii=True), flush=True)
 
-def checked_members(z, bound):
+def member_type_ok(entry):
+    return stat.S_IFMT(entry.external_attr >> 16) in (0, stat.S_IFREG, stat.S_IFDIR)
+
+def member_type_record(entry):
+    # Raw central-directory flags; never interpret a nested payload as a filesystem link.
+    return {"path": entry.filename if SAFE_PATH.fullmatch(entry.filename) else None,
+            "path_sha256": digest(entry.filename.encode("utf-8")),
+            "create_system": entry.create_system, "external_attr": entry.external_attr,
+            "unix_type_bits": stat.S_IFMT(entry.external_attr >> 16)}
+
+def checked_members(z, bound, nested_read_only=False):
     entries = z.infolist()
     require(0 < len(entries) <= 100000, "member_count")
     require(len({x.filename for x in entries}) == len(entries), "duplicate_member")
@@ -48,7 +58,8 @@ def checked_members(z, bound):
         n = x.filename
         require(not n.startswith("/") and "\\" not in n and ":" not in n
                 and ".." not in n.split("/") and not any(ord(c) < 32 for c in n), "unsafe_member")
-        require(stat.S_IFMT(x.external_attr >> 16) in (0, stat.S_IFREG, stat.S_IFDIR), "member_type")
+        if not nested_read_only:
+            require(member_type_ok(x), "member_type")
     return entries
 
 def bounded_read(z, entry, limit=MAX_MEMBER):
@@ -119,14 +130,21 @@ def publisher(name, gav, actual):
 
 def inspect_library(name, raw, edition):
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
-        members = checked_members(z, 256 * 1024 * 1024)
+        members = checked_members(z, 256 * 1024 * 1024, nested_read_only=True)
+        anomalous = [x for x in members if not member_type_ok(x)]
+        require(len(anomalous) <= 200, "nested_member_type_count")
         candidates = [x for x in members if not x.is_dir() and kind(x.filename)]
         require(len(candidates) <= 200 and sum(x.file_size for x in candidates) <= 8 * 1024 * 1024, "metadata_bound")
         gavs = set()
         records = []
         for x in sorted(candidates, key=lambda i:i.filename):
-            data = bounded_read(z, x)
             k = kind(x.filename)
+            if not member_type_ok(x):
+                # Do not read or interpret an anomalous metadata entry. Keep explicit refusal.
+                records.append({"kind":k, "status":"REFUSED_NONSTANDARD_MEMBER_TYPE",
+                                "bytes":x.file_size, **member_type_record(x)})
+                continue
+            data = bounded_read(z, x)
             # Emit metadata hashes and safe filenames only; never raw license/POM/manifest text.
             require(SAFE_PATH.fullmatch(x.filename), "metadata_path")
             records.append({"path":x.filename,"kind":k,"bytes":len(data),"sha256":digest(data),"nonempty":bool(data.strip())})
@@ -136,11 +154,13 @@ def inspect_library(name, raw, edition):
                     gavs.add(c)
         prefixes = ("org/objectweb/asm/", "net/bytebuddy/jar/asm/", "org/aspectj/apache/bcel/", "org/aspectj/asm/",
                     "org/aopalliance/", "javax/inject/", "org/yaml/snakeyaml/external/", "antlr/")
-        counts = {p:sum(x.filename.startswith(p) and x.filename.endswith(".class") for x in members) for p in prefixes}
+        counts = {p:sum(member_type_ok(x) and x.filename.startswith(p) and x.filename.endswith(".class") for x in members) for p in prefixes}
         direct = sorted(c for c in gavs if name == c[1] + "-" + c[2] + ".jar")
         emit("LIBRARY_EVIDENCE", edition=edition, name=name, sha256=digest(raw), bytes=len(raw),
              metadata=records, embedded_coordinates=sorted(gavs), direct_coordinate=direct,
-             selected_class_prefix_counts={p:n for p,n in counts.items() if n})
+             selected_class_prefix_counts={p:n for p,n in counts.items() if n},
+             nested_member_type_anomalies=[member_type_record(x) for x in anomalous],
+             metadata_refusals=sum(x.get("status")=="REFUSED_NONSTANDARD_MEMBER_TYPE" for x in records))
         return direct
 
 def inspect_jar(raw, edition, compare):
@@ -193,7 +213,23 @@ def fixtures():
             except ValueError:
                 continue
             raise ValueError("unsafe_zip_accepted")
-    emit("DEPENDENCY_EVIDENCE_FIXTURES_OK", cases=11, network="NOT_RUN")
+    buf=io.BytesIO()
+    with zipfile.ZipFile(buf,"w") as z:
+        link=zipfile.ZipInfo("META-INF/LICENSE")
+        link.create_system=3
+        link.external_attr=(stat.S_IFLNK | 0o777) << 16
+        z.writestr(link,b"not-a-real-target")
+    with zipfile.ZipFile(buf) as z:
+        try:
+            checked_members(z,100)
+        except ValueError as e:
+            require(str(e)=="member_type","wrong_type_refusal")
+        else:
+            raise ValueError("outer_link_accepted")
+        entries=checked_members(z,100,nested_read_only=True)
+        require(len(entries)==1 and not member_type_ok(entries[0]),"nested_type_not_retained")
+        require(member_type_record(entries[0])["unix_type_bits"]==stat.S_IFLNK,"nested_type_not_recorded")
+    emit("DEPENDENCY_EVIDENCE_FIXTURES_OK", cases=14, network="NOT_RUN")
 
 def main():
     p=argparse.ArgumentParser()
