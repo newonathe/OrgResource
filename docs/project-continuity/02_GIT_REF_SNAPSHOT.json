@@ -1969,5 +1969,31 @@
     "state": "VERIFIED_BOUNDED",
     "distribution": "BLOCKED",
     "next": "Report171: 95/96 initial upstream evidence; one unresolved OSGi original declaration, now exact external reported SHA256 and license URL corroboration. 15/96 bounded external digest comparisons matched; direct publisher binary comparison NOT_RUN for all96, distribution BLOCKED. Next expand exact digest corroboration only where useful; obtain actual artifacts and verified publisher bytes, embedded POM/text/class inventories, OSGi original POM/terms and ASM6.0_ALPHA/7.0 notices; ANTLR label conflict, DOM4J five-condition text, SnakeYAML external code; separate Extended inventory. No redundant CI; L06 HOLD/no WSL, native/private/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release."
+  },
+  "actual_packaged_dependency_terminal_receipts": {
+    "date": "2026-11-29 PHT",
+    "ref": "70a2254015af769311ab2575709aa7c20743880f",
+    "main": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+    "pr59": "c868c90320539d29963f8ee063c7eaa9d9562a07",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/174_PACKAGED_DEPENDENCY_ACTUAL_TERMINAL_RECEIPTS.md",
+    "report_blob": "31a5bf852fb5ef82a1fb437dc19f5ec30b493452",
+    "candidate": "d0a9de087455720db65a2267c77e6b47cc0f8c8b",
+    "prior_failed_candidate": "068122b97cec5d14dd969f203deb95f47504c5b2",
+    "failed_run": 46170219736,
+    "failed_jobs": [
+      141056707354,
+      141056707588
+    ],
+    "run": 46170397421,
+    "jobs": [
+      141057261398,
+      141057261740
+    ],
+    "state": "VERIFIED_BOUNDED",
+    "a_libraries": 96,
+    "a_publisher_matches": 9,
+    "c_libraries": 127,
+    "distribution": "BLOCKED",
+    "next": "Report174: actual A96/96 nested JAR name/hash inventory reconciled; 9/96 direct Maven Central SHA256 MATCH,87 NOT_RUN; 95/96 initial source mappings, OSGi declaration unresolved despite exact binary match; 15 external reported corroborations unchanged. Actual distinct Extended C127-library inventory from exact PR59 fresh Java21 build; 68 direct embedded coordinates, no publisher comparisons; native package NOT_RUN. Next use actual 62 A direct embedded coordinates plus explicit priority mappings to compare remaining publisher binaries and original POM/license declarations; OSGi exact POM, ASM shaded class/version correspondence, ANTLR/DOM4J/SnakeYAML actual text obligations; Extended C source/license mapping separately. No redundant full CI; distribution BLOCKED both, L06 HOLD/no WSL, P0/V7 freeze, native/independent/off-host/student/rights gates unchanged; no merge/deploy/release."
   }
 }

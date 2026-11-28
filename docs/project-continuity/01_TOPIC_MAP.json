@@ -241,7 +241,7 @@
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
-      "next": "Report171: 95/96 initial upstream evidence; one unresolved OSGi original declaration, now exact external reported SHA256 and license URL corroboration. 15/96 bounded external digest comparisons matched; direct publisher binary comparison NOT_RUN for all96, distribution BLOCKED. Next expand exact digest corroboration only where useful; obtain actual artifacts and verified publisher bytes, embedded POM/text/class inventories, OSGi original POM/terms and ASM6.0_ALPHA/7.0 notices; ANTLR label conflict, DOM4J five-condition text, SnakeYAML external code; separate Extended inventory. No redundant CI; L06 HOLD/no WSL, native/private/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
+      "next": "Report174: actual A96/96 nested JAR name/hash inventory reconciled; 9/96 direct Maven Central SHA256 MATCH,87 NOT_RUN; 95/96 initial source mappings, OSGi declaration unresolved despite exact binary match; 15 external reported corroborations unchanged. Actual distinct Extended C127-library inventory from exact PR59 fresh Java21 build; 68 direct embedded coordinates, no publisher comparisons; native package NOT_RUN. Next use actual 62 A direct embedded coordinates plus explicit priority mappings to compare remaining publisher binaries and original POM/license declarations; OSGi exact POM, ASM shaded class/version correspondence, ANTLR/DOM4J/SnakeYAML actual text obligations; Extended C source/license mapping separately. No redundant full CI; distribution BLOCKED both, L06 HOLD/no WSL, P0/V7 freeze, native/independent/off-host/student/rights gates unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/122_ACADEMIC_FIRST_EXTENDED_C_OBJECTIVE.md",
@@ -476,6 +476,36 @@
           "blob": "d81669d471c1e39e5aaf46eaf9e5205c3d8ad9fe",
           "ref": "795936c175ff03e2487d64666537b61dddb27268",
           "review": "FULL 15 selected exact external reported digest matches, not publisher-byte verification"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/174_PACKAGED_DEPENDENCY_ACTUAL_TERMINAL_RECEIPTS.md",
+          "blob": "31a5bf852fb5ef82a1fb437dc19f5ec30b493452",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL actual terminal report"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-actual-library-evidence.jsonl",
+          "blob": "f00e9b8474666302a7a18e7f4da93a811e8c47fe",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL 96 actual marker rows, verified join"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-publisher-comparison.csv",
+          "blob": "2b31941f4de1556f7baf973bf09e7896270a948d",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL nine actual publisher SHA256 matches"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+          "blob": "5e948d970a592cac00f8885d52247a0e1bd2d040",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL 96-row register; 9 bounded binary matches"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/extended-c-c868c90-actual-library-evidence.jsonl",
+          "blob": "2a5ab69caa43a69cdcc165a01a67836f23963695",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL 127 actual distinct Extended C marker rows"
         }
       ]
     },
@@ -520,7 +550,7 @@
         }
       ],
       "authority": "Immutable A 7f8c0746; actual course code and evidence separate from Extended.",
-      "next": "Report171: 95/96 initial upstream evidence; one unresolved OSGi original declaration, now exact external reported SHA256 and license URL corroboration. 15/96 bounded external digest comparisons matched; direct publisher binary comparison NOT_RUN for all96, distribution BLOCKED. Next expand exact digest corroboration only where useful; obtain actual artifacts and verified publisher bytes, embedded POM/text/class inventories, OSGi original POM/terms and ASM6.0_ALPHA/7.0 notices; ANTLR label conflict, DOM4J five-condition text, SnakeYAML external code; separate Extended inventory. No redundant CI; L06 HOLD/no WSL, native/private/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
+      "next": "Report174: actual A96/96 nested JAR name/hash inventory reconciled; 9/96 direct Maven Central SHA256 MATCH,87 NOT_RUN; 95/96 initial source mappings, OSGi declaration unresolved despite exact binary match; 15 external reported corroborations unchanged. Actual distinct Extended C127-library inventory from exact PR59 fresh Java21 build; 68 direct embedded coordinates, no publisher comparisons; native package NOT_RUN. Next use actual 62 A direct embedded coordinates plus explicit priority mappings to compare remaining publisher binaries and original POM/license declarations; OSGi exact POM, ASM shaded class/version correspondence, ANTLR/DOM4J/SnakeYAML actual text obligations; Extended C source/license mapping separately. No redundant full CI; distribution BLOCKED both, L06 HOLD/no WSL, P0/V7 freeze, native/independent/off-host/student/rights gates unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -687,6 +717,36 @@
           "blob": "d81669d471c1e39e5aaf46eaf9e5205c3d8ad9fe",
           "ref": "795936c175ff03e2487d64666537b61dddb27268",
           "review": "FULL 15 selected exact external reported digest matches, not publisher-byte verification"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/174_PACKAGED_DEPENDENCY_ACTUAL_TERMINAL_RECEIPTS.md",
+          "blob": "31a5bf852fb5ef82a1fb437dc19f5ec30b493452",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL actual terminal report"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-actual-library-evidence.jsonl",
+          "blob": "f00e9b8474666302a7a18e7f4da93a811e8c47fe",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL 96 actual marker rows, verified join"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-publisher-comparison.csv",
+          "blob": "2b31941f4de1556f7baf973bf09e7896270a948d",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL nine actual publisher SHA256 matches"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+          "blob": "5e948d970a592cac00f8885d52247a0e1bd2d040",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL 96-row register; 9 bounded binary matches"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/extended-c-c868c90-actual-library-evidence.jsonl",
+          "blob": "2a5ab69caa43a69cdcc165a01a67836f23963695",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL 127 actual distinct Extended C marker rows"
         }
       ]
     },
@@ -908,7 +968,7 @@
         }
       ],
       "authority": "Parallel PR24 source inventory and publication vetoes; metadata != content inspection.",
-      "next": "Report171: 95/96 initial upstream evidence; one unresolved OSGi original declaration, now exact external reported SHA256 and license URL corroboration. 15/96 bounded external digest comparisons matched; direct publisher binary comparison NOT_RUN for all96, distribution BLOCKED. Next expand exact digest corroboration only where useful; obtain actual artifacts and verified publisher bytes, embedded POM/text/class inventories, OSGi original POM/terms and ASM6.0_ALPHA/7.0 notices; ANTLR label conflict, DOM4J five-condition text, SnakeYAML external code; separate Extended inventory. No redundant CI; L06 HOLD/no WSL, native/private/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
+      "next": "Report174: actual A96/96 nested JAR name/hash inventory reconciled; 9/96 direct Maven Central SHA256 MATCH,87 NOT_RUN; 95/96 initial source mappings, OSGi declaration unresolved despite exact binary match; 15 external reported corroborations unchanged. Actual distinct Extended C127-library inventory from exact PR59 fresh Java21 build; 68 direct embedded coordinates, no publisher comparisons; native package NOT_RUN. Next use actual 62 A direct embedded coordinates plus explicit priority mappings to compare remaining publisher binaries and original POM/license declarations; OSGi exact POM, ASM shaded class/version correspondence, ANTLR/DOM4J/SnakeYAML actual text obligations; Extended C source/license mapping separately. No redundant full CI; distribution BLOCKED both, L06 HOLD/no WSL, P0/V7 freeze, native/independent/off-host/student/rights gates unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -1247,6 +1307,36 @@
           "blob": "d81669d471c1e39e5aaf46eaf9e5205c3d8ad9fe",
           "ref": "795936c175ff03e2487d64666537b61dddb27268",
           "review": "FULL 15 selected exact external reported digest matches, not publisher-byte verification"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/174_PACKAGED_DEPENDENCY_ACTUAL_TERMINAL_RECEIPTS.md",
+          "blob": "31a5bf852fb5ef82a1fb437dc19f5ec30b493452",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL actual terminal report"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-actual-library-evidence.jsonl",
+          "blob": "f00e9b8474666302a7a18e7f4da93a811e8c47fe",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL 96 actual marker rows, verified join"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-publisher-comparison.csv",
+          "blob": "2b31941f4de1556f7baf973bf09e7896270a948d",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL nine actual publisher SHA256 matches"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+          "blob": "5e948d970a592cac00f8885d52247a0e1bd2d040",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL 96-row register; 9 bounded binary matches"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/extended-c-c868c90-actual-library-evidence.jsonl",
+          "blob": "2a5ab69caa43a69cdcc165a01a67836f23963695",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL 127 actual distinct Extended C marker rows"
         }
       ]
     },
@@ -2353,7 +2443,7 @@
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Report171: 95/96 initial upstream evidence; one unresolved OSGi original declaration, now exact external reported SHA256 and license URL corroboration. 15/96 bounded external digest comparisons matched; direct publisher binary comparison NOT_RUN for all96, distribution BLOCKED. Next expand exact digest corroboration only where useful; obtain actual artifacts and verified publisher bytes, embedded POM/text/class inventories, OSGi original POM/terms and ASM6.0_ALPHA/7.0 notices; ANTLR label conflict, DOM4J five-condition text, SnakeYAML external code; separate Extended inventory. No redundant CI; L06 HOLD/no WSL, native/private/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
+      "next": "Report174: actual A96/96 nested JAR name/hash inventory reconciled; 9/96 direct Maven Central SHA256 MATCH,87 NOT_RUN; 95/96 initial source mappings, OSGi declaration unresolved despite exact binary match; 15 external reported corroborations unchanged. Actual distinct Extended C127-library inventory from exact PR59 fresh Java21 build; 68 direct embedded coordinates, no publisher comparisons; native package NOT_RUN. Next use actual 62 A direct embedded coordinates plus explicit priority mappings to compare remaining publisher binaries and original POM/license declarations; OSGi exact POM, ASM shaded class/version correspondence, ANTLR/DOM4J/SnakeYAML actual text obligations; Extended C source/license mapping separately. No redundant full CI; distribution BLOCKED both, L06 HOLD/no WSL, P0/V7 freeze, native/independent/off-host/student/rights gates unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -3400,6 +3490,36 @@
           "blob": "d81669d471c1e39e5aaf46eaf9e5205c3d8ad9fe",
           "ref": "795936c175ff03e2487d64666537b61dddb27268",
           "review": "FULL 15 selected exact external reported digest matches, not publisher-byte verification"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/174_PACKAGED_DEPENDENCY_ACTUAL_TERMINAL_RECEIPTS.md",
+          "blob": "31a5bf852fb5ef82a1fb437dc19f5ec30b493452",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL actual terminal report"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-actual-library-evidence.jsonl",
+          "blob": "f00e9b8474666302a7a18e7f4da93a811e8c47fe",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL 96 actual marker rows, verified join"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-publisher-comparison.csv",
+          "blob": "2b31941f4de1556f7baf973bf09e7896270a948d",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL nine actual publisher SHA256 matches"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+          "blob": "5e948d970a592cac00f8885d52247a0e1bd2d040",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL 96-row register; 9 bounded binary matches"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/extended-c-c868c90-actual-library-evidence.jsonl",
+          "blob": "2a5ab69caa43a69cdcc165a01a67836f23963695",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL 127 actual distinct Extended C marker rows"
         }
       ]
     },
@@ -3546,7 +3666,7 @@
         }
       ],
       "authority": "Read exact current policy, user's latest request; no merge/deploy/host/later-phase without consent.",
-      "next": "Report171: 95/96 initial upstream evidence; one unresolved OSGi original declaration, now exact external reported SHA256 and license URL corroboration. 15/96 bounded external digest comparisons matched; direct publisher binary comparison NOT_RUN for all96, distribution BLOCKED. Next expand exact digest corroboration only where useful; obtain actual artifacts and verified publisher bytes, embedded POM/text/class inventories, OSGi original POM/terms and ASM6.0_ALPHA/7.0 notices; ANTLR label conflict, DOM4J five-condition text, SnakeYAML external code; separate Extended inventory. No redundant CI; L06 HOLD/no WSL, native/private/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
+      "next": "Report174: actual A96/96 nested JAR name/hash inventory reconciled; 9/96 direct Maven Central SHA256 MATCH,87 NOT_RUN; 95/96 initial source mappings, OSGi declaration unresolved despite exact binary match; 15 external reported corroborations unchanged. Actual distinct Extended C127-library inventory from exact PR59 fresh Java21 build; 68 direct embedded coordinates, no publisher comparisons; native package NOT_RUN. Next use actual 62 A direct embedded coordinates plus explicit priority mappings to compare remaining publisher binaries and original POM/license declarations; OSGi exact POM, ASM shaded class/version correspondence, ANTLR/DOM4J/SnakeYAML actual text obligations; Extended C source/license mapping separately. No redundant full CI; distribution BLOCKED both, L06 HOLD/no WSL, P0/V7 freeze, native/independent/off-host/student/rights gates unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/72_STRUCTURED_PRIVACY_AND_CONTINUITY_INTEGRITY.md",
@@ -4361,6 +4481,36 @@
           "blob": "d81669d471c1e39e5aaf46eaf9e5205c3d8ad9fe",
           "ref": "795936c175ff03e2487d64666537b61dddb27268",
           "review": "FULL 15 selected exact external reported digest matches, not publisher-byte verification"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/174_PACKAGED_DEPENDENCY_ACTUAL_TERMINAL_RECEIPTS.md",
+          "blob": "31a5bf852fb5ef82a1fb437dc19f5ec30b493452",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL actual terminal report"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-actual-library-evidence.jsonl",
+          "blob": "f00e9b8474666302a7a18e7f4da93a811e8c47fe",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL 96 actual marker rows, verified join"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-publisher-comparison.csv",
+          "blob": "2b31941f4de1556f7baf973bf09e7896270a948d",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL nine actual publisher SHA256 matches"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+          "blob": "5e948d970a592cac00f8885d52247a0e1bd2d040",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL 96-row register; 9 bounded binary matches"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/extended-c-c868c90-actual-library-evidence.jsonl",
+          "blob": "2a5ab69caa43a69cdcc165a01a67836f23963695",
+          "ref": "70a2254015af769311ab2575709aa7c20743880f",
+          "review": "FULL 127 actual distinct Extended C marker rows"
         }
       ]
     }
