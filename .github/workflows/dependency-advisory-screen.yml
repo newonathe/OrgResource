@@ -1,0 +1,23 @@
+name: Exact dependency advisory screen
+on:
+  push:
+    branches: [verify/dependency-advisory-screen-20261129]
+    paths:
+      - 'docs/handoffs/claude-local-execution-2026-11-24/204_DEPENDENCY_ADVISORY_SCREEN.py'
+      - '.github/workflows/dependency-advisory-screen.yml'
+permissions:
+  contents: read
+jobs:
+  screen:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [A, C, npm, origins]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: python3 'docs/handoffs/claude-local-execution-2026-11-24/204_DEPENDENCY_ADVISORY_SCREEN.py' '${{ matrix.group }}'
