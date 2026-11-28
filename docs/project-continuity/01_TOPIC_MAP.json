@@ -149,7 +149,7 @@
         }
       ],
       "authority": "Parallel PR9 requirements research; course PDFs still primary.",
-      "next": "Report203: L03/L05 VERIFIED_BOUNDED (56/69 complete,13 open). Actual 19 pinned JAR/source scopes and 3 successful jobs; Guava 83/85 exact shared source blobs between Jersey2.26/4.0.3, two changed files reviewed, modern labels distinct. A Byte Buddy43/43 relocated ASM7 and A AspectJ35/35 raw beta match; C AspectJ37/65 relocation-only, C Byte Buddy and HK2 byte mismatch retained. Bounded focused provenance only; unresolved original fork versions/complete notice obligations/rights remain BLOCKED and carried into L06/L10. Next L07 exact advisory screening, L06 notice register, L09 authorized exclusion fixes and eligible H tasks. G16/D11 render blocked; no retained distribution or native/private/independent/student acceptance. Private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report204: L06/L07 VERIFIED_BOUNDED (58/69 complete,11 open). 4 actual exact-head OSV jobs; 514 submitted version queries,788 mapped entries, A196 distinct advisory IDs/27 Maven JARs (29 critical,98 high,58 moderate,11 low), C127 and 544 npm lock entries zero returned; Guava embedded candidates4 IDs, applicability unresolved. No runtime/security clearance. Notice register223/223 JARs,249 members,27 specific prior source correspondence/222 filename-hash only, all rights BLOCKED. Next L10 rights/security/independent owner packet, L09 authorized exclusion fixes and H01/H02/H03/H04/H06/H07 as dependencies permit. G16/D11 render blocked; no retained distribution, native/private/independent/student acceptance. Private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -386,6 +386,24 @@
           "blob": "ef78c4b25a3dcb6c10e1d2a589d31e8bbd67b439",
           "ref": "bcf67773d402f54bde7ac3074d444bd5dc317d1a",
           "review": "153 parsed exact CI marker rows"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/204_SECURITY_SCREEN_AND_NOTICE_REGISTER.md",
+          "blob": "77c09c01ae0d10c5e165cf7896ffbe8dea42389a",
+          "ref": "53825013d8c8b3abac9444f2626c607cf5c9228f",
+          "review": "FULL actual exact version advisory and notice reconciliation"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/204_ADVISORY_SCREEN_MARKERS.jsonl",
+          "blob": "1371ddc96fd2a93e6edc41e684258e65aa5c3f3b",
+          "ref": "53825013d8c8b3abac9444f2626c607cf5c9228f",
+          "review": "724 parsed exact CI marker rows"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/204_DEPENDENCY_NOTICE_REGISTER.jsonl",
+          "blob": "79444fc8bb88e3f7310f1c078b5b0fabb59d1f3d",
+          "ref": "53825013d8c8b3abac9444f2626c607cf5c9228f",
+          "review": "223 exact JAR/POM rows with 249 notice members"
         }
       ]
     },
@@ -794,7 +812,7 @@
         }
       ],
       "authority": "Immutable A 7f8c0746; actual course code and evidence separate from Extended.",
-      "next": "Report203: L03/L05 VERIFIED_BOUNDED (56/69 complete,13 open). Actual 19 pinned JAR/source scopes and 3 successful jobs; Guava 83/85 exact shared source blobs between Jersey2.26/4.0.3, two changed files reviewed, modern labels distinct. A Byte Buddy43/43 relocated ASM7 and A AspectJ35/35 raw beta match; C AspectJ37/65 relocation-only, C Byte Buddy and HK2 byte mismatch retained. Bounded focused provenance only; unresolved original fork versions/complete notice obligations/rights remain BLOCKED and carried into L06/L10. Next L07 exact advisory screening, L06 notice register, L09 authorized exclusion fixes and eligible H tasks. G16/D11 render blocked; no retained distribution or native/private/independent/student acceptance. Private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report204: L06/L07 VERIFIED_BOUNDED (58/69 complete,11 open). 4 actual exact-head OSV jobs; 514 submitted version queries,788 mapped entries, A196 distinct advisory IDs/27 Maven JARs (29 critical,98 high,58 moderate,11 low), C127 and 544 npm lock entries zero returned; Guava embedded candidates4 IDs, applicability unresolved. No runtime/security clearance. Notice register223/223 JARs,249 members,27 specific prior source correspondence/222 filename-hash only, all rights BLOCKED. Next L10 rights/security/independent owner packet, L09 authorized exclusion fixes and H01/H02/H03/H04/H06/H07 as dependencies permit. G16/D11 render blocked; no retained distribution, native/private/independent/student acceptance. Private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -1205,6 +1223,24 @@
           "blob": "ef78c4b25a3dcb6c10e1d2a589d31e8bbd67b439",
           "ref": "bcf67773d402f54bde7ac3074d444bd5dc317d1a",
           "review": "153 parsed exact CI marker rows"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/204_SECURITY_SCREEN_AND_NOTICE_REGISTER.md",
+          "blob": "77c09c01ae0d10c5e165cf7896ffbe8dea42389a",
+          "ref": "53825013d8c8b3abac9444f2626c607cf5c9228f",
+          "review": "FULL actual exact version advisory and notice reconciliation"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/204_ADVISORY_SCREEN_MARKERS.jsonl",
+          "blob": "1371ddc96fd2a93e6edc41e684258e65aa5c3f3b",
+          "ref": "53825013d8c8b3abac9444f2626c607cf5c9228f",
+          "review": "724 parsed exact CI marker rows"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/204_DEPENDENCY_NOTICE_REGISTER.jsonl",
+          "blob": "79444fc8bb88e3f7310f1c078b5b0fabb59d1f3d",
+          "ref": "53825013d8c8b3abac9444f2626c607cf5c9228f",
+          "review": "223 exact JAR/POM rows with 249 notice members"
         }
       ]
     },
@@ -1314,7 +1350,7 @@
         }
       ],
       "authority": "Actual exact-main integration and historical phase receipts; exact head and bounded scope only.",
-      "next": "Report203: L03/L05 VERIFIED_BOUNDED (56/69 complete,13 open). Actual 19 pinned JAR/source scopes and 3 successful jobs; Guava 83/85 exact shared source blobs between Jersey2.26/4.0.3, two changed files reviewed, modern labels distinct. A Byte Buddy43/43 relocated ASM7 and A AspectJ35/35 raw beta match; C AspectJ37/65 relocation-only, C Byte Buddy and HK2 byte mismatch retained. Bounded focused provenance only; unresolved original fork versions/complete notice obligations/rights remain BLOCKED and carried into L06/L10. Next L07 exact advisory screening, L06 notice register, L09 authorized exclusion fixes and eligible H tasks. G16/D11 render blocked; no retained distribution or native/private/independent/student acceptance. Private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report204: L06/L07 VERIFIED_BOUNDED (58/69 complete,11 open). 4 actual exact-head OSV jobs; 514 submitted version queries,788 mapped entries, A196 distinct advisory IDs/27 Maven JARs (29 critical,98 high,58 moderate,11 low), C127 and 544 npm lock entries zero returned; Guava embedded candidates4 IDs, applicability unresolved. No runtime/security clearance. Notice register223/223 JARs,249 members,27 specific prior source correspondence/222 filename-hash only, all rights BLOCKED. Next L10 rights/security/independent owner packet, L09 authorized exclusion fixes and H01/H02/H03/H04/H06/H07 as dependencies permit. G16/D11 render blocked; no retained distribution, native/private/independent/student acceptance. Private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/129_PACKAGE_MIGRATION_BYTE_INTEGRITY_AND_OVERLAP.md",
@@ -1509,6 +1545,24 @@
           "blob": "ef78c4b25a3dcb6c10e1d2a589d31e8bbd67b439",
           "ref": "bcf67773d402f54bde7ac3074d444bd5dc317d1a",
           "review": "153 parsed exact CI marker rows"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/204_SECURITY_SCREEN_AND_NOTICE_REGISTER.md",
+          "blob": "77c09c01ae0d10c5e165cf7896ffbe8dea42389a",
+          "ref": "53825013d8c8b3abac9444f2626c607cf5c9228f",
+          "review": "FULL actual exact version advisory and notice reconciliation"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/204_ADVISORY_SCREEN_MARKERS.jsonl",
+          "blob": "1371ddc96fd2a93e6edc41e684258e65aa5c3f3b",
+          "ref": "53825013d8c8b3abac9444f2626c607cf5c9228f",
+          "review": "724 parsed exact CI marker rows"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/204_DEPENDENCY_NOTICE_REGISTER.jsonl",
+          "blob": "79444fc8bb88e3f7310f1c078b5b0fabb59d1f3d",
+          "ref": "53825013d8c8b3abac9444f2626c607cf5c9228f",
+          "review": "223 exact JAR/POM rows with 249 notice members"
         }
       ]
     },
@@ -3151,7 +3205,7 @@
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Report203: L03/L05 VERIFIED_BOUNDED (56/69 complete,13 open). Actual 19 pinned JAR/source scopes and 3 successful jobs; Guava 83/85 exact shared source blobs between Jersey2.26/4.0.3, two changed files reviewed, modern labels distinct. A Byte Buddy43/43 relocated ASM7 and A AspectJ35/35 raw beta match; C AspectJ37/65 relocation-only, C Byte Buddy and HK2 byte mismatch retained. Bounded focused provenance only; unresolved original fork versions/complete notice obligations/rights remain BLOCKED and carried into L06/L10. Next L07 exact advisory screening, L06 notice register, L09 authorized exclusion fixes and eligible H tasks. G16/D11 render blocked; no retained distribution or native/private/independent/student acceptance. Private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report204: L06/L07 VERIFIED_BOUNDED (58/69 complete,11 open). 4 actual exact-head OSV jobs; 514 submitted version queries,788 mapped entries, A196 distinct advisory IDs/27 Maven JARs (29 critical,98 high,58 moderate,11 low), C127 and 544 npm lock entries zero returned; Guava embedded candidates4 IDs, applicability unresolved. No runtime/security clearance. Notice register223/223 JARs,249 members,27 specific prior source correspondence/222 filename-hash only, all rights BLOCKED. Next L10 rights/security/independent owner packet, L09 authorized exclusion fixes and H01/H02/H03/H04/H06/H07 as dependencies permit. G16/D11 render blocked; no retained distribution, native/private/independent/student acceptance. Private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -4442,6 +4496,24 @@
           "blob": "ef78c4b25a3dcb6c10e1d2a589d31e8bbd67b439",
           "ref": "bcf67773d402f54bde7ac3074d444bd5dc317d1a",
           "review": "153 parsed exact CI marker rows"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/204_SECURITY_SCREEN_AND_NOTICE_REGISTER.md",
+          "blob": "77c09c01ae0d10c5e165cf7896ffbe8dea42389a",
+          "ref": "53825013d8c8b3abac9444f2626c607cf5c9228f",
+          "review": "FULL actual exact version advisory and notice reconciliation"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/204_ADVISORY_SCREEN_MARKERS.jsonl",
+          "blob": "1371ddc96fd2a93e6edc41e684258e65aa5c3f3b",
+          "ref": "53825013d8c8b3abac9444f2626c607cf5c9228f",
+          "review": "724 parsed exact CI marker rows"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/204_DEPENDENCY_NOTICE_REGISTER.jsonl",
+          "blob": "79444fc8bb88e3f7310f1c078b5b0fabb59d1f3d",
+          "ref": "53825013d8c8b3abac9444f2626c607cf5c9228f",
+          "review": "223 exact JAR/POM rows with 249 notice members"
         }
       ]
     },
@@ -4596,7 +4668,7 @@
         }
       ],
       "authority": "Read exact current policy, user's latest request; no merge/deploy/host/later-phase without consent.",
-      "next": "Report203: L03/L05 VERIFIED_BOUNDED (56/69 complete,13 open). Actual 19 pinned JAR/source scopes and 3 successful jobs; Guava 83/85 exact shared source blobs between Jersey2.26/4.0.3, two changed files reviewed, modern labels distinct. A Byte Buddy43/43 relocated ASM7 and A AspectJ35/35 raw beta match; C AspectJ37/65 relocation-only, C Byte Buddy and HK2 byte mismatch retained. Bounded focused provenance only; unresolved original fork versions/complete notice obligations/rights remain BLOCKED and carried into L06/L10. Next L07 exact advisory screening, L06 notice register, L09 authorized exclusion fixes and eligible H tasks. G16/D11 render blocked; no retained distribution or native/private/independent/student acceptance. Private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report204: L06/L07 VERIFIED_BOUNDED (58/69 complete,11 open). 4 actual exact-head OSV jobs; 514 submitted version queries,788 mapped entries, A196 distinct advisory IDs/27 Maven JARs (29 critical,98 high,58 moderate,11 low), C127 and 544 npm lock entries zero returned; Guava embedded candidates4 IDs, applicability unresolved. No runtime/security clearance. Notice register223/223 JARs,249 members,27 specific prior source correspondence/222 filename-hash only, all rights BLOCKED. Next L10 rights/security/independent owner packet, L09 authorized exclusion fixes and H01/H02/H03/H04/H06/H07 as dependencies permit. G16/D11 render blocked; no retained distribution, native/private/independent/student acceptance. Private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/72_STRUCTURED_PRIVACY_AND_CONTINUITY_INTEGRITY.md",
@@ -5549,6 +5621,24 @@
           "blob": "ef78c4b25a3dcb6c10e1d2a589d31e8bbd67b439",
           "ref": "bcf67773d402f54bde7ac3074d444bd5dc317d1a",
           "review": "153 parsed exact CI marker rows"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/204_SECURITY_SCREEN_AND_NOTICE_REGISTER.md",
+          "blob": "77c09c01ae0d10c5e165cf7896ffbe8dea42389a",
+          "ref": "53825013d8c8b3abac9444f2626c607cf5c9228f",
+          "review": "FULL actual exact version advisory and notice reconciliation"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/204_ADVISORY_SCREEN_MARKERS.jsonl",
+          "blob": "1371ddc96fd2a93e6edc41e684258e65aa5c3f3b",
+          "ref": "53825013d8c8b3abac9444f2626c607cf5c9228f",
+          "review": "724 parsed exact CI marker rows"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/204_DEPENDENCY_NOTICE_REGISTER.jsonl",
+          "blob": "79444fc8bb88e3f7310f1c078b5b0fabb59d1f3d",
+          "ref": "53825013d8c8b3abac9444f2626c607cf5c9228f",
+          "review": "223 exact JAR/POM rows with 249 notice members"
         }
       ]
     }

@@ -629,3 +629,8 @@
 ".github/workflows/embedded-provenance-residual.yml","cb2befd67bd5d68c50df8129bce550b46f4a604e","","100644","9e152c3f000f900616d6f3f52cd9d24fc34bac3c","FULL executed workflow"
 "docs/handoffs/claude-local-execution-2026-11-24/203_EMBEDDED_VERSION_SUPPLEMENT.py","751c5785ad5cf56b1545ca38ac6a543d7533a41f","","100644","17279db61e83420364819d5a5c720651f0c0163e","FULL executed supplement"
 ".github/workflows/embedded-version-supplement.yml","2b7d10eb4e3fe7c0587da4841bceef1e2cff3ede","","100644","17279db61e83420364819d5a5c720651f0c0163e","FULL executed workflow"
+"docs/handoffs/claude-local-execution-2026-11-24/204_SECURITY_SCREEN_AND_NOTICE_REGISTER.md","77c09c01ae0d10c5e165cf7896ffbe8dea42389a","","100644","53825013d8c8b3abac9444f2626c607cf5c9228f","FULL actual advisory and notice receipts"
+"docs/handoffs/claude-local-execution-2026-11-24/204_ADVISORY_SCREEN_MARKERS.jsonl","1371ddc96fd2a93e6edc41e684258e65aa5c3f3b","","100644","53825013d8c8b3abac9444f2626c607cf5c9228f","FULL 724 exact CI markers"
+"docs/handoffs/claude-local-execution-2026-11-24/204_DEPENDENCY_NOTICE_REGISTER.jsonl","79444fc8bb88e3f7310f1c078b5b0fabb59d1f3d","","100644","53825013d8c8b3abac9444f2626c607cf5c9228f","FULL 223 exact register rows / 249 members"
+"docs/handoffs/claude-local-execution-2026-11-24/204_DEPENDENCY_ADVISORY_SCREEN.py","631425847c89577be8aaf87e9cdfe5e45bb7e3bc","","100644","dd1bdd86a858e191879cf426d16f98aa004cf5f5","FULL executed screen"
+".github/workflows/dependency-advisory-screen.yml","fecd73b1a6cfe459fd24fd156f8506b1cc426549","","100644","dd1bdd86a858e191879cf426d16f98aa004cf5f5","FULL executed workflow"
