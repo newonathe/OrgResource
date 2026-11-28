@@ -1,5 +1,9 @@
 # OrgResource — universal project context entry point
 
+## Current - Setup, data dictionary and academic traceability (2026-11-29 PHT)
+
+[Report187](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/187_SETUP_DATA_DICTIONARY_AND_ACADEMIC_TRACEABILITY.md): Report187: G02/G04/A07/S02/G03 VERIFIED_BOUNDED (23/69 complete, 46 open). Guide setup, 37-field ERD/dictionary, unified academic map, proposed separate edition layout, actual request trace. Next S03/S04 actual allowlist/comment audit, G06 complete A28 operations, G08/G09 integration/image, G11 C extension and G13 setup/debug; then dependent G07/G10/D tasks. No actual package/render/native/student/independent/rights acceptance. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged, no merge/deploy/release.
+
 ## Current - Proposal and Extended C source crosswalk (2026-11-29 PHT)
 
 [Report186](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/186_PROPOSAL_AND_EXTENDED_ROUTE_CROSSWALK.md): Report186: A04/A05 VERIFIED_BOUNDED (18/69 complete, 51 open). Exact C93 source routes/15 registered classes and A28/25 proposal crosswalk; classification is pedagogical, not route-by-route runtime. Next G02 actual setup, A07 unified crosswalk, G04 data dictionary, then S02/G03 and dependencies. Report185 CI pin unchanged; no repeated CI. Final three-item package not built; L06 HOLD/no WSL, private/native/independent/rights/student/P0 gates unchanged. No merge/deploy/release.

@@ -572,3 +572,6 @@ Report185: I08/I09/I10 and G05 VERIFIED_BOUNDED (16/69 completed, 53 open). PR61
 
 ## Report186 — course relevance vs proposal scope
 Report186: A04/A05 VERIFIED_BOUNDED (18/69 complete, 51 open). Exact C93 source routes/15 registered classes and A28/25 proposal crosswalk; classification is pedagogical, not route-by-route runtime. Next G02 actual setup, A07 unified crosswalk, G04 data dictionary, then S02/G03 and dependencies. Report185 CI pin unchanged; no repeated CI. Final three-item package not built; L06 HOLD/no WSL, private/native/independent/rights/student/P0 gates unchanged. No merge/deploy/release.
+
+## Report187 — source-derived setup and proposed layout
+Report187: G02/G04/A07/S02/G03 VERIFIED_BOUNDED (23/69 complete, 46 open). Guide setup, 37-field ERD/dictionary, unified academic map, proposed separate edition layout, actual request trace. Next S03/S04 actual allowlist/comment audit, G06 complete A28 operations, G08/G09 integration/image, G11 C extension and G13 setup/debug; then dependent G07/G10/D tasks. No actual package/render/native/student/independent/rights acceptance. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged, no merge/deploy/release.

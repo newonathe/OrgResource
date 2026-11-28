@@ -345,12 +345,17 @@
         "A06"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Every applicable course concept traceable to file, operation, proof and demo scene.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/187_SETUP_DATA_DICTIONARY_AND_ACADEMIC_TRACEABILITY.md",
+        "blob": "19fbca5890933db4d82fda5672960b04277af023",
+        "scope": "CLO1–10 and assignment to exact source, operation, receipt, guide/demo/software routing"
+      }
     },
     {
       "id": "S01",
@@ -382,12 +387,17 @@
         "A07"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "One software folder, explicit starting path, no package rename or shared DB.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/187_SETUP_DATA_DICTIONARY_AND_ACADEMIC_TRACEABILITY.md",
+        "blob": "19fbca5890933db4d82fda5672960b04277af023",
+        "scope": "Proposed separate edition navigation and layout preserving module paths; artifact not built"
+      }
     },
     {
       "id": "S03",
@@ -505,12 +515,17 @@
         "S01"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Actual scripts and configs; mark local/IDE commands unverified if no receipt.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/187_SETUP_DATA_DICTIONARY_AND_ACADEMIC_TRACEABILITY.md",
+        "blob": "19fbca5890933db4d82fda5672960b04277af023",
+        "scope": "Source-derived setup/build/import/start/stop manuscript; native IDE/launcher not executed"
+      }
     },
     {
       "id": "G03",
@@ -521,12 +536,17 @@
         "S01"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Actual class/method chain, Jersey registration, JSON and Autowired; course terminology.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/187_SETUP_DATA_DICTIONARY_AND_ACADEMIC_TRACEABILITY.md",
+        "blob": "19fbca5890933db4d82fda5672960b04277af023",
+        "scope": "Exact A requirement create/read controller/component/repository/DTO trace; new demo not run"
+      }
     },
     {
       "id": "G04",
@@ -536,12 +556,17 @@
         "A05"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Actual fields, Java types, nullable/unique/FK, cardinality and derived values.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/187_SETUP_DATA_DICTIONARY_AND_ACADEMIC_TRACEABILITY.md",
+        "blob": "19fbca5890933db4d82fda5672960b04277af023",
+        "scope": "All five frozen entities and 37 mapped fields, four FKs, enum and derived field inventory; physical SQL schema not newly inspected"
+      }
     },
     {
       "id": "G05",
@@ -1227,13 +1252,13 @@
     }
   ],
   "limits": "READ tasks finish source-bound technical outputs not external sign-off. GIT_CI needs authorized safe runner and exact receipt; RENDER requires actual artifact runtime and inspection. Container ClientError at intake. No final distribution or student certification. No duplicate verified work. If no material gap stop.",
-  "next": "Report186: A04/A05 VERIFIED_BOUNDED (18/69 complete, 51 open). Exact C93 source routes/15 registered classes and A28/25 proposal crosswalk; classification is pedagogical, not route-by-route runtime. Next G02 actual setup, A07 unified crosswalk, G04 data dictionary, then S02/G03 and dependencies. Report185 CI pin unchanged; no repeated CI. Final three-item package not built; L06 HOLD/no WSL, private/native/independent/rights/student/P0 gates unchanged. No merge/deploy/release.",
+  "next": "Report187: G02/G04/A07/S02/G03 VERIFIED_BOUNDED (23/69 complete, 46 open). Guide setup, 37-field ERD/dictionary, unified academic map, proposed separate edition layout, actual request trace. Next S03/S04 actual allowlist/comment audit, G06 complete A28 operations, G08/G09 integration/image, G11 C extension and G13 setup/debug; then dependent G07/G10/D tasks. No actual package/render/native/student/independent/rights acceptance. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged, no merge/deploy/release.",
   "latest_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/186_PROPOSAL_AND_EXTENDED_ROUTE_CROSSWALK.md",
-    "blob": "4a7473ca531bb5e3154f76c85b8bdacc896f1c22",
-    "completed": 18,
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/187_SETUP_DATA_DICTIONARY_AND_ACADEMIC_TRACEABILITY.md",
+    "blob": "19fbca5890933db4d82fda5672960b04277af023",
+    "completed": 23,
     "in_progress": 0,
-    "open": 51,
+    "open": 46,
     "candidate": "677e98f01e6d067350c1198790210925b2bb1e6f",
     "run": 46176848139
   }
