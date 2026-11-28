@@ -4403,9 +4403,9 @@
     "state": "OPEN",
     "unknown_dependencies": 0,
     "cycles": 0,
-    "next": "Report184: I07, A02, A03 and S01 VERIFIED_BOUNDED in their defined scopes (12/69 completed, I08 still running, 56 open). PR61 Verify46176848139 actual guard/A/React jobs passed; C141077374230 still in progress at observation. Next consume terminal C receipt, I09/I10; independently A05 proposal differences, A04 exact C route/source classification, G05 query catalog, G08/G09 course integration/image reference, G02 actual setup and S02 when A07 complete. Use Report184 exact inventory and course-source map, do not reread verified materials without drift. Report181 three-item format/Report183 export requirements unchanged. No native, independent, legal, private, production or student acceptance; no merge/deploy/release, L06 HOLD, no WSL, frozen A/V1-V7, P0 gates.",
-    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md",
-    "current_report_blob": "544cc90eb1a0033b43a211516a4d936c72332808",
+    "next": "Report191: D02/D03/D06 VERIFIED_BOUNDED (35/69 complete,34 open); G10/G11/G12 then D04/D05/D07/D08/D09, S05 gated. No new native tests, source changes, recording, distribution, merge, deploy or release. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged; rights/privacy13/independent93/student gates remain.",
+    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/191_COURSE_DEMONSTRATION_SCENES_AND_CONTINUITY_RECONCILIATION.md",
+    "current_report_blob": "c6159f759dd98291507beac0510db7fe2e60b2e1",
     "completed": [
       "I01",
       "I02",
@@ -4414,16 +4414,61 @@
       "I05",
       "I06",
       "I07",
+      "I08",
+      "I09",
+      "I10",
       "A01",
       "A02",
       "A03",
+      "A04",
+      "A05",
       "A06",
-      "S01"
+      "A07",
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G13",
+      "D01",
+      "D02",
+      "D03",
+      "D06"
     ],
-    "pending": [
-      "I08"
-    ],
-    "current_manifest_blob": "af9e004f9629069e3605fa3f0385b20633660b41"
+    "pending": [],
+    "current_manifest_blob": "7a4ff0d93aa0e96e00c270a58ce0c83390601d7f",
+    "previous_checkpoint": {
+      "current_report": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md",
+      "current_report_blob": "544cc90eb1a0033b43a211516a4d936c72332808",
+      "completed": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "I05",
+        "I06",
+        "I07",
+        "A01",
+        "A02",
+        "A03",
+        "A06",
+        "S01"
+      ],
+      "pending": [
+        "I08"
+      ],
+      "current_manifest_blob": "af9e004f9629069e3605fa3f0385b20633660b41",
+      "next": "Report184: I07, A02, A03 and S01 VERIFIED_BOUNDED in their defined scopes (12/69 completed, I08 still running, 56 open). PR61 Verify46176848139 actual guard/A/React jobs passed; C141077374230 still in progress at observation. Next consume terminal C receipt, I09/I10; independently A05 proposal differences, A04 exact C route/source classification, G05 query catalog, G08/G09 course integration/image reference, G02 actual setup and S02 when A07 complete. Use Report184 exact inventory and course-source map, do not reread verified materials without drift. Report181 three-item format/Report183 export requirements unchanged. No native, independent, legal, private, production or student acceptance; no merge/deploy/release, L06 HOLD, no WSL, frozen A/V1-V7, P0 gates."
+    },
+    "open_count": 34
   },
   "pre_codex_integration_candidate": {
     "date": "2026-11-29 PHT",
@@ -4435,24 +4480,36 @@
     "tree": "f7eafc96489231c59ed0f86c6f02883f8ee5cc3f",
     "draft": true,
     "run": 46176848139,
-    "run_state": "in_progress",
+    "run_state": "completed",
     "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
     "report_blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
     "state": "CANDIDATE",
-    "pending_runs": [
-      46176848139
-    ],
+    "pending_runs": [],
     "protected_scope": "125 A existing blobs +7 migrations; no changed paths",
-    "next": "Report183: advisory I01–I06 and A01/A06 VERIFIED_BOUNDED; PR61 combined candidate 677e98f01e6d067350c1198790210925b2bb1e6f, Verify46176848139 in progress at observation. Consume actual exact-head focused and application job logs for I07/I08, repair observed defects for I09, pin I10. In parallel A02 original course source/lab/transcript mapping, then A03/A05/A04/A07 and eligible S/G/D/L/H tasks. New owner requirement: final Software folder must preserve course-required exported/importable Eclipse Java project format and actual specifications; no invented final ZIP rule. Course-compatible A first, C separate, all28 A Postman routes, Java8 vs21 and no source freeze breach; actual Canvas format and student obligations separate. Report181 three items unchanged. No merge/deploy/release, no L06 private launch/WSL, V1-V7/P0/independent93/privacy13/rights gates unchanged.",
+    "next": "Report191: D02/D03/D06 VERIFIED_BOUNDED (35/69 complete,34 open); G10/G11/G12 then D04/D05/D07/D08/D09, S05 gated. No new native tests, source changes, recording, distribution, merge, deploy or release. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged; rights/privacy13/independent93/student gates remain.",
     "actual_terminal_jobs": [
       141077373993,
       141077374168,
-      141077374225
-    ],
-    "pending_jobs": [
+      141077374225,
       141077374230
     ],
-    "latest_receipt": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md"
+    "pending_jobs": [],
+    "latest_receipt": "docs/handoffs/claude-local-execution-2026-11-24/185_COMBINED_TERMINAL_RECEIPT_AND_A_REPOSITORY_CATALOG.md",
+    "previous_partial_observation": {
+      "run_state": "in_progress",
+      "pending_jobs": [
+        141077374230
+      ],
+      "actual_terminal_jobs": [
+        141077373993,
+        141077374168,
+        141077374225
+      ],
+      "latest_receipt": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md"
+    },
+    "run_conclusion": "success",
+    "latest_receipt_blob": "be57c6da56cf188ad03d2e717fd1364e3b3c59cb",
+    "terminal_rechecked_at": "2026-11-29 PHT"
   },
   "academic_course_source_mapping": {
     "report": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md",

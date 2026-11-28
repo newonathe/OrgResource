@@ -584,3 +584,6 @@ Report189: S03/S04 VERIFIED_BOUNDED (29/69 complete,40 open). 1466 exact tree di
 
 ## Report190 — separate coverage from availability; explicit active-window demonstration
 Report190: G07/D01/G01 VERIFIED_BOUNDED (32/69 complete,37 open). Actual business rule reference, computed end-to-end scenario and exact candidate quick-start map. Next D02/D03/D06 and G10/G11/G12 to unlock D04/D05/D07/D08; S05 projection remains separately gated. No new CI, local rehearsal/recording/package/rights/independent/student acceptance; L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged, no merge/deploy/release.
+
+## Report191 — demo protocol evidence and stale-pointer supersession
+Report191: D02/D03/D06 VERIFIED_BOUNDED (35/69 complete,34 open); G10/G11/G12 then D04/D05/D07/D08/D09, S05 gated. No new native tests, source changes, recording, distribution, merge, deploy or release. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged; rights/privacy13/independent93/student gates remain.

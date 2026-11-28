@@ -256,6 +256,14 @@
           "blob": "544cc90eb1a0033b43a211516a4d936c72332808",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL report, bounded source course mapping and actual partial CI receipts; C pending"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/191_COURSE_DEMONSTRATION_SCENES_AND_CONTINUITY_RECONCILIATION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "c6159f759dd98291507beac0510db7fe2e60b2e1",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "SOURCE_ONLY scene manuscript; prior actual terminal CI rechecked; native/student NOT_RUN"
         }
       ]
     },
@@ -945,6 +953,14 @@
           "blob": "544cc90eb1a0033b43a211516a4d936c72332808",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL report, bounded source course mapping and actual partial CI receipts; C pending"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/191_COURSE_DEMONSTRATION_SCENES_AND_CONTINUITY_RECONCILIATION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "c6159f759dd98291507beac0510db7fe2e60b2e1",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "SOURCE_ONLY scene manuscript; prior actual terminal CI rechecked; native/student NOT_RUN"
         }
       ]
     },
@@ -3928,6 +3944,14 @@
           "blob": "544cc90eb1a0033b43a211516a4d936c72332808",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL report, bounded source course mapping and actual partial CI receipts; C pending"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/191_COURSE_DEMONSTRATION_SCENES_AND_CONTINUITY_RECONCILIATION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "c6159f759dd98291507beac0510db7fe2e60b2e1",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "SOURCE_ONLY scene manuscript; prior actual terminal CI rechecked; native/student NOT_RUN"
         }
       ]
     },

@@ -1,5 +1,9 @@
 # 14 — Current cross-chat continuation protocol
 
+## Current - Course demonstration scenes and continuity reconciliation (2026-11-29 PHT)
+
+[Report191](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/191_COURSE_DEMONSTRATION_SCENES_AND_CONTINUITY_RECONCILIATION.md): Report191: D02/D03/D06 VERIFIED_BOUNDED (35/69 complete,34 open); G10/G11/G12 then D04/D05/D07/D08/D09, S05 gated. No new native tests, source changes, recording, distribution, merge, deploy or release. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged; rights/privacy13/independent93/student gates remain.
+
 ## Current - Business rules, demonstration fixture and quick start (2026-11-29 PHT)
 
 [Report190](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/190_BUSINESS_RULES_DEMONSTRATION_FIXTURE_AND_QUICK_START.md): Report190: G07/D01/G01 VERIFIED_BOUNDED (32/69 complete,37 open). Actual business rule reference, computed end-to-end scenario and exact candidate quick-start map. Next D02/D03/D06 and G10/G11/G12 to unlock D04/D05/D07/D08; S05 projection remains separately gated. No new CI, local rehearsal/recording/package/rights/independent/student acceptance; L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged, no merge/deploy/release.

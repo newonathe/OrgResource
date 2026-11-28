@@ -2070,17 +2070,41 @@
     "tree": "f7eafc96489231c59ed0f86c6f02883f8ee5cc3f",
     "draft": true,
     "run": 46176848139,
-    "run_state": "in_progress",
+    "run_state": "completed",
     "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
     "report_blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
     "actual_terminal_jobs": [
       141077373993,
       141077374168,
-      141077374225
-    ],
-    "pending_jobs": [
+      141077374225,
       141077374230
     ],
-    "latest_receipt": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md"
+    "pending_jobs": [],
+    "latest_receipt": "docs/handoffs/claude-local-execution-2026-11-24/185_COMBINED_TERMINAL_RECEIPT_AND_A_REPOSITORY_CATALOG.md",
+    "previous_partial_observation": {
+      "run_state": "in_progress",
+      "pending_jobs": [
+        141077374230
+      ],
+      "actual_terminal_jobs": [
+        141077373993,
+        141077374168,
+        141077374225
+      ],
+      "latest_receipt": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md"
+    },
+    "run_conclusion": "success",
+    "latest_receipt_blob": "be57c6da56cf188ad03d2e717fd1364e3b3c59cb",
+    "terminal_rechecked_at": "2026-11-29 PHT",
+    "next": "Report191: D02/D03/D06 VERIFIED_BOUNDED (35/69 complete,34 open); G10/G11/G12 then D04/D05/D07/D08/D09, S05 gated. No new native tests, source changes, recording, distribution, merge, deploy or release. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged; rights/privacy13/independent93/student gates remain."
+  },
+  "latest_advisory_checkpoint": {
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/191_COURSE_DEMONSTRATION_SCENES_AND_CONTINUITY_RECONCILIATION.md",
+    "blob": "c6159f759dd98291507beac0510db7fe2e60b2e1",
+    "manifest": "docs/handoffs/claude-local-execution-2026-11-24/182_ATOMIC_PRE_CODEX_EXECUTION_QUEUE.json",
+    "manifest_blob": "7a4ff0d93aa0e96e00c270a58ce0c83390601d7f",
+    "completed": 35,
+    "open": 34,
+    "in_progress": 0
   }
 }

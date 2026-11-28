@@ -851,12 +851,17 @@
         "G13"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Exact screen/action/narration/expected observation; course concepts shown without CLO recitation.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/191_COURSE_DEMONSTRATION_SCENES_AND_CONTINUITY_RECONCILIATION.md",
+        "blob": "c6159f759dd98291507beac0510db7fe2e60b2e1",
+        "scope": "Eclipse/import/build/startup/debug/restart scene, actual source and expected observations; no native rehearsal"
+      }
     },
     {
       "id": "D03",
@@ -868,12 +873,17 @@
         "G05"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Actual files, tables, relations and query results.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/191_COURSE_DEMONSTRATION_SCENES_AND_CONTINUITY_RECONCILIATION.md",
+        "blob": "c6159f759dd98291507beac0510db7fe2e60b2e1",
+        "scope": "Entity/cardinality/MySQL/repository/JPQL scene with source-linked stock/coverage observations; no new execution"
+      }
     },
     {
       "id": "D04",
@@ -919,12 +929,17 @@
         "G08"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Safe simulator/protocol, scheduled outcome/consent, no handset-delivery claim.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/191_COURSE_DEMONSTRATION_SCENES_AND_CONTINUITY_RECONCILIATION.md",
+        "blob": "c6159f759dd98291507beac0510db7fe2e60b2e1",
+        "scope": "Scheduling/actual loopback HTTP test scene and separate mock lifecycle evidence; no real SMS or standalone integration proof"
+      }
     },
     {
       "id": "D07",
@@ -1297,13 +1312,13 @@
     }
   ],
   "limits": "READ tasks finish source-bound technical outputs not external sign-off. GIT_CI needs authorized safe runner and exact receipt; RENDER requires actual artifact runtime and inspection. Container ClientError at intake. No final distribution or student certification. No duplicate verified work. If no material gap stop.",
-  "next": "Report190: G07/D01/G01 VERIFIED_BOUNDED (32/69 complete,37 open). Actual business rule reference, computed end-to-end scenario and exact candidate quick-start map. Next D02/D03/D06 and G10/G11/G12 to unlock D04/D05/D07/D08; S05 projection remains separately gated. No new CI, local rehearsal/recording/package/rights/independent/student acceptance; L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged, no merge/deploy/release.",
+  "next": "Report191: D02/D03/D06 VERIFIED_BOUNDED (35/69 complete,34 open); G10/G11/G12 then D04/D05/D07/D08/D09, S05 gated. No new native tests, source changes, recording, distribution, merge, deploy or release. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged; rights/privacy13/independent93/student gates remain.",
   "latest_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/190_BUSINESS_RULES_DEMONSTRATION_FIXTURE_AND_QUICK_START.md",
-    "blob": "405b4bc35298073a3ad252c7223215f1b03cf343",
-    "completed": 32,
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/191_COURSE_DEMONSTRATION_SCENES_AND_CONTINUITY_RECONCILIATION.md",
+    "blob": "c6159f759dd98291507beac0510db7fe2e60b2e1",
+    "completed": 35,
     "in_progress": 0,
-    "open": 37,
+    "open": 34,
     "candidate": "677e98f01e6d067350c1198790210925b2bb1e6f",
     "run": 46176848139
   }
