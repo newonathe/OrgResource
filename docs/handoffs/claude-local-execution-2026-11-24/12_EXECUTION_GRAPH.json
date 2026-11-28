@@ -486,7 +486,7 @@
     "issue": 50,
     "entry": "14_CONTINUE_PRE_CLAUDE.md",
     "ledger": "15_CONTINUATION_LEDGER.jsonl",
-    "next_action": "Report181: owner requires exactly one professor-facing folder with 01 Software folder, 02 complete direct project guide, 03 course-first E2E demonstration script. Treat all actually course-aligned functionality as core including beyond original proposal, explicitly distinguish genuine extensions. Preserve frozen A and distinct C build/runtime; clean presentation without removing mandatory notices, directives, attribution or protected source; no fake authorship or submission. Additional pre-Codex Batch01 integration/protected-source audit next; Batch02 actual academic deliverables follow exact inspected sources and final tested package, then bounded security/licensing, residual contracts, efficiency and reconciliation as useful. Report180 remains valid baseline but final delivery must satisfy Report181. No merge/deploy/release or distribution clearance; existing L06 HOLD/no WSL, P0/V7, independent/privacy/rights/student gates unchanged."
+    "next_action": "Report182 atomic pre-Codex queue (advisory aliases, canonical 33 unchanged): execute I01 first with live-head recheck, then I02/I03/I04 and independent A/L/H eligible slices. Close each task only with its exact acceptance receipt, no unnecessary repeat. Conditional CI and artifact runtime tasks stay blocked/not-run when unavailable; no local/native/private/rights/student acceptance inferred. Follow Report181 three-item delivery, preserve frozen A/V1-V7, L06 HOLD/no WSL, 93 independent/13 privacy, P0/L07/G02–05 and publication/rights/student gates. No merge/deploy/release."
   },
   "r06b2_candidate": {
     "sha": "17bd5bf05dba9481a5aff14af1bdb6654f0505b6",
@@ -2828,7 +2828,7 @@
       "native_execution": "NOT_RUN",
       "private_l06_ready": false
     },
-    "pre_handoff_next": "Report181: owner requires exactly one professor-facing folder with 01 Software folder, 02 complete direct project guide, 03 course-first E2E demonstration script. Treat all actually course-aligned functionality as core including beyond original proposal, explicitly distinguish genuine extensions. Preserve frozen A and distinct C build/runtime; clean presentation without removing mandatory notices, directives, attribution or protected source; no fake authorship or submission. Additional pre-Codex Batch01 integration/protected-source audit next; Batch02 actual academic deliverables follow exact inspected sources and final tested package, then bounded security/licensing, residual contracts, efficiency and reconciliation as useful. Report180 remains valid baseline but final delivery must satisfy Report181. No merge/deploy/release or distribution clearance; existing L06 HOLD/no WSL, P0/V7, independent/privacy/rights/student gates unchanged.",
+    "pre_handoff_next": "Report182 atomic pre-Codex queue (advisory aliases, canonical 33 unchanged): execute I01 first with live-head recheck, then I02/I03/I04 and independent A/L/H eligible slices. Close each task only with its exact acceptance receipt, no unnecessary repeat. Conditional CI and artifact runtime tasks stay blocked/not-run when unavailable; no local/native/private/rights/student acceptance inferred. Follow Report181 three-item delivery, preserve frozen A/V1-V7, L06 HOLD/no WSL, 93 independent/13 privacy, P0/L07/G02–05 and publication/rights/student gates. No merge/deploy/release.",
     "release_inventory_candidate": {
       "report": "docs/handoffs/claude-local-execution-2026-11-24/125_RELEASE_MIGRATION_INVENTORY_CORRECTION.md",
       "pr": 59,
@@ -4386,5 +4386,22 @@
     "private_l06_ready": false,
     "distribution": "BLOCKED",
     "next": "Report181: owner requires exactly one professor-facing folder with 01 Software folder, 02 complete direct project guide, 03 course-first E2E demonstration script. Treat all actually course-aligned functionality as core including beyond original proposal, explicitly distinguish genuine extensions. Preserve frozen A and distinct C build/runtime; clean presentation without removing mandatory notices, directives, attribution or protected source; no fake authorship or submission. Additional pre-Codex Batch01 integration/protected-source audit next; Batch02 actual academic deliverables follow exact inspected sources and final tested package, then bounded security/licensing, residual contracts, efficiency and reconciliation as useful. Report180 remains valid baseline but final delivery must satisfy Report181. No merge/deploy/release or distribution clearance; existing L06 HOLD/no WSL, P0/V7, independent/privacy/rights/student gates unchanged."
+  },
+  "atomic_pre_codex_queue": {
+    "date": "2026-11-29 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/182_ATOMIC_PRE_CODEX_EXECUTION_QUEUE.md",
+    "report_blob": "bbd0dedad5f610026b4daa099ce2aacb02ed7bc3",
+    "manifest": "docs/handoffs/claude-local-execution-2026-11-24/182_ATOMIC_PRE_CODEX_EXECUTION_QUEUE.json",
+    "manifest_blob": "997d2192e7ec3798aee5b251a70f9dfd04d86c3f",
+    "count": 69,
+    "counts": {
+      "CHAT_GITHUB_SOURCE": 54,
+      "CHAT_GITHUB_GUARDED_CI": 12,
+      "CHAT_ARTIFACT_RUNTIME_CONDITIONAL": 3
+    },
+    "state": "OPEN",
+    "unknown_dependencies": 0,
+    "cycles": 0,
+    "next": "Report182 atomic pre-Codex queue (advisory aliases, canonical 33 unchanged): execute I01 first with live-head recheck, then I02/I03/I04 and independent A/L/H eligible slices. Close each task only with its exact acceptance receipt, no unnecessary repeat. Conditional CI and artifact runtime tasks stay blocked/not-run when unavailable; no local/native/private/rights/student acceptance inferred. Follow Report181 three-item delivery, preserve frozen A/V1-V7, L06 HOLD/no WSL, 93 independent/13 privacy, P0/L07/G02–05 and publication/rights/student gates. No merge/deploy/release."
   }
 }

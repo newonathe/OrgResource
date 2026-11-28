@@ -1,0 +1,1134 @@
+{
+  "schema": "orgresource.advisory.pre-codex.atomic-queue.v1",
+  "date": "2026-11-29 PHT",
+  "authority": "Report181 and owner request for atomic tasks; existing Report124/180; canonical graph unchanged",
+  "intake": "091f997d041b58e595605603abf509c96a426f33",
+  "counts": {
+    "CHAT_GITHUB_SOURCE": 54,
+    "CHAT_GITHUB_GUARDED_CI": 12,
+    "CHAT_ARTIFACT_RUNTIME_CONDITIONAL": 3
+  },
+  "tasks": [
+    {
+      "id": "I01",
+      "group": "I",
+      "title": "Compare exact live main and PR58/59/60 ancestry and file inventory",
+      "depends_on": [],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Verified shared base and per-file delta; recheck live heads before write.",
+      "canonical": [
+        "R00",
+        "R09"
+      ]
+    },
+    {
+      "id": "I02",
+      "group": "I",
+      "title": "Compare all overlapping verification workflow hunks",
+      "depends_on": [
+        "I01"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "PR58 outage and PR59 guard compatibility, exact conflict map and no weakened checks.",
+      "canonical": [
+        "R00",
+        "R09"
+      ]
+    },
+    {
+      "id": "I03",
+      "group": "I",
+      "title": "Compare PR59/60 migration-package guard implementations",
+      "depends_on": [
+        "I01"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Unique vs duplicate functions/tests; adopt only justified changes.",
+      "canonical": [
+        "R00",
+        "R09"
+      ]
+    },
+    {
+      "id": "I04",
+      "group": "I",
+      "title": "Verify protected Course A blobs and V1–V7 across candidate inputs",
+      "depends_on": [
+        "I01"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Exact path/blob equality and refusal on unauthorized changes.",
+      "canonical": [
+        "R00",
+        "R09"
+      ]
+    },
+    {
+      "id": "I05",
+      "group": "I",
+      "title": "Inspect transitive dependencies and AGENTS/quality rules for combined changes",
+      "depends_on": [
+        "I02",
+        "I03",
+        "I04"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Bounded reviewed source and test plan, no harness mixing.",
+      "canonical": [
+        "R00",
+        "R09"
+      ]
+    },
+    {
+      "id": "I06",
+      "group": "I",
+      "title": "Create minimal combined verification/packaging feature candidate",
+      "depends_on": [
+        "I05"
+      ],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "OPEN",
+      "acceptance": "New dedicated branch/draft PR, expected-base and non-force, no main merge.",
+      "canonical": [
+        "R00",
+        "R09"
+      ]
+    },
+    {
+      "id": "I07",
+      "group": "I",
+      "title": "Run focused migration/package and guard regressions on combined candidate",
+      "depends_on": [
+        "I06"
+      ],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "OPEN",
+      "acceptance": "Actual exact-head CI results including refusal cases, not staged assertions.",
+      "canonical": [
+        "R00",
+        "R09"
+      ]
+    },
+    {
+      "id": "I08",
+      "group": "I",
+      "title": "Run combined Java8/Java21/MySQL/React/Newman/Playwright acceptance",
+      "depends_on": [
+        "I07"
+      ],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "OPEN",
+      "acceptance": "Actual required jobs, exact source, real isolated DB, failures/cleanup; no unnecessary repeat.",
+      "canonical": [
+        "R00",
+        "R09"
+      ]
+    },
+    {
+      "id": "I09",
+      "group": "I",
+      "title": "Review candidate diff and resolve observed failures",
+      "depends_on": [
+        "I07",
+        "I08"
+      ],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "OPEN",
+      "acceptance": "Smallest necessary correction with focused retest; protected source invariant.",
+      "canonical": [
+        "R00",
+        "R09"
+      ]
+    },
+    {
+      "id": "I10",
+      "group": "I",
+      "title": "Record accepted bounded integration pin and supersession map",
+      "depends_on": [
+        "I09"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Exact commit/run/jobs and residual limits; no release/merge approval.",
+      "canonical": [
+        "R00",
+        "R09"
+      ]
+    },
+    {
+      "id": "A01",
+      "group": "A",
+      "title": "Reconcile assignment, syllabus and original proposal into requirement rows",
+      "depends_on": [],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Actual source pages and terminology, required vs optional vs interpretation; no invented requirements.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "A02",
+      "group": "A",
+      "title": "Map original lecture slides, lab instructions/examples and available transcript text to relevant concepts",
+      "depends_on": [
+        "A01"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Reuse prior course corpus; targeted original-source verification, distinguish unreviewed video.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "A03",
+      "group": "A",
+      "title": "Reconcile every CLO1–10 against exact Course A mechanisms",
+      "depends_on": [
+        "A01",
+        "A02"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Concrete source/function and demo/evidence/gap per outcome.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "A04",
+      "group": "A",
+      "title": "Reconcile exact C routes and features with course concepts",
+      "depends_on": [
+        "A03"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Actual live route/source inventory, core relevance vs beyond-course extension; no proposed features presented as delivered.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "A05",
+      "group": "A",
+      "title": "Map original proposal operation and model differences",
+      "depends_on": [
+        "A03"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "25 original vs A28, current fields/rules and C differences; source-supported.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "A06",
+      "group": "A",
+      "title": "Resolve written rubric and delivery requirement checklist",
+      "depends_on": [
+        "A01"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Printed deadline, actual video/COA/peer/UI conditions, Canvas/Twilio interpretation unverified.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "A07",
+      "group": "A",
+      "title": "Produce one crosswalk for guide/demo/software",
+      "depends_on": [
+        "A04",
+        "A05",
+        "A06"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Every applicable course concept traceable to file, operation, proof and demo scene.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "S01",
+      "group": "S",
+      "title": "Inventory exact buildable A and C source trees",
+      "depends_on": [
+        "I04",
+        "A03"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Module/file types, build entrypoints, IDE and runtime dependencies; actual tree not invented.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "S02",
+      "group": "S",
+      "title": "Define course-first navigable layout and separate edition boundaries",
+      "depends_on": [
+        "S01",
+        "A07"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "One software folder, explicit starting path, no package rename or shared DB.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "S03",
+      "group": "S",
+      "title": "Produce allowlist/exclusion manifest with required assets",
+      "depends_on": [
+        "S02"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Source/build/DB/IDE/UI/Postman/simulator/launcher/test assets and required notices; private/internal material excluded.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "S04",
+      "group": "S",
+      "title": "Classify source comments by optional, functional, licensed and protected",
+      "depends_on": [
+        "S01"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Language-aware sample/actual findings; no frozen or third-party edits, no attribution removal.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "S05",
+      "group": "S",
+      "title": "Prepare permitted clean presentation projection and packaging checks",
+      "depends_on": [
+        "S03",
+        "S04",
+        "I10"
+      ],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "OPEN",
+      "acceptance": "Exact source trace, three-item layout candidate, required notices preserved, no final distribution.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "S06",
+      "group": "S",
+      "title": "Validate package manifest, zip path/duplicate/member safety and source hashes",
+      "depends_on": [
+        "S05"
+      ],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "OPEN",
+      "acceptance": "Actual archive or verified candidate inspection, no protected-content mutation.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "S07",
+      "group": "S",
+      "title": "Check clean A and C build and executable smoke from packaged candidate",
+      "depends_on": [
+        "S06"
+      ],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "OPEN",
+      "acceptance": "Guarded actual runtime tests, distinct DBs/JDKs, no local Windows acceptance inference.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "S08",
+      "group": "S",
+      "title": "Reconcile actual package tree with guide path map",
+      "depends_on": [
+        "S07",
+        "G01"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "All documented paths exist in candidate; final rights/native acceptance still separate.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "G01",
+      "group": "G",
+      "title": "Write quick start and actual folder/navigation map",
+      "depends_on": [
+        "S03"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Exact candidate paths, course-compatible start and extension distinction.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "G02",
+      "group": "G",
+      "title": "Write installation, dependency, Eclipse import, startup and shutdown instructions",
+      "depends_on": [
+        "S01"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Actual scripts and configs; mark local/IDE commands unverified if no receipt.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "G03",
+      "group": "G",
+      "title": "Write architecture and one controller-to-database request trace",
+      "depends_on": [
+        "A07",
+        "S01"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Actual class/method chain, Jersey registration, JSON and Autowired; course terminology.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "G04",
+      "group": "G",
+      "title": "Build A five-entity ERD and complete data dictionary",
+      "depends_on": [
+        "A05"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Actual fields, Java types, nullable/unique/FK, cardinality and derived values.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "G05",
+      "group": "G",
+      "title": "Build A repository/query/JPQL catalog",
+      "depends_on": [
+        "A03"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "All custom method signatures, inputs, purpose, actual predicates; no invented query.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "G06",
+      "group": "G",
+      "title": "Write A28 operation reference",
+      "depends_on": [
+        "A05",
+        "G03"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Each method/URL/body/filter/output/error/delegated method; verified source and Postman mapping.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "G07",
+      "group": "G",
+      "title": "Write component and business-rule reference",
+      "depends_on": [
+        "G04",
+        "G05",
+        "G06"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Important method steps, transactions, stock math, lifecycle/guards, expiry/consent.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "G08",
+      "group": "G",
+      "title": "Write scheduler, Retrofit/Gson and Twilio-compatible workflow",
+      "depends_on": [
+        "A03",
+        "G03"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Actual configuration, local call, response/outcome and no live delivery claim.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "G09",
+      "group": "G",
+      "title": "Write image HTTP and persistence workflow",
+      "depends_on": [
+        "A03",
+        "G04"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Actual media/body/storage/retrieval/validation, no invented UI upload.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "G10",
+      "group": "G",
+      "title": "Write complete UI navigation and practical workflow",
+      "depends_on": [
+        "A04",
+        "G07"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Actual screens/actions and state, separate A/C; screenshots only actual.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "G11",
+      "group": "G",
+      "title": "Write C extension reference and instructor-facing endpoint coverage",
+      "depends_on": [
+        "A04"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Actual C entities/routes/auth/roles and limits; all relevant API calls defined, safe operator exclusion.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "G12",
+      "group": "G",
+      "title": "Write safe Postman setup, ordered evaluation and fixtures",
+      "depends_on": [
+        "G06",
+        "G11"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Variable values/IDs from actual replies, correct GET/POST and C differences; real collection paths.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "G13",
+      "group": "G",
+      "title": "Write database verification, breakpoint/debug and restart walkthrough",
+      "depends_on": [
+        "G02",
+        "G03",
+        "G05"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Read-only SQL, exact breakpoint and expected observed state; native/manual checks labelled.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "G14",
+      "group": "G",
+      "title": "Write troubleshooting and honest limitations/acknowledgment instructions",
+      "depends_on": [
+        "G02",
+        "G08",
+        "G09",
+        "G11"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Known errors and safe fixes; no fictitious student certification.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "G15",
+      "group": "G",
+      "title": "Assemble one complete guide manuscript and editorial cross-check",
+      "depends_on": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "All applicable items covered, consistent vocabulary, no textbook filler or internal research.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "G16",
+      "group": "G",
+      "title": "Render searchable guide PDF with bookmarks/TOC/legible diagrams",
+      "depends_on": [
+        "G15",
+        "S08"
+      ],
+      "executor": "CHAT_ARTIFACT_RUNTIME_CONDITIONAL",
+      "state": "OPEN",
+      "acceptance": "Actual file rendered and page-inspected if runtime available; otherwise manuscript ready, rendering blocked.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "D01",
+      "group": "D",
+      "title": "Choose one coherent fictional E2E scenario and valid date-state fixture",
+      "depends_on": [
+        "A07",
+        "G07"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Actual project timing and IDs, stock/shortage expected values; avoid future-create/immediate-issue flaw.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "D02",
+      "group": "D",
+      "title": "Write Eclipse/project/dependency/startup/debug scene",
+      "depends_on": [
+        "D01",
+        "G02",
+        "G13"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Exact screen/action/narration/expected observation; course concepts shown without CLO recitation.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "D03",
+      "group": "D",
+      "title": "Write entity/cardinality/MySQL and repository/JPQL scene",
+      "depends_on": [
+        "D01",
+        "G04",
+        "G05"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Actual files, tables, relations and query results.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "D04",
+      "group": "D",
+      "title": "Write controller/component/JSON/Postman/validation scene",
+      "depends_on": [
+        "D01",
+        "G03",
+        "G06",
+        "G12"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Real request/response, Autowired boundary and invalid input refusal.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "D05",
+      "group": "D",
+      "title": "Write CRUD, reusable and consumable lifecycle scene",
+      "depends_on": [
+        "D01",
+        "G07",
+        "G10"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "All five domains, physical eligible delete/refusal, exact stock/coverage and persistence.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "D06",
+      "group": "D",
+      "title": "Write scheduling and actual external HTTP scene",
+      "depends_on": [
+        "D01",
+        "G08"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Safe simulator/protocol, scheduled outcome/consent, no handset-delivery claim.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "D07",
+      "group": "D",
+      "title": "Write image upload/store/serve and UI scene",
+      "depends_on": [
+        "D01",
+        "G09",
+        "G10"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Actual bytes/media, visible UI operation; no invented screenshot.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "D08",
+      "group": "D",
+      "title": "Write brief C extension and E2E closing scene",
+      "depends_on": [
+        "D01",
+        "G11"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Actual beyond-course features and limitations; no production claims.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "D09",
+      "group": "D",
+      "title": "Map every scene to all course outcomes and assignment requirements",
+      "depends_on": [
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "A07"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "No missing CLO/required concept, no repeated lecture or gratuitous enterprise detail.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "D10",
+      "group": "D",
+      "title": "Add rehearsal order, recovery cues and pace, assemble script manuscript",
+      "depends_on": [
+        "D09"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Spoken vs action text distinct, no unverified time limit; no fabricated recording.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "D11",
+      "group": "D",
+      "title": "Render and inspect editable demonstration DOCX",
+      "depends_on": [
+        "D10",
+        "S08"
+      ],
+      "executor": "CHAT_ARTIFACT_RUNTIME_CONDITIONAL",
+      "state": "OPEN",
+      "acceptance": "Actual paginated DOCX if runtime available; otherwise complete manuscript and explicit render block.",
+      "canonical": [
+        "R04",
+        "G07"
+      ]
+    },
+    {
+      "id": "L01",
+      "group": "L",
+      "title": "Resolve exact Connector/J 9.7.0 packaged LICENSE byte difference",
+      "depends_on": [],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "OPEN",
+      "acceptance": "Report178 exact JAR/member hashes; actual byte diff, failure retained if unresolved.",
+      "canonical": [
+        "R04",
+        "G01",
+        "G07"
+      ]
+    },
+    {
+      "id": "L02",
+      "group": "L",
+      "title": "Trace Spring Session 4.1.1 publishing metadata conflict",
+      "depends_on": [],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Exact source/build/POM evidence; rightsholder decision remains external if unresolved.",
+      "canonical": [
+        "R04",
+        "G01",
+        "G07"
+      ]
+    },
+    {
+      "id": "L03",
+      "group": "L",
+      "title": "Reconcile Jersey embedded classes and third-party notice scopes",
+      "depends_on": [],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "OPEN",
+      "acceptance": "Exact classes/source versions and applicable notices; Guava three references not conflated.",
+      "canonical": [
+        "R04",
+        "G01",
+        "G07"
+      ]
+    },
+    {
+      "id": "L04",
+      "group": "L",
+      "title": "Reconcile historical DOM4J/ANTLR/OSGi source terms",
+      "depends_on": [],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Exact release sources, conflicting labels and open legal interpretation; no guessed license.",
+      "canonical": [
+        "R04",
+        "G01",
+        "G07"
+      ]
+    },
+    {
+      "id": "L05",
+      "group": "L",
+      "title": "Resolve ASM/HK2/Byte Buddy/AspectJ/AOP and SnakeYAML embedded provenance",
+      "depends_on": [],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "OPEN",
+      "acceptance": "Focused class/source/build comparisons, no blind byte equivalence after relocation.",
+      "canonical": [
+        "R04",
+        "G01",
+        "G07"
+      ]
+    },
+    {
+      "id": "L06",
+      "group": "L",
+      "title": "Reconcile complete actual candidate notice register",
+      "depends_on": [
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "L05"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Use existing 223 exact inventories and 249 candidate members; precise obligations/conflicts, not legal clearance.",
+      "canonical": [
+        "R04",
+        "G01",
+        "G07"
+      ]
+    },
+    {
+      "id": "L07",
+      "group": "L",
+      "title": "Screen exact dependency versions for applicable security advisories",
+      "depends_on": [
+        "S01"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Primary advisory databases, version/applicability, severity and evidence; no unauthorized upgrades.",
+      "canonical": [
+        "R04",
+        "G01",
+        "G07"
+      ]
+    },
+    {
+      "id": "L08",
+      "group": "L",
+      "title": "Review existing 13 privacy flags and actual package exclusions",
+      "depends_on": [
+        "S03"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Exact safe remediation options, private custody, no public raw data.",
+      "canonical": [
+        "R04",
+        "G01",
+        "G07"
+      ]
+    },
+    {
+      "id": "L09",
+      "group": "L",
+      "title": "Implement authorized public-safe package exclusion fixes only",
+      "depends_on": [
+        "L08",
+        "S05"
+      ],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "OPEN",
+      "acceptance": "Focused changed paths and negative scanner tests, no history rewrite.",
+      "canonical": [
+        "R04",
+        "G01",
+        "G07"
+      ]
+    },
+    {
+      "id": "L10",
+      "group": "L",
+      "title": "Prepare rights/security/independent owner decision packet",
+      "depends_on": [
+        "L06",
+        "L07",
+        "L08"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Precise unresolved obligations and actual decisions needed; no self-approval.",
+      "canonical": [
+        "R04",
+        "G01",
+        "G07"
+      ]
+    },
+    {
+      "id": "H01",
+      "group": "H",
+      "title": "Reconcile CPX01–10 contracts with live source and existing P0 gates",
+      "depends_on": [
+        "I10",
+        "A04"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Identify actual vs proposal, exact dependency and acceptance oracles, no unauthorized V8/implementation.",
+      "canonical": [
+        "R09",
+        "G06",
+        "G07"
+      ]
+    },
+    {
+      "id": "H02",
+      "group": "H",
+      "title": "Reconcile portable fixture status and run only genuinely unrun eligible pure checks",
+      "depends_on": [],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "OPEN",
+      "acceptance": "Exact blobs, observed results, no native/ConPTY/private claims.",
+      "canonical": [
+        "R09",
+        "G06",
+        "G07"
+      ]
+    },
+    {
+      "id": "H03",
+      "group": "H",
+      "title": "Build task-specific source/evidence/test selection and permission map",
+      "depends_on": [
+        "I10",
+        "A07",
+        "H01",
+        "H02"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Minimal context slices and one writer, precise permissions/owner gates; reuse existing graph.",
+      "canonical": [
+        "R09",
+        "G06",
+        "G07"
+      ]
+    },
+    {
+      "id": "H04",
+      "group": "H",
+      "title": "Validate final guide/script/package candidate cross-reference consistency",
+      "depends_on": [
+        "S08",
+        "G15",
+        "D10",
+        "L10"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Exact paths/feature claims and source version, verify every referenced item.",
+      "canonical": [
+        "R09",
+        "G06",
+        "G07"
+      ]
+    },
+    {
+      "id": "H05",
+      "group": "H",
+      "title": "Check any rendered candidate files and actual three-item layout",
+      "depends_on": [
+        "G16",
+        "D11",
+        "S07",
+        "H04"
+      ],
+      "executor": "CHAT_ARTIFACT_RUNTIME_CONDITIONAL",
+      "state": "OPEN",
+      "acceptance": "Actual page/file/manifest validation; pending rights/native/student gates retained.",
+      "canonical": [
+        "R09",
+        "G06",
+        "G07"
+      ]
+    },
+    {
+      "id": "H06",
+      "group": "H",
+      "title": "Consume all new CI receipts and reconcile blockers, refs, ledgers and issue50",
+      "depends_on": [
+        "I09",
+        "S07",
+        "L09",
+        "H02",
+        "H04"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "No pending eligible receipt ignored; failures/unrun recorded; actual final refs.",
+      "canonical": [
+        "R09",
+        "G06",
+        "G07"
+      ]
+    },
+    {
+      "id": "H07",
+      "group": "H",
+      "title": "Update one current Codex launch with only true residuals",
+      "depends_on": [
+        "H03",
+        "H06",
+        "H04"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "OPEN",
+      "acceptance": "Exact dispatch, remaining native/private/reviewer/local artifact/rights/student actions; no stale refs or inflated completion.",
+      "canonical": [
+        "R09",
+        "G06",
+        "G07"
+      ]
+    }
+  ],
+  "limits": "READ tasks finish source-bound technical outputs not external sign-off. GIT_CI needs authorized safe runner and exact receipt; RENDER requires actual artifact runtime and inspection. Container ClientError at intake. No final distribution or student certification. No duplicate verified work. If no material gap stop.",
+  "next": "Report182 atomic pre-Codex queue (advisory aliases, canonical 33 unchanged): execute I01 first with live-head recheck, then I02/I03/I04 and independent A/L/H eligible slices. Close each task only with its exact acceptance receipt, no unnecessary repeat. Conditional CI and artifact runtime tasks stay blocked/not-run when unavailable; no local/native/private/rights/student acceptance inferred. Follow Report181 three-item delivery, preserve frozen A/V1-V7, L06 HOLD/no WSL, 93 independent/13 privacy, P0/L07/G02–05 and publication/rights/student gates. No merge/deploy/release."
+}
