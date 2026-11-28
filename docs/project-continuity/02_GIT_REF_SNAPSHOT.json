@@ -2099,12 +2099,12 @@
     "next": "Report191: D02/D03/D06 VERIFIED_BOUNDED (35/69 complete,34 open); G10/G11/G12 then D04/D05/D07/D08/D09, S05 gated. No new native tests, source changes, recording, distribution, merge, deploy or release. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged; rights/privacy13/independent93/student gates remain."
   },
   "latest_advisory_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/202_HISTORICAL_DEPENDENCY_SOURCE_AND_LICENSE_RECEIPTS.md",
-    "blob": "8b7fc6cf749c5dfa27b9bedd2e9ca5bd9a46d7cc",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/203_EMBEDDED_PROVENANCE_RECEIPTS.md",
+    "blob": "9cae368495ca379aa05225531f973e4cbc87d654",
     "manifest": "docs/handoffs/claude-local-execution-2026-11-24/182_ATOMIC_PRE_CODEX_EXECUTION_QUEUE.json",
-    "manifest_blob": "1247c072abceb64de7e9735bfb13e10a6520c127",
-    "completed": 54,
-    "open": 15,
+    "manifest_blob": "411f86680e0caf751e44ff8c82ff89ecdbe16adf",
+    "completed": 56,
+    "open": 13,
     "in_progress": 0
   },
   "professor_ephemeral_projection": {
@@ -2195,5 +2195,30 @@
       5
     ],
     "bytecode_equivalence": false
+  },
+  "embedded_provenance_receipt": {
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/203_EMBEDDED_PROVENANCE_RECEIPTS.md",
+    "blob": "9cae368495ca379aa05225531f973e4cbc87d654",
+    "evidence": "docs/handoffs/claude-local-execution-2026-11-24/203_EMBEDDED_PROVENANCE_MARKERS.jsonl",
+    "evidence_blob": "ef78c4b25a3dcb6c10e1d2a589d31e8bbd67b439",
+    "shas": [
+      "9e152c3f000f900616d6f3f52cd9d24fc34bac3c",
+      "17279db61e83420364819d5a5c720651f0c0163e"
+    ],
+    "runs": [
+      46195057433,
+      46195220455
+    ],
+    "jobs": [
+      141134260533,
+      141134260785,
+      141134775863
+    ],
+    "state": "VERIFIED_BOUNDED",
+    "rights": "BLOCKED",
+    "markers": 153,
+    "exact_jar_source_scopes": 19,
+    "guava_shared_blobs": 83,
+    "guava_total_paths": 85
   }
 }

@@ -1170,13 +1170,30 @@
       "title": "Reconcile Jersey embedded classes and third-party notice scopes",
       "depends_on": [],
       "executor": "CHAT_GITHUB_GUARDED_CI",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Exact classes/source versions and applicable notices; Guava three references not conflated.",
       "canonical": [
         "R04",
         "G01",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/203_EMBEDDED_PROVENANCE_RECEIPTS.md",
+        "blob": "9cae368495ca379aa05225531f973e4cbc87d654",
+        "scope": "Exact Jersey release source fork, actual scoped class/source counts and component-specific notices; attribution not complete original equivalence; rights unresolved",
+        "runs": [
+          46195057433,
+          46195220455
+        ],
+        "jobs": [
+          141134260533,
+          141134260785,
+          141134775863
+        ],
+        "candidate": "17279db61e83420364819d5a5c720651f0c0163e",
+        "evidence": "docs/handoffs/claude-local-execution-2026-11-24/203_EMBEDDED_PROVENANCE_MARKERS.jsonl",
+        "evidence_blob": "ef78c4b25a3dcb6c10e1d2a589d31e8bbd67b439"
+      }
     },
     {
       "id": "L04",
@@ -1210,13 +1227,30 @@
       "title": "Resolve ASM/HK2/Byte Buddy/AspectJ/AOP and SnakeYAML embedded provenance",
       "depends_on": [],
       "executor": "CHAT_GITHUB_GUARDED_CI",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Focused class/source/build comparisons, no blind byte equivalence after relocation.",
       "canonical": [
         "R04",
         "G01",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/203_EMBEDDED_PROVENANCE_RECEIPTS.md",
+        "blob": "9cae368495ca379aa05225531f973e4cbc87d654",
+        "scope": "Actual focused class/source/build comparisons and origin-specific raw/relocation outcomes; nonmatches and other origin gaps retained for notice/security rights review",
+        "runs": [
+          46195057433,
+          46195220455
+        ],
+        "jobs": [
+          141134260533,
+          141134260785,
+          141134775863
+        ],
+        "candidate": "17279db61e83420364819d5a5c720651f0c0163e",
+        "evidence": "docs/handoffs/claude-local-execution-2026-11-24/203_EMBEDDED_PROVENANCE_MARKERS.jsonl",
+        "evidence_blob": "ef78c4b25a3dcb6c10e1d2a589d31e8bbd67b439"
+      }
     },
     {
       "id": "L06",
@@ -1438,13 +1472,13 @@
     }
   ],
   "limits": "READ tasks finish source-bound technical outputs not external sign-off. GIT_CI needs authorized safe runner and exact receipt; RENDER requires actual artifact runtime and inspection. Container ClientError at intake. No final distribution or student certification. No duplicate verified work. If no material gap stop.",
-  "next": "Report202: L04 VERIFIED_BOUNDED (54/69 complete,15 open). Three actual exact-binary/source-archive checks succeeded; DOM4J 169/169, ANTLR 216/216, OSGi 5/5 outer class roots have matching source paths, not bytecode equivalence. DOM4J five-condition vs BSD3 conflict, ANTLR public-domain/fallback and component exceptions, OSGi CDDL version/rights remain open. Next L03/L05 embedded provenance, L07 security and eligible H tasks; G16/D11 render blocked (container ClientError). No retained distribution, native/private/independent/student acceptance; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
+  "next": "Report203: L03/L05 VERIFIED_BOUNDED (56/69 complete,13 open). Actual 19 pinned JAR/source scopes and 3 successful jobs; Guava 83/85 exact shared source blobs between Jersey2.26/4.0.3, two changed files reviewed, modern labels distinct. A Byte Buddy43/43 relocated ASM7 and A AspectJ35/35 raw beta match; C AspectJ37/65 relocation-only, C Byte Buddy and HK2 byte mismatch retained. Bounded focused provenance only; unresolved original fork versions/complete notice obligations/rights remain BLOCKED and carried into L06/L10. Next L07 exact advisory screening, L06 notice register, L09 authorized exclusion fixes and eligible H tasks. G16/D11 render blocked; no retained distribution or native/private/independent/student acceptance. Private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
   "latest_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/202_HISTORICAL_DEPENDENCY_SOURCE_AND_LICENSE_RECEIPTS.md",
-    "blob": "8b7fc6cf749c5dfa27b9bedd2e9ca5bd9a46d7cc",
-    "completed": 54,
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/203_EMBEDDED_PROVENANCE_RECEIPTS.md",
+    "blob": "9cae368495ca379aa05225531f973e4cbc87d654",
+    "completed": 56,
     "in_progress": 0,
-    "open": 15,
+    "open": 13,
     "candidate": "677e98f01e6d067350c1198790210925b2bb1e6f",
     "run": 46176848139
   }

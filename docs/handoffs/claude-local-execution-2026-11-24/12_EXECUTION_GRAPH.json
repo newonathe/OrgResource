@@ -4403,9 +4403,9 @@
     "state": "OPEN",
     "unknown_dependencies": 0,
     "cycles": 0,
-    "next": "Report202: L04 VERIFIED_BOUNDED (54/69 complete,15 open). Three actual exact-binary/source-archive checks succeeded; DOM4J 169/169, ANTLR 216/216, OSGi 5/5 outer class roots have matching source paths, not bytecode equivalence. DOM4J five-condition vs BSD3 conflict, ANTLR public-domain/fallback and component exceptions, OSGi CDDL version/rights remain open. Next L03/L05 embedded provenance, L07 security and eligible H tasks; G16/D11 render blocked (container ClientError). No retained distribution, native/private/independent/student acceptance; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
-    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/202_HISTORICAL_DEPENDENCY_SOURCE_AND_LICENSE_RECEIPTS.md",
-    "current_report_blob": "8b7fc6cf749c5dfa27b9bedd2e9ca5bd9a46d7cc",
+    "next": "Report203: L03/L05 VERIFIED_BOUNDED (56/69 complete,13 open). Actual 19 pinned JAR/source scopes and 3 successful jobs; Guava 83/85 exact shared source blobs between Jersey2.26/4.0.3, two changed files reviewed, modern labels distinct. A Byte Buddy43/43 relocated ASM7 and A AspectJ35/35 raw beta match; C AspectJ37/65 relocation-only, C Byte Buddy and HK2 byte mismatch retained. Bounded focused provenance only; unresolved original fork versions/complete notice obligations/rights remain BLOCKED and carried into L06/L10. Next L07 exact advisory screening, L06 notice register, L09 authorized exclusion fixes and eligible H tasks. G16/D11 render blocked; no retained distribution or native/private/independent/student acceptance. Private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/203_EMBEDDED_PROVENANCE_RECEIPTS.md",
+    "current_report_blob": "9cae368495ca379aa05225531f973e4cbc87d654",
     "completed": [
       "I01",
       "I02",
@@ -4460,13 +4460,15 @@
       "S08",
       "L01",
       "L02",
-      "L04"
+      "L04",
+      "L03",
+      "L05"
     ],
     "pending": [],
-    "current_manifest_blob": "1247c072abceb64de7e9735bfb13e10a6520c127",
+    "current_manifest_blob": "411f86680e0caf751e44ff8c82ff89ecdbe16adf",
     "previous_checkpoint": {
-      "current_report": "docs/handoffs/claude-local-execution-2026-11-24/201_CONNECTOR_J_EXACT_DIFF_AND_SPRING_SESSION_PUBLISHING.md",
-      "current_report_blob": "7bdfb8cf1a8adccb13560c3fd537be3e9dd69eaa",
+      "current_report": "docs/handoffs/claude-local-execution-2026-11-24/202_HISTORICAL_DEPENDENCY_SOURCE_AND_LICENSE_RECEIPTS.md",
+      "current_report_blob": "8b7fc6cf749c5dfa27b9bedd2e9ca5bd9a46d7cc",
       "completed": [
         "I01",
         "I02",
@@ -4520,13 +4522,14 @@
         "S07",
         "S08",
         "L01",
-        "L02"
+        "L02",
+        "L04"
       ],
       "pending": [],
-      "current_manifest_blob": "802100d1dbdfd3819fe445adab9c14b22aafaa2f",
-      "next": "Report201: L01/L02 VERIFIED_BOUNDED (53/69 complete,16 open). Connector/J exact publisher/source/LICENSE hashes verified; 2 edits replayed, February to March 2026 only. Spring Session4.1.1 publishing chain hardcodes Broadcom POM license while packaging Apache2 LICENSE; rights BLOCKED. Next L03–L05 provenance/L07 security/H tasks. G16/D11 runtime blocked; no retained deliverable. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release."
+      "current_manifest_blob": "1247c072abceb64de7e9735bfb13e10a6520c127",
+      "next": "Report202: L04 VERIFIED_BOUNDED (54/69 complete,15 open). Three actual exact-binary/source-archive checks succeeded; DOM4J 169/169, ANTLR 216/216, OSGi 5/5 outer class roots have matching source paths, not bytecode equivalence. DOM4J five-condition vs BSD3 conflict, ANTLR public-domain/fallback and component exceptions, OSGi CDDL version/rights remain open. Next L03/L05 embedded provenance, L07 security and eligible H tasks; G16/D11 render blocked (container ClientError). No retained distribution, native/private/independent/student acceptance; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release."
     },
-    "open_count": 15
+    "open_count": 13
   },
   "pre_codex_integration_candidate": {
     "date": "2026-11-29 PHT",
@@ -4596,5 +4599,30 @@
       5
     ],
     "bytecode_equivalence": false
+  },
+  "embedded_provenance_receipt": {
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/203_EMBEDDED_PROVENANCE_RECEIPTS.md",
+    "blob": "9cae368495ca379aa05225531f973e4cbc87d654",
+    "evidence": "docs/handoffs/claude-local-execution-2026-11-24/203_EMBEDDED_PROVENANCE_MARKERS.jsonl",
+    "evidence_blob": "ef78c4b25a3dcb6c10e1d2a589d31e8bbd67b439",
+    "shas": [
+      "9e152c3f000f900616d6f3f52cd9d24fc34bac3c",
+      "17279db61e83420364819d5a5c720651f0c0163e"
+    ],
+    "runs": [
+      46195057433,
+      46195220455
+    ],
+    "jobs": [
+      141134260533,
+      141134260785,
+      141134775863
+    ],
+    "state": "VERIFIED_BOUNDED",
+    "rights": "BLOCKED",
+    "markers": 153,
+    "exact_jar_source_scopes": 19,
+    "guava_shared_blobs": 83,
+    "guava_total_paths": 85
   }
 }
