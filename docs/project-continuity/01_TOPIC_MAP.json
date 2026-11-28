@@ -149,7 +149,7 @@
         }
       ],
       "authority": "Parallel PR9 requirements research; course PDFs still primary.",
-      "next": "Report198: S07 IN_PROGRESS,49/69 complete,1 in progress,19 open. Actual A retry Java8 build passed, HTTP404 at JSON-only root; C retry Java21 build/7 migration bytes and exact served HTML/JS passed, login401 due omitted explicit offline bootstrap source contract. Fixture-corrected two-edition retry 46190773330 exacta6315149 queued at observation; consume actual terminal logs and repair only observed failures. Auto Verify46190290143 A/React success metadata, Extended pending; four Windows automatic runs success metadata only, reconcile actual receipts. L08 exact13 exclusion verified; rights/privacy remediation/native/private/independent/student gates open. S08/G16/D11 depend on S07. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
+      "next": "Report199: S07 VERIFIED_BOUNDED (50/69 complete,19 open). Actual corrected extracted A/C Java8/21 and Node24 builds, real loopback MySQL8, exact served UI bytes, C explicit bootstrap/auth/selection/7 packaged and applied migrations, persisted department and owned cleanup. Both jobs exact a6315149 run46190773330 success; all initial verifier failures retained. Next S08 package-to-guide path reconciliation, then G16/D11 render inspection; independent L/H tasks remain. Auto Verify46190290143 Extended pending at last observation, four Windows metadata successes receipt reconciliation. No retained distributable artifacts or rights/native/private/independent/student acceptance; L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -338,6 +338,12 @@
           "blob": "bb4a1072636a242da72659d6363dfc19ccec5c63",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL actual extracted builds and observed fixture failures"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/199_EXTRACTED_EDITION_BUILD_AND_RUNTIME_SMOKE_RECEIPT.md",
+          "blob": "d45e33027167e4d2a8f089864403d0c0bb204d01",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL actual terminal extracted edition runtime receipt"
         }
       ]
     },
@@ -746,7 +752,7 @@
         }
       ],
       "authority": "Immutable A 7f8c0746; actual course code and evidence separate from Extended.",
-      "next": "Report198: S07 IN_PROGRESS,49/69 complete,1 in progress,19 open. Actual A retry Java8 build passed, HTTP404 at JSON-only root; C retry Java21 build/7 migration bytes and exact served HTML/JS passed, login401 due omitted explicit offline bootstrap source contract. Fixture-corrected two-edition retry 46190773330 exacta6315149 queued at observation; consume actual terminal logs and repair only observed failures. Auto Verify46190290143 A/React success metadata, Extended pending; four Windows automatic runs success metadata only, reconcile actual receipts. L08 exact13 exclusion verified; rights/privacy remediation/native/private/independent/student gates open. S08/G16/D11 depend on S07. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
+      "next": "Report199: S07 VERIFIED_BOUNDED (50/69 complete,19 open). Actual corrected extracted A/C Java8/21 and Node24 builds, real loopback MySQL8, exact served UI bytes, C explicit bootstrap/auth/selection/7 packaged and applied migrations, persisted department and owned cleanup. Both jobs exact a6315149 run46190773330 success; all initial verifier failures retained. Next S08 package-to-guide path reconciliation, then G16/D11 render inspection; independent L/H tasks remain. Auto Verify46190290143 Extended pending at last observation, four Windows metadata successes receipt reconciliation. No retained distributable artifacts or rights/native/private/independent/student acceptance; L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -1109,6 +1115,12 @@
           "blob": "bb4a1072636a242da72659d6363dfc19ccec5c63",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL actual extracted builds and observed fixture failures"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/199_EXTRACTED_EDITION_BUILD_AND_RUNTIME_SMOKE_RECEIPT.md",
+          "blob": "d45e33027167e4d2a8f089864403d0c0bb204d01",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL actual terminal extracted edition runtime receipt"
         }
       ]
     },
@@ -1218,7 +1230,7 @@
         }
       ],
       "authority": "Actual exact-main integration and historical phase receipts; exact head and bounded scope only.",
-      "next": "Report198: S07 IN_PROGRESS,49/69 complete,1 in progress,19 open. Actual A retry Java8 build passed, HTTP404 at JSON-only root; C retry Java21 build/7 migration bytes and exact served HTML/JS passed, login401 due omitted explicit offline bootstrap source contract. Fixture-corrected two-edition retry 46190773330 exacta6315149 queued at observation; consume actual terminal logs and repair only observed failures. Auto Verify46190290143 A/React success metadata, Extended pending; four Windows automatic runs success metadata only, reconcile actual receipts. L08 exact13 exclusion verified; rights/privacy remediation/native/private/independent/student gates open. S08/G16/D11 depend on S07. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
+      "next": "Report199: S07 VERIFIED_BOUNDED (50/69 complete,19 open). Actual corrected extracted A/C Java8/21 and Node24 builds, real loopback MySQL8, exact served UI bytes, C explicit bootstrap/auth/selection/7 packaged and applied migrations, persisted department and owned cleanup. Both jobs exact a6315149 run46190773330 success; all initial verifier failures retained. Next S08 package-to-guide path reconciliation, then G16/D11 render inspection; independent L/H tasks remain. Auto Verify46190290143 Extended pending at last observation, four Windows metadata successes receipt reconciliation. No retained distributable artifacts or rights/native/private/independent/student acceptance; L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/129_PACKAGE_MIGRATION_BYTE_INTEGRITY_AND_OVERLAP.md",
@@ -1371,6 +1383,12 @@
           "blob": "bb4a1072636a242da72659d6363dfc19ccec5c63",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL actual extracted builds and observed fixture failures"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/199_EXTRACTED_EDITION_BUILD_AND_RUNTIME_SMOKE_RECEIPT.md",
+          "blob": "d45e33027167e4d2a8f089864403d0c0bb204d01",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL actual terminal extracted edition runtime receipt"
         }
       ]
     },
@@ -3013,7 +3031,7 @@
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Report198: S07 IN_PROGRESS,49/69 complete,1 in progress,19 open. Actual A retry Java8 build passed, HTTP404 at JSON-only root; C retry Java21 build/7 migration bytes and exact served HTML/JS passed, login401 due omitted explicit offline bootstrap source contract. Fixture-corrected two-edition retry 46190773330 exacta6315149 queued at observation; consume actual terminal logs and repair only observed failures. Auto Verify46190290143 A/React success metadata, Extended pending; four Windows automatic runs success metadata only, reconcile actual receipts. L08 exact13 exclusion verified; rights/privacy remediation/native/private/independent/student gates open. S08/G16/D11 depend on S07. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
+      "next": "Report199: S07 VERIFIED_BOUNDED (50/69 complete,19 open). Actual corrected extracted A/C Java8/21 and Node24 builds, real loopback MySQL8, exact served UI bytes, C explicit bootstrap/auth/selection/7 packaged and applied migrations, persisted department and owned cleanup. Both jobs exact a6315149 run46190773330 success; all initial verifier failures retained. Next S08 package-to-guide path reconciliation, then G16/D11 render inspection; independent L/H tasks remain. Auto Verify46190290143 Extended pending at last observation, four Windows metadata successes receipt reconciliation. No retained distributable artifacts or rights/native/private/independent/student acceptance; L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -4256,6 +4274,12 @@
           "blob": "bb4a1072636a242da72659d6363dfc19ccec5c63",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL actual extracted builds and observed fixture failures"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/199_EXTRACTED_EDITION_BUILD_AND_RUNTIME_SMOKE_RECEIPT.md",
+          "blob": "d45e33027167e4d2a8f089864403d0c0bb204d01",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL actual terminal extracted edition runtime receipt"
         }
       ]
     },

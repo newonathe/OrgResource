@@ -614,3 +614,4 @@
 ".github/workflows/professor-projection-build-smoke.yml","97b230f97711cf9d625040ae1ae3358900d4aa6e","","100644","docs/claude-local-execution-handoff-2026-11-24","FULL executed focused CI workflow"
 "docs/handoffs/claude-local-execution-2026-11-24/198_EXTRACTED_BUILD_AND_BOOTSTRAP_FIXTURE_RETRY.md","bb4a1072636a242da72659d6363dfc19ccec5c63","","100644","docs/claude-local-execution-handoff-2026-11-24","FULL actual retry receipt"
 "docs/handoffs/claude-local-execution-2026-11-24/197_BUILD_SMOKE_PROFESSOR_PROJECTION.py","c2c335723be210b6ee7d7fe41f8a7d9ad0d7e16f","","100644","a63151498e3be70e77499998f2dcdd6f526a9082","FULL staged fixture-corrected verification candidate"
+"docs/handoffs/claude-local-execution-2026-11-24/199_EXTRACTED_EDITION_BUILD_AND_RUNTIME_SMOKE_RECEIPT.md","d45e33027167e4d2a8f089864403d0c0bb204d01","","100644","docs/claude-local-execution-handoff-2026-11-24","FULL actual terminal receipt"

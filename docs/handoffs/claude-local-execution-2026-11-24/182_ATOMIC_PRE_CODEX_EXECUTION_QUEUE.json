@@ -495,21 +495,20 @@
         "S06"
       ],
       "executor": "CHAT_GITHUB_GUARDED_CI",
-      "state": "IN_PROGRESS",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Guarded actual runtime tests, distinct DBs/JDKs, no local Windows acceptance inference.",
       "canonical": [
         "R04",
         "G07"
       ],
       "receipt": {
-        "report": "docs/handoffs/claude-local-execution-2026-11-24/198_EXTRACTED_BUILD_AND_BOOTSTRAP_FIXTURE_RETRY.md",
-        "blob": "bb4a1072636a242da72659d6363dfc19ccec5c63",
-        "scope": "Actual A Java8 and C Java21 extracted builds; C UI bytes; A HTTP404/C login401; exact fixture retry queued",
-        "runs": [
-          46190285405,
-          46190430729,
-          46190500127,
-          46190773330
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/199_EXTRACTED_EDITION_BUILD_AND_RUNTIME_SMOKE_RECEIPT.md",
+        "blob": "d45e33027167e4d2a8f089864403d0c0bb204d01",
+        "scope": "Actual exact extracted builds, served UI bytes, isolated MySQL HTTP smoke, C explicit bootstrap/auth/7 migrations, cleanup; not full regression",
+        "run": 46190773330,
+        "jobs": [
+          141120810391,
+          141120809980
         ],
         "sha": "a63151498e3be70e77499998f2dcdd6f526a9082"
       }
@@ -1402,12 +1401,12 @@
     }
   ],
   "limits": "READ tasks finish source-bound technical outputs not external sign-off. GIT_CI needs authorized safe runner and exact receipt; RENDER requires actual artifact runtime and inspection. Container ClientError at intake. No final distribution or student certification. No duplicate verified work. If no material gap stop.",
-  "next": "Report198: S07 IN_PROGRESS,49/69 complete,1 in progress,19 open. Actual A retry Java8 build passed, HTTP404 at JSON-only root; C retry Java21 build/7 migration bytes and exact served HTML/JS passed, login401 due omitted explicit offline bootstrap source contract. Fixture-corrected two-edition retry 46190773330 exacta6315149 queued at observation; consume actual terminal logs and repair only observed failures. Auto Verify46190290143 A/React success metadata, Extended pending; four Windows automatic runs success metadata only, reconcile actual receipts. L08 exact13 exclusion verified; rights/privacy remediation/native/private/independent/student gates open. S08/G16/D11 depend on S07. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
+  "next": "Report199: S07 VERIFIED_BOUNDED (50/69 complete,19 open). Actual corrected extracted A/C Java8/21 and Node24 builds, real loopback MySQL8, exact served UI bytes, C explicit bootstrap/auth/selection/7 packaged and applied migrations, persisted department and owned cleanup. Both jobs exact a6315149 run46190773330 success; all initial verifier failures retained. Next S08 package-to-guide path reconciliation, then G16/D11 render inspection; independent L/H tasks remain. Auto Verify46190290143 Extended pending at last observation, four Windows metadata successes receipt reconciliation. No retained distributable artifacts or rights/native/private/independent/student acceptance; L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
   "latest_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/198_EXTRACTED_BUILD_AND_BOOTSTRAP_FIXTURE_RETRY.md",
-    "blob": "bb4a1072636a242da72659d6363dfc19ccec5c63",
-    "completed": 49,
-    "in_progress": 1,
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/199_EXTRACTED_EDITION_BUILD_AND_RUNTIME_SMOKE_RECEIPT.md",
+    "blob": "d45e33027167e4d2a8f089864403d0c0bb204d01",
+    "completed": 50,
+    "in_progress": 0,
     "open": 19,
     "candidate": "677e98f01e6d067350c1198790210925b2bb1e6f",
     "run": 46176848139

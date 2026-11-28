@@ -2099,13 +2099,13 @@
     "next": "Report191: D02/D03/D06 VERIFIED_BOUNDED (35/69 complete,34 open); G10/G11/G12 then D04/D05/D07/D08/D09, S05 gated. No new native tests, source changes, recording, distribution, merge, deploy or release. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged; rights/privacy13/independent93/student gates remain."
   },
   "latest_advisory_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/198_EXTRACTED_BUILD_AND_BOOTSTRAP_FIXTURE_RETRY.md",
-    "blob": "bb4a1072636a242da72659d6363dfc19ccec5c63",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/199_EXTRACTED_EDITION_BUILD_AND_RUNTIME_SMOKE_RECEIPT.md",
+    "blob": "d45e33027167e4d2a8f089864403d0c0bb204d01",
     "manifest": "docs/handoffs/claude-local-execution-2026-11-24/182_ATOMIC_PRE_CODEX_EXECUTION_QUEUE.json",
-    "manifest_blob": "3f718acebfc8dff07b9497e2e16f3543f90a0581",
-    "completed": 49,
+    "manifest_blob": "beeb4d06b6fda45c51590137f33006586bd8b4d1",
+    "completed": 50,
     "open": 19,
-    "in_progress": 1
+    "in_progress": 0
   },
   "professor_ephemeral_projection": {
     "sha": "c9b85bc7ef77521429b1b568980b4ee938cc6c6f",
@@ -2129,10 +2129,18 @@
     "C_retry_sha": "38fb16860e494a7aecaed480369e809e978949d7",
     "C_retry_run": 46190500127,
     "automatic_verify": 46190290143,
-    "state": "IN_PROGRESS",
+    "state": "VERIFIED_BOUNDED",
     "A_retry_state": "FAILED_HTTP404_AFTER_BUILD",
     "C_retry_state": "FAILED_LOGIN401_AFTER_BUILD_AND_UI_BYTES",
     "fixture_corrected_sha": "a63151498e3be70e77499998f2dcdd6f526a9082",
-    "fixture_corrected_run": 46190773330
+    "fixture_corrected_run": 46190773330,
+    "fixture_corrected_state": "VERIFIED_BOUNDED",
+    "fixture_corrected_jobs": [
+      141120810391,
+      141120809980
+    ],
+    "A_jar_sha256": "5f158d73247fb8e4032f6c7e51b09b076ed0e426ec6d4d4ddeea417cbbf40a4a",
+    "C_jar_sha256": "76e5977499edb6a01a0c6de95ce166c2975d08f70bcdbd57680049d1af32c10a",
+    "artifacts_retained": false
   }
 }
