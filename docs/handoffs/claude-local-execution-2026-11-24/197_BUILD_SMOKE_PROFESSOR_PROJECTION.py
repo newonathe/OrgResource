@@ -187,6 +187,16 @@ def smoke(jar,work,html,asset,js):
                    EXT_BOOTSTRAP_PASSWORD=pw,EXT_SMS_ENABLED="false",EXT_REMINDER_MODE="DISABLED",
                    EXT_SERVER_PORT=str(PORT),EXT_CONTACT_ENCRYPTION_KEY=base64.b64encode(secrets.token_bytes(32)).decode(),
                    SPRING_PROFILES_ACTIVE="c1-test")
+        # C1Application only provisions the first account with the explicit
+        # offline --bootstrap argument. A normal fresh-server launch does not.
+        with (work/"private-fictional-bootstrap.log").open("xb") as sink:
+            subprocess.run(args+["--bootstrap"],cwd=work,env=env,stdout=sink,
+                           stderr=subprocess.STDOUT,check=True,timeout=120)
+        require(db("SELECT (SELECT COUNT(*) FROM organization),(SELECT COUNT(*) FROM user_account),(SELECT COUNT(*) FROM local_credential),(SELECT COUNT(*) FROM membership)")=="1\t1\t1\t1","bootstrap fixture row mismatch")
+        for key in list(env):
+            if key.startswith("EXT_BOOTSTRAP_"):
+                env.pop(key)
+        print("PROJECTION_SMOKE_C_EXPLICIT_BOOTSTRAP_OK",flush=True)
     log=work/"private-fictional-runtime.log"
     with log.open("xb") as sink:
         app=subprocess.Popen(args,cwd=work,env=env,stdout=sink,stderr=subprocess.STDOUT,start_new_session=True)
