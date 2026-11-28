@@ -638,3 +638,7 @@
 "docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md","1160c59c26019c00c9ac2675831cdd03894a2d94","","100644","9b8736a2ca3c43fde901d8806fe7e5503bcc67ae","FULL 15 owner decisions; no consent"
 "docs/handoffs/claude-local-execution-2026-11-24/205_VERIFY_PROJECTION_EXCLUSIONS.py","de3eae9d204e3581056a1e0366aa30d71e18d661","","100644","5764568554273bdb57d13339f02d785a200975ee","FULL executed metadata guard"
 ".github/workflows/projection-exclusion-guard.yml","141c72df3f2ac45f686a202fd9960497f63a913a","","100644","5764568554273bdb57d13339f02d785a200975ee","FULL executed workflow"
+"docs/handoffs/claude-local-execution-2026-11-24/206_CPX_RECONCILIATION_AND_PORTABLE_DISPOSAL_RECEIPT.md","a344196d4db5662a0c22077f2d830fef90e87591","","100644","1b285d22d854f7f9edbb8a93abcfdcc2c8239a33","FULL CPX source reconciliation and actual failed/corrected fixture receipt"
+"scripts/windows-l06/scoped_additive.ps1","ad9e3f0cc5cd33ba6a09f87827ade0f1c3b837ff","","100644","62417864f54ce5ad9a5561a29553f41cfd090f20","FULL two-file correction; actual fictional fixture pass"
+"scripts/windows-l06/test-scoped-additive.ps1","cc03fd7b4dd2eb5839e8fa117fb3c187165215da","","100644","62417864f54ce5ad9a5561a29553f41cfd090f20","FULL fixture with exclusive reopen; actual pass"
+".github/workflows/portable-residual-20261129.yml","7001071f8a4c4db6807e3645be5afb148806ef1f","","100644","1b79b4c10aa44ccf890823db922e41de116d0416","FULL executed corrected workflow"

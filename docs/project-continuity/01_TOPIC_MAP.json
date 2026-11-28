@@ -1374,7 +1374,7 @@
         }
       ],
       "authority": "Actual exact-main integration and historical phase receipts; exact head and bounded scope only.",
-      "next": "Report205: L09/L10 VERIFIED_BOUNDED (60/69 complete,9 open). New metadata-only exclusion guard actual CI46197291095/job141141268816:1466 rows,291 included,1173 excluded,2 held,13 privacy flags excluded,12 mutation+7 unsafe-path refusals. No membership/source/history change. Owner decision packet OD205-01–15 prepared, no approval, rights/security/native/private/independent/student gates retained. Next H01 exact CPX contract reconciliation and H02 portable fixture reconciliation, then H03/H04/H06/H07 as dependencies permit. G16/D11/H05 actual render/layout blocked; no retained distribution; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report206: H01/H02 VERIFIED_BOUNDED (62/69 complete,7 open). CPX01–10 reconciled against exact PR61 source, all feature implementation/acceptance still PROPOSED/NOT_RUN and P0 HOLD. Actual Windows pure fixture failure CI46198562633/job141145272153 (file handle on early scope refusal); two-file harness-only correction 62417864, actual corrected CI46198689546/job141145659925 success, both markers and exclusive reopen. Historical harness768418c9 retained; correction branch separate, not native accepted. Next H03 task-specific source/evidence/test/permission dispatch and H04 guide/script/package consistency, then H06 exact receipts/refs and H07 launch; G16/D11/H05 actual render/layout remain blocked. No native/ConPTY/private/off-host/rights/independent/student clearance; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/129_PACKAGE_MIGRATION_BYTE_INTEGRITY_AND_OVERLAP.md",
@@ -1599,6 +1599,12 @@
           "blob": "1160c59c26019c00c9ac2675831cdd03894a2d94",
           "ref": "9b8736a2ca3c43fde901d8806fe7e5503bcc67ae",
           "review": "FULL 15 decisions, no approvals"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/206_CPX_RECONCILIATION_AND_PORTABLE_DISPOSAL_RECEIPT.md",
+          "blob": "a344196d4db5662a0c22077f2d830fef90e87591",
+          "ref": "1b285d22d854f7f9edbb8a93abcfdcc2c8239a33",
+          "review": "FULL report; CPX source-only reconciliation, actual bounded fictional fixtures, original failure retained; native NOT_RUN"
         }
       ]
     },
@@ -2588,7 +2594,7 @@
         }
       ],
       "authority": "DEC-D01 proposed only; existing role/data contracts govern until approved.",
-      "next": "Reports179/180: final bounded pre-Codex audit complete; owner may manually start the authorized Codex CLI engineering program on a clean dedicated worktree after M0 preflight. This is NOT private L06 readiness (ready_to_launch=false). Start M1 academic delivery and eligible M2 fictional native/portable fixtures, M3 independent/privacy and Report178 byte/rights residuals in parallel only where isolated. Exact main96741bb, PR58 4545fdd, PR59 c868c90, reference-only PR60 5e013a8, harness768418c, frozen A7f8c074. No repeat passing tests absent drift. All P0/V7, independent93, privacy13, H01–H06 native/owner, L06 direct challenge/L07 off-host, G02–05 and student/rights gates unchanged. No merge/deploy/release. Next executor owner then Codex CLI; ChatGPT resumes upon actual return, changed refs or specific eligible request.",
+      "next": "Report206: H01/H02 VERIFIED_BOUNDED (62/69 complete,7 open). CPX01–10 reconciled against exact PR61 source, all feature implementation/acceptance still PROPOSED/NOT_RUN and P0 HOLD. Actual Windows pure fixture failure CI46198562633/job141145272153 (file handle on early scope refusal); two-file harness-only correction 62417864, actual corrected CI46198689546/job141145659925 success, both markers and exclusive reopen. Historical harness768418c9 retained; correction branch separate, not native accepted. Next H03 task-specific source/evidence/test/permission dispatch and H04 guide/script/package consistency, then H06 exact receipts/refs and H07 launch; G16/D11/H05 actual render/layout remain blocked. No native/ConPTY/private/off-host/rights/independent/student clearance; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -2709,6 +2715,12 @@
           "blob": "a2a385e964d3e2f19462748e685770c008ae28e7",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL current dispatch, actual native/rights gates remain blocked"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/206_CPX_RECONCILIATION_AND_PORTABLE_DISPOSAL_RECEIPT.md",
+          "blob": "a344196d4db5662a0c22077f2d830fef90e87591",
+          "ref": "1b285d22d854f7f9edbb8a93abcfdcc2c8239a33",
+          "review": "FULL report; CPX source-only reconciliation, actual bounded fictional fixtures, original failure retained; native NOT_RUN"
         }
       ]
     },
@@ -2731,7 +2743,7 @@
         }
       ],
       "authority": "Bounded actual C5 recovery receipts and staged R06B candidate; no local/full/independent conflation.",
-      "next": "Reports179/180: final bounded pre-Codex audit complete; owner may manually start the authorized Codex CLI engineering program on a clean dedicated worktree after M0 preflight. This is NOT private L06 readiness (ready_to_launch=false). Start M1 academic delivery and eligible M2 fictional native/portable fixtures, M3 independent/privacy and Report178 byte/rights residuals in parallel only where isolated. Exact main96741bb, PR58 4545fdd, PR59 c868c90, reference-only PR60 5e013a8, harness768418c, frozen A7f8c074. No repeat passing tests absent drift. All P0/V7, independent93, privacy13, H01–H06 native/owner, L06 direct challenge/L07 off-host, G02–05 and student/rights gates unchanged. No merge/deploy/release. Next executor owner then Codex CLI; ChatGPT resumes upon actual return, changed refs or specific eligible request.",
+      "next": "Report206: H01/H02 VERIFIED_BOUNDED (62/69 complete,7 open). CPX01–10 reconciled against exact PR61 source, all feature implementation/acceptance still PROPOSED/NOT_RUN and P0 HOLD. Actual Windows pure fixture failure CI46198562633/job141145272153 (file handle on early scope refusal); two-file harness-only correction 62417864, actual corrected CI46198689546/job141145659925 success, both markers and exclusive reopen. Historical harness768418c9 retained; correction branch separate, not native accepted. Next H03 task-specific source/evidence/test/permission dispatch and H04 guide/script/package consistency, then H06 exact receipts/refs and H07 launch; G16/D11/H05 actual render/layout remain blocked. No native/ConPTY/private/off-host/rights/independent/student clearance; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "evidence/C9/R06B3A_MIXED_ENCRYPTED_RECOVERY_2026-11-25.md",
@@ -3230,6 +3242,12 @@
           "blob": "a2a385e964d3e2f19462748e685770c008ae28e7",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL current dispatch, actual native/rights gates remain blocked"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/206_CPX_RECONCILIATION_AND_PORTABLE_DISPOSAL_RECEIPT.md",
+          "blob": "a344196d4db5662a0c22077f2d830fef90e87591",
+          "ref": "1b285d22d854f7f9edbb8a93abcfdcc2c8239a33",
+          "review": "FULL report; CPX source-only reconciliation, actual bounded fictional fixtures, original failure retained; native NOT_RUN"
         }
       ]
     },
@@ -3253,7 +3271,7 @@
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Report205: L09/L10 VERIFIED_BOUNDED (60/69 complete,9 open). New metadata-only exclusion guard actual CI46197291095/job141141268816:1466 rows,291 included,1173 excluded,2 held,13 privacy flags excluded,12 mutation+7 unsafe-path refusals. No membership/source/history change. Owner decision packet OD205-01–15 prepared, no approval, rights/security/native/private/independent/student gates retained. Next H01 exact CPX contract reconciliation and H02 portable fixture reconciliation, then H03/H04/H06/H07 as dependencies permit. G16/D11/H05 actual render/layout blocked; no retained distribution; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report206: H01/H02 VERIFIED_BOUNDED (62/69 complete,7 open). CPX01–10 reconciled against exact PR61 source, all feature implementation/acceptance still PROPOSED/NOT_RUN and P0 HOLD. Actual Windows pure fixture failure CI46198562633/job141145272153 (file handle on early scope refusal); two-file harness-only correction 62417864, actual corrected CI46198689546/job141145659925 success, both markers and exclusive reopen. Historical harness768418c9 retained; correction branch separate, not native accepted. Next H03 task-specific source/evidence/test/permission dispatch and H04 guide/script/package consistency, then H06 exact receipts/refs and H07 launch; G16/D11/H05 actual render/layout remain blocked. No native/ConPTY/private/off-host/rights/independent/student clearance; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -4574,6 +4592,12 @@
           "blob": "1160c59c26019c00c9ac2675831cdd03894a2d94",
           "ref": "9b8736a2ca3c43fde901d8806fe7e5503bcc67ae",
           "review": "FULL 15 decisions, no approvals"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/206_CPX_RECONCILIATION_AND_PORTABLE_DISPOSAL_RECEIPT.md",
+          "blob": "a344196d4db5662a0c22077f2d830fef90e87591",
+          "ref": "1b285d22d854f7f9edbb8a93abcfdcc2c8239a33",
+          "review": "FULL report; CPX source-only reconciliation, actual bounded fictional fixtures, original failure retained; native NOT_RUN"
         }
       ]
     },
@@ -4728,7 +4752,7 @@
         }
       ],
       "authority": "Read exact current policy, user's latest request; no merge/deploy/host/later-phase without consent.",
-      "next": "Report205: L09/L10 VERIFIED_BOUNDED (60/69 complete,9 open). New metadata-only exclusion guard actual CI46197291095/job141141268816:1466 rows,291 included,1173 excluded,2 held,13 privacy flags excluded,12 mutation+7 unsafe-path refusals. No membership/source/history change. Owner decision packet OD205-01–15 prepared, no approval, rights/security/native/private/independent/student gates retained. Next H01 exact CPX contract reconciliation and H02 portable fixture reconciliation, then H03/H04/H06/H07 as dependencies permit. G16/D11/H05 actual render/layout blocked; no retained distribution; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report206: H01/H02 VERIFIED_BOUNDED (62/69 complete,7 open). CPX01–10 reconciled against exact PR61 source, all feature implementation/acceptance still PROPOSED/NOT_RUN and P0 HOLD. Actual Windows pure fixture failure CI46198562633/job141145272153 (file handle on early scope refusal); two-file harness-only correction 62417864, actual corrected CI46198689546/job141145659925 success, both markers and exclusive reopen. Historical harness768418c9 retained; correction branch separate, not native accepted. Next H03 task-specific source/evidence/test/permission dispatch and H04 guide/script/package consistency, then H06 exact receipts/refs and H07 launch; G16/D11/H05 actual render/layout remain blocked. No native/ConPTY/private/off-host/rights/independent/student clearance; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/72_STRUCTURED_PRIVACY_AND_CONTINUITY_INTEGRITY.md",
@@ -5711,6 +5735,12 @@
           "blob": "1160c59c26019c00c9ac2675831cdd03894a2d94",
           "ref": "9b8736a2ca3c43fde901d8806fe7e5503bcc67ae",
           "review": "FULL 15 decisions, no approvals"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/206_CPX_RECONCILIATION_AND_PORTABLE_DISPOSAL_RECEIPT.md",
+          "blob": "a344196d4db5662a0c22077f2d830fef90e87591",
+          "ref": "1b285d22d854f7f9edbb8a93abcfdcc2c8239a33",
+          "review": "FULL report; CPX source-only reconciliation, actual bounded fictional fixtures, original failure retained; native NOT_RUN"
         }
       ]
     }
