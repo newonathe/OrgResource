@@ -2017,5 +2017,47 @@
     "initial_pom_declarations": 223,
     "distribution": "BLOCKED",
     "next": "Report175: A96/96 and C127/127 actual recorded library hashes now match Maven Central JAR bytes; A87 new plus nine prior, C127 new; all223 exact published POM chains yield initial declaration (A46 direct/50 ancestor; C87 direct/40 ancestor); OSGi original child+GlassFish parent8 recovered, specific CDDL version unresolved. ASM6.0_ALPHA/7.0 and AOP1.0 original POM declarations recovered; shaded class versions/full terms remain open. Priority C Spring Session4.1.1 Broadcom Foundation License declaration and actual packaged texts/rights, C MySQL9.7.0 exception, Jersey broad parent declarations, A DOM4J/ANTLR conflicts, ASM/SnakeYAML embedded code and actual notice completeness. Native Windows package NOT_RUN; all distribution BLOCKED; no repeat binary comparisons or full CI unless invalidated; L06 HOLD/no WSL, P0/V7 freeze, native/independent/off-host/student/rights gates unchanged; no merge/deploy/release."
+  },
+  "final_pre_codex_scoped_observation": {
+    "observed": "2026-11-29 PHT",
+    "handoff_intake": "2bd29252ca16f4c605538f9c943038066beb5beb",
+    "main": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+    "course_a": "7f8c0746da18fd54b47f430ac1435ac36e605d67",
+    "pr58": {
+      "head": "4545fdd81a09772f1ac667af9a0f0c034b9e31ee",
+      "base": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+      "state": "open",
+      "draft": true
+    },
+    "pr59": {
+      "head": "c868c90320539d29963f8ee063c7eaa9d9562a07",
+      "base": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+      "state": "open",
+      "draft": true
+    },
+    "pr60": {
+      "head": "5e013a87386d151e215ac131a14652c465aa05c2",
+      "base": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+      "state": "open",
+      "draft": true,
+      "role": "reference only"
+    },
+    "harness": {
+      "head": "768418c9b503e280fa363668d5362fcce3cb6dba",
+      "branch": "verify/windows-l06-successor-20261126",
+      "native": "NOT_RUN"
+    },
+    "reports": [
+      {
+        "path": "docs/handoffs/claude-local-execution-2026-11-24/179_FINAL_PRE_CODEX_CRITICAL_PATH_AUDIT.md",
+        "blob": "285c983a360af7c890fa086aacc9ba89ff22bb26"
+      },
+      {
+        "path": "docs/handoffs/claude-local-execution-2026-11-24/180_CURRENT_CODEX_MASTER_LAUNCH.md",
+        "blob": "a2a385e964d3e2f19462748e685770c008ae28e7"
+      }
+    ],
+    "state": "CODEX_ENGINEERING_DISPATCH_PREPARED",
+    "private_l06_ready": false
   }
 }
