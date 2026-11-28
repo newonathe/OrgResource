@@ -581,3 +581,6 @@ Report188: G06/G08/G09/G13 VERIFIED_BOUNDED (27/69 complete,42 open). Full A28 A
 
 ## Report189 — preserve protected and licensed comments; provisional file selection
 Report189: S03/S04 VERIFIED_BOUNDED (29/69 complete,40 open). 1466 exact tree dispositions,291 candidate included,1173 excluded,2 held. Actual materialized projection/build/rights not done. Next G07 and D01/G10, G11/G12 complete C reference, S05 guarded projection plan/extraction without distribution, subject to dependency/rights gates. No redundant CI; L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged, no merge/deploy/release.
+
+## Report190 — separate coverage from availability; explicit active-window demonstration
+Report190: G07/D01/G01 VERIFIED_BOUNDED (32/69 complete,37 open). Actual business rule reference, computed end-to-end scenario and exact candidate quick-start map. Next D02/D03/D06 and G10/G11/G12 to unlock D04/D05/D07/D08; S05 projection remains separately gated. No new CI, local rehearsal/recording/package/rights/independent/student acceptance; L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged, no merge/deploy/release.

@@ -510,12 +510,17 @@
         "S03"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Exact candidate paths, course-compatible start and extension distinction.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/190_BUSINESS_RULES_DEMONSTRATION_FIXTURE_AND_QUICK_START.md",
+        "blob": "405b4bc35298073a3ad252c7223215f1b03cf343",
+        "scope": "Exact manifest candidate folder navigation, edition boundaries and startup sequence; no materialized package"
+      }
     },
     {
       "id": "G02",
@@ -630,12 +635,17 @@
         "G06"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Important method steps, transactions, stock math, lifecycle/guards, expiry/consent.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/190_BUSINESS_RULES_DEMONSTRATION_FIXTURE_AND_QUICK_START.md",
+        "blob": "405b4bc35298073a3ad252c7223215f1b03cf343",
+        "scope": "Actual component methods, transaction/locking/stock/lifecycle and guard rules, exact prior CI results"
+      }
     },
     {
       "id": "G08",
@@ -819,12 +829,17 @@
         "G07"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Actual project timing and IDs, stock/shortage expected values; avoid future-create/immediate-issue flaw.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/190_BUSINESS_RULES_DEMONSTRATION_FIXTURE_AND_QUICK_START.md",
+        "blob": "405b4bc35298073a3ad252c7223215f1b03cf343",
+        "scope": "Coherent proposed fictional scenario; 11 computed state rows, active-period and negative fixtures; no rehearsal"
+      }
     },
     {
       "id": "D02",
@@ -1282,13 +1297,13 @@
     }
   ],
   "limits": "READ tasks finish source-bound technical outputs not external sign-off. GIT_CI needs authorized safe runner and exact receipt; RENDER requires actual artifact runtime and inspection. Container ClientError at intake. No final distribution or student certification. No duplicate verified work. If no material gap stop.",
-  "next": "Report189: S03/S04 VERIFIED_BOUNDED (29/69 complete,40 open). 1466 exact tree dispositions,291 candidate included,1173 excluded,2 held. Actual materialized projection/build/rights not done. Next G07 and D01/G10, G11/G12 complete C reference, S05 guarded projection plan/extraction without distribution, subject to dependency/rights gates. No redundant CI; L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged, no merge/deploy/release.",
+  "next": "Report190: G07/D01/G01 VERIFIED_BOUNDED (32/69 complete,37 open). Actual business rule reference, computed end-to-end scenario and exact candidate quick-start map. Next D02/D03/D06 and G10/G11/G12 to unlock D04/D05/D07/D08; S05 projection remains separately gated. No new CI, local rehearsal/recording/package/rights/independent/student acceptance; L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged, no merge/deploy/release.",
   "latest_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/189_PROFESSOR_SOFTWARE_PROJECTION_AND_COMMENT_AUDIT.md",
-    "blob": "9f2e9eb9180649bdb882375b0cc94b07b72f7a0a",
-    "completed": 29,
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/190_BUSINESS_RULES_DEMONSTRATION_FIXTURE_AND_QUICK_START.md",
+    "blob": "405b4bc35298073a3ad252c7223215f1b03cf343",
+    "completed": 32,
     "in_progress": 0,
-    "open": 40,
+    "open": 37,
     "candidate": "677e98f01e6d067350c1198790210925b2bb1e6f",
     "run": 46176848139
   }
