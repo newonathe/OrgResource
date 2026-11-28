@@ -2099,12 +2099,12 @@
     "next": "Report191: D02/D03/D06 VERIFIED_BOUNDED (35/69 complete,34 open); G10/G11/G12 then D04/D05/D07/D08/D09, S05 gated. No new native tests, source changes, recording, distribution, merge, deploy or release. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged; rights/privacy13/independent93/student gates remain."
   },
   "latest_advisory_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/204_SECURITY_SCREEN_AND_NOTICE_REGISTER.md",
-    "blob": "77c09c01ae0d10c5e165cf7896ffbe8dea42389a",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/205_EXCLUSION_GUARD_AND_OWNER_DECISIONS.md",
+    "blob": "2b3c8c1718ddd3f8ae766556284c5b3c06a1764e",
     "manifest": "docs/handoffs/claude-local-execution-2026-11-24/182_ATOMIC_PRE_CODEX_EXECUTION_QUEUE.json",
-    "manifest_blob": "852005e7ff8939ddc2d4e3cdb747dcab4bd732a2",
-    "completed": 58,
-    "open": 11,
+    "manifest_blob": "258151adddfb44e588d57019f5d0723fcbddd076",
+    "completed": 60,
+    "open": 9,
     "in_progress": 0
   },
   "professor_ephemeral_projection": {
@@ -2244,5 +2244,27 @@
     "mapped_entries": 788,
     "notice_rows": 223,
     "notice_members": 249
+  },
+  "exclusion_owner_decision_receipt": {
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/205_EXCLUSION_GUARD_AND_OWNER_DECISIONS.md",
+    "blob": "2b3c8c1718ddd3f8ae766556284c5b3c06a1764e",
+    "packet": "docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md",
+    "packet_blob": "1160c59c26019c00c9ac2675831cdd03894a2d94",
+    "script": "docs/handoffs/claude-local-execution-2026-11-24/205_VERIFY_PROJECTION_EXCLUSIONS.py",
+    "script_blob": "de3eae9d204e3581056a1e0366aa30d71e18d661",
+    "sha": "5764568554273bdb57d13339f02d785a200975ee",
+    "run": 46197291095,
+    "job": 141141268816,
+    "state": "VERIFIED_BOUNDED",
+    "rows": 1466,
+    "included": 291,
+    "excluded": 1173,
+    "held": 2,
+    "privacy_flags": 13,
+    "mutation_refusals": 12,
+    "path_refusals": 7,
+    "decision_count": 15,
+    "approval": "NOT_GRANTED",
+    "rights": "BLOCKED"
   }
 }
