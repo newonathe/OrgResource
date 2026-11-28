@@ -620,3 +620,6 @@
 "docs/handoffs/claude-local-execution-2026-11-24/200_DEMONSTRATION_SCRIPT_PACKAGE_RECONCILED.md","9034275ecbd70b90b7f088fc00264746511a40a2","","100644","docs/claude-local-execution-handoff-2026-11-24","FULL reconciled demonstration manuscript"
 "docs/handoffs/claude-local-execution-2026-11-24/201_CONNECTOR_J_EXACT_DIFF_AND_SPRING_SESSION_PUBLISHING.md","7bdfb8cf1a8adccb13560c3fd537be3e9dd69eaa","","100644","docs/claude-local-execution-handoff-2026-11-24","FULL actual license diff and publishing source trace"
 "docs/handoffs/claude-local-execution-2026-11-24/201_CONNECTOR_J_LICENSE_DIFF.py","5bb8ebae0e2bc3c1449224ee32101366e6eccb00","","100644","7d4c09a403fd849a81069514e3582fa414b51ae0","FULL executed comparator"
+"docs/handoffs/claude-local-execution-2026-11-24/202_HISTORICAL_DEPENDENCY_SOURCE_AND_LICENSE_RECEIPTS.md","8b7fc6cf749c5dfa27b9bedd2e9ca5bd9a46d7cc","","100644","763ff370e8f27bb168b3b2d3c39ca9a8ff63c1f6","FULL actual historical source/license receipt"
+"docs/handoffs/claude-local-execution-2026-11-24/202_HISTORICAL_LICENSE_RESIDUAL.py","79350fafbe02d5c19b1101537d460c535ac047ec","","100644","2c66984c0140d748a914f7dd0b9d0622089bd123","FULL executed scoped comparator"
+".github/workflows/historical-license-residual.yml","4aace2bfb1f86291076ced200b489f8fe7a6e9e2","","100644","2c66984c0140d748a914f7dd0b9d0622089bd123","FULL executed workflow"

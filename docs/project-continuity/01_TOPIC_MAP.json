@@ -149,7 +149,7 @@
         }
       ],
       "authority": "Parallel PR9 requirements research; course PDFs still primary.",
-      "next": "Report201: L01/L02 VERIFIED_BOUNDED (53/69 complete,16 open). Connector/J exact publisher/source/LICENSE hashes verified; 2 edits replayed, February to March 2026 only. Spring Session4.1.1 publishing chain hardcodes Broadcom POM license while packaging Apache2 LICENSE; rights BLOCKED. Next L03–L05 provenance/L07 security/H tasks. G16/D11 runtime blocked; no retained deliverable. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report202: L04 VERIFIED_BOUNDED (54/69 complete,15 open). Three actual exact-binary/source-archive checks succeeded; DOM4J 169/169, ANTLR 216/216, OSGi 5/5 outer class roots have matching source paths, not bytecode equivalence. DOM4J five-condition vs BSD3 conflict, ANTLR public-domain/fallback and component exceptions, OSGi CDDL version/rights remain open. Next L03/L05 embedded provenance, L07 security and eligible H tasks; G16/D11 render blocked (container ClientError). No retained distribution, native/private/independent/student acceptance; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -368,6 +368,12 @@
           "blob": "7bdfb8cf1a8adccb13560c3fd537be3e9dd69eaa",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL actual license diff and upstream publishing trace"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/202_HISTORICAL_DEPENDENCY_SOURCE_AND_LICENSE_RECEIPTS.md",
+          "blob": "8b7fc6cf749c5dfa27b9bedd2e9ca5bd9a46d7cc",
+          "ref": "763ff370e8f27bb168b3b2d3c39ca9a8ff63c1f6",
+          "review": "FULL actual historical binary/source path and license receipt"
         }
       ]
     },
@@ -776,7 +782,7 @@
         }
       ],
       "authority": "Immutable A 7f8c0746; actual course code and evidence separate from Extended.",
-      "next": "Report201: L01/L02 VERIFIED_BOUNDED (53/69 complete,16 open). Connector/J exact publisher/source/LICENSE hashes verified; 2 edits replayed, February to March 2026 only. Spring Session4.1.1 publishing chain hardcodes Broadcom POM license while packaging Apache2 LICENSE; rights BLOCKED. Next L03–L05 provenance/L07 security/H tasks. G16/D11 runtime blocked; no retained deliverable. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report202: L04 VERIFIED_BOUNDED (54/69 complete,15 open). Three actual exact-binary/source-archive checks succeeded; DOM4J 169/169, ANTLR 216/216, OSGi 5/5 outer class roots have matching source paths, not bytecode equivalence. DOM4J five-condition vs BSD3 conflict, ANTLR public-domain/fallback and component exceptions, OSGi CDDL version/rights remain open. Next L03/L05 embedded provenance, L07 security and eligible H tasks; G16/D11 render blocked (container ClientError). No retained distribution, native/private/independent/student acceptance; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -1169,6 +1175,12 @@
           "blob": "7bdfb8cf1a8adccb13560c3fd537be3e9dd69eaa",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL actual license diff and upstream publishing trace"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/202_HISTORICAL_DEPENDENCY_SOURCE_AND_LICENSE_RECEIPTS.md",
+          "blob": "8b7fc6cf749c5dfa27b9bedd2e9ca5bd9a46d7cc",
+          "ref": "763ff370e8f27bb168b3b2d3c39ca9a8ff63c1f6",
+          "review": "FULL actual historical binary/source path and license receipt"
         }
       ]
     },
@@ -3103,7 +3115,7 @@
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Report201: L01/L02 VERIFIED_BOUNDED (53/69 complete,16 open). Connector/J exact publisher/source/LICENSE hashes verified; 2 edits replayed, February to March 2026 only. Spring Session4.1.1 publishing chain hardcodes Broadcom POM license while packaging Apache2 LICENSE; rights BLOCKED. Next L03–L05 provenance/L07 security/H tasks. G16/D11 runtime blocked; no retained deliverable. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report202: L04 VERIFIED_BOUNDED (54/69 complete,15 open). Three actual exact-binary/source-archive checks succeeded; DOM4J 169/169, ANTLR 216/216, OSGi 5/5 outer class roots have matching source paths, not bytecode equivalence. DOM4J five-condition vs BSD3 conflict, ANTLR public-domain/fallback and component exceptions, OSGi CDDL version/rights remain open. Next L03/L05 embedded provenance, L07 security and eligible H tasks; G16/D11 render blocked (container ClientError). No retained distribution, native/private/independent/student acceptance; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -4376,6 +4388,12 @@
           "blob": "7bdfb8cf1a8adccb13560c3fd537be3e9dd69eaa",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL actual license diff and upstream publishing trace"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/202_HISTORICAL_DEPENDENCY_SOURCE_AND_LICENSE_RECEIPTS.md",
+          "blob": "8b7fc6cf749c5dfa27b9bedd2e9ca5bd9a46d7cc",
+          "ref": "763ff370e8f27bb168b3b2d3c39ca9a8ff63c1f6",
+          "review": "FULL actual historical binary/source path and license receipt"
         }
       ]
     },
@@ -4530,7 +4548,7 @@
         }
       ],
       "authority": "Read exact current policy, user's latest request; no merge/deploy/host/later-phase without consent.",
-      "next": "Report201: L01/L02 VERIFIED_BOUNDED (53/69 complete,16 open). Connector/J exact publisher/source/LICENSE hashes verified; 2 edits replayed, February to March 2026 only. Spring Session4.1.1 publishing chain hardcodes Broadcom POM license while packaging Apache2 LICENSE; rights BLOCKED. Next L03–L05 provenance/L07 security/H tasks. G16/D11 runtime blocked; no retained deliverable. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report202: L04 VERIFIED_BOUNDED (54/69 complete,15 open). Three actual exact-binary/source-archive checks succeeded; DOM4J 169/169, ANTLR 216/216, OSGi 5/5 outer class roots have matching source paths, not bytecode equivalence. DOM4J five-condition vs BSD3 conflict, ANTLR public-domain/fallback and component exceptions, OSGi CDDL version/rights remain open. Next L03/L05 embedded provenance, L07 security and eligible H tasks; G16/D11 render blocked (container ClientError). No retained distribution, native/private/independent/student acceptance; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/72_STRUCTURED_PRIVACY_AND_CONTINUITY_INTEGRITY.md",
@@ -5465,6 +5483,12 @@
           "blob": "7bdfb8cf1a8adccb13560c3fd537be3e9dd69eaa",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL actual license diff and upstream publishing trace"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/202_HISTORICAL_DEPENDENCY_SOURCE_AND_LICENSE_RECEIPTS.md",
+          "blob": "8b7fc6cf749c5dfa27b9bedd2e9ca5bd9a46d7cc",
+          "ref": "763ff370e8f27bb168b3b2d3c39ca9a8ff63c1f6",
+          "review": "FULL actual historical binary/source path and license receipt"
         }
       ]
     }

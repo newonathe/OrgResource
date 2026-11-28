@@ -617,3 +617,6 @@ Report200: S08 VERIFIED_BOUNDED (51/69 complete,18 open). Reconciled guide and d
 
 ## Report201 — technical license discrepancy resolution is not rights clearance
 Report201: L01/L02 VERIFIED_BOUNDED (53/69 complete,16 open). Connector/J exact publisher/source/LICENSE hashes verified; 2 edits replayed, February to March 2026 only. Spring Session4.1.1 publishing chain hardcodes Broadcom POM license while packaging Apache2 LICENSE; rights BLOCKED. Next L03–L05 provenance/L07 security/H tasks. G16/D11 runtime blocked; no retained deliverable. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.
+
+## Report202 — historical release source paths are not bytecode or rights equivalence
+Report202: L04 VERIFIED_BOUNDED (54/69 complete,15 open). Three actual exact-binary/source-archive checks succeeded; DOM4J 169/169, ANTLR 216/216, OSGi 5/5 outer class roots have matching source paths, not bytecode equivalence. DOM4J five-condition vs BSD3 conflict, ANTLR public-domain/fallback and component exceptions, OSGi CDDL version/rights remain open. Next L03/L05 embedded provenance, L07 security and eligible H tasks; G16/D11 render blocked (container ClientError). No retained distribution, native/private/independent/student acceptance; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.
