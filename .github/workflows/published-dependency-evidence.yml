@@ -1,0 +1,29 @@
+name: Published dependency evidence from recorded actual hashes
+on:
+  push:
+    branches: [verify/course-a-existing-artifact-bytes-20261128]
+    paths:
+      - '.github/workflows/published-dependency-evidence.yml'
+      - 'docs/handoffs/claude-local-execution-2026-11-24/publisher-dependency-comparison-plan.jsonl'
+      - 'docs/handoffs/claude-local-execution-2026-11-24/compare_published_dependency_evidence.py'
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [A, C]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare fixed Maven Central URLs and inspect published POM declarations
+        shell: bash
+        env:
+          EDITION: ${{ matrix.edition }}
+        run: |
+          set -euo pipefail
+          python3 docs/handoffs/claude-local-execution-2026-11-24/compare_published_dependency_evidence.py --edition "$EDITION" --plan docs/handoffs/claude-local-execution-2026-11-24/publisher-dependency-comparison-plan.jsonl
