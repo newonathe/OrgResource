@@ -2072,6 +2072,15 @@
     "run": 46176848139,
     "run_state": "in_progress",
     "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
-    "report_blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7"
+    "report_blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
+    "actual_terminal_jobs": [
+      141077373993,
+      141077374168,
+      141077374225
+    ],
+    "pending_jobs": [
+      141077374230
+    ],
+    "latest_receipt": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md"
   }
 }

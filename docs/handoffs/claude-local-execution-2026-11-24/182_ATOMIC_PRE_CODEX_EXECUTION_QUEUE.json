@@ -137,17 +137,16 @@
         "I06"
       ],
       "executor": "CHAT_GITHUB_GUARDED_CI",
-      "state": "IN_PROGRESS",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Actual exact-head CI results including refusal cases, not staged assertions.",
       "canonical": [
         "R00",
         "R09"
       ],
       "receipt": {
-        "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
-        "sha": "677e98f01e6d067350c1198790210925b2bb1e6f",
-        "run": 46176848139,
-        "actual": "Combined Verify in progress; no terminal acceptance"
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md",
+        "blob": "544cc90eb1a0033b43a211516a4d936c72332808",
+        "scope": "Actual exact-head Windows guard success; full owner native package not run"
       }
     },
     {
@@ -165,10 +164,10 @@
         "R09"
       ],
       "receipt": {
-        "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md",
         "sha": "677e98f01e6d067350c1198790210925b2bb1e6f",
         "run": 46176848139,
-        "actual": "Combined Verify in progress; no terminal acceptance"
+        "actual": "A and React jobs success; C141077374230 in_progress"
       }
     },
     {
@@ -228,12 +227,17 @@
         "A01"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Reuse prior course corpus; targeted original-source verification, distinguish unreviewed video.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md",
+        "blob": "544cc90eb1a0033b43a211516a4d936c72332808",
+        "scope": "12 original deck extracted texts, lab source excerpts and targeted ASR; not full video/visual/archive audit"
+      }
     },
     {
       "id": "A03",
@@ -244,12 +248,17 @@
         "A02"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Concrete source/function and demo/evidence/gap per outcome.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md",
+        "blob": "544cc90eb1a0033b43a211516a4d936c72332808",
+        "scope": "CLO1–10 exact A source and evidence mapping; local/student gates open"
+      }
     },
     {
       "id": "A04",
@@ -327,12 +336,17 @@
         "A03"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Module/file types, build entrypoints, IDE and runtime dependencies; actual tree not invented.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md",
+        "blob": "544cc90eb1a0033b43a211516a4d936c72332808",
+        "scope": "Exact tracked module inventory docs/handoffs/claude-local-execution-2026-11-24/184_BUILDABLE_SOURCE_INVENTORY.json"
+      }
     },
     {
       "id": "S02",
@@ -1182,13 +1196,13 @@
     }
   ],
   "limits": "READ tasks finish source-bound technical outputs not external sign-off. GIT_CI needs authorized safe runner and exact receipt; RENDER requires actual artifact runtime and inspection. Container ClientError at intake. No final distribution or student certification. No duplicate verified work. If no material gap stop.",
-  "next": "Report183: advisory I01–I06 and A01/A06 VERIFIED_BOUNDED; PR61 combined candidate 677e98f01e6d067350c1198790210925b2bb1e6f, Verify46176848139 in progress at observation. Consume actual exact-head focused and application job logs for I07/I08, repair observed defects for I09, pin I10. In parallel A02 original course source/lab/transcript mapping, then A03/A05/A04/A07 and eligible S/G/D/L/H tasks. New owner requirement: final Software folder must preserve course-required exported/importable Eclipse Java project format and actual specifications; no invented final ZIP rule. Course-compatible A first, C separate, all28 A Postman routes, Java8 vs21 and no source freeze breach; actual Canvas format and student obligations separate. Report181 three items unchanged. No merge/deploy/release, no L06 private launch/WSL, V1-V7/P0/independent93/privacy13/rights gates unchanged.",
+  "next": "Report184: I07, A02, A03 and S01 VERIFIED_BOUNDED in their defined scopes (12/69 completed, I08 still running, 56 open). PR61 Verify46176848139 actual guard/A/React jobs passed; C141077374230 still in progress at observation. Next consume terminal C receipt, I09/I10; independently A05 proposal differences, A04 exact C route/source classification, G05 query catalog, G08/G09 course integration/image reference, G02 actual setup and S02 when A07 complete. Use Report184 exact inventory and course-source map, do not reread verified materials without drift. Report181 three-item format/Report183 export requirements unchanged. No native, independent, legal, private, production or student acceptance; no merge/deploy/release, L06 HOLD, no WSL, frozen A/V1-V7, P0 gates.",
   "latest_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
-    "blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
-    "completed": 8,
-    "in_progress": 2,
-    "open": 59,
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md",
+    "blob": "544cc90eb1a0033b43a211516a4d936c72332808",
+    "completed": 12,
+    "in_progress": 1,
+    "open": 56,
     "candidate": "677e98f01e6d067350c1198790210925b2bb1e6f",
     "run": 46176848139
   }

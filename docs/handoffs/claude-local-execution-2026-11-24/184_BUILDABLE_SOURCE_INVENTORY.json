@@ -1,0 +1,1803 @@
+{
+  "date": "2026-11-29 PHT",
+  "purpose": "S01 exact tracked module inventory, not approved packaging allowlist or full content review",
+  "editions": [
+    {
+      "ref": "7f8c0746da18fd54b47f430ac1435ac36e605d67",
+      "counts": {
+        "backend": 75,
+        "frontend": 30,
+        "postman": 17
+      },
+      "files": [
+        {
+          "path": "backend/.classpath",
+          "mode": "100644",
+          "blob": "a8965644d4e4f7b1144f444a938d6ad110d11827",
+          "bytes": 2301
+        },
+        {
+          "path": "backend/.gitignore",
+          "mode": "100644",
+          "blob": "110e4e1341737eefb7f924ff59ea6611a5e86961",
+          "bytes": 93
+        },
+        {
+          "path": "backend/.mvn/wrapper/maven-wrapper.properties",
+          "mode": "100644",
+          "blob": "c4735cf60ead50bd69158b91464f360b30986564",
+          "bytes": 259
+        },
+        {
+          "path": "backend/.project",
+          "mode": "100644",
+          "blob": "f82d4eae2747c09eae579db178b28126d3e9f47f",
+          "bytes": 890
+        },
+        {
+          "path": "backend/.settings/org.eclipse.jdt.apt.core.prefs",
+          "mode": "100644",
+          "blob": "d4313d4b25e4b826b5efa4bed06fd69068761519",
+          "bytes": 67
+        },
+        {
+          "path": "backend/.settings/org.eclipse.jdt.core.prefs",
+          "mode": "100644",
+          "blob": "ca2993ac15149ce50f77bd57d8b93fc3bb605b71",
+          "bytes": 1295
+        },
+        {
+          "path": "backend/.settings/org.eclipse.m2e.core.prefs",
+          "mode": "100644",
+          "blob": "f897a7f1cb2389f85fe6381425d29f0a9866fb65",
+          "bytes": 86
+        },
+        {
+          "path": "backend/README.md",
+          "mode": "100644",
+          "blob": "ba0ed2364b5ebee513875e54c06b56755b391fff",
+          "bytes": 7323
+        },
+        {
+          "path": "backend/mvnw",
+          "mode": "100644",
+          "blob": "bd8896bf2217b46faa0291585e01ac1a3441a958",
+          "bytes": 11790
+        },
+        {
+          "path": "backend/mvnw.cmd",
+          "mode": "100644",
+          "blob": "5761d948924c19571d27b465c519b2e2f9e30351",
+          "bytes": 8481
+        },
+        {
+          "path": "backend/pom.xml",
+          "mode": "100644",
+          "blob": "65293736b992e4db708b00b3fe6f52060ae2f787",
+          "bytes": 5570
+        },
+        {
+          "path": "backend/src/main/java/app/SpringBootApp.java",
+          "mode": "100644",
+          "blob": "eb9f0d3e5fbed405fa9c9646aab06a14935a9bce",
+          "bytes": 383
+        },
+        {
+          "path": "backend/src/main/java/app/components/AllocationComponent.java",
+          "mode": "100644",
+          "blob": "35703258964f54eea45828c5549b99d6379b4af3",
+          "bytes": 17502
+        },
+        {
+          "path": "backend/src/main/java/app/components/ApiException.java",
+          "mode": "100644",
+          "blob": "4acf7c7947b21d2056b64d92dcf414af01cc6189",
+          "bytes": 346
+        },
+        {
+          "path": "backend/src/main/java/app/components/DepartmentComponent.java",
+          "mode": "100644",
+          "blob": "83b0d3b95e47bce6ead00dba82925522edbbb682",
+          "bytes": 2682
+        },
+        {
+          "path": "backend/src/main/java/app/components/ExpiryScheduler.java",
+          "mode": "100644",
+          "blob": "aabca73facb5304a11a9f970d1fa8f1c5010c70d",
+          "bytes": 2175
+        },
+        {
+          "path": "backend/src/main/java/app/components/NameNormalizer.java",
+          "mode": "100644",
+          "blob": "687aee6755c852128a1987751e765e2b35d55aae",
+          "bytes": 733
+        },
+        {
+          "path": "backend/src/main/java/app/components/ProjectComponent.java",
+          "mode": "100644",
+          "blob": "4a871f7aa19620a99338a34e7c85d93c452059bc",
+          "bytes": 4457
+        },
+        {
+          "path": "backend/src/main/java/app/components/ReminderComponent.java",
+          "mode": "100644",
+          "blob": "01dae9fddaddb835d74883bc2a5fbd829500ba6d",
+          "bytes": 6491
+        },
+        {
+          "path": "backend/src/main/java/app/components/ReminderDispatcher.java",
+          "mode": "100644",
+          "blob": "187d321360124a5610ddef477dd58b3bba017ee5",
+          "bytes": 1122
+        },
+        {
+          "path": "backend/src/main/java/app/components/ReminderScheduler.java",
+          "mode": "100644",
+          "blob": "d55aa54a28276073fb3e848e9c8de40f43125c41",
+          "bytes": 3339
+        },
+        {
+          "path": "backend/src/main/java/app/components/RequestValidation.java",
+          "mode": "100644",
+          "blob": "7ce4dbb9e146a23dab30feabd82fd18821251b45",
+          "bytes": 748
+        },
+        {
+          "path": "backend/src/main/java/app/components/RequirementComponent.java",
+          "mode": "100644",
+          "blob": "9e2dd44150711b25d3ae2f7a1c48aec2a89e3c06",
+          "bytes": 6907
+        },
+        {
+          "path": "backend/src/main/java/app/components/ResourceComponent.java",
+          "mode": "100644",
+          "blob": "ee6da3935ff16a18e29bf560c604792df01f1bcb",
+          "bytes": 11172
+        },
+        {
+          "path": "backend/src/main/java/app/components/ResourceImageSupport.java",
+          "mode": "100644",
+          "blob": "cb87a51e44d742cdda26df263e1841ac41f7d4f7",
+          "bytes": 5846
+        },
+        {
+          "path": "backend/src/main/java/app/config/ApiExceptionMapper.java",
+          "mode": "100644",
+          "blob": "ca68a55b1ffda19f0045415dc5e718ae951765be",
+          "bytes": 5805
+        },
+        {
+          "path": "backend/src/main/java/app/config/ClockConfiguration.java",
+          "mode": "100644",
+          "blob": "46e9959d01affff4d421d66e77e7a1ff20d45736",
+          "bytes": 343
+        },
+        {
+          "path": "backend/src/main/java/app/config/JerseyConfig.java",
+          "mode": "100644",
+          "blob": "0250a62795702370fb91dcf9d6b21008a994db81",
+          "bytes": 993
+        },
+        {
+          "path": "backend/src/main/java/app/config/TestDatabaseGuard.java",
+          "mode": "100644",
+          "blob": "ecd8337ff167b50733296cdaeb8b5b4fbfe08a4e",
+          "bytes": 1786
+        },
+        {
+          "path": "backend/src/main/java/app/dto/ApiDtos.java",
+          "mode": "100644",
+          "blob": "4c1223c0cd5f10ba90b50727bd3bc9b4435665c6",
+          "bytes": 7846
+        },
+        {
+          "path": "backend/src/main/java/app/entities/Allocation.java",
+          "mode": "100644",
+          "blob": "54ac4364a6d13778036eb44a82f325b1ed9c2856",
+          "bytes": 3563
+        },
+        {
+          "path": "backend/src/main/java/app/entities/AllocationStatus.java",
+          "mode": "100644",
+          "blob": "ce586ed3b119940cdaf737efba063e53becf2fe2",
+          "bytes": 137
+        },
+        {
+          "path": "backend/src/main/java/app/entities/CancellationReason.java",
+          "mode": "100644",
+          "blob": "1767021f85ed580ce697069191cde1b514004f49",
+          "bytes": 88
+        },
+        {
+          "path": "backend/src/main/java/app/entities/Department.java",
+          "mode": "100644",
+          "blob": "5c36198e2b3883e47e073c47c223584061f0e489",
+          "bytes": 1036
+        },
+        {
+          "path": "backend/src/main/java/app/entities/Project.java",
+          "mode": "100644",
+          "blob": "fa3ae4cf42e82592371310560f5977dd65a21ed5",
+          "bytes": 1732
+        },
+        {
+          "path": "backend/src/main/java/app/entities/ReminderOutcome.java",
+          "mode": "100644",
+          "blob": "3139ce524343992438738a2a0af76aaf95eb0f8a",
+          "bytes": 158
+        },
+        {
+          "path": "backend/src/main/java/app/entities/Resource.java",
+          "mode": "100644",
+          "blob": "687c28a49d768c5a9c222b02cabb7c410802eefd",
+          "bytes": 2253
+        },
+        {
+          "path": "backend/src/main/java/app/entities/ResourceRequirement.java",
+          "mode": "100644",
+          "blob": "e73f5cca7c35733d123e150bb37b576ad7ba75ba",
+          "bytes": 2082
+        },
+        {
+          "path": "backend/src/main/java/app/entities/ResourceType.java",
+          "mode": "100644",
+          "blob": "0a55a5580058dd9dc758f647ef1539a237077fe9",
+          "bytes": 81
+        },
+        {
+          "path": "backend/src/main/java/app/reminders/DisabledReminderTransport.java",
+          "mode": "100644",
+          "blob": "ed4545130546c2bf2ee28a18c25508bde0fc5bfd",
+          "bytes": 235
+        },
+        {
+          "path": "backend/src/main/java/app/reminders/FakeTwilioApi.java",
+          "mode": "100644",
+          "blob": "9af43c5f094d3031466904bd839a2c694557bfd9",
+          "bytes": 557
+        },
+        {
+          "path": "backend/src/main/java/app/reminders/FakeTwilioReply.java",
+          "mode": "100644",
+          "blob": "3eb3eb80f1d415dadc96a81f4aae8870110b854b",
+          "bytes": 553
+        },
+        {
+          "path": "backend/src/main/java/app/reminders/FakeTwilioTransport.java",
+          "mode": "100644",
+          "blob": "be7eee3fa9d70412ee52c1575cf86cb2ff2d2af4",
+          "bytes": 4715
+        },
+        {
+          "path": "backend/src/main/java/app/reminders/ReminderConfiguration.java",
+          "mode": "100644",
+          "blob": "b948970d5adefc05de1c69281b56bbb2115f29e6",
+          "bytes": 1774
+        },
+        {
+          "path": "backend/src/main/java/app/reminders/ReminderDispatch.java",
+          "mode": "100644",
+          "blob": "7cec3b6443ce691eb01a5f8eff555d7bd87c0baa",
+          "bytes": 633
+        },
+        {
+          "path": "backend/src/main/java/app/reminders/ReminderMode.java",
+          "mode": "100644",
+          "blob": "50fb0ae5d7001e8439a6c509acc85a59aeccc5e1",
+          "bytes": 103
+        },
+        {
+          "path": "backend/src/main/java/app/reminders/ReminderSendResult.java",
+          "mode": "100644",
+          "blob": "3d71f9174702b3a19ef3756816039762b55f03d9",
+          "bytes": 1289
+        },
+        {
+          "path": "backend/src/main/java/app/reminders/ReminderTransport.java",
+          "mode": "100644",
+          "blob": "ca896797c9601efa158cd2882f98cddea578383d",
+          "bytes": 119
+        },
+        {
+          "path": "backend/src/main/java/app/reminders/TwilioMessagesApi.java",
+          "mode": "100644",
+          "blob": "a25595ec8c44b1545ea352d48b5f7507b3bf8a76",
+          "bytes": 656
+        },
+        {
+          "path": "backend/src/main/java/app/reminders/TwilioRestTransport.java",
+          "mode": "100644",
+          "blob": "f977516ce2ad58bea8e7341fb8a5a6e083e71b6b",
+          "bytes": 6168
+        },
+        {
+          "path": "backend/src/main/java/app/repositories/AllocationRepository.java",
+          "mode": "100644",
+          "blob": "141c259a58b52f56ed83aa0abee4132a64405af7",
+          "bytes": 5675
+        },
+        {
+          "path": "backend/src/main/java/app/repositories/DepartmentRepository.java",
+          "mode": "100644",
+          "blob": "98fd0dac4bb784b72b9a0948a3c867e4da94f2bc",
+          "bytes": 311
+        },
+        {
+          "path": "backend/src/main/java/app/repositories/ProjectRepository.java",
+          "mode": "100644",
+          "blob": "c18dbd3c88c57cd3fb04a25b861f13f06111c534",
+          "bytes": 773
+        },
+        {
+          "path": "backend/src/main/java/app/repositories/ResourceRepository.java",
+          "mode": "100644",
+          "blob": "3957b3a458ab91f03a239d8ef48665a81e1e835f",
+          "bytes": 1076
+        },
+        {
+          "path": "backend/src/main/java/app/repositories/ResourceRequirementRepository.java",
+          "mode": "100644",
+          "blob": "a60b062499dcf5ed3a2419e3a613b4254a4a72f9",
+          "bytes": 962
+        },
+        {
+          "path": "backend/src/main/java/app/rest/controllers/AllocationController.java",
+          "mode": "100644",
+          "blob": "4de30eb24d2f894611380d1c177a1becc7709180",
+          "bytes": 2729
+        },
+        {
+          "path": "backend/src/main/java/app/rest/controllers/DepartmentController.java",
+          "mode": "100644",
+          "blob": "7d06633870126f236378f7e8562495886277896c",
+          "bytes": 1645
+        },
+        {
+          "path": "backend/src/main/java/app/rest/controllers/ProjectController.java",
+          "mode": "100644",
+          "blob": "32c5cdcb8b359fb32694982743156ce9e32e3298",
+          "bytes": 1778
+        },
+        {
+          "path": "backend/src/main/java/app/rest/controllers/RequirementController.java",
+          "mode": "100644",
+          "blob": "86fa92814d0cb3a8ff1e6fcc502a8c965b37ab52",
+          "bytes": 1807
+        },
+        {
+          "path": "backend/src/main/java/app/rest/controllers/ResourceController.java",
+          "mode": "100644",
+          "blob": "e969349eaa9ad269c3e08b86861d5537d073d9e2",
+          "bytes": 3888
+        },
+        {
+          "path": "backend/src/main/resources/application-test.properties",
+          "mode": "100644",
+          "blob": "e6f445bb4c8485105dd3d3ce3a11be0e36752603",
+          "bytes": 377
+        },
+        {
+          "path": "backend/src/main/resources/application.properties",
+          "mode": "100644",
+          "blob": "38af8f97b581e0b15d22578d34482eff6344bdba",
+          "bytes": 1961
+        },
+        {
+          "path": "backend/src/test/java/app/components/AllocationComponentTest.java",
+          "mode": "100644",
+          "blob": "c3f6036a95c6d52fb552139a9ac5d9b3670ec3ae",
+          "bytes": 5796
+        },
+        {
+          "path": "backend/src/test/java/app/components/AllocationLifecycleMySqlTest.java",
+          "mode": "100644",
+          "blob": "309751b62d6906e0c513b743fa3082b17da0b2f8",
+          "bytes": 24428
+        },
+        {
+          "path": "backend/src/test/java/app/components/DepartmentComponentTest.java",
+          "mode": "100644",
+          "blob": "4124bb275cadf9d63988df6d4a820fdef542e046",
+          "bytes": 3489
+        },
+        {
+          "path": "backend/src/test/java/app/components/ProjectComponentTest.java",
+          "mode": "100644",
+          "blob": "bc723b6f2ff504805e88ec08fe72d84e19a17ea4",
+          "bytes": 7427
+        },
+        {
+          "path": "backend/src/test/java/app/components/ReminderLifecycleMySqlTest.java",
+          "mode": "100644",
+          "blob": "ce6d8f4963a6b163633823594959745ba218ccaf",
+          "bytes": 11098
+        },
+        {
+          "path": "backend/src/test/java/app/components/RequirementComponentTest.java",
+          "mode": "100644",
+          "blob": "418172374c378c13d4167ad860fcd85271da3d19",
+          "bytes": 8077
+        },
+        {
+          "path": "backend/src/test/java/app/components/ResourceComponentTest.java",
+          "mode": "100644",
+          "blob": "3bd43de0224672177f2a59357253df82bb3c8f75",
+          "bytes": 7765
+        },
+        {
+          "path": "backend/src/test/java/app/components/ResourceListAggregationMySqlTest.java",
+          "mode": "100644",
+          "blob": "fc4e1255339926a5ad7cb311d628b0d6310b68c9",
+          "bytes": 8356
+        },
+        {
+          "path": "backend/src/test/java/app/config/ApiExceptionMapperTest.java",
+          "mode": "100644",
+          "blob": "9e0a9f620ea81e9f2db0bb2e1ca84402caa74590",
+          "bytes": 3765
+        },
+        {
+          "path": "backend/src/test/java/app/reminders/FakeTwilioTransportTest.java",
+          "mode": "100644",
+          "blob": "dd8494bf701cb3c85a956f62706a0233d9997c37",
+          "bytes": 5961
+        },
+        {
+          "path": "backend/src/test/java/app/reminders/TwilioRestTransportTest.java",
+          "mode": "100644",
+          "blob": "9d3e8ce82d077d3dfac8af6d720d79eef0e4925c",
+          "bytes": 8080
+        },
+        {
+          "path": "backend/src/test/java/app/repositories/AllocationRepositoryMySqlTest.java",
+          "mode": "100644",
+          "blob": "416f0893f0a09bd854a00b860dffe85a3acae0f9",
+          "bytes": 6124
+        },
+        {
+          "path": "backend/src/test/java/app/rest/ResourceImageHttpMySqlTest.java",
+          "mode": "100644",
+          "blob": "3b2081c12ae519d303a281b51043d6eac139d98a",
+          "bytes": 13464
+        },
+        {
+          "path": "frontend/README.md",
+          "mode": "100644",
+          "blob": "958ddb285cde70e9f1bd6f04286139f7fca012a4",
+          "bytes": 3629
+        },
+        {
+          "path": "frontend/e2e/orgresource.spec.ts",
+          "mode": "100644",
+          "blob": "d9bb1fe2fcd7d1936d42503e9fa066a5ebc10854",
+          "bytes": 30195
+        },
+        {
+          "path": "frontend/eslint.config.js",
+          "mode": "100644",
+          "blob": "3cde917654f790b72eb287f7f17034f72f85541b",
+          "bytes": 706
+        },
+        {
+          "path": "frontend/index.html",
+          "mode": "100644",
+          "blob": "0957f98f308f8b232d59b92db7d632f6bacc8148",
+          "bytes": 457
+        },
+        {
+          "path": "frontend/package-lock.json",
+          "mode": "100644",
+          "blob": "afb61e01cb85fd423626f61ac2e60e5e955b7824",
+          "bytes": 138789
+        },
+        {
+          "path": "frontend/package.json",
+          "mode": "100644",
+          "blob": "25eb225afa54e617a8b59fbf80cdc66399c54317",
+          "bytes": 1025
+        },
+        {
+          "path": "frontend/playwright.config.ts",
+          "mode": "100644",
+          "blob": "bae6f0cad00a0adc911ebbef82e7771f5e4cba79",
+          "bytes": 496
+        },
+        {
+          "path": "frontend/src/App.test.tsx",
+          "mode": "100644",
+          "blob": "00c2665f5a879520f185494cb54adf180146cf4d",
+          "bytes": 6549
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "mode": "100644",
+          "blob": "7f3d86e90d603c5b13dd955c0152baba630e28f8",
+          "bytes": 1434
+        },
+        {
+          "path": "frontend/src/api/client.test.ts",
+          "mode": "100644",
+          "blob": "a0ea9bcd73a53f3f02de1b00227cb5d1a6592bcc",
+          "bytes": 2198
+        },
+        {
+          "path": "frontend/src/api/client.ts",
+          "mode": "100644",
+          "blob": "2e49a4188675be26abe2659a1b95b05e72121bc2",
+          "bytes": 7088
+        },
+        {
+          "path": "frontend/src/api/types.ts",
+          "mode": "100644",
+          "blob": "5798934b092e4572857c00c36f466667351c8162",
+          "bytes": 1582
+        },
+        {
+          "path": "frontend/src/domain.test.ts",
+          "mode": "100644",
+          "blob": "a8fee74eb471d8131499a17f2321e00e0027989f",
+          "bytes": 4010
+        },
+        {
+          "path": "frontend/src/domain.ts",
+          "mode": "100644",
+          "blob": "feb0ea1b95251d5f08a11cb9a17b89740c8cf5db",
+          "bytes": 4984
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "mode": "100644",
+          "blob": "e7e51d8b18205a389415b0655e72033ae28b1b3d",
+          "bytes": 242
+        },
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "mode": "100644",
+          "blob": "48adbf9fe8251108b245df7155b5e269d0ce3b87",
+          "bytes": 5073
+        },
+        {
+          "path": "frontend/src/pages/AllocationsPage.tsx",
+          "mode": "100644",
+          "blob": "781d4b16499770ddf3340397f583c2670d3b0737",
+          "bytes": 19391
+        },
+        {
+          "path": "frontend/src/pages/DepartmentsPage.tsx",
+          "mode": "100644",
+          "blob": "fb85f207c1180ae49a97d230a4de69c0cd026e54",
+          "bytes": 8382
+        },
+        {
+          "path": "frontend/src/pages/OverviewPage.tsx",
+          "mode": "100644",
+          "blob": "00d382c8fb3819f79881cfacf7a33216ef6d8013",
+          "bytes": 12807
+        },
+        {
+          "path": "frontend/src/pages/ProjectsPage.tsx",
+          "mode": "100644",
+          "blob": "78a8b1b3e0e92f07f6e1e64c3db40c3160826a1d",
+          "bytes": 16130
+        },
+        {
+          "path": "frontend/src/pages/RemindersPage.tsx",
+          "mode": "100644",
+          "blob": "510bbb6bebc0e1d1af858c9693b082707f4a23b0",
+          "bytes": 7180
+        },
+        {
+          "path": "frontend/src/pages/RequirementsPage.tsx",
+          "mode": "100644",
+          "blob": "be7d0177b2c1c2a120cba62fb921e72bc90504b9",
+          "bytes": 12607
+        },
+        {
+          "path": "frontend/src/pages/ResourcesPage.tsx",
+          "mode": "100644",
+          "blob": "123dc2760653498ad778174a3ee076e3c9a10668",
+          "bytes": 15375
+        },
+        {
+          "path": "frontend/src/shell/AcademicShell.tsx",
+          "mode": "100644",
+          "blob": "7e4a0b05eef9382f1b75201a6fdad4137ee64e62",
+          "bytes": 6358
+        },
+        {
+          "path": "frontend/src/styles.css",
+          "mode": "100644",
+          "blob": "93aa0e581a467721361030781eebb294490ccd40",
+          "bytes": 45993
+        },
+        {
+          "path": "frontend/src/test/setup.ts",
+          "mode": "100644",
+          "blob": "5476b6afdea92623ac626c7688765b6af7f97524",
+          "bytes": 489
+        },
+        {
+          "path": "frontend/src/ui.tsx",
+          "mode": "100644",
+          "blob": "53585309369793caebac46b05b9418b0e2032008",
+          "bytes": 10714
+        },
+        {
+          "path": "frontend/src/vite-env.d.ts",
+          "mode": "100644",
+          "blob": "11f02fe2a0061d6e6e1f271b21da95423b448b32",
+          "bytes": 38
+        },
+        {
+          "path": "frontend/tsconfig.json",
+          "mode": "100644",
+          "blob": "8d98a00a0a2ef6b0361d4479ab0f97bd2b063a10",
+          "bytes": 627
+        },
+        {
+          "path": "frontend/vite.config.ts",
+          "mode": "100644",
+          "blob": "c19910d27bcb7eebd1319bd15cdf7fd05c2e10af",
+          "bytes": 482
+        },
+        {
+          "path": "postman/OrgResource-API.postman_collection.json",
+          "mode": "100644",
+          "blob": "368ee36b08741f56cddbcc10a1866b06d87dc73e",
+          "bytes": 450862
+        },
+        {
+          "path": "postman/OrgResource-Course-A-28-Routes.postman_collection.json",
+          "mode": "100644",
+          "blob": "2619f53ca5df2d245ce0c24f8a5735cead253449",
+          "bytes": 30945
+        },
+        {
+          "path": "postman/OrgResource-Course-A-Image-HTTP.postman_collection.json",
+          "mode": "100644",
+          "blob": "f27b53a5e80ef5fe9edfa9e80845218d54759631",
+          "bytes": 4821
+        },
+        {
+          "path": "postman/OrgResource-Course-A-Local.postman_environment.json",
+          "mode": "100644",
+          "blob": "b8eef578af8db258192da0cf1891a8d207c5847c",
+          "bytes": 531
+        },
+        {
+          "path": "postman/OrgResource-Current-26-Routes.postman_collection.json",
+          "mode": "100644",
+          "blob": "109eb3a45b236d6d41705b1be51d7e076c922a15",
+          "bytes": 28242
+        },
+        {
+          "path": "postman/OrgResource-Demo.postman_collection.json",
+          "mode": "100644",
+          "blob": "87095b5e7f79203ed5c36da298592288addc5404",
+          "bytes": 110522
+        },
+        {
+          "path": "postman/OrgResource-Local.postman_environment.json",
+          "mode": "100644",
+          "blob": "733bfd2c2a919e5f20c59fb3f2cf33331c511465",
+          "bytes": 2211
+        },
+        {
+          "path": "postman/OrgResource-Negative.postman_collection.json",
+          "mode": "100644",
+          "blob": "f7e5627cc5fdadace702c1893562ce3078ffcc46",
+          "bytes": 8794
+        },
+        {
+          "path": "postman/OrgResource-O1-Local.postman_environment.json",
+          "mode": "100644",
+          "blob": "615386bb8c20393750a72620b2e708a9e928d8ac",
+          "bytes": 1142
+        },
+        {
+          "path": "postman/OrgResource-O1-Skeleton-Demo.postman_collection.json",
+          "mode": "100644",
+          "blob": "cb376cece395e78b3b695b4b80d6ca010ad01e98",
+          "bytes": 3929
+        },
+        {
+          "path": "postman/OrgResource-O1-Skeleton.postman_collection.json",
+          "mode": "100644",
+          "blob": "77f7f67577bf4e038e5dcb4526cad92d0e2b981c",
+          "bytes": 15119
+        },
+        {
+          "path": "postman/OrgResource-O14-Dependency-Integrity.postman_collection.json",
+          "mode": "100644",
+          "blob": "b6e7b1ab83b21c2ef8a4a3a4c923bf861e7e4962",
+          "bytes": 18006
+        },
+        {
+          "path": "postman/OrgResource-O3-CRUD.postman_collection.json",
+          "mode": "100644",
+          "blob": "ef52065e7b00f257811824d666a8412060b73ea0",
+          "bytes": 18366
+        },
+        {
+          "path": "postman/OrgResource-O3-Department-Update.postman_collection.json",
+          "mode": "100644",
+          "blob": "c8eed83ebe747601d5e542360064360747f229a5",
+          "bytes": 9793
+        },
+        {
+          "path": "postman/OrgResource-O4-O5-Allocation-Expiry.postman_collection.json",
+          "mode": "100644",
+          "blob": "2aa16dee16c33614dd54f7c766b059d0a2d4d87d",
+          "bytes": 21948
+        },
+        {
+          "path": "postman/README.md",
+          "mode": "100644",
+          "blob": "ce65ad80af3f6043e9b02894bc396238f43dbf3b",
+          "bytes": 2920
+        },
+        {
+          "path": "postman/fixtures/academic-demo-image.png",
+          "mode": "100644",
+          "blob": "97dcd7f9bac25be1962d53636bc4d81340c34cec",
+          "bytes": 137
+        }
+      ]
+    },
+    {
+      "ref": "677e98f01e6d067350c1198790210925b2bb1e6f",
+      "counts": {
+        "backend": 132,
+        "frontend": 38,
+        "postman": 3
+      },
+      "files": [
+        {
+          "path": "extended/backend/pom.xml",
+          "mode": "100644",
+          "blob": "2eb4209e67e974fdc99a3c65d8683c9758b4e294",
+          "bytes": 5313
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/C1Application.java",
+          "mode": "100644",
+          "blob": "daef9dbe7e51cbe98b5525d94fa05372566d0abc",
+          "bytes": 3751
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/api/ApiDtos.java",
+          "mode": "100644",
+          "blob": "d8e979ff8add5f61261e76f25fad0c1739510b55",
+          "bytes": 11991
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1ApiException.java",
+          "mode": "100644",
+          "blob": "976551a6bc01470fb98df572b3d23a68c1cd1d60",
+          "bytes": 405
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1ApiExceptionMapper.java",
+          "mode": "100644",
+          "blob": "56da17c6ccf10d46a0183eb3337acfa75905fe5a",
+          "bytes": 1037
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1BadRequestExceptionMapper.java",
+          "mode": "100644",
+          "blob": "ec88734e5e14f0c3455f2a7b6e824cdd6dbd250f",
+          "bytes": 1192
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1ClientErrorResponseFilter.java",
+          "mode": "100644",
+          "blob": "9d911c293cf3dcb07bfbac2405b0194c702679b5",
+          "bytes": 1300
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1FallbackExceptionMapper.java",
+          "mode": "100644",
+          "blob": "93ce2cd9e8660c8207a08390070d452b088044d3",
+          "bytes": 4284
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1IntegrityExceptionMapper.java",
+          "mode": "100644",
+          "blob": "667d93a4cdf0a5be50fb719b7268fa04c198d556",
+          "bytes": 1173
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1JacksonInputExceptionMapper.java",
+          "mode": "100644",
+          "blob": "e812fcc1daaac02ef653df654912c02b4b5539e1",
+          "bytes": 1218
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1ParamExceptionMapper.java",
+          "mode": "100644",
+          "blob": "507dc9d67d262b965b0f2fdc0af77bed90c843a7",
+          "bytes": 1174
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1RequestValidator.java",
+          "mode": "100644",
+          "blob": "2ba3b130eeb6b5c95d6c5756067a944672416497",
+          "bytes": 690
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1ValidationException.java",
+          "mode": "100644",
+          "blob": "d4bf1b939b753e9bcf62fe1a094c8a6f9637ab48",
+          "bytes": 191
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1ValidationExceptionMapper.java",
+          "mode": "100644",
+          "blob": "703891b7f3a06e958a0e7273b44dc52169ae03d2",
+          "bytes": 1027
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/api/InventoryDtos.java",
+          "mode": "100644",
+          "blob": "9bec5ad34e97a963c9da1d028024b02dfa85fe43",
+          "bytes": 2024
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/config/C1ClockConfiguration.java",
+          "mode": "100644",
+          "blob": "c0fe8818128ce261027052dd80375e5fbeb6aaa7",
+          "bytes": 670
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/config/C1JerseyConfiguration.java",
+          "mode": "100644",
+          "blob": "265c381ccb725b083e4ac581b480c80a37d096ef",
+          "bytes": 3217
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/config/C1ValidationConfiguration.java",
+          "mode": "100644",
+          "blob": "aea9d9c1e251ba14aef4a4987adb2272fb842707",
+          "bytes": 758
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/demo/C8AdditiveProofCommand.java",
+          "mode": "100644",
+          "blob": "9a1f878a7bb733178918768280e7e6be827d9c11",
+          "bytes": 5196
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/demo/C8DemoCommand.java",
+          "mode": "100644",
+          "blob": "9ec40c56e4c7cb20670652660f70f31bd1171dd6",
+          "bytes": 9139
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/demo/C8FlywayHistory.java",
+          "mode": "100644",
+          "blob": "d4d97fc84b78947fa13d0f3d664d258e3148a8f3",
+          "bytes": 3285
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/demo/C8HostedDemoImportCommand.java",
+          "mode": "100644",
+          "blob": "d88da763dccdef22e1d913b1204ab6bc58a67827",
+          "bytes": 8033
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/demo/C8HostedDemoPostflight.java",
+          "mode": "100644",
+          "blob": "00735310115c6b12f9af78c4e4b810e9e9e2134d",
+          "bytes": 31976
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/demo/C8HostedDemoPreflight.java",
+          "mode": "100644",
+          "blob": "15905e34c3d4fb611550e379e76efa9a66077b5e",
+          "bytes": 10453
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/demo/C8HostedOriginalBaseline.java",
+          "mode": "100644",
+          "blob": "085041e018011facd19e18e7dd8e62437db18d10",
+          "bytes": 12840
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/demo/C8MovementHistory.java",
+          "mode": "100644",
+          "blob": "b5df272e5d66907a64a2d522aa46cf5a51fbc97d",
+          "bytes": 8460
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/demo/OfflineDemoClock.java",
+          "mode": "100644",
+          "blob": "675d03bf0650f076ecfc7c96b12645e84278b901",
+          "bytes": 1197
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/domain/Allocation.java",
+          "mode": "100644",
+          "blob": "c5d0d55706754da77af6e575e521d8ef5aeedf6c",
+          "bytes": 4321
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/domain/AllocationStatus.java",
+          "mode": "100644",
+          "blob": "bca603e9f1bd9366a4af15eabbb67bd0cf8e0202",
+          "bytes": 156
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/domain/Department.java",
+          "mode": "100644",
+          "blob": "133eb4e5f8735c04dafbcb61c8a7f5e58bba44c3",
+          "bytes": 1297
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/domain/Project.java",
+          "mode": "100644",
+          "blob": "2c46b4219cf8bdc82b36d07934f51e23807a2928",
+          "bytes": 2365
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/domain/ReminderMode.java",
+          "mode": "100644",
+          "blob": "a095372fb4658a4b91d166ebfccad185c6f99bee",
+          "bytes": 109
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/domain/ReminderOutcome.java",
+          "mode": "100644",
+          "blob": "59bd9771db12b31b38bee562d5b127b26017de3b",
+          "bytes": 204
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/domain/Resource.java",
+          "mode": "100644",
+          "blob": "63c000034a3f8c227de0a082013674e74454d481",
+          "bytes": 2322
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/domain/ResourceRequirement.java",
+          "mode": "100644",
+          "blob": "15843d263da711bc2c49a5997d9912408df5063a",
+          "bytes": 2749
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/domain/ResourceType.java",
+          "mode": "100644",
+          "blob": "5a4c8251ab0118867f178307499d981329cf61a0",
+          "bytes": 100
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/AccountRecoveryCode.java",
+          "mode": "100644",
+          "blob": "96ad8a21e9f46606e6e111d8626e132277428823",
+          "bytes": 1446
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/AuditEvent.java",
+          "mode": "100644",
+          "blob": "22313fbc7ff8cc2ff1b0fa4265970c6ee44be6af",
+          "bytes": 1496
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/AuditEventRepository.java",
+          "mode": "100644",
+          "blob": "a1124c5797a59f200c3ffaa6daaaa205ebbcdc0f",
+          "bytes": 295
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/C1AccountService.java",
+          "mode": "100644",
+          "blob": "62e0378e97b885d09300d2f887789fe574a24fb0",
+          "bytes": 8513
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/C1AttemptThrottle.java",
+          "mode": "100644",
+          "blob": "4837f45f832d3525285f375704019b81894bf7e8",
+          "bytes": 1791
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/C1AuditService.java",
+          "mode": "100644",
+          "blob": "9a14b64379f00a57d4b01a60bec6c574e2ac2392",
+          "bytes": 1751
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/C1BootstrapService.java",
+          "mode": "100644",
+          "blob": "8ac57ea2d90fc2bacb57bc0c1f369990e1c70799",
+          "bytes": 6939
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/C1GovernanceExpiryWorker.java",
+          "mode": "100644",
+          "blob": "68ba4294abb473661cef31049bc1bd8cba3cfca8",
+          "bytes": 3186
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/C1GovernanceService.java",
+          "mode": "100644",
+          "blob": "657a40c1c8d4e47873dcf9a9dc898387f77ca130",
+          "bytes": 22320
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/C1HttpResponses.java",
+          "mode": "100644",
+          "blob": "12910d22b6cef217422838c1406cc7fdfbedd021",
+          "bytes": 1663
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/C1Secrets.java",
+          "mode": "100644",
+          "blob": "3502bbd7e837c66bc7e2bf0e0fb8c9cc191ace19",
+          "bytes": 1281
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/C1SessionRevocationService.java",
+          "mode": "100644",
+          "blob": "9c7a889608585a7f30902cbccfe7c2b5dbfb8a73",
+          "bytes": 931
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/C1SessionService.java",
+          "mode": "100644",
+          "blob": "60ded261321d7b3ae0ab14c9b1b8447503bb109d",
+          "bytes": 10595
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/IdentityDtos.java",
+          "mode": "100644",
+          "blob": "d1648808e477c8ba88eff5da0fe111d9ed1a8d73",
+          "bytes": 3498
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/Invitation.java",
+          "mode": "100644",
+          "blob": "56f370384dd1306a4b254056cb5b15fd1378dcb8",
+          "bytes": 2186
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/InvitationRepository.java",
+          "mode": "100644",
+          "blob": "fbe92f9f2d13be5133b22eb0f8bb3f9db47454e8",
+          "bytes": 1634
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/LocalCredential.java",
+          "mode": "100644",
+          "blob": "7876eb2abe9c515340f8470103ba9aabb1fbb65c",
+          "bytes": 744
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/LocalCredentialRepository.java",
+          "mode": "100644",
+          "blob": "867f68a12aabc428f41492f52b7bb7083d487d8d",
+          "bytes": 674
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/Membership.java",
+          "mode": "100644",
+          "blob": "181753b97dbbf273c2cf6ab65f6de522132bab56",
+          "bytes": 1726
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/MembershipRepository.java",
+          "mode": "100644",
+          "blob": "cd56d069f1fa61cb6adf90138b74c6f8a8bc701c",
+          "bytes": 4167
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/Organization.java",
+          "mode": "100644",
+          "blob": "bcfee6814e2776b4647668acb15253eea3ac8904",
+          "bytes": 2041
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/OrganizationRepository.java",
+          "mode": "100644",
+          "blob": "f9923608c33010ae9e9398fa7317df18826963ec",
+          "bytes": 707
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/OwnershipTransfer.java",
+          "mode": "100644",
+          "blob": "bf44780f256836a870369b0b917f5d670c97116a",
+          "bytes": 1872
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/OwnershipTransferRepository.java",
+          "mode": "100644",
+          "blob": "9f2edb4567d88fc334496c5817a4b214106ecd3b",
+          "bytes": 1514
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/RecoveryCodeRepository.java",
+          "mode": "100644",
+          "blob": "1eef69e4ec542432c0286d0ffeaa4153debec4af",
+          "bytes": 983
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/UserAccount.java",
+          "mode": "100644",
+          "blob": "ed05ba13587c260fe6ce40341101fb72df204b2a",
+          "bytes": 1745
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/UserAccountRepository.java",
+          "mode": "100644",
+          "blob": "2201a8d7e736ef20b935b25b2c29db3cc78023cf",
+          "bytes": 948
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/integration/C3ReminderTransport.java",
+          "mode": "100644",
+          "blob": "2f22f72bb268853abc3ef940b9edc64854fbbe54",
+          "bytes": 3976
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/integration/FakeTwilioApi.java",
+          "mode": "100644",
+          "blob": "3a2fd527e48968686ca2482e4d9dc3042cb1fe47",
+          "bytes": 256
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/integration/FakeTwilioMessage.java",
+          "mode": "100644",
+          "blob": "f3ba50cfe49423fcef95a542c0ea361629e96e15",
+          "bytes": 385
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/integration/LoopbackRetrofitFakeTwilioClient.java",
+          "mode": "100644",
+          "blob": "2863d11a77d22438b75b0ce72a64916eb7389994",
+          "bytes": 2155
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/integration/LoopbackRetrofitTwilioClient.java",
+          "mode": "100644",
+          "blob": "7b7dffa50b24c58b6f15b525e941c077f11ef773",
+          "bytes": 3403
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/integration/ReminderDispatch.java",
+          "mode": "100644",
+          "blob": "68fa8260fe6c16548a81916ca85de99ed4c1c70b",
+          "bytes": 115
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/integration/ReminderSendResult.java",
+          "mode": "100644",
+          "blob": "5c55d3aa69da853ba811ec37ce02d086327fb065",
+          "bytes": 777
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/integration/TwilioMessageResponse.java",
+          "mode": "100644",
+          "blob": "f000e47277e01f62bf4b51ba1d65d6b7ca4a7985",
+          "bytes": 174
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/integration/TwilioMessagesApi.java",
+          "mode": "100644",
+          "blob": "36e3b255db9dc95d59351fd154aecdd6344670ca",
+          "bytes": 617
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/repository/AllocationRepository.java",
+          "mode": "100644",
+          "blob": "ee77904d750d9651e9d30f0ca8b2856270ea9b68",
+          "bytes": 14392
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/repository/DepartmentRepository.java",
+          "mode": "100644",
+          "blob": "ec303a013582033416a0003a7d69d01a08f86447",
+          "bytes": 1503
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/repository/ProjectRepository.java",
+          "mode": "100644",
+          "blob": "6180547c1adf07853999fd1444def39f60a4c8f8",
+          "bytes": 4224
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/repository/ResourceRepository.java",
+          "mode": "100644",
+          "blob": "b6bd12f6619d408a7f47e646956e46352c792b5c",
+          "bytes": 3431
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/repository/ResourceRequirementRepository.java",
+          "mode": "100644",
+          "blob": "795a49409eef31e5005c5975eccbb99064c8cba5",
+          "bytes": 7169
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/AllocationResource.java",
+          "mode": "100644",
+          "blob": "0a92530f10a0bfd1d832149cd3e1470c98a8359e",
+          "bytes": 2903
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/C1AuthResource.java",
+          "mode": "100644",
+          "blob": "26e8558775d2934f96fb15c3500bce854cb5b4cf",
+          "bytes": 4816
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/C1GovernanceResource.java",
+          "mode": "100644",
+          "blob": "eb40444969e13b87190ec2f293906a9f8dfce8f7",
+          "bytes": 7598
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/C1InvitationResource.java",
+          "mode": "100644",
+          "blob": "1917b4aa6a7749f46ab53d0136ccc8423781ed6c",
+          "bytes": 3731
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/C1SessionResource.java",
+          "mode": "100644",
+          "blob": "75689c04c2bbcd58511c0533abc7ea8f0a25bb41",
+          "bytes": 5210
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/DemoMetadataResource.java",
+          "mode": "100644",
+          "blob": "f177bd6d5ea738c6773122f93e22c841ccec34cf",
+          "bytes": 833
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/DepartmentResource.java",
+          "mode": "100644",
+          "blob": "5c208241b38bf7e1e6a3a18adf6ef9047d314fa3",
+          "bytes": 1570
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/InventoryResource.java",
+          "mode": "100644",
+          "blob": "78ba4be1819c3d1d4c8bf0c1decd7eae10769dee",
+          "bytes": 17247
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/ProjectResource.java",
+          "mode": "100644",
+          "blob": "0bf7c8a64a2c88b011bb3ca5f6eedb756cc76afe",
+          "bytes": 1642
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/ProjectWorkResource.java",
+          "mode": "100644",
+          "blob": "17a15b0e69c5a0f8b85ef27d0e9592fbc2581762",
+          "bytes": 5380
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/ReportingResource.java",
+          "mode": "100644",
+          "blob": "30d27fd715ac95b27515e5458ea9cf68b19cacf6",
+          "bytes": 3118
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/ResourceRequirementResource.java",
+          "mode": "100644",
+          "blob": "970b86dd957aa4b0ea29f5ab6deca729dce1ad64",
+          "bytes": 1681
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/ResourceResource.java",
+          "mode": "100644",
+          "blob": "6c1021f5427af3f279e777e84e389d31bda3d66e",
+          "bytes": 3610
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/V2DepartmentResource.java",
+          "mode": "100644",
+          "blob": "c919d3cfc5d2b9395523fd347d5dd9cc95193d8a",
+          "bytes": 1713
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/WorkspacePageResource.java",
+          "mode": "100644",
+          "blob": "da4c7b91e92af4f1ae679a3e742047b4175ab18b",
+          "bytes": 3233
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/scheduler/C1ReminderScheduler.java",
+          "mode": "100644",
+          "blob": "ba0579ec6e509f93b9dd7964e84a3d00e1d634f8",
+          "bytes": 5964
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/security/C1AccountSessionFilter.java",
+          "mode": "100644",
+          "blob": "552a25589febdbdac328fd3670165917cc94805a",
+          "bytes": 3338
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/security/C1DatabaseUserDetailsService.java",
+          "mode": "100644",
+          "blob": "43384f6a1b4aba050f5f47e6e86692cf2a8626fa",
+          "bytes": 1574
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/security/C1IdentityNormalization.java",
+          "mode": "100644",
+          "blob": "0711c9c35bed4ce9f2c2083b97b76f2318d90d8f",
+          "bytes": 568
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/security/C1OrganizationContext.java",
+          "mode": "100644",
+          "blob": "7946d4ee5ee539c412da338603b7b33dd6bbb567",
+          "bytes": 6051
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/security/C1RequestIdFilter.java",
+          "mode": "100644",
+          "blob": "938e4e7acac99df9d20958572e0bbd04e3794825",
+          "bytes": 926
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/security/C1RequestPaths.java",
+          "mode": "100644",
+          "blob": "df7d5dc1009c4f1d251a4d31ac7a47e24ee0682d",
+          "bytes": 407
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/security/C1SameOriginFilter.java",
+          "mode": "100644",
+          "blob": "0048ac6cd808c0da0d4b5a11ecadceb31acdb184",
+          "bytes": 2350
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/security/C1SecurityConfiguration.java",
+          "mode": "100644",
+          "blob": "9cfd7c2ff04f9e29f92d99aa36230f4dbf571b8c",
+          "bytes": 6009
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/security/C1SecurityResponses.java",
+          "mode": "100644",
+          "blob": "7e7faea76676220572d83d2d810cc7427fa643fd",
+          "bytes": 1808
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/security/ContactCipher.java",
+          "mode": "100644",
+          "blob": "1712ac77f11263db8d4f1782000a4b5838a4c1a9",
+          "bytes": 4210
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/security/ExtendedUserPrincipal.java",
+          "mode": "100644",
+          "blob": "4524ccf2513178666ddb9a4f199e07a425fb5561",
+          "bytes": 1706
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/service/C1Component.java",
+          "mode": "100644",
+          "blob": "21c8c61562a99809a7d24179da6776c4f2764a8d",
+          "bytes": 5471
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/service/C1Service.java",
+          "mode": "100644",
+          "blob": "e6ec35d3b326c85e5dd48c47e2a2453804ffdc92",
+          "bytes": 36331
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/service/C3ReminderDispatcher.java",
+          "mode": "100644",
+          "blob": "677f51912c85dc3a4c362ad051c9eb72ac4c26bc",
+          "bytes": 1534
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/service/C3ReminderService.java",
+          "mode": "100644",
+          "blob": "a0fb96cd5a4e5aa2b6aa7eee569655adac4dcf96",
+          "bytes": 8950
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/service/C8DemoImporter.java",
+          "mode": "100644",
+          "blob": "df5dc43d43d222393d862da928c22544877243e9",
+          "bytes": 27148
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/service/DemoProvenance.java",
+          "mode": "100644",
+          "blob": "a1c81da8d7931c12e07dacac1339b8151e63b3bc",
+          "bytes": 4908
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/service/InventoryService.java",
+          "mode": "100644",
+          "blob": "1884c60e2137663d8aab1e15b82242624fe3a38f",
+          "bytes": 82682
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/service/ProjectWorkComponent.java",
+          "mode": "100644",
+          "blob": "c4a9ec441cbfd9b240292aa204b0d8bb62269309",
+          "bytes": 9677
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/service/ReportingComponent.java",
+          "mode": "100644",
+          "blob": "aa32a66ce0fcd2cae1ead8b41e6b95d32e966ffe",
+          "bytes": 14665
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/service/ResourceImageSupport.java",
+          "mode": "100644",
+          "blob": "38e643f2b9e5885296edd81dbb5909741b133b17",
+          "bytes": 5297
+        },
+        {
+          "path": "extended/backend/src/main/java/edu/orgresource/extended/service/WorkspacePageWindow.java",
+          "mode": "100644",
+          "blob": "dd7ff32292b93f02da6e585180dcbafe6a8e4868",
+          "bytes": 2775
+        },
+        {
+          "path": "extended/backend/src/main/resources/application-c1-test.properties",
+          "mode": "100644",
+          "blob": "1bf6d526750a9d08c5ac6821c9327bfc72d3a786",
+          "bytes": 196
+        },
+        {
+          "path": "extended/backend/src/main/resources/application.properties",
+          "mode": "100644",
+          "blob": "4b04be25f2613e95ab49be4a1ed9f6458a06c86c",
+          "bytes": 2090
+        },
+        {
+          "path": "extended/backend/src/main/resources/db/migration/V1__extended_c1_baseline.sql",
+          "mode": "100644",
+          "blob": "22b1e0f589ab05d2b0721e5de39bb29b371a2382",
+          "bytes": 10645
+        },
+        {
+          "path": "extended/backend/src/main/resources/db/migration/V2__spring_session_jdbc_mysql.sql",
+          "mode": "100644",
+          "blob": "4dd537e2bcfb22898fb144860cb5881afe904790",
+          "bytes": 1162
+        },
+        {
+          "path": "extended/backend/src/main/resources/db/migration/V3__atomic_inventory_ledger.sql",
+          "mode": "100644",
+          "blob": "37ce7fffc3a2a5aae6556aec22f5c8f7755b363c",
+          "bytes": 5479
+        },
+        {
+          "path": "extended/backend/src/main/resources/db/migration/V4__c3_contact_images_and_reminders.sql",
+          "mode": "100644",
+          "blob": "56d09c0c7f46a23d0d29f8fd5eb236548e86f29d",
+          "bytes": 2158
+        },
+        {
+          "path": "extended/backend/src/main/resources/db/migration/V5__c4_reminder_dispatch_boundary.sql",
+          "mode": "100644",
+          "blob": "ff9f7330de52b7f6aba6f4f21c29382896eeb5a5",
+          "bytes": 311
+        },
+        {
+          "path": "extended/backend/src/main/resources/db/migration/V6__c8_project_leads_and_linked_borrowers.sql",
+          "mode": "100644",
+          "blob": "187e5aeff4481d250db9e45f6f7d7cb685e683d4",
+          "bytes": 1594
+        },
+        {
+          "path": "extended/backend/src/main/resources/db/migration/V7__c8_local_demo_provenance.sql",
+          "mode": "100644",
+          "blob": "7072ea7d77a7d8d4f03b790e5516e4f7fd470cb0",
+          "bytes": 816
+        },
+        {
+          "path": "extended/backend/src/test/java/edu/orgresource/extended/C1IdentityAcceptanceTest.java",
+          "mode": "100644",
+          "blob": "a31880c30d8bd8ceb57f337066e63f218bd305d9",
+          "bytes": 517346
+        },
+        {
+          "path": "extended/backend/src/test/java/edu/orgresource/extended/config/C8JerseyRegistrationTest.java",
+          "mode": "100644",
+          "blob": "56422a04bad5a2dd3875296e524f6b774b2f850d",
+          "bytes": 4453
+        },
+        {
+          "path": "extended/backend/src/test/java/edu/orgresource/extended/demo/C8HostedDemoImportCommandTest.java",
+          "mode": "100644",
+          "blob": "f6971c0f7d5467bbef9ecd0efc1d1d7b0f5630fb",
+          "bytes": 5793
+        },
+        {
+          "path": "extended/backend/src/test/java/edu/orgresource/extended/demo/C8HostedDemoPostflightTest.java",
+          "mode": "100644",
+          "blob": "3295e93a46a8b3cda4433697ada7958e01e9b816",
+          "bytes": 1072
+        },
+        {
+          "path": "extended/backend/src/test/java/edu/orgresource/extended/demo/C8HostedDemoPreflightTest.java",
+          "mode": "100644",
+          "blob": "fbedbd4f65204e6341b22f6cb59b5e4879edbc02",
+          "bytes": 1148
+        },
+        {
+          "path": "extended/backend/src/test/java/edu/orgresource/extended/demo/C8HostedOriginalBaselineTest.java",
+          "mode": "100644",
+          "blob": "f90b31f89faff7eb1e782d07486c9a6cc7d3bc1e",
+          "bytes": 1056
+        },
+        {
+          "path": "extended/backend/src/test/java/edu/orgresource/extended/service/DemoProvenanceClassificationTest.java",
+          "mode": "100644",
+          "blob": "678528f489450302a4a772774318bbc3a093fd06",
+          "bytes": 2867
+        },
+        {
+          "path": "extended/backend/src/test/java/edu/orgresource/extended/service/ReportingExportLimitTest.java",
+          "mode": "100644",
+          "blob": "87757bbbba2503d8ae7be3ee7a8eca2fbdd6226b",
+          "bytes": 891
+        },
+        {
+          "path": "extended/frontend/README.md",
+          "mode": "100644",
+          "blob": "8771744fd452274fe4a8e249604ea49bf10f548a",
+          "bytes": 2308
+        },
+        {
+          "path": "extended/frontend/e2e/c9-recovered-browser.mjs",
+          "mode": "100644",
+          "blob": "0f144543ade5eefd6027f5e8597de1c57bdf6fb0",
+          "bytes": 1677
+        },
+        {
+          "path": "extended/frontend/e2e/orgresource.spec.ts",
+          "mode": "100644",
+          "blob": "798a7ed69ce1b4e8bc52b81dda948c6655e8c8b5",
+          "bytes": 81583
+        },
+        {
+          "path": "extended/frontend/eslint.config.js",
+          "mode": "100644",
+          "blob": "3cde917654f790b72eb287f7f17034f72f85541b",
+          "bytes": 706
+        },
+        {
+          "path": "extended/frontend/index.html",
+          "mode": "100644",
+          "blob": "0957f98f308f8b232d59b92db7d632f6bacc8148",
+          "bytes": 457
+        },
+        {
+          "path": "extended/frontend/package-lock.json",
+          "mode": "100644",
+          "blob": "aca7c7a1d094535ceabb9ee01f3536b839d93efe",
+          "bytes": 138807
+        },
+        {
+          "path": "extended/frontend/package.json",
+          "mode": "100644",
+          "blob": "98bbadf846495f05b284cac211487336ff059d92",
+          "bytes": 1034
+        },
+        {
+          "path": "extended/frontend/playwright.config.ts",
+          "mode": "100644",
+          "blob": "75ce6d93224a1cd67927b8194bac3fe249b3032e",
+          "bytes": 798
+        },
+        {
+          "path": "extended/frontend/src/App.test.tsx",
+          "mode": "100644",
+          "blob": "81d64afdffa5b904c2a56653a2c0f21573ae3944",
+          "bytes": 21371
+        },
+        {
+          "path": "extended/frontend/src/App.tsx",
+          "mode": "100644",
+          "blob": "8b5249431706a0c5fb5322d62ee8c45e8e8fc641",
+          "bytes": 9046
+        },
+        {
+          "path": "extended/frontend/src/RelatedSelect.tsx",
+          "mode": "100644",
+          "blob": "2f058b5b960b2beb948418d1427c7e6e7cbaafaa",
+          "bytes": 3534
+        },
+        {
+          "path": "extended/frontend/src/api/client.test.ts",
+          "mode": "100644",
+          "blob": "52b85588198bfa6e51fd3961835678dbf663bcf5",
+          "bytes": 5158
+        },
+        {
+          "path": "extended/frontend/src/api/client.ts",
+          "mode": "100644",
+          "blob": "c29cd8da1defac357a0314c6ce6953b0bde425eb",
+          "bytes": 12773
+        },
+        {
+          "path": "extended/frontend/src/api/extended.ts",
+          "mode": "100644",
+          "blob": "2ec1c504b0b13e58f5b74951d8171441a60404e0",
+          "bytes": 10823
+        },
+        {
+          "path": "extended/frontend/src/api/project-work.ts",
+          "mode": "100644",
+          "blob": "27403d55ceb90c3bb16eb01e890e5f4494725887",
+          "bytes": 5522
+        },
+        {
+          "path": "extended/frontend/src/api/types.ts",
+          "mode": "100644",
+          "blob": "d24cd61365e96cff4a38083221e5654fa59fbdf7",
+          "bytes": 2646
+        },
+        {
+          "path": "extended/frontend/src/auth/AuthContext.tsx",
+          "mode": "100644",
+          "blob": "266427ca6ee939b3750809a86af7d7ab7e13bd12",
+          "bytes": 5391
+        },
+        {
+          "path": "extended/frontend/src/auth/AuthScreens.tsx",
+          "mode": "100644",
+          "blob": "e78d985448eaa070fab336c086c3f6619b8f8ac9",
+          "bytes": 25200
+        },
+        {
+          "path": "extended/frontend/src/domain.test.ts",
+          "mode": "100644",
+          "blob": "81401bc46cefc3f87ebcc96cc10be10a9f3da47d",
+          "bytes": 4060
+        },
+        {
+          "path": "extended/frontend/src/domain.ts",
+          "mode": "100644",
+          "blob": "75b0e838733e4bc3a625d86f934748b92288be50",
+          "bytes": 5223
+        },
+        {
+          "path": "extended/frontend/src/main.tsx",
+          "mode": "100644",
+          "blob": "e7e51d8b18205a389415b0655e72033ae28b1b3d",
+          "bytes": 242
+        },
+        {
+          "path": "extended/frontend/src/pages/AboutPage.tsx",
+          "mode": "100644",
+          "blob": "48adbf9fe8251108b245df7155b5e269d0ce3b87",
+          "bytes": 5073
+        },
+        {
+          "path": "extended/frontend/src/pages/AllocationsPage.tsx",
+          "mode": "100644",
+          "blob": "82d91855e5ab52e6d96c0be8e4dd8687675a9a0d",
+          "bytes": 22544
+        },
+        {
+          "path": "extended/frontend/src/pages/DepartmentsPage.tsx",
+          "mode": "100644",
+          "blob": "3b750be898baf024d3034dc503a4e87c8cdae047",
+          "bytes": 9414
+        },
+        {
+          "path": "extended/frontend/src/pages/OverviewPage.tsx",
+          "mode": "100644",
+          "blob": "f6fe1e85a0ef12e67c068b1922c5dd21697f3855",
+          "bytes": 8133
+        },
+        {
+          "path": "extended/frontend/src/pages/ProjectWorkPages.tsx",
+          "mode": "100644",
+          "blob": "01706cb216cf20d006717b12c62030efe68b0e78",
+          "bytes": 16962
+        },
+        {
+          "path": "extended/frontend/src/pages/ProjectsPage.tsx",
+          "mode": "100644",
+          "blob": "54c2f4b452a0b042247a512202c98564300c0028",
+          "bytes": 18778
+        },
+        {
+          "path": "extended/frontend/src/pages/RemindersPage.tsx",
+          "mode": "100644",
+          "blob": "22e394362fb30792e74cf8c5df4a1aa1e964fdc9",
+          "bytes": 6171
+        },
+        {
+          "path": "extended/frontend/src/pages/ReportingPages.tsx",
+          "mode": "100644",
+          "blob": "42f2c3c0f1b7cbc215bad3d0d252dfad8c688f7d",
+          "bytes": 6123
+        },
+        {
+          "path": "extended/frontend/src/pages/RequirementsPage.tsx",
+          "mode": "100644",
+          "blob": "3267d1deafcdd9011150543ea76f9c89383b1d03",
+          "bytes": 12586
+        },
+        {
+          "path": "extended/frontend/src/pages/ResourcesPage.tsx",
+          "mode": "100644",
+          "blob": "342fc063dde2c5d562eae51bf08fa5bc9766c551",
+          "bytes": 33143
+        },
+        {
+          "path": "extended/frontend/src/shell/AcademicShell.tsx",
+          "mode": "100644",
+          "blob": "6aee2069e6485f1d14a263bca9de0d424df9b333",
+          "bytes": 8462
+        },
+        {
+          "path": "extended/frontend/src/styles.css",
+          "mode": "100644",
+          "blob": "b4b0ec59b2efdd90c7e7a61ff2abdade754e22bd",
+          "bytes": 57085
+        },
+        {
+          "path": "extended/frontend/src/test/setup.ts",
+          "mode": "100644",
+          "blob": "5476b6afdea92623ac626c7688765b6af7f97524",
+          "bytes": 489
+        },
+        {
+          "path": "extended/frontend/src/ui.tsx",
+          "mode": "100644",
+          "blob": "a55e713bbcd4519b13a7dec9e420effeaed3faf6",
+          "bytes": 12211
+        },
+        {
+          "path": "extended/frontend/src/vite-env.d.ts",
+          "mode": "100644",
+          "blob": "11f02fe2a0061d6e6e1f271b21da95423b448b32",
+          "bytes": 38
+        },
+        {
+          "path": "extended/frontend/tsconfig.json",
+          "mode": "100644",
+          "blob": "8d98a00a0a2ef6b0361d4479ab0f97bd2b063a10",
+          "bytes": 627
+        },
+        {
+          "path": "extended/frontend/vite.config.ts",
+          "mode": "100644",
+          "blob": "6e5c792bcfbfe9954024b117679c698d178d2db6",
+          "bytes": 731
+        },
+        {
+          "path": "postman/OrgResource-Extended-C3-28-Operations.postman_collection.json",
+          "mode": "100644",
+          "blob": "e6c61a10adbfa54a140c493d97b48b36b6c56e39",
+          "bytes": 21044
+        },
+        {
+          "path": "postman/OrgResource-Extended-C3-Local.postman_environment.json",
+          "mode": "100644",
+          "blob": "2a8de54592d85869400b4ec98ca4e0e668dc5839",
+          "bytes": 535
+        },
+        {
+          "path": "postman/OrgResource-Extended-C6a-Reporting.postman_collection.json",
+          "mode": "100644",
+          "blob": "0c21fd2a53f1b6a25517a492708bbd0850440b84",
+          "bytes": 10604
+        }
+      ]
+    }
+  ],
+  "build_relationships": [
+    "A backend/pom.xml includes ../frontend/dist when built with frontend profile; keep sibling module relationship and verify exact profile/commands in G02",
+    "C extended/backend/pom.xml includes ../frontend/dist; source package also needs root backend Maven wrapper and relevant scripts/fixture per existing packaging script",
+    "Historical A Postman collections and README inventoried, not approved for final package; current 28-route reference only plus necessary ordered test collections and fixture",
+    "Source-only inventory excludes raw private course files and unrelated root evidence; exact final allowlist and runtime assets determined S02/S03"
+  ],
+  "state": "VERIFIED_BOUNDED"
+}
