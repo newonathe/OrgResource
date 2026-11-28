@@ -642,3 +642,6 @@
 "scripts/windows-l06/scoped_additive.ps1","ad9e3f0cc5cd33ba6a09f87827ade0f1c3b837ff","","100644","62417864f54ce5ad9a5561a29553f41cfd090f20","FULL two-file correction; actual fictional fixture pass"
 "scripts/windows-l06/test-scoped-additive.ps1","cc03fd7b4dd2eb5839e8fa117fb3c187165215da","","100644","62417864f54ce5ad9a5561a29553f41cfd090f20","FULL fixture with exclusive reopen; actual pass"
 ".github/workflows/portable-residual-20261129.yml","7001071f8a4c4db6807e3645be5afb148806ef1f","","100644","1b79b4c10aa44ccf890823db922e41de116d0416","FULL executed corrected workflow"
+"docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md","bc1bc3a9dabc96702f7b772bfe57620e0d672b2e","","100644","0b44cbee7f7a02d753004bd80c515e1edc0ef680","FULL actual CI failure/receipt reconciliation and source-only manuscript checks"
+"docs/handoffs/claude-local-execution-2026-11-24/207_TASK_SPECIFIC_CODEX_DISPATCH.json","3b053fe34eecd4f94841051756ad0081e757c900","","100644","0b44cbee7f7a02d753004bd80c515e1edc0ef680","FULL task source/permission selection inventory; native NOT_RUN"
+"docs/handoffs/claude-local-execution-2026-11-24/208_CURRENT_CODEX_MASTER_LAUNCH.md","6d0df1d1b814c0054b2f551727e4da8a91f2898a","","100644","0b44cbee7f7a02d753004bd80c515e1edc0ef680","FULL current owner-manual launch; artifact/native/private pending"
