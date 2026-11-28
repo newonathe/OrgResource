@@ -241,7 +241,7 @@
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
-      "next": "Report174: actual A96/96 nested JAR name/hash inventory reconciled; 9/96 direct Maven Central SHA256 MATCH,87 NOT_RUN; 95/96 initial source mappings, OSGi declaration unresolved despite exact binary match; 15 external reported corroborations unchanged. Actual distinct Extended C127-library inventory from exact PR59 fresh Java21 build; 68 direct embedded coordinates, no publisher comparisons; native package NOT_RUN. Next use actual 62 A direct embedded coordinates plus explicit priority mappings to compare remaining publisher binaries and original POM/license declarations; OSGi exact POM, ASM shaded class/version correspondence, ANTLR/DOM4J/SnakeYAML actual text obligations; Extended C source/license mapping separately. No redundant full CI; distribution BLOCKED both, L06 HOLD/no WSL, P0/V7 freeze, native/independent/off-host/student/rights gates unchanged; no merge/deploy/release.",
+      "next": "Report175: A96/96 and C127/127 actual recorded library hashes now match Maven Central JAR bytes; A87 new plus nine prior, C127 new; all223 exact published POM chains yield initial declaration (A46 direct/50 ancestor; C87 direct/40 ancestor); OSGi original child+GlassFish parent8 recovered, specific CDDL version unresolved. ASM6.0_ALPHA/7.0 and AOP1.0 original POM declarations recovered; shaded class versions/full terms remain open. Priority C Spring Session4.1.1 Broadcom Foundation License declaration and actual packaged texts/rights, C MySQL9.7.0 exception, Jersey broad parent declarations, A DOM4J/ANTLR conflicts, ASM/SnakeYAML embedded code and actual notice completeness. Native Windows package NOT_RUN; all distribution BLOCKED; no repeat binary comparisons or full CI unless invalidated; L06 HOLD/no WSL, P0/V7 freeze, native/independent/off-host/student/rights gates unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/122_ACADEMIC_FIRST_EXTENDED_C_OBJECTIVE.md",
@@ -506,6 +506,42 @@
           "blob": "2a5ab69caa43a69cdcc165a01a67836f23963695",
           "ref": "70a2254015af769311ab2575709aa7c20743880f",
           "review": "FULL 127 actual distinct Extended C marker rows"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/175_COMPLETE_PUBLISHER_DIGESTS_AND_INITIAL_POM_DECLARATIONS.md",
+          "blob": "6f27f64946ad7b4b9809931b487e1f6b4e80c7a1",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL actual terminal report"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+          "blob": "2564bbce9736941f2e348bbedadc42797112a061",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL 96 initial declarations and binary correspondence; rights BLOCKED"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-publisher-comparison.csv",
+          "blob": "614997f2610700752171020d84c929e5342eac7d",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL 96 actual Maven Central SHA256 comparisons; prior nine receipts retained"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-published-pom-evidence.jsonl",
+          "blob": "7f7faf03364b3f843b0582466ce40965738d1b51",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL 96 exact POM chain observations"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/extended-c-c868c90-published-dependency-evidence.jsonl",
+          "blob": "34e247d5705eeceaf54a651ebb9350a9367d0e2a",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL 127 actual Maven Central hash matches and initial POM chains"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-embedded-origin-pom-evidence.jsonl",
+          "blob": "eaddb192d6bef1fa8ec1f912dd5fdfae58f589cc",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL four original component POM chains"
         }
       ]
     },
@@ -550,7 +586,7 @@
         }
       ],
       "authority": "Immutable A 7f8c0746; actual course code and evidence separate from Extended.",
-      "next": "Report174: actual A96/96 nested JAR name/hash inventory reconciled; 9/96 direct Maven Central SHA256 MATCH,87 NOT_RUN; 95/96 initial source mappings, OSGi declaration unresolved despite exact binary match; 15 external reported corroborations unchanged. Actual distinct Extended C127-library inventory from exact PR59 fresh Java21 build; 68 direct embedded coordinates, no publisher comparisons; native package NOT_RUN. Next use actual 62 A direct embedded coordinates plus explicit priority mappings to compare remaining publisher binaries and original POM/license declarations; OSGi exact POM, ASM shaded class/version correspondence, ANTLR/DOM4J/SnakeYAML actual text obligations; Extended C source/license mapping separately. No redundant full CI; distribution BLOCKED both, L06 HOLD/no WSL, P0/V7 freeze, native/independent/off-host/student/rights gates unchanged; no merge/deploy/release.",
+      "next": "Report175: A96/96 and C127/127 actual recorded library hashes now match Maven Central JAR bytes; A87 new plus nine prior, C127 new; all223 exact published POM chains yield initial declaration (A46 direct/50 ancestor; C87 direct/40 ancestor); OSGi original child+GlassFish parent8 recovered, specific CDDL version unresolved. ASM6.0_ALPHA/7.0 and AOP1.0 original POM declarations recovered; shaded class versions/full terms remain open. Priority C Spring Session4.1.1 Broadcom Foundation License declaration and actual packaged texts/rights, C MySQL9.7.0 exception, Jersey broad parent declarations, A DOM4J/ANTLR conflicts, ASM/SnakeYAML embedded code and actual notice completeness. Native Windows package NOT_RUN; all distribution BLOCKED; no repeat binary comparisons or full CI unless invalidated; L06 HOLD/no WSL, P0/V7 freeze, native/independent/off-host/student/rights gates unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -747,6 +783,42 @@
           "blob": "2a5ab69caa43a69cdcc165a01a67836f23963695",
           "ref": "70a2254015af769311ab2575709aa7c20743880f",
           "review": "FULL 127 actual distinct Extended C marker rows"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/175_COMPLETE_PUBLISHER_DIGESTS_AND_INITIAL_POM_DECLARATIONS.md",
+          "blob": "6f27f64946ad7b4b9809931b487e1f6b4e80c7a1",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL actual terminal report"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+          "blob": "2564bbce9736941f2e348bbedadc42797112a061",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL 96 initial declarations and binary correspondence; rights BLOCKED"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-publisher-comparison.csv",
+          "blob": "614997f2610700752171020d84c929e5342eac7d",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL 96 actual Maven Central SHA256 comparisons; prior nine receipts retained"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-published-pom-evidence.jsonl",
+          "blob": "7f7faf03364b3f843b0582466ce40965738d1b51",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL 96 exact POM chain observations"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/extended-c-c868c90-published-dependency-evidence.jsonl",
+          "blob": "34e247d5705eeceaf54a651ebb9350a9367d0e2a",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL 127 actual Maven Central hash matches and initial POM chains"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-embedded-origin-pom-evidence.jsonl",
+          "blob": "eaddb192d6bef1fa8ec1f912dd5fdfae58f589cc",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL four original component POM chains"
         }
       ]
     },
@@ -968,7 +1040,7 @@
         }
       ],
       "authority": "Parallel PR24 source inventory and publication vetoes; metadata != content inspection.",
-      "next": "Report174: actual A96/96 nested JAR name/hash inventory reconciled; 9/96 direct Maven Central SHA256 MATCH,87 NOT_RUN; 95/96 initial source mappings, OSGi declaration unresolved despite exact binary match; 15 external reported corroborations unchanged. Actual distinct Extended C127-library inventory from exact PR59 fresh Java21 build; 68 direct embedded coordinates, no publisher comparisons; native package NOT_RUN. Next use actual 62 A direct embedded coordinates plus explicit priority mappings to compare remaining publisher binaries and original POM/license declarations; OSGi exact POM, ASM shaded class/version correspondence, ANTLR/DOM4J/SnakeYAML actual text obligations; Extended C source/license mapping separately. No redundant full CI; distribution BLOCKED both, L06 HOLD/no WSL, P0/V7 freeze, native/independent/off-host/student/rights gates unchanged; no merge/deploy/release.",
+      "next": "Report175: A96/96 and C127/127 actual recorded library hashes now match Maven Central JAR bytes; A87 new plus nine prior, C127 new; all223 exact published POM chains yield initial declaration (A46 direct/50 ancestor; C87 direct/40 ancestor); OSGi original child+GlassFish parent8 recovered, specific CDDL version unresolved. ASM6.0_ALPHA/7.0 and AOP1.0 original POM declarations recovered; shaded class versions/full terms remain open. Priority C Spring Session4.1.1 Broadcom Foundation License declaration and actual packaged texts/rights, C MySQL9.7.0 exception, Jersey broad parent declarations, A DOM4J/ANTLR conflicts, ASM/SnakeYAML embedded code and actual notice completeness. Native Windows package NOT_RUN; all distribution BLOCKED; no repeat binary comparisons or full CI unless invalidated; L06 HOLD/no WSL, P0/V7 freeze, native/independent/off-host/student/rights gates unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -1337,6 +1409,42 @@
           "blob": "2a5ab69caa43a69cdcc165a01a67836f23963695",
           "ref": "70a2254015af769311ab2575709aa7c20743880f",
           "review": "FULL 127 actual distinct Extended C marker rows"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/175_COMPLETE_PUBLISHER_DIGESTS_AND_INITIAL_POM_DECLARATIONS.md",
+          "blob": "6f27f64946ad7b4b9809931b487e1f6b4e80c7a1",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL actual terminal report"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+          "blob": "2564bbce9736941f2e348bbedadc42797112a061",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL 96 initial declarations and binary correspondence; rights BLOCKED"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-publisher-comparison.csv",
+          "blob": "614997f2610700752171020d84c929e5342eac7d",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL 96 actual Maven Central SHA256 comparisons; prior nine receipts retained"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-published-pom-evidence.jsonl",
+          "blob": "7f7faf03364b3f843b0582466ce40965738d1b51",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL 96 exact POM chain observations"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/extended-c-c868c90-published-dependency-evidence.jsonl",
+          "blob": "34e247d5705eeceaf54a651ebb9350a9367d0e2a",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL 127 actual Maven Central hash matches and initial POM chains"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-embedded-origin-pom-evidence.jsonl",
+          "blob": "eaddb192d6bef1fa8ec1f912dd5fdfae58f589cc",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL four original component POM chains"
         }
       ]
     },
@@ -2443,7 +2551,7 @@
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Report174: actual A96/96 nested JAR name/hash inventory reconciled; 9/96 direct Maven Central SHA256 MATCH,87 NOT_RUN; 95/96 initial source mappings, OSGi declaration unresolved despite exact binary match; 15 external reported corroborations unchanged. Actual distinct Extended C127-library inventory from exact PR59 fresh Java21 build; 68 direct embedded coordinates, no publisher comparisons; native package NOT_RUN. Next use actual 62 A direct embedded coordinates plus explicit priority mappings to compare remaining publisher binaries and original POM/license declarations; OSGi exact POM, ASM shaded class/version correspondence, ANTLR/DOM4J/SnakeYAML actual text obligations; Extended C source/license mapping separately. No redundant full CI; distribution BLOCKED both, L06 HOLD/no WSL, P0/V7 freeze, native/independent/off-host/student/rights gates unchanged; no merge/deploy/release.",
+      "next": "Report175: A96/96 and C127/127 actual recorded library hashes now match Maven Central JAR bytes; A87 new plus nine prior, C127 new; all223 exact published POM chains yield initial declaration (A46 direct/50 ancestor; C87 direct/40 ancestor); OSGi original child+GlassFish parent8 recovered, specific CDDL version unresolved. ASM6.0_ALPHA/7.0 and AOP1.0 original POM declarations recovered; shaded class versions/full terms remain open. Priority C Spring Session4.1.1 Broadcom Foundation License declaration and actual packaged texts/rights, C MySQL9.7.0 exception, Jersey broad parent declarations, A DOM4J/ANTLR conflicts, ASM/SnakeYAML embedded code and actual notice completeness. Native Windows package NOT_RUN; all distribution BLOCKED; no repeat binary comparisons or full CI unless invalidated; L06 HOLD/no WSL, P0/V7 freeze, native/independent/off-host/student/rights gates unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -3520,6 +3628,42 @@
           "blob": "2a5ab69caa43a69cdcc165a01a67836f23963695",
           "ref": "70a2254015af769311ab2575709aa7c20743880f",
           "review": "FULL 127 actual distinct Extended C marker rows"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/175_COMPLETE_PUBLISHER_DIGESTS_AND_INITIAL_POM_DECLARATIONS.md",
+          "blob": "6f27f64946ad7b4b9809931b487e1f6b4e80c7a1",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL actual terminal report"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+          "blob": "2564bbce9736941f2e348bbedadc42797112a061",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL 96 initial declarations and binary correspondence; rights BLOCKED"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-publisher-comparison.csv",
+          "blob": "614997f2610700752171020d84c929e5342eac7d",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL 96 actual Maven Central SHA256 comparisons; prior nine receipts retained"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-published-pom-evidence.jsonl",
+          "blob": "7f7faf03364b3f843b0582466ce40965738d1b51",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL 96 exact POM chain observations"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/extended-c-c868c90-published-dependency-evidence.jsonl",
+          "blob": "34e247d5705eeceaf54a651ebb9350a9367d0e2a",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL 127 actual Maven Central hash matches and initial POM chains"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-embedded-origin-pom-evidence.jsonl",
+          "blob": "eaddb192d6bef1fa8ec1f912dd5fdfae58f589cc",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL four original component POM chains"
         }
       ]
     },
@@ -3666,7 +3810,7 @@
         }
       ],
       "authority": "Read exact current policy, user's latest request; no merge/deploy/host/later-phase without consent.",
-      "next": "Report174: actual A96/96 nested JAR name/hash inventory reconciled; 9/96 direct Maven Central SHA256 MATCH,87 NOT_RUN; 95/96 initial source mappings, OSGi declaration unresolved despite exact binary match; 15 external reported corroborations unchanged. Actual distinct Extended C127-library inventory from exact PR59 fresh Java21 build; 68 direct embedded coordinates, no publisher comparisons; native package NOT_RUN. Next use actual 62 A direct embedded coordinates plus explicit priority mappings to compare remaining publisher binaries and original POM/license declarations; OSGi exact POM, ASM shaded class/version correspondence, ANTLR/DOM4J/SnakeYAML actual text obligations; Extended C source/license mapping separately. No redundant full CI; distribution BLOCKED both, L06 HOLD/no WSL, P0/V7 freeze, native/independent/off-host/student/rights gates unchanged; no merge/deploy/release.",
+      "next": "Report175: A96/96 and C127/127 actual recorded library hashes now match Maven Central JAR bytes; A87 new plus nine prior, C127 new; all223 exact published POM chains yield initial declaration (A46 direct/50 ancestor; C87 direct/40 ancestor); OSGi original child+GlassFish parent8 recovered, specific CDDL version unresolved. ASM6.0_ALPHA/7.0 and AOP1.0 original POM declarations recovered; shaded class versions/full terms remain open. Priority C Spring Session4.1.1 Broadcom Foundation License declaration and actual packaged texts/rights, C MySQL9.7.0 exception, Jersey broad parent declarations, A DOM4J/ANTLR conflicts, ASM/SnakeYAML embedded code and actual notice completeness. Native Windows package NOT_RUN; all distribution BLOCKED; no repeat binary comparisons or full CI unless invalidated; L06 HOLD/no WSL, P0/V7 freeze, native/independent/off-host/student/rights gates unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/72_STRUCTURED_PRIVACY_AND_CONTINUITY_INTEGRITY.md",
@@ -4511,6 +4655,42 @@
           "blob": "2a5ab69caa43a69cdcc165a01a67836f23963695",
           "ref": "70a2254015af769311ab2575709aa7c20743880f",
           "review": "FULL 127 actual distinct Extended C marker rows"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/175_COMPLETE_PUBLISHER_DIGESTS_AND_INITIAL_POM_DECLARATIONS.md",
+          "blob": "6f27f64946ad7b4b9809931b487e1f6b4e80c7a1",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL actual terminal report"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+          "blob": "2564bbce9736941f2e348bbedadc42797112a061",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL 96 initial declarations and binary correspondence; rights BLOCKED"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-publisher-comparison.csv",
+          "blob": "614997f2610700752171020d84c929e5342eac7d",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL 96 actual Maven Central SHA256 comparisons; prior nine receipts retained"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-published-pom-evidence.jsonl",
+          "blob": "7f7faf03364b3f843b0582466ce40965738d1b51",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL 96 exact POM chain observations"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/extended-c-c868c90-published-dependency-evidence.jsonl",
+          "blob": "34e247d5705eeceaf54a651ebb9350a9367d0e2a",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL 127 actual Maven Central hash matches and initial POM chains"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-embedded-origin-pom-evidence.jsonl",
+          "blob": "eaddb192d6bef1fa8ec1f912dd5fdfae58f589cc",
+          "ref": "bb1cbf6cf2131917134e05b81d0809745f08c78b",
+          "review": "FULL four original component POM chains"
         }
       ]
     }
