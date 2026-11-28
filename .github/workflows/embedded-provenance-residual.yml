@@ -1,0 +1,23 @@
+name: Embedded dependency provenance residual
+on:
+  push:
+    branches: [verify/embedded-dependency-provenance-20261129]
+    paths:
+      - 'docs/handoffs/claude-local-execution-2026-11-24/203_EMBEDDED_PROVENANCE.py'
+      - '.github/workflows/embedded-provenance-residual.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [jersey, embedded]
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: python3 'docs/handoffs/claude-local-execution-2026-11-24/203_EMBEDDED_PROVENANCE.py' '${{ matrix.group }}'
