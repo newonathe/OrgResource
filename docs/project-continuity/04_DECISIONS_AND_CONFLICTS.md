@@ -590,3 +590,6 @@ Report191: D02/D03/D06 VERIFIED_BOUNDED (35/69 complete,34 open); G10/G11/G12 th
 
 ## Report192 — distinguish A Postman image contract from C UI and receipt recovery
 Report192: G10/D05/D07 VERIFIED_BOUNDED (38/69 complete,31 open). All A/C routed screens and role-aware workflow guide, CRUD/inventory and image demonstration scenes. Next G11 exact C endpoint reference then G12/D04/D08/D09; S05 materialized projection/rights remain separate. Prior CI reused; no new browser/Java/MySQL run, recording, package, rights/independent/student acceptance. L06 HOLD/no WSL; frozen A/V1–V7/P0 unchanged; no merge/deploy/release.
+
+## Report193 — distinguish selected-session and explicit-path organization scopes; actual collection coverage
+Report193: G11/G12 VERIFIED_BOUNDED (40/69 complete,29 open); D04/D08/D09 next, S05 projection separately gated. No new runtime, actual package/recording/native/independent/rights/student acceptance; L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.

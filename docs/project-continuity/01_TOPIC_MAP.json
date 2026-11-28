@@ -272,6 +272,14 @@
           "blob": "5d7f84d19f9ea166634d3abbe7c854fb5c6bbc0e",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "SOURCE_ONLY UI routes, controls, practical workflows and demo manuscript; prior CI reused"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/193_EXTENDED_C_ENDPOINT_CONTRACTS_AND_POSTMAN_EVALUATION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "617ddcc07ba81061f6b2f4976401e8666e42ba3a",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "SOURCE_ONLY REST contracts and Postman workflow; prior actual CI receipts rechecked; independent acceptance pending"
         }
       ]
     },
@@ -977,6 +985,14 @@
           "blob": "5d7f84d19f9ea166634d3abbe7c854fb5c6bbc0e",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "SOURCE_ONLY UI routes, controls, practical workflows and demo manuscript; prior CI reused"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/193_EXTENDED_C_ENDPOINT_CONTRACTS_AND_POSTMAN_EVALUATION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "617ddcc07ba81061f6b2f4976401e8666e42ba3a",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "SOURCE_ONLY REST contracts and Postman workflow; prior actual CI receipts rechecked; independent acceptance pending"
         }
       ]
     },
@@ -1173,6 +1189,14 @@
           "blob": "5d7f84d19f9ea166634d3abbe7c854fb5c6bbc0e",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "SOURCE_ONLY UI routes, controls, practical workflows and demo manuscript; prior CI reused"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/193_EXTENDED_C_ENDPOINT_CONTRACTS_AND_POSTMAN_EVALUATION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "617ddcc07ba81061f6b2f4976401e8666e42ba3a",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "SOURCE_ONLY REST contracts and Postman workflow; prior actual CI receipts rechecked; independent acceptance pending"
         }
       ]
     },
@@ -2059,6 +2083,14 @@
           "blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL report; exact integration tree; runtime pending; course export authority"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/193_EXTENDED_C_ENDPOINT_CONTRACTS_AND_POSTMAN_EVALUATION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "617ddcc07ba81061f6b2f4976401e8666e42ba3a",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "SOURCE_ONLY REST contracts and Postman workflow; prior actual CI receipts rechecked; independent acceptance pending"
         }
       ]
     },
@@ -3984,6 +4016,14 @@
           "blob": "5d7f84d19f9ea166634d3abbe7c854fb5c6bbc0e",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "SOURCE_ONLY UI routes, controls, practical workflows and demo manuscript; prior CI reused"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/193_EXTENDED_C_ENDPOINT_CONTRACTS_AND_POSTMAN_EVALUATION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "617ddcc07ba81061f6b2f4976401e8666e42ba3a",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "SOURCE_ONLY REST contracts and Postman workflow; prior actual CI receipts rechecked; independent acceptance pending"
         }
       ]
     },
