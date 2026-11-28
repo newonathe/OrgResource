@@ -1,0 +1,42 @@
+name: Bounded portable residuals
+on:
+  push:
+    branches: [verify/portable-residual-20261129]
+permissions:
+  contents: read
+jobs:
+  pure:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 768418c9b503e280fa363668d5362fcce3cb6dba
+          persist-credentials: false
+      - name: Exact source and fictional-only checks
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git rev-parse HEAD) -cne '768418c9b503e280fa363668d5362fcce3cb6dba') { throw 'wrong source head' }
+          $expected = @{
+            'scripts/windows-l06/test-scoped-additive.ps1' = '1ca5611a910c93a00c764fbd34d3f32b1ac41994'
+            'scripts/windows-l06/scoped_additive.ps1' = 'ee809f61f9b0726a794c4b63a1c8c77839f80c3d'
+            'scripts/windows-l06/test-protected-login-refusals.ps1' = '0027d61a477ffd3cad9fbb2c3a9a2eb3f9fb3208'
+            'scripts/windows-l06/windows_common.ps1' = '33215a7e3d8747d82ea26e2915231501c5e5103c'
+          }
+          foreach ($file in $expected.Keys) {
+            if ((git rev-parse "HEAD:$file") -cne $expected[$file] -or (git hash-object --path=$file $file) -cne $expected[$file]) { throw "blob mismatch $file" }
+            $tokens = $null; $errors = $null
+            $ast = [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD $file), [ref]$tokens, [ref]$errors)
+            if ($errors.Count) { throw "parse failure $file" }
+            if ($file -match '/(scoped_additive|windows_common)\.ps1$' -and @($ast.EndBlock.Statements | Where-Object { $_ -isnot [System.Management.Automation.Language.FunctionDefinitionAst] }).Count) { throw "non-definition top-level statement $file" }
+            Write-Output "PIN $file $($expected[$file])"
+          }
+          foreach ($name in @('test-scoped-additive.ps1','test-protected-login-refusals.ps1')) {
+            $output = & pwsh -NoProfile -NonInteractive -File "scripts/windows-l06/$name" -ConfirmFictional
+            $code = $LASTEXITCODE
+            $output | Write-Output
+            $marker = if ($name -eq 'test-scoped-additive.ps1') { 'C9W_H05_PURE_FIXTURE_OK:scope_spy=true inventory=true row_completeness=true precise_refusal=true mysql_not_run=true' } else { 'C9W_H06_TRANSPORT_QUARANTINE_OK:fictional_spy=true no_effects=true native_not_run=true' }
+            if ($code -ne 0 -or @($output | Where-Object { $_ -ceq $marker }).Count -ne 1) { throw "fixture failure $name exit $code" }
+          }
+          Write-Output 'BOUNDED_RESIDUALS_OK native_not_run=true'
