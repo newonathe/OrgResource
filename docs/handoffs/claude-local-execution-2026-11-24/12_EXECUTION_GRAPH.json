@@ -4403,9 +4403,9 @@
     "state": "OPEN",
     "unknown_dependencies": 0,
     "cycles": 0,
-    "next": "Report194: D04/D08/D09/D10/G14 VERIFIED_BOUNDED (45/69 complete,24 open). 40-shot assembled manuscript, CLO1–10 and 28-operation mapping, troubleshooting and acknowledgment. Next G15 complete guide assembly; S05–S08 actual permitted projection/build; L and H independent tasks. No new runtime, recorded footage, package/rights/independent/student acceptance, merge/deploy/release. Canonical L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged.",
-    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md",
-    "current_report_blob": "f75c54fc4cc029cc8cdfa944f03a553ac7fae1f4",
+    "next": "Report195: G15 VERIFIED_BOUNDED (46/69 complete,23 open). Single guide manuscript with G01–G14, candidate layout, academic crosswalk and exact C93 route index. Next S05–S08 materialized projection/inspection/build and eligible L/H tasks; G16/D11 depend on S08. Local container ClientError, no PDF/DOCX render, actual package, native/private/rights/independent/student acceptance. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/195_COMPLETE_GUIDE_ASSEMBLY_AND_EDITORIAL_CHECK.md",
+    "current_report_blob": "0d11acfb5c2a225a49e3baa4ed538d77ab6d8cf3",
     "completed": [
       "I01",
       "I02",
@@ -4451,13 +4451,14 @@
       "D07",
       "D08",
       "D09",
-      "D10"
+      "D10",
+      "G15"
     ],
     "pending": [],
-    "current_manifest_blob": "90a531e1e8f6f79716e9f39b9200c82d03bcdf62",
+    "current_manifest_blob": "b7b7d7ebc812bb3c4f840e5977e42ba0ea6057a0",
     "previous_checkpoint": {
-      "current_report": "docs/handoffs/claude-local-execution-2026-11-24/193_EXTENDED_C_ENDPOINT_CONTRACTS_AND_POSTMAN_EVALUATION.md",
-      "current_report_blob": "617ddcc07ba81061f6b2f4976401e8666e42ba3a",
+      "current_report": "docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md",
+      "current_report_blob": "f75c54fc4cc029cc8cdfa944f03a553ac7fae1f4",
       "completed": [
         "I01",
         "I02",
@@ -4493,18 +4494,23 @@
         "G11",
         "G12",
         "G13",
+        "G14",
         "D01",
         "D02",
         "D03",
+        "D04",
         "D05",
         "D06",
-        "D07"
+        "D07",
+        "D08",
+        "D09",
+        "D10"
       ],
       "pending": [],
-      "current_manifest_blob": "465520239632dadf1d4e6e5246364b1e8ef5d776",
-      "next": "Report193: G11/G12 VERIFIED_BOUNDED (40/69 complete,29 open); D04/D08/D09 next, S05 projection separately gated. No new runtime, actual package/recording/native/independent/rights/student acceptance; L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release."
+      "current_manifest_blob": "90a531e1e8f6f79716e9f39b9200c82d03bcdf62",
+      "next": "Report194: D04/D08/D09/D10/G14 VERIFIED_BOUNDED (45/69 complete,24 open). 40-shot assembled manuscript, CLO1–10 and 28-operation mapping, troubleshooting and acknowledgment. Next G15 complete guide assembly; S05–S08 actual permitted projection/build; L and H independent tasks. No new runtime, recorded footage, package/rights/independent/student acceptance, merge/deploy/release. Canonical L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged."
     },
-    "open_count": 24
+    "open_count": 23
   },
   "pre_codex_integration_candidate": {
     "date": "2026-11-29 PHT",

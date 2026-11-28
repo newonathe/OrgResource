@@ -1,5 +1,10 @@
 # OrgResource — universal project context entry point
 
+## Current - Complete project guide manuscript (2026-11-29 PHT)
+
+[Report195](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/195_COMPLETE_GUIDE_ASSEMBLY_AND_EDITORIAL_CHECK.md) · [Project guide manuscript](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/195_PROJECT_GUIDE_MANUSCRIPT.md): Report195: G15 VERIFIED_BOUNDED (46/69 complete,23 open). Single guide manuscript with G01–G14, candidate layout, academic crosswalk and exact C93 route index. Next S05–S08 materialized projection/inspection/build and eligible L/H tasks; G16/D11 depend on S08. Local container ClientError, no PDF/DOCX render, actual package, native/private/rights/independent/student acceptance. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.
+
+
 ## Current - Complete demonstration manuscript and academic coverage (2026-11-29 PHT)
 
 [Report194](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md) · [Script manuscript](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/194_DEMONSTRATION_SCRIPT_MANUSCRIPT.md): Report194: D04/D08/D09/D10/G14 VERIFIED_BOUNDED (45/69 complete,24 open). 40-shot assembled manuscript, CLO1–10 and 28-operation mapping, troubleshooting and acknowledgment. Next G15 complete guide assembly; S05–S08 actual permitted projection/build; L and H independent tasks. No new runtime, recorded footage, package/rights/independent/student acceptance, merge/deploy/release. Canonical L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged.

@@ -149,7 +149,7 @@
         }
       ],
       "authority": "Parallel PR9 requirements research; course PDFs still primary.",
-      "next": "Report184: I07, A02, A03 and S01 VERIFIED_BOUNDED in their defined scopes (12/69 completed, I08 still running, 56 open). PR61 Verify46176848139 actual guard/A/React jobs passed; C141077374230 still in progress at observation. Next consume terminal C receipt, I09/I10; independently A05 proposal differences, A04 exact C route/source classification, G05 query catalog, G08/G09 course integration/image reference, G02 actual setup and S02 when A07 complete. Use Report184 exact inventory and course-source map, do not reread verified materials without drift. Report181 three-item format/Report183 export requirements unchanged. No native, independent, legal, private, production or student acceptance; no merge/deploy/release, L06 HOLD, no WSL, frozen A/V1-V7, P0 gates.",
+      "next": "Report195: G15 VERIFIED_BOUNDED (46/69 complete,23 open). Single guide manuscript with G01–G14, candidate layout, academic crosswalk and exact C93 route index. Next S05–S08 materialized projection/inspection/build and eligible L/H tasks; G16/D11 depend on S08. Local container ClientError, no PDF/DOCX render, actual package, native/private/rights/independent/student acceptance. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -296,6 +296,18 @@
           "blob": "a90562d8e68fb9e3093b2d0a36f1e1ed73618f5e",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL manuscript, 40 unique shot blocks; not recorded"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/195_COMPLETE_GUIDE_ASSEMBLY_AND_EDITORIAL_CHECK.md",
+          "blob": "0d11acfb5c2a225a49e3baa4ed538d77ab6d8cf3",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL bounded assembly report"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/195_PROJECT_GUIDE_MANUSCRIPT.md",
+          "blob": "9146159deb749b478bf3d4245e070e5d03d3f282",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL assembled source-bound manuscript"
         }
       ]
     },
@@ -704,7 +716,7 @@
         }
       ],
       "authority": "Immutable A 7f8c0746; actual course code and evidence separate from Extended.",
-      "next": "Report184: I07, A02, A03 and S01 VERIFIED_BOUNDED in their defined scopes (12/69 completed, I08 still running, 56 open). PR61 Verify46176848139 actual guard/A/React jobs passed; C141077374230 still in progress at observation. Next consume terminal C receipt, I09/I10; independently A05 proposal differences, A04 exact C route/source classification, G05 query catalog, G08/G09 course integration/image reference, G02 actual setup and S02 when A07 complete. Use Report184 exact inventory and course-source map, do not reread verified materials without drift. Report181 three-item format/Report183 export requirements unchanged. No native, independent, legal, private, production or student acceptance; no merge/deploy/release, L06 HOLD, no WSL, frozen A/V1-V7, P0 gates.",
+      "next": "Report195: G15 VERIFIED_BOUNDED (46/69 complete,23 open). Single guide manuscript with G01–G14, candidate layout, academic crosswalk and exact C93 route index. Next S05–S08 materialized projection/inspection/build and eligible L/H tasks; G16/D11 depend on S08. Local container ClientError, no PDF/DOCX render, actual package, native/private/rights/independent/student acceptance. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -1025,6 +1037,18 @@
           "blob": "a90562d8e68fb9e3093b2d0a36f1e1ed73618f5e",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL manuscript, 40 unique shot blocks; not recorded"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/195_COMPLETE_GUIDE_ASSEMBLY_AND_EDITORIAL_CHECK.md",
+          "blob": "0d11acfb5c2a225a49e3baa4ed538d77ab6d8cf3",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL bounded assembly report"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/195_PROJECT_GUIDE_MANUSCRIPT.md",
+          "blob": "9146159deb749b478bf3d4245e070e5d03d3f282",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL assembled source-bound manuscript"
         }
       ]
     },
@@ -1134,7 +1158,7 @@
         }
       ],
       "authority": "Actual exact-main integration and historical phase receipts; exact head and bounded scope only.",
-      "next": "Report184: I07, A02, A03 and S01 VERIFIED_BOUNDED in their defined scopes (12/69 completed, I08 still running, 56 open). PR61 Verify46176848139 actual guard/A/React jobs passed; C141077374230 still in progress at observation. Next consume terminal C receipt, I09/I10; independently A05 proposal differences, A04 exact C route/source classification, G05 query catalog, G08/G09 course integration/image reference, G02 actual setup and S02 when A07 complete. Use Report184 exact inventory and course-source map, do not reread verified materials without drift. Report181 three-item format/Report183 export requirements unchanged. No native, independent, legal, private, production or student acceptance; no merge/deploy/release, L06 HOLD, no WSL, frozen A/V1-V7, P0 gates.",
+      "next": "Report195: G15 VERIFIED_BOUNDED (46/69 complete,23 open). Single guide manuscript with G01–G14, candidate layout, academic crosswalk and exact C93 route index. Next S05–S08 materialized projection/inspection/build and eligible L/H tasks; G16/D11 depend on S08. Local container ClientError, no PDF/DOCX render, actual package, native/private/rights/independent/student acceptance. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/129_PACKAGE_MIGRATION_BYTE_INTEGRITY_AND_OVERLAP.md",
@@ -1245,6 +1269,18 @@
           "blob": "a90562d8e68fb9e3093b2d0a36f1e1ed73618f5e",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL manuscript, 40 unique shot blocks; not recorded"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/195_COMPLETE_GUIDE_ASSEMBLY_AND_EDITORIAL_CHECK.md",
+          "blob": "0d11acfb5c2a225a49e3baa4ed538d77ab6d8cf3",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL bounded assembly report"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/195_PROJECT_GUIDE_MANUSCRIPT.md",
+          "blob": "9146159deb749b478bf3d4245e070e5d03d3f282",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL assembled source-bound manuscript"
         }
       ]
     },
@@ -2887,7 +2923,7 @@
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Report184: I07, A02, A03 and S01 VERIFIED_BOUNDED in their defined scopes (12/69 completed, I08 still running, 56 open). PR61 Verify46176848139 actual guard/A/React jobs passed; C141077374230 still in progress at observation. Next consume terminal C receipt, I09/I10; independently A05 proposal differences, A04 exact C route/source classification, G05 query catalog, G08/G09 course integration/image reference, G02 actual setup and S02 when A07 complete. Use Report184 exact inventory and course-source map, do not reread verified materials without drift. Report181 three-item format/Report183 export requirements unchanged. No native, independent, legal, private, production or student acceptance; no merge/deploy/release, L06 HOLD, no WSL, frozen A/V1-V7, P0 gates.",
+      "next": "Report195: G15 VERIFIED_BOUNDED (46/69 complete,23 open). Single guide manuscript with G01–G14, candidate layout, academic crosswalk and exact C93 route index. Next S05–S08 materialized projection/inspection/build and eligible L/H tasks; G16/D11 depend on S08. Local container ClientError, no PDF/DOCX render, actual package, native/private/rights/independent/student acceptance. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -4088,6 +4124,18 @@
           "blob": "a90562d8e68fb9e3093b2d0a36f1e1ed73618f5e",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL manuscript, 40 unique shot blocks; not recorded"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/195_COMPLETE_GUIDE_ASSEMBLY_AND_EDITORIAL_CHECK.md",
+          "blob": "0d11acfb5c2a225a49e3baa4ed538d77ab6d8cf3",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL bounded assembly report"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/195_PROJECT_GUIDE_MANUSCRIPT.md",
+          "blob": "9146159deb749b478bf3d4245e070e5d03d3f282",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL assembled source-bound manuscript"
         }
       ]
     },

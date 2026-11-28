@@ -2099,12 +2099,12 @@
     "next": "Report191: D02/D03/D06 VERIFIED_BOUNDED (35/69 complete,34 open); G10/G11/G12 then D04/D05/D07/D08/D09, S05 gated. No new native tests, source changes, recording, distribution, merge, deploy or release. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged; rights/privacy13/independent93/student gates remain."
   },
   "latest_advisory_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md",
-    "blob": "f75c54fc4cc029cc8cdfa944f03a553ac7fae1f4",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/195_COMPLETE_GUIDE_ASSEMBLY_AND_EDITORIAL_CHECK.md",
+    "blob": "0d11acfb5c2a225a49e3baa4ed538d77ab6d8cf3",
     "manifest": "docs/handoffs/claude-local-execution-2026-11-24/182_ATOMIC_PRE_CODEX_EXECUTION_QUEUE.json",
-    "manifest_blob": "90a531e1e8f6f79716e9f39b9200c82d03bcdf62",
-    "completed": 45,
-    "open": 24,
+    "manifest_blob": "b7b7d7ebc812bb3c4f840e5977e42ba0ea6057a0",
+    "completed": 46,
+    "open": 23,
     "in_progress": 0
   }
 }
