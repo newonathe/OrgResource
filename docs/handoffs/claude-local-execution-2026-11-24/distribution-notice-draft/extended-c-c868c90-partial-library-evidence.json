@@ -1,0 +1,115 @@
+{
+  "edition": "C",
+  "source_sha": "c868c90320539d29963f8ee063c7eaa9d9562a07",
+  "candidate": "068122b97cec5d14dd969f203deb95f47504c5b2",
+  "run_id": 46170219736,
+  "job_id": 141056707588,
+  "job_state": "TEST_FAILED",
+  "inventory_state": "PARTIAL",
+  "actual_build": "BUILD SUCCESS",
+  "records": [
+    {
+      "bytes": 172312,
+      "direct_coordinate": [
+        [
+          "com.zaxxer",
+          "HikariCP",
+          "7.0.2"
+        ]
+      ],
+      "edition": "C",
+      "embedded_coordinates": [
+        [
+          "com.zaxxer",
+          "HikariCP",
+          "7.0.2"
+        ]
+      ],
+      "metadata": [
+        {
+          "bytes": 2336,
+          "kind": "manifest",
+          "nonempty": true,
+          "path": "META-INF/MANIFEST.MF",
+          "sha256": "9b2f4a9e270e1b4ab022addf4f49f3c72db68d0be562b5a2a389d87205b00588"
+        },
+        {
+          "bytes": 53,
+          "kind": "pom.properties",
+          "nonempty": true,
+          "path": "META-INF/maven/com.zaxxer/HikariCP/pom.properties",
+          "sha256": "7317aa9fad908601b358ab42d083d79d762405978c68ec22e8416181425687e1"
+        },
+        {
+          "bytes": 28593,
+          "kind": "pom.xml",
+          "nonempty": true,
+          "path": "META-INF/maven/com.zaxxer/HikariCP/pom.xml",
+          "sha256": "662a87f80487be89bd77296213e91108ff9f01ed0d9a90f9a4e21263cc49e73e"
+        }
+      ],
+      "name": "HikariCP-7.0.2.jar",
+      "selected_class_prefix_counts": {},
+      "sha256": "f1e612fa27345be3107a85431e8a8aeb205c15364ab2f2d411e40a9d7bb08095"
+    },
+    {
+      "bytes": 26729,
+      "direct_coordinate": [
+        [
+          "org.eclipse.angus",
+          "angus-activation",
+          "2.0.3"
+        ]
+      ],
+      "edition": "C",
+      "embedded_coordinates": [
+        [
+          "org.eclipse.angus",
+          "angus-activation",
+          "2.0.3"
+        ]
+      ],
+      "metadata": [
+        {
+          "bytes": 1638,
+          "kind": "license_candidate",
+          "nonempty": true,
+          "path": "META-INF/LICENSE.md",
+          "sha256": "87eba02f8a415f1a25de6ca3ac6b5c77eb33f33f00ae5a5f9d6ee963147f7956"
+        },
+        {
+          "bytes": 1513,
+          "kind": "manifest",
+          "nonempty": true,
+          "path": "META-INF/MANIFEST.MF",
+          "sha256": "58f5b206bff25ad531f3f94a8c5812231b61b612d3aeb098ae3e41cf8a06792c"
+        },
+        {
+          "bytes": 1385,
+          "kind": "notice_candidate",
+          "nonempty": true,
+          "path": "META-INF/NOTICE.md",
+          "sha256": "203414df1bdc467ff3d2c53e44ed7a7b9bcba90067bd2f3442b1d509a308b21e"
+        },
+        {
+          "bytes": 68,
+          "kind": "pom.properties",
+          "nonempty": true,
+          "path": "META-INF/maven/org.eclipse.angus/angus-activation/pom.properties",
+          "sha256": "0f9d054bd44a24193210804d1ffdf58cf1c58883052996faa30c08b04307a94d"
+        },
+        {
+          "bytes": 3990,
+          "kind": "pom.xml",
+          "nonempty": true,
+          "path": "META-INF/maven/org.eclipse.angus/angus-activation/pom.xml",
+          "sha256": "35c9e16209b2721261354e8aea971626648ad9d4201d221bd96901d900372da0"
+        }
+      ],
+      "name": "angus-activation-2.0.3.jar",
+      "selected_class_prefix_counts": {},
+      "sha256": "a6bd35c538cf90fff941ad6258c40c08fca0b5c9c3f536c657114f27ce0527a7"
+    }
+  ],
+  "limits": "Two emitted rows only; no complete inventory; not native Windows delivery package; runtime NOT_RUN; distribution BLOCKED"
+}

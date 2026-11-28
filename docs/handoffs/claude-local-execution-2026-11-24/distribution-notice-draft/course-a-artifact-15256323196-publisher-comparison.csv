@@ -1,0 +1,2 @@
+"jar_name","course_a_sha256","publisher_sha256","publisher_url","comparison","candidate","run_id","job_id","limits"
+"antlr-2.7.7.jar","88fbda4b912596b9f56e8e12e580cc954bacfb51776ecfddd3e18fc1cf56dc4c","88fbda4b912596b9f56e8e12e580cc954bacfb51776ecfddd3e18fc1cf56dc4c","https://repo.maven.apache.org/maven2/antlr/antlr/2.7.7/antlr-2.7.7.jar","MATCH","068122b97cec5d14dd969f203deb95f47504c5b2","46170219736","141056707354","Partial receipt from failed whole job; byte digest only; legal clearance BLOCKED"
