@@ -1,0 +1,1364 @@
+{
+  "schema": "orgresource.task-specific-codex-dispatch.v1",
+  "date": "2026-11-29 PHT",
+  "pins": {
+    "A": "7f8c0746da18fd54b47f430ac1435ac36e605d67",
+    "C": "677e98f01e6d067350c1198790210925b2bb1e6f",
+    "main": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+    "H_original": "768418c9b503e280fa363668d5362fcce3cb6dba",
+    "H_candidate": "62417864f54ce5ad9a5561a29553f41cfd090f20",
+    "harness_tree": "62417864f54ce5ad9a5561a29553f41cfd090f20",
+    "handoff_intake": "a8407dd870367bc83fa6ae071538212516f9acb3",
+    "R09": "fbfe961f861478c1727efa1ebf5df209f81f2c5d"
+  },
+  "authority": "121/124 conditional program, 181 delivery, 205 owner gates; no new consent",
+  "selection_rule": "Load ONLY active lane and applicable source/test locator subset; exact inventory not fresh full semantic audit. Inspect actual bodies and transitive dependencies, one writer per branch and one runtime owner. Canonical graph authoritative; M aliases and advisory H03/H04/H06/H07 are distinct from native H01–H06.",
+  "native_overlay": {
+    "original_manifest": "docs/handoffs/claude-local-execution-2026-11-24/146_FICTIONAL_NATIVE_DISPATCH_MANIFEST.json",
+    "original_blob": "6ed2c8e4846cd145bdd5898d022cd1c2e14e9fba",
+    "original_candidate": "768418c9b503e280fa363668d5362fcce3cb6dba",
+    "original_tree": "d9b062c971795a08fb3e9a7e040fe3cf88eef52c",
+    "corrected_candidate": "62417864f54ce5ad9a5561a29553f41cfd090f20",
+    "corrected_tree": "62417864f54ce5ad9a5561a29553f41cfd090f20",
+    "corrected_branch": "verify/windows-l06-portable-disposal-20261129",
+    "pins": [
+      {
+        "path": "scripts/windows-l06/test-control-lock.ps1",
+        "blob": "64603c1169721847bc17ca0e4c756e997c20dc99"
+      },
+      {
+        "path": "scripts/windows-l06/C9DirectoryIdentity.cs",
+        "blob": "67d705d9d66f0ca05cee018900b346d913d687b3"
+      },
+      {
+        "path": "scripts/windows-l06/C9ControlLock.cs",
+        "blob": "9dfc3fdb42c40ae5622676d22795eb3c61a2f2ab"
+      },
+      {
+        "path": "scripts/windows-l06/test-login-custody.ps1",
+        "blob": "40bea0a069c15b17588f9faa25a0d730121021cd"
+      },
+      {
+        "path": "scripts/windows-l06/C9JournalStorage.cs",
+        "blob": "ab95a6cef639c3731dea6cd1135a0b073bc75c4b"
+      },
+      {
+        "path": "scripts/windows-l06/C9LoginCustody.cs",
+        "blob": "d3ccbd4189b6900e0351d1fa7a4015706f7dc986"
+      },
+      {
+        "path": "scripts/windows-l06/test-retention-stage.ps1",
+        "blob": "279a9ac0a930dafb381b55e0c519e09c624df693"
+      },
+      {
+        "path": "scripts/windows-l06/C9RetentionStage.cs",
+        "blob": "a94dffe4c79443fb5bc38874fd984f1b3d7478b6"
+      },
+      {
+        "path": "scripts/windows-l06/test-owned-job-probe.ps1",
+        "blob": "c1fe51577b0eb55b33b123dd66d0771c13833ef6"
+      },
+      {
+        "path": "scripts/windows-l06/C9ProfileStorageObservation.cs",
+        "blob": "c29a49ef65abe02965ffa471ff16e2d2e6d600a4"
+      },
+      {
+        "path": "scripts/windows-l06/C9Contain.cs",
+        "blob": "45a93d294f52da3af9139531a36bd8d97c0e344b"
+      },
+      {
+        "path": "scripts/windows-l06/C9OwnedJobProbe.cs",
+        "blob": "300fb80a3b8a63be752e09d51979a10a4fd7e16e"
+      },
+      {
+        "path": "scripts/windows-l06/C9FictionalConPty.cs",
+        "blob": "d85936f1132416b824cd4a5806f0c9511bbf66ae"
+      },
+      {
+        "path": "scripts/windows-l06/C9PtyHelper.cs",
+        "blob": "91c4112d087d5f61f8fb296edfa19a050bcee3c4"
+      },
+      {
+        "path": "scripts/windows-l06/test-outer-watchdog.ps1",
+        "blob": "0f0b0326faa9e0cfe2048381dbb0ce0c279bb448"
+      },
+      {
+        "path": "scripts/windows-l06/test-owned-journal-transport.ps1",
+        "blob": "daab4849b25a0d3cadfec6f947c6678bb4530485"
+      }
+    ],
+    "check": "16/16 equal on nontruncated corrected tree; zero overlap with two-file change. Original manifest and compile receipt historical; verify corrected HEAD/tree plus actual working-file pins and prerequisites. No native/compile execution inferred.",
+    "actual_failed": {
+      "run": 46198562633,
+      "job": 141145272153
+    },
+    "actual_corrected": {
+      "run": 46198689546,
+      "job": 141145659925
+    },
+    "native": "NOT_RUN"
+  },
+  "slices": [
+    {
+      "id": "M0",
+      "canonical": [
+        "R09"
+      ],
+      "executor": "Owner starts manually; Codex coordinates",
+      "base": "live handoff + A/C/H exact pins",
+      "dependencies": [],
+      "read": [
+        "docs/handoffs/claude-local-execution-2026-11-24/121_CODEX_MASTER_COMPLETION_PROGRAM.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/124_PRODUCTION_READY_ACADEMIC_OBJECTIVE.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md"
+      ],
+      "source": "AGENTS.md, quality gate, matching GOAT and plan/implement/debug/review/verify skills; actual tool and worktree state",
+      "reuse": "185,206,207 receipts",
+      "tests": "verify refs, status, tree, installed tools, no overlap and scope; validate graph, protected paths",
+      "permission": "OD205-11; ordinary scoped permissions; no elevation/bypass/reset",
+      "status": "NOT_RUN local intake"
+    },
+    {
+      "id": "M1",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "executor": "Codex artifact writer; student/instructor personally verify",
+      "base": "7f8c0746da18fd54b47f430ac1435ac36e605d67 + separate 677e98f01e6d067350c1198790210925b2bb1e6f",
+      "dependencies": [
+        "M0"
+      ],
+      "read": [
+        "docs/handoffs/claude-local-execution-2026-11-24/181_PROFESSOR_FACING_THREE_ITEM_FINAL_DELIVERY_CONTRACT.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/187_SETUP_DATA_DICTIONARY_AND_ACADEMIC_TRACEABILITY.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/200_PROJECT_GUIDE_PACKAGE_RECONCILED.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/200_DEMONSTRATION_SCRIPT_PACKAGE_RECONCILED.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/189_PROFESSOR_SOFTWARE_PROJECTION_CANDIDATE.json",
+        "docs/handoffs/claude-local-execution-2026-11-24/196_EPHEMERAL_PROJECTION_ARCHIVE_RECEIPT.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/199_EXTRACTED_EDITION_BUILD_AND_RUNTIME_SMOKE_RECEIPT.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md"
+      ],
+      "source": "A Eclipse backend/.project/.classpath/.settings, exact 291-file projection and build configs; private original assignment/syllabus/proposal only as necessary, student-controlled",
+      "reuse": "185 PR61; 196 archive; 199 extracted smoke; 200 reconciled manuscripts; 205 exclusion guard",
+      "tests": "G16 searchable PDF/TOC/bookmarks/legible diagrams/tables actual all-page inspection; D11 editable DOCX actual render/inspection; H05 exactly three items and file/hash/membership/visual verification. Native Eclipse/import/build/owned loopback DB/launch/Postman/debug/scheduler/restart only missing applicable tests; guide §3/13–16/19. Both 205 and 196 guards before authorized materialization; CI-only smoke not local operator tool.",
+      "permission": "OD205-01–09/15; rights/security/student acceptance separate; restricted candidate, no publication, submission, fake recording, protected A edit or removal of mandatory notices",
+      "status": "G16/D11/H05 OPEN"
+    },
+    {
+      "id": "M2",
+      "canonical": [
+        "R09",
+        "L06"
+      ],
+      "executor": "Codex one harness writer; owner supplies nonadmin roots/tools; independent reviewer accepts",
+      "base": "62417864f54ce5ad9a5561a29553f41cfd090f20",
+      "dependencies": [
+        "M0"
+      ],
+      "read": [
+        "docs/handoffs/claude-local-execution-2026-11-24/102_H01_OWNER_APPROVAL_AND_H04_CANDIDATE.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/120_CODEX_CLI_FICTIONAL_NATIVE_HANDOFF.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/66_HARNESS_SUCCESSOR_ACCEPTANCE_MATRIX.csv",
+        "docs/handoffs/claude-local-execution-2026-11-24/146_FICTIONAL_NATIVE_DISPATCH_PREPARATION.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/146_FICTIONAL_NATIVE_DISPATCH_MANIFEST.json",
+        "docs/handoffs/claude-local-execution-2026-11-24/206_CPX_RECONCILIATION_AND_PORTABLE_DISPOSAL_RECEIPT.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md"
+      ],
+      "source": "scripts/windows-l06 actual per-fixture transitive closure; native overlay below; no product mix",
+      "reuse": "126/127 pure/spy/PS,136 editor,142 records/wire,145 compile,206 actual corrected pure fixtures; overlapping counts not summed",
+      "tests": "Report146 six exact commands in seven disjoint empty approved fixed NTFS roots, trusted absolute Python/ACL/provenance, fresh pwsh7.4+ serial. Native H04/H02 then H03/H06 then H05 owned MySQL then H01-A authenticated fictional retention, full Matrix66 H02-01–10/H03-01–12/H05-01–07/H06-01–03 and H04. Actual markers, effects, sentinel/cleanup. No valid ConPTY before independent outer/console-host attribution. Preserve all oracles; stop on uncertain identity.",
+      "permission": "OD205-11/12; H01-C fictional approved, H01-A restricted retention, H01-B preparation only. No private input/real editor/transport/quarantined runner/recovery, WSL, global kill/delete/elevation. Failed-stage disposal separate.",
+      "status": "native 32-case matrix and independent acceptance NOT_RUN"
+    },
+    {
+      "id": "M3",
+      "canonical": [
+        "G01",
+        "R02",
+        "R03",
+        "L05",
+        "R04"
+      ],
+      "executor": "Codex public-safe missing proof; owner appoints independent authorized IR4/security/rights reviewers",
+      "base": "677e98f01e6d067350c1198790210925b2bb1e6f",
+      "dependencies": [
+        "M0"
+      ],
+      "read": [
+        "docs/handoffs/claude-local-execution-2026-11-24/68_OWNER_DECISIONS_AND_INDEPENDENT_REVIEW_DISPATCH.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/65_PR57_PRIVACY_REVIEW_INDEX.csv",
+        "docs/handoffs/claude-local-execution-2026-11-24/78_BOUNDED_PRIVACY_REVIEW_COMPLETION_AND_NEXT_GATES.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/186_EXTENDED_C_93_ROUTE_COURSE_MAP.csv",
+        "docs/handoffs/claude-local-execution-2026-11-24/178_LICENSING_RESIDUAL_DISPOSITION_AND_CODEX_INPUT.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/204_SECURITY_SCREEN_AND_NOTICE_REGISTER.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/204_DEPENDENCY_NOTICE_REGISTER.jsonl",
+        "docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md"
+      ],
+      "source": "93 exact routes and scoped controller/service/DTO/security/repository/migration dependencies; restricted IR4 privately; 13 privacy flags excluded",
+      "reuse": "223 publisher matches, 249 notice members, A196 advisory IDs/27 JARs; C zero direct returns not clearance; PR61 directed tests",
+      "tests": "requirement→source→test body→actual receipt→independent verdict per route; missing positives and foreign/role denial side effects, rollback/replay/concurrency; component terms, embedded origin and actual security reachability; no repeated all-publisher queries",
+      "permission": "OD205-02–10; no self-approval, rights election, raw private data, history rewrite or publication; approved sanitized forward fixes only",
+      "status": "93 independent/13 privacy flags OPEN, rights/security BLOCKED"
+    },
+    {
+      "id": "M4",
+      "canonical": [
+        "L06"
+      ],
+      "executor": "Owner/operator direct challenge, accepted harness, independent review",
+      "base": "future accepted successor only",
+      "dependencies": [
+        "M2",
+        "M3 relevant independent gate"
+      ],
+      "read": [
+        "docs/handoffs/claude-local-execution-2026-11-24/102_H01_OWNER_APPROVAL_AND_H04_CANDIDATE.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/120_CODEX_CLI_FICTIONAL_NATIVE_HANDOFF.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/121_CODEX_MASTER_COMPLETION_PROGRAM.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md"
+      ],
+      "source": "exact accepted harness and private L00/L00B/L03 plan/JAR pins in authorized custody only",
+      "reuse": "prior public fictional 8/960 not private 96+2 evidence",
+      "tests": "actual private cohort, original non-session equality, stock/coverage/ledger/replay/role/session invariants, distinct C5 restore, postflight, encrypted retention, independently sealed manifest and cleanup",
+      "permission": "OD205-12; explicit challenge and custody, no simulated consent/key/plan in Git/chat",
+      "status": "HOLD"
+    },
+    {
+      "id": "M5",
+      "canonical": [
+        "L07",
+        "L08"
+      ],
+      "executor": "Separately authorized operator/machine and witness",
+      "base": "M4 accepted archive",
+      "dependencies": [
+        "M4"
+      ],
+      "read": [
+        "docs/handoffs/claude-local-execution-2026-11-24/121_CODEX_MASTER_COMPLETION_PROGRAM.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/60_CRITICAL_PATH_AND_PRODUCT_CONTRACTS.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md"
+      ],
+      "source": "approved encrypted archive/manifest/key custody and exact C5 tooling",
+      "reuse": "public cross-server not off-host proof",
+      "tests": "actual distinct machine, authenticated transfer, wrong key/tamper refusal, empty target and sessions, 18-table non-session equality, original login, scoped postflight, RTO/RPO, cleanup",
+      "permission": "OD205-12; separate vault/machine/transfer approval; no same-host/WSL substitution",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M6",
+      "canonical": [
+        "G02"
+      ],
+      "executor": "Authorized host operator; Codex safe clone/read-only preparation",
+      "base": "actual approved target",
+      "dependencies": [
+        "M4",
+        "M5"
+      ],
+      "read": [
+        "docs/handoffs/claude-local-execution-2026-11-24/121_CODEX_MASTER_COMPLETION_PROGRAM.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/124_PRODUCTION_READY_ACADEMIC_OBJECTIVE.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md"
+      ],
+      "source": "issue26 current authority, exact image/schema/grants/incident inventory, C8 importer/preflight/postflight, immutable V1–V7",
+      "reuse": "185 public fictional additive/restore",
+      "tests": "actual target clone, backup/independent restore/rollback, authorized maintenance/incident rotation and one manual additive job then postflight",
+      "permission": "OD205-13; separate explicit target/privilege/window/operator approval; no shared DB or automated host action",
+      "status": "P0 HOLD/LIVE_IMPORT_NOT_RUN"
+    },
+    {
+      "id": "M7",
+      "canonical": [
+        "G03",
+        "R07",
+        "R08"
+      ],
+      "executor": "Codex reliability lane; independent reviewer and owner/operator",
+      "base": "677e98f01e6d067350c1198790210925b2bb1e6f or accepted successor",
+      "dependencies": [
+        "M0; formal G03 needs G01/R07/R08/L06"
+      ],
+      "read": [
+        "docs/handoffs/claude-local-execution-2026-11-24/121_CODEX_MASTER_COMPLETION_PROGRAM.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/124_PRODUCTION_READY_ACADEMIC_OBJECTIVE.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/185_COMBINED_TERMINAL_RECEIPT_AND_A_REPOSITORY_CATALOG.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/206_CPX_RECONCILIATION_AND_PORTABLE_DISPOSAL_RECEIPT.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md"
+      ],
+      "source": "InventoryService, scoped repositories/locks, stock/receipt/scheduler/restore, actual test paths below",
+      "reuse": "PR61 109 Maven/84 identity, outage, public restore/replay/performance",
+      "tests": "eligible disjoint public gaps only; real concurrency/rollback/replay/restart/worker/restore and private realistic performance at authorized gate; no fabricated SLA",
+      "permission": "OD205-07/10/12/13; private and independent gates remain",
+      "status": "formal G03 BLOCKED"
+    },
+    {
+      "id": "M8",
+      "canonical": [
+        "G06",
+        "CPX01–10"
+      ],
+      "executor": "One Codex product integration writer; disjoint UI only after stable contract",
+      "base": "post-P0 accepted successor",
+      "dependencies": [
+        "M6"
+      ],
+      "read": [
+        "docs/handoffs/claude-local-execution-2026-11-24/121_CODEX_MASTER_COMPLETION_PROGRAM.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/60_CRITICAL_PATH_AND_PRODUCT_CONTRACTS.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/63_CPX_EXISTING_ROUTE_IMPACT_INDEX.csv",
+        "docs/handoffs/claude-local-execution-2026-11-24/67_CPX08_10_SELECTIVE_MODERNIZATION_AND_OPERATIONS.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/206_CPX_RECONCILIATION_AND_PORTABLE_DISPOSAL_RECEIPT.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md"
+      ],
+      "source": "Report206 exact per-CPX methods/ranges, Report60 B/G/H, Report67; select active feature only from inventory184 and transitive callers",
+      "reuse": "existing 93-route baseline and actual tests, no new CPX test",
+      "tests": "CPX01 then 02/03,04/07,05/06 conditional semantics,08/09/10; each real Java21/MySQL8 scoped SQL/role/CSRF/foreign, ledger conservation, rollback/replay/restart, upgrade/restore, packaged CLI Playwright; no speculative QR/reservation mutations",
+      "permission": "OD205-14; Report121 conditional scope after P0/exact policy/DDL review, not blanket V8 or later-phase permission; V1–V7 immutable",
+      "status": "PROPOSED_ONLY, NOT_RUN"
+    },
+    {
+      "id": "M9",
+      "canonical": [
+        "G04",
+        "G05"
+      ],
+      "executor": "Codex qualification, owner and independent/security/rights reviewers",
+      "base": "exact accepted final candidate",
+      "dependencies": [
+        "M7",
+        "M8 as applicable"
+      ],
+      "read": [
+        "docs/handoffs/claude-local-execution-2026-11-24/121_CODEX_MASTER_COMPLETION_PROGRAM.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/124_PRODUCTION_READY_ACADEMIC_OBJECTIVE.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/178_LICENSING_RESIDUAL_DISPOSITION_AND_CODEX_INPUT.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/204_SECURITY_SCREEN_AND_NOTICE_REGISTER.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md"
+      ],
+      "source": "actual proxy/session/CSRF/grants/recovery/readiness, release/notice inventories",
+      "reuse": "Linux/public proof baseline only; changed sources requalify",
+      "tests": "G04 then G05 real HTTPS/origin/cookie/CSRF/grants/recovery/off-host, ops/privacy/budget, final artifact reproducibility, exact tests and independent review",
+      "permission": "OD205-02–07/13–15; no automatic C10/C11, host/paid/deploy/rights",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M10",
+      "canonical": [
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G07"
+      ],
+      "executor": "Owner/operator/student only",
+      "base": "exact accepted release target and artifact",
+      "dependencies": [
+        "M1",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9"
+      ],
+      "read": [
+        "docs/handoffs/claude-local-execution-2026-11-24/124_PRODUCTION_READY_ACADEMIC_OBJECTIVE.md",
+        "docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md"
+      ],
+      "source": "actual final receipts and exact accepted package",
+      "reuse": "only qualifying exact-head evidence",
+      "tests": "final gate checklist, separately authorized rollback/go-no-go/postflight; student verifies Canvas, actual recording, truthful assistance/peer/submission",
+      "permission": "OD205-01–15; no automatic merge/main/force/deploy/distribution/submission",
+      "status": "BLOCKED"
+    }
+  ],
+  "source_selection": {
+    "A": [
+      {
+        "path": "backend/.classpath",
+        "blob": "a8965644d4e4f7b1144f444a938d6ad110d11827"
+      },
+      {
+        "path": "backend/.mvn/wrapper/maven-wrapper.properties",
+        "blob": "c4735cf60ead50bd69158b91464f360b30986564"
+      },
+      {
+        "path": "backend/.project",
+        "blob": "f82d4eae2747c09eae579db178b28126d3e9f47f"
+      },
+      {
+        "path": "backend/.settings/org.eclipse.jdt.apt.core.prefs",
+        "blob": "d4313d4b25e4b826b5efa4bed06fd69068761519"
+      },
+      {
+        "path": "backend/.settings/org.eclipse.jdt.core.prefs",
+        "blob": "ca2993ac15149ce50f77bd57d8b93fc3bb605b71"
+      },
+      {
+        "path": "backend/.settings/org.eclipse.m2e.core.prefs",
+        "blob": "f897a7f1cb2389f85fe6381425d29f0a9866fb65"
+      },
+      {
+        "path": "backend/pom.xml",
+        "blob": "65293736b992e4db708b00b3fe6f52060ae2f787"
+      },
+      {
+        "path": "backend/src/main/java/app/SpringBootApp.java",
+        "blob": "eb9f0d3e5fbed405fa9c9646aab06a14935a9bce"
+      },
+      {
+        "path": "backend/src/main/java/app/components/AllocationComponent.java",
+        "blob": "35703258964f54eea45828c5549b99d6379b4af3"
+      },
+      {
+        "path": "backend/src/main/java/app/components/ApiException.java",
+        "blob": "4acf7c7947b21d2056b64d92dcf414af01cc6189"
+      },
+      {
+        "path": "backend/src/main/java/app/components/DepartmentComponent.java",
+        "blob": "83b0d3b95e47bce6ead00dba82925522edbbb682"
+      },
+      {
+        "path": "backend/src/main/java/app/components/ExpiryScheduler.java",
+        "blob": "aabca73facb5304a11a9f970d1fa8f1c5010c70d"
+      },
+      {
+        "path": "backend/src/main/java/app/components/NameNormalizer.java",
+        "blob": "687aee6755c852128a1987751e765e2b35d55aae"
+      },
+      {
+        "path": "backend/src/main/java/app/components/ProjectComponent.java",
+        "blob": "4a871f7aa19620a99338a34e7c85d93c452059bc"
+      },
+      {
+        "path": "backend/src/main/java/app/components/ReminderComponent.java",
+        "blob": "01dae9fddaddb835d74883bc2a5fbd829500ba6d"
+      },
+      {
+        "path": "backend/src/main/java/app/components/ReminderDispatcher.java",
+        "blob": "187d321360124a5610ddef477dd58b3bba017ee5"
+      },
+      {
+        "path": "backend/src/main/java/app/components/ReminderScheduler.java",
+        "blob": "d55aa54a28276073fb3e848e9c8de40f43125c41"
+      },
+      {
+        "path": "backend/src/main/java/app/components/RequestValidation.java",
+        "blob": "7ce4dbb9e146a23dab30feabd82fd18821251b45"
+      },
+      {
+        "path": "backend/src/main/java/app/components/RequirementComponent.java",
+        "blob": "9e2dd44150711b25d3ae2f7a1c48aec2a89e3c06"
+      },
+      {
+        "path": "backend/src/main/java/app/components/ResourceComponent.java",
+        "blob": "ee6da3935ff16a18e29bf560c604792df01f1bcb"
+      },
+      {
+        "path": "backend/src/main/java/app/components/ResourceImageSupport.java",
+        "blob": "cb87a51e44d742cdda26df263e1841ac41f7d4f7"
+      },
+      {
+        "path": "backend/src/main/java/app/config/ApiExceptionMapper.java",
+        "blob": "ca68a55b1ffda19f0045415dc5e718ae951765be"
+      },
+      {
+        "path": "backend/src/main/java/app/config/ClockConfiguration.java",
+        "blob": "46e9959d01affff4d421d66e77e7a1ff20d45736"
+      },
+      {
+        "path": "backend/src/main/java/app/config/JerseyConfig.java",
+        "blob": "0250a62795702370fb91dcf9d6b21008a994db81"
+      },
+      {
+        "path": "backend/src/main/java/app/config/TestDatabaseGuard.java",
+        "blob": "ecd8337ff167b50733296cdaeb8b5b4fbfe08a4e"
+      },
+      {
+        "path": "backend/src/main/java/app/dto/ApiDtos.java",
+        "blob": "4c1223c0cd5f10ba90b50727bd3bc9b4435665c6"
+      },
+      {
+        "path": "backend/src/main/java/app/entities/Allocation.java",
+        "blob": "54ac4364a6d13778036eb44a82f325b1ed9c2856"
+      },
+      {
+        "path": "backend/src/main/java/app/entities/AllocationStatus.java",
+        "blob": "ce586ed3b119940cdaf737efba063e53becf2fe2"
+      },
+      {
+        "path": "backend/src/main/java/app/entities/CancellationReason.java",
+        "blob": "1767021f85ed580ce697069191cde1b514004f49"
+      },
+      {
+        "path": "backend/src/main/java/app/entities/Department.java",
+        "blob": "5c36198e2b3883e47e073c47c223584061f0e489"
+      },
+      {
+        "path": "backend/src/main/java/app/entities/Project.java",
+        "blob": "fa3ae4cf42e82592371310560f5977dd65a21ed5"
+      },
+      {
+        "path": "backend/src/main/java/app/entities/ReminderOutcome.java",
+        "blob": "3139ce524343992438738a2a0af76aaf95eb0f8a"
+      },
+      {
+        "path": "backend/src/main/java/app/entities/Resource.java",
+        "blob": "687c28a49d768c5a9c222b02cabb7c410802eefd"
+      },
+      {
+        "path": "backend/src/main/java/app/entities/ResourceRequirement.java",
+        "blob": "e73f5cca7c35733d123e150bb37b576ad7ba75ba"
+      },
+      {
+        "path": "backend/src/main/java/app/entities/ResourceType.java",
+        "blob": "0a55a5580058dd9dc758f647ef1539a237077fe9"
+      },
+      {
+        "path": "backend/src/main/java/app/reminders/DisabledReminderTransport.java",
+        "blob": "ed4545130546c2bf2ee28a18c25508bde0fc5bfd"
+      },
+      {
+        "path": "backend/src/main/java/app/reminders/FakeTwilioApi.java",
+        "blob": "9af43c5f094d3031466904bd839a2c694557bfd9"
+      },
+      {
+        "path": "backend/src/main/java/app/reminders/FakeTwilioReply.java",
+        "blob": "3eb3eb80f1d415dadc96a81f4aae8870110b854b"
+      },
+      {
+        "path": "backend/src/main/java/app/reminders/FakeTwilioTransport.java",
+        "blob": "be7eee3fa9d70412ee52c1575cf86cb2ff2d2af4"
+      },
+      {
+        "path": "backend/src/main/java/app/reminders/ReminderConfiguration.java",
+        "blob": "b948970d5adefc05de1c69281b56bbb2115f29e6"
+      },
+      {
+        "path": "backend/src/main/java/app/reminders/ReminderDispatch.java",
+        "blob": "7cec3b6443ce691eb01a5f8eff555d7bd87c0baa"
+      },
+      {
+        "path": "backend/src/main/java/app/reminders/ReminderMode.java",
+        "blob": "50fb0ae5d7001e8439a6c509acc85a59aeccc5e1"
+      },
+      {
+        "path": "backend/src/main/java/app/reminders/ReminderSendResult.java",
+        "blob": "3d71f9174702b3a19ef3756816039762b55f03d9"
+      },
+      {
+        "path": "backend/src/main/java/app/reminders/ReminderTransport.java",
+        "blob": "ca896797c9601efa158cd2882f98cddea578383d"
+      },
+      {
+        "path": "backend/src/main/java/app/reminders/TwilioMessagesApi.java",
+        "blob": "a25595ec8c44b1545ea352d48b5f7507b3bf8a76"
+      },
+      {
+        "path": "backend/src/main/java/app/reminders/TwilioRestTransport.java",
+        "blob": "f977516ce2ad58bea8e7341fb8a5a6e083e71b6b"
+      },
+      {
+        "path": "backend/src/main/java/app/repositories/AllocationRepository.java",
+        "blob": "141c259a58b52f56ed83aa0abee4132a64405af7"
+      },
+      {
+        "path": "backend/src/main/java/app/repositories/DepartmentRepository.java",
+        "blob": "98fd0dac4bb784b72b9a0948a3c867e4da94f2bc"
+      },
+      {
+        "path": "backend/src/main/java/app/repositories/ProjectRepository.java",
+        "blob": "c18dbd3c88c57cd3fb04a25b861f13f06111c534"
+      },
+      {
+        "path": "backend/src/main/java/app/repositories/ResourceRepository.java",
+        "blob": "3957b3a458ab91f03a239d8ef48665a81e1e835f"
+      },
+      {
+        "path": "backend/src/main/java/app/repositories/ResourceRequirementRepository.java",
+        "blob": "a60b062499dcf5ed3a2419e3a613b4254a4a72f9"
+      },
+      {
+        "path": "backend/src/main/java/app/rest/controllers/AllocationController.java",
+        "blob": "4de30eb24d2f894611380d1c177a1becc7709180"
+      },
+      {
+        "path": "backend/src/main/java/app/rest/controllers/DepartmentController.java",
+        "blob": "7d06633870126f236378f7e8562495886277896c"
+      },
+      {
+        "path": "backend/src/main/java/app/rest/controllers/ProjectController.java",
+        "blob": "32c5cdcb8b359fb32694982743156ce9e32e3298"
+      },
+      {
+        "path": "backend/src/main/java/app/rest/controllers/RequirementController.java",
+        "blob": "86fa92814d0cb3a8ff1e6fcc502a8c965b37ab52"
+      },
+      {
+        "path": "backend/src/main/java/app/rest/controllers/ResourceController.java",
+        "blob": "e969349eaa9ad269c3e08b86861d5537d073d9e2"
+      },
+      {
+        "path": "backend/src/test/java/app/components/AllocationComponentTest.java",
+        "blob": "c3f6036a95c6d52fb552139a9ac5d9b3670ec3ae"
+      },
+      {
+        "path": "backend/src/test/java/app/components/AllocationLifecycleMySqlTest.java",
+        "blob": "309751b62d6906e0c513b743fa3082b17da0b2f8"
+      },
+      {
+        "path": "backend/src/test/java/app/components/DepartmentComponentTest.java",
+        "blob": "4124bb275cadf9d63988df6d4a820fdef542e046"
+      },
+      {
+        "path": "backend/src/test/java/app/components/ProjectComponentTest.java",
+        "blob": "bc723b6f2ff504805e88ec08fe72d84e19a17ea4"
+      },
+      {
+        "path": "backend/src/test/java/app/components/ReminderLifecycleMySqlTest.java",
+        "blob": "ce6d8f4963a6b163633823594959745ba218ccaf"
+      },
+      {
+        "path": "backend/src/test/java/app/components/RequirementComponentTest.java",
+        "blob": "418172374c378c13d4167ad860fcd85271da3d19"
+      },
+      {
+        "path": "backend/src/test/java/app/components/ResourceComponentTest.java",
+        "blob": "3bd43de0224672177f2a59357253df82bb3c8f75"
+      },
+      {
+        "path": "backend/src/test/java/app/components/ResourceListAggregationMySqlTest.java",
+        "blob": "fc4e1255339926a5ad7cb311d628b0d6310b68c9"
+      },
+      {
+        "path": "backend/src/test/java/app/config/ApiExceptionMapperTest.java",
+        "blob": "9e0a9f620ea81e9f2db0bb2e1ca84402caa74590"
+      },
+      {
+        "path": "backend/src/test/java/app/reminders/FakeTwilioTransportTest.java",
+        "blob": "dd8494bf701cb3c85a956f62706a0233d9997c37"
+      },
+      {
+        "path": "backend/src/test/java/app/reminders/TwilioRestTransportTest.java",
+        "blob": "9d3e8ce82d077d3dfac8af6d720d79eef0e4925c"
+      },
+      {
+        "path": "backend/src/test/java/app/repositories/AllocationRepositoryMySqlTest.java",
+        "blob": "416f0893f0a09bd854a00b860dffe85a3acae0f9"
+      },
+      {
+        "path": "backend/src/test/java/app/rest/ResourceImageHttpMySqlTest.java",
+        "blob": "3b2081c12ae519d303a281b51043d6eac139d98a"
+      },
+      {
+        "path": "frontend/e2e/orgresource.spec.ts",
+        "blob": "d9bb1fe2fcd7d1936d42503e9fa066a5ebc10854"
+      },
+      {
+        "path": "frontend/package-lock.json",
+        "blob": "afb61e01cb85fd423626f61ac2e60e5e955b7824"
+      },
+      {
+        "path": "frontend/package.json",
+        "blob": "25eb225afa54e617a8b59fbf80cdc66399c54317"
+      },
+      {
+        "path": "frontend/src/App.test.tsx",
+        "blob": "00c2665f5a879520f185494cb54adf180146cf4d"
+      },
+      {
+        "path": "frontend/src/api/client.test.ts",
+        "blob": "a0ea9bcd73a53f3f02de1b00227cb5d1a6592bcc"
+      },
+      {
+        "path": "frontend/src/api/client.ts",
+        "blob": "2e49a4188675be26abe2659a1b95b05e72121bc2"
+      },
+      {
+        "path": "frontend/src/api/types.ts",
+        "blob": "5798934b092e4572857c00c36f466667351c8162"
+      },
+      {
+        "path": "frontend/src/domain.test.ts",
+        "blob": "a8fee74eb471d8131499a17f2321e00e0027989f"
+      },
+      {
+        "path": "frontend/src/pages/AboutPage.tsx",
+        "blob": "48adbf9fe8251108b245df7155b5e269d0ce3b87"
+      },
+      {
+        "path": "frontend/src/pages/AllocationsPage.tsx",
+        "blob": "781d4b16499770ddf3340397f583c2670d3b0737"
+      },
+      {
+        "path": "frontend/src/pages/DepartmentsPage.tsx",
+        "blob": "fb85f207c1180ae49a97d230a4de69c0cd026e54"
+      },
+      {
+        "path": "frontend/src/pages/OverviewPage.tsx",
+        "blob": "00d382c8fb3819f79881cfacf7a33216ef6d8013"
+      },
+      {
+        "path": "frontend/src/pages/ProjectsPage.tsx",
+        "blob": "78a8b1b3e0e92f07f6e1e64c3db40c3160826a1d"
+      },
+      {
+        "path": "frontend/src/pages/RemindersPage.tsx",
+        "blob": "510bbb6bebc0e1d1af858c9693b082707f4a23b0"
+      },
+      {
+        "path": "frontend/src/pages/RequirementsPage.tsx",
+        "blob": "be7d0177b2c1c2a120cba62fb921e72bc90504b9"
+      },
+      {
+        "path": "frontend/src/pages/ResourcesPage.tsx",
+        "blob": "123dc2760653498ad778174a3ee076e3c9a10668"
+      },
+      {
+        "path": "postman/OrgResource-Course-A-28-Routes.postman_collection.json",
+        "blob": "2619f53ca5df2d245ce0c24f8a5735cead253449"
+      },
+      {
+        "path": "postman/OrgResource-Course-A-Image-HTTP.postman_collection.json",
+        "blob": "f27b53a5e80ef5fe9edfa9e80845218d54759631"
+      },
+      {
+        "path": "postman/OrgResource-Course-A-Local.postman_environment.json",
+        "blob": "b8eef578af8db258192da0cf1891a8d207c5847c"
+      }
+    ],
+    "C": [
+      {
+        "path": "extended/backend/pom.xml",
+        "blob": "2eb4209e67e974fdc99a3c65d8683c9758b4e294"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/C1Application.java",
+        "blob": "daef9dbe7e51cbe98b5525d94fa05372566d0abc"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/api/ApiDtos.java",
+        "blob": "d8e979ff8add5f61261e76f25fad0c1739510b55"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1ApiException.java",
+        "blob": "976551a6bc01470fb98df572b3d23a68c1cd1d60"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1ApiExceptionMapper.java",
+        "blob": "56da17c6ccf10d46a0183eb3337acfa75905fe5a"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1BadRequestExceptionMapper.java",
+        "blob": "ec88734e5e14f0c3455f2a7b6e824cdd6dbd250f"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1ClientErrorResponseFilter.java",
+        "blob": "9d911c293cf3dcb07bfbac2405b0194c702679b5"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1FallbackExceptionMapper.java",
+        "blob": "93ce2cd9e8660c8207a08390070d452b088044d3"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1IntegrityExceptionMapper.java",
+        "blob": "667d93a4cdf0a5be50fb719b7268fa04c198d556"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1JacksonInputExceptionMapper.java",
+        "blob": "e812fcc1daaac02ef653df654912c02b4b5539e1"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1ParamExceptionMapper.java",
+        "blob": "507dc9d67d262b965b0f2fdc0af77bed90c843a7"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1RequestValidator.java",
+        "blob": "2ba3b130eeb6b5c95d6c5756067a944672416497"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1ValidationException.java",
+        "blob": "d4bf1b939b753e9bcf62fe1a094c8a6f9637ab48"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/api/C1ValidationExceptionMapper.java",
+        "blob": "703891b7f3a06e958a0e7273b44dc52169ae03d2"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/api/InventoryDtos.java",
+        "blob": "9bec5ad34e97a963c9da1d028024b02dfa85fe43"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/config/C1ClockConfiguration.java",
+        "blob": "c0fe8818128ce261027052dd80375e5fbeb6aaa7"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/config/C1JerseyConfiguration.java",
+        "blob": "265c381ccb725b083e4ac581b480c80a37d096ef"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/config/C1ValidationConfiguration.java",
+        "blob": "aea9d9c1e251ba14aef4a4987adb2272fb842707"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/demo/C8AdditiveProofCommand.java",
+        "blob": "9a1f878a7bb733178918768280e7e6be827d9c11"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/demo/C8DemoCommand.java",
+        "blob": "9ec40c56e4c7cb20670652660f70f31bd1171dd6"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/demo/C8FlywayHistory.java",
+        "blob": "d4d97fc84b78947fa13d0f3d664d258e3148a8f3"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/demo/C8HostedDemoImportCommand.java",
+        "blob": "d88da763dccdef22e1d913b1204ab6bc58a67827"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/demo/C8HostedDemoPostflight.java",
+        "blob": "00735310115c6b12f9af78c4e4b810e9e9e2134d"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/demo/C8HostedDemoPreflight.java",
+        "blob": "15905e34c3d4fb611550e379e76efa9a66077b5e"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/demo/C8HostedOriginalBaseline.java",
+        "blob": "085041e018011facd19e18e7dd8e62437db18d10"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/demo/C8MovementHistory.java",
+        "blob": "b5df272e5d66907a64a2d522aa46cf5a51fbc97d"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/demo/OfflineDemoClock.java",
+        "blob": "675d03bf0650f076ecfc7c96b12645e84278b901"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/domain/Allocation.java",
+        "blob": "c5d0d55706754da77af6e575e521d8ef5aeedf6c"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/domain/AllocationStatus.java",
+        "blob": "bca603e9f1bd9366a4af15eabbb67bd0cf8e0202"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/domain/Department.java",
+        "blob": "133eb4e5f8735c04dafbcb61c8a7f5e58bba44c3"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/domain/Project.java",
+        "blob": "2c46b4219cf8bdc82b36d07934f51e23807a2928"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/domain/ReminderMode.java",
+        "blob": "a095372fb4658a4b91d166ebfccad185c6f99bee"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/domain/ReminderOutcome.java",
+        "blob": "59bd9771db12b31b38bee562d5b127b26017de3b"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/domain/Resource.java",
+        "blob": "63c000034a3f8c227de0a082013674e74454d481"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/domain/ResourceRequirement.java",
+        "blob": "15843d263da711bc2c49a5997d9912408df5063a"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/domain/ResourceType.java",
+        "blob": "5a4c8251ab0118867f178307499d981329cf61a0"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/AccountRecoveryCode.java",
+        "blob": "96ad8a21e9f46606e6e111d8626e132277428823"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/AuditEvent.java",
+        "blob": "22313fbc7ff8cc2ff1b0fa4265970c6ee44be6af"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/AuditEventRepository.java",
+        "blob": "a1124c5797a59f200c3ffaa6daaaa205ebbcdc0f"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/C1AccountService.java",
+        "blob": "62e0378e97b885d09300d2f887789fe574a24fb0"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/C1AttemptThrottle.java",
+        "blob": "4837f45f832d3525285f375704019b81894bf7e8"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/C1AuditService.java",
+        "blob": "9a14b64379f00a57d4b01a60bec6c574e2ac2392"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/C1BootstrapService.java",
+        "blob": "8ac57ea2d90fc2bacb57bc0c1f369990e1c70799"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/C1GovernanceExpiryWorker.java",
+        "blob": "68ba4294abb473661cef31049bc1bd8cba3cfca8"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/C1GovernanceService.java",
+        "blob": "657a40c1c8d4e47873dcf9a9dc898387f77ca130"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/C1HttpResponses.java",
+        "blob": "12910d22b6cef217422838c1406cc7fdfbedd021"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/C1Secrets.java",
+        "blob": "3502bbd7e837c66bc7e2bf0e0fb8c9cc191ace19"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/C1SessionRevocationService.java",
+        "blob": "9c7a889608585a7f30902cbccfe7c2b5dbfb8a73"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/C1SessionService.java",
+        "blob": "60ded261321d7b3ae0ab14c9b1b8447503bb109d"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/IdentityDtos.java",
+        "blob": "d1648808e477c8ba88eff5da0fe111d9ed1a8d73"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/Invitation.java",
+        "blob": "56f370384dd1306a4b254056cb5b15fd1378dcb8"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/InvitationRepository.java",
+        "blob": "fbe92f9f2d13be5133b22eb0f8bb3f9db47454e8"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/LocalCredential.java",
+        "blob": "7876eb2abe9c515340f8470103ba9aabb1fbb65c"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/LocalCredentialRepository.java",
+        "blob": "867f68a12aabc428f41492f52b7bb7083d487d8d"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/Membership.java",
+        "blob": "181753b97dbbf273c2cf6ab65f6de522132bab56"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/MembershipRepository.java",
+        "blob": "cd56d069f1fa61cb6adf90138b74c6f8a8bc701c"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/Organization.java",
+        "blob": "bcfee6814e2776b4647668acb15253eea3ac8904"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/OrganizationRepository.java",
+        "blob": "f9923608c33010ae9e9398fa7317df18826963ec"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/OwnershipTransfer.java",
+        "blob": "bf44780f256836a870369b0b917f5d670c97116a"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/OwnershipTransferRepository.java",
+        "blob": "9f2edb4567d88fc334496c5817a4b214106ecd3b"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/RecoveryCodeRepository.java",
+        "blob": "1eef69e4ec542432c0286d0ffeaa4153debec4af"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/UserAccount.java",
+        "blob": "ed05ba13587c260fe6ce40341101fb72df204b2a"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/identity/UserAccountRepository.java",
+        "blob": "2201a8d7e736ef20b935b25b2c29db3cc78023cf"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/integration/C3ReminderTransport.java",
+        "blob": "2f22f72bb268853abc3ef940b9edc64854fbbe54"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/integration/FakeTwilioApi.java",
+        "blob": "3a2fd527e48968686ca2482e4d9dc3042cb1fe47"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/integration/FakeTwilioMessage.java",
+        "blob": "f3ba50cfe49423fcef95a542c0ea361629e96e15"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/integration/LoopbackRetrofitFakeTwilioClient.java",
+        "blob": "2863d11a77d22438b75b0ce72a64916eb7389994"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/integration/LoopbackRetrofitTwilioClient.java",
+        "blob": "7b7dffa50b24c58b6f15b525e941c077f11ef773"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/integration/ReminderDispatch.java",
+        "blob": "68fa8260fe6c16548a81916ca85de99ed4c1c70b"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/integration/ReminderSendResult.java",
+        "blob": "5c55d3aa69da853ba811ec37ce02d086327fb065"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/integration/TwilioMessageResponse.java",
+        "blob": "f000e47277e01f62bf4b51ba1d65d6b7ca4a7985"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/integration/TwilioMessagesApi.java",
+        "blob": "36e3b255db9dc95d59351fd154aecdd6344670ca"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/repository/AllocationRepository.java",
+        "blob": "ee77904d750d9651e9d30f0ca8b2856270ea9b68"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/repository/DepartmentRepository.java",
+        "blob": "ec303a013582033416a0003a7d69d01a08f86447"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/repository/ProjectRepository.java",
+        "blob": "6180547c1adf07853999fd1444def39f60a4c8f8"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/repository/ResourceRepository.java",
+        "blob": "b6bd12f6619d408a7f47e646956e46352c792b5c"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/repository/ResourceRequirementRepository.java",
+        "blob": "795a49409eef31e5005c5975eccbb99064c8cba5"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/AllocationResource.java",
+        "blob": "0a92530f10a0bfd1d832149cd3e1470c98a8359e"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/C1AuthResource.java",
+        "blob": "26e8558775d2934f96fb15c3500bce854cb5b4cf"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/C1GovernanceResource.java",
+        "blob": "eb40444969e13b87190ec2f293906a9f8dfce8f7"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/C1InvitationResource.java",
+        "blob": "1917b4aa6a7749f46ab53d0136ccc8423781ed6c"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/C1SessionResource.java",
+        "blob": "75689c04c2bbcd58511c0533abc7ea8f0a25bb41"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/DemoMetadataResource.java",
+        "blob": "f177bd6d5ea738c6773122f93e22c841ccec34cf"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/DepartmentResource.java",
+        "blob": "5c208241b38bf7e1e6a3a18adf6ef9047d314fa3"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/InventoryResource.java",
+        "blob": "78ba4be1819c3d1d4c8bf0c1decd7eae10769dee"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/ProjectResource.java",
+        "blob": "0bf7c8a64a2c88b011bb3ca5f6eedb756cc76afe"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/ProjectWorkResource.java",
+        "blob": "17a15b0e69c5a0f8b85ef27d0e9592fbc2581762"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/ReportingResource.java",
+        "blob": "30d27fd715ac95b27515e5458ea9cf68b19cacf6"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/ResourceRequirementResource.java",
+        "blob": "970b86dd957aa4b0ea29f5ab6deca729dce1ad64"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/ResourceResource.java",
+        "blob": "6c1021f5427af3f279e777e84e389d31bda3d66e"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/V2DepartmentResource.java",
+        "blob": "c919d3cfc5d2b9395523fd347d5dd9cc95193d8a"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/rest/WorkspacePageResource.java",
+        "blob": "da4c7b91e92af4f1ae679a3e742047b4175ab18b"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/scheduler/C1ReminderScheduler.java",
+        "blob": "ba0579ec6e509f93b9dd7964e84a3d00e1d634f8"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/security/C1AccountSessionFilter.java",
+        "blob": "552a25589febdbdac328fd3670165917cc94805a"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/security/C1DatabaseUserDetailsService.java",
+        "blob": "43384f6a1b4aba050f5f47e6e86692cf2a8626fa"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/security/C1IdentityNormalization.java",
+        "blob": "0711c9c35bed4ce9f2c2083b97b76f2318d90d8f"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/security/C1OrganizationContext.java",
+        "blob": "7946d4ee5ee539c412da338603b7b33dd6bbb567"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/security/C1RequestIdFilter.java",
+        "blob": "938e4e7acac99df9d20958572e0bbd04e3794825"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/security/C1RequestPaths.java",
+        "blob": "df7d5dc1009c4f1d251a4d31ac7a47e24ee0682d"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/security/C1SameOriginFilter.java",
+        "blob": "0048ac6cd808c0da0d4b5a11ecadceb31acdb184"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/security/C1SecurityConfiguration.java",
+        "blob": "9cfd7c2ff04f9e29f92d99aa36230f4dbf571b8c"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/security/C1SecurityResponses.java",
+        "blob": "7e7faea76676220572d83d2d810cc7427fa643fd"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/security/ContactCipher.java",
+        "blob": "1712ac77f11263db8d4f1782000a4b5838a4c1a9"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/security/ExtendedUserPrincipal.java",
+        "blob": "4524ccf2513178666ddb9a4f199e07a425fb5561"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/service/C1Component.java",
+        "blob": "21c8c61562a99809a7d24179da6776c4f2764a8d"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/service/C1Service.java",
+        "blob": "e6ec35d3b326c85e5dd48c47e2a2453804ffdc92"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/service/C3ReminderDispatcher.java",
+        "blob": "677f51912c85dc3a4c362ad051c9eb72ac4c26bc"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/service/C3ReminderService.java",
+        "blob": "a0fb96cd5a4e5aa2b6aa7eee569655adac4dcf96"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/service/C8DemoImporter.java",
+        "blob": "df5dc43d43d222393d862da928c22544877243e9"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/service/DemoProvenance.java",
+        "blob": "a1c81da8d7931c12e07dacac1339b8151e63b3bc"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/service/InventoryService.java",
+        "blob": "1884c60e2137663d8aab1e15b82242624fe3a38f"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/service/ProjectWorkComponent.java",
+        "blob": "c4a9ec441cbfd9b240292aa204b0d8bb62269309"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/service/ReportingComponent.java",
+        "blob": "aa32a66ce0fcd2cae1ead8b41e6b95d32e966ffe"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/service/ResourceImageSupport.java",
+        "blob": "38e643f2b9e5885296edd81dbb5909741b133b17"
+      },
+      {
+        "path": "extended/backend/src/main/java/edu/orgresource/extended/service/WorkspacePageWindow.java",
+        "blob": "dd7ff32292b93f02da6e585180dcbafe6a8e4868"
+      },
+      {
+        "path": "extended/backend/src/main/resources/db/migration/V1__extended_c1_baseline.sql",
+        "blob": "22b1e0f589ab05d2b0721e5de39bb29b371a2382"
+      },
+      {
+        "path": "extended/backend/src/main/resources/db/migration/V2__spring_session_jdbc_mysql.sql",
+        "blob": "4dd537e2bcfb22898fb144860cb5881afe904790"
+      },
+      {
+        "path": "extended/backend/src/main/resources/db/migration/V3__atomic_inventory_ledger.sql",
+        "blob": "37ce7fffc3a2a5aae6556aec22f5c8f7755b363c"
+      },
+      {
+        "path": "extended/backend/src/main/resources/db/migration/V4__c3_contact_images_and_reminders.sql",
+        "blob": "56d09c0c7f46a23d0d29f8fd5eb236548e86f29d"
+      },
+      {
+        "path": "extended/backend/src/main/resources/db/migration/V5__c4_reminder_dispatch_boundary.sql",
+        "blob": "ff9f7330de52b7f6aba6f4f21c29382896eeb5a5"
+      },
+      {
+        "path": "extended/backend/src/main/resources/db/migration/V6__c8_project_leads_and_linked_borrowers.sql",
+        "blob": "187e5aeff4481d250db9e45f6f7d7cb685e683d4"
+      },
+      {
+        "path": "extended/backend/src/main/resources/db/migration/V7__c8_local_demo_provenance.sql",
+        "blob": "7072ea7d77a7d8d4f03b790e5516e4f7fd470cb0"
+      },
+      {
+        "path": "extended/backend/src/test/java/edu/orgresource/extended/C1IdentityAcceptanceTest.java",
+        "blob": "a31880c30d8bd8ceb57f337066e63f218bd305d9"
+      },
+      {
+        "path": "extended/backend/src/test/java/edu/orgresource/extended/config/C8JerseyRegistrationTest.java",
+        "blob": "56422a04bad5a2dd3875296e524f6b774b2f850d"
+      },
+      {
+        "path": "extended/backend/src/test/java/edu/orgresource/extended/demo/C8HostedDemoImportCommandTest.java",
+        "blob": "f6971c0f7d5467bbef9ecd0efc1d1d7b0f5630fb"
+      },
+      {
+        "path": "extended/backend/src/test/java/edu/orgresource/extended/demo/C8HostedDemoPostflightTest.java",
+        "blob": "3295e93a46a8b3cda4433697ada7958e01e9b816"
+      },
+      {
+        "path": "extended/backend/src/test/java/edu/orgresource/extended/demo/C8HostedDemoPreflightTest.java",
+        "blob": "fbedbd4f65204e6341b22f6cb59b5e4879edbc02"
+      },
+      {
+        "path": "extended/backend/src/test/java/edu/orgresource/extended/demo/C8HostedOriginalBaselineTest.java",
+        "blob": "f90b31f89faff7eb1e782d07486c9a6cc7d3bc1e"
+      },
+      {
+        "path": "extended/backend/src/test/java/edu/orgresource/extended/service/DemoProvenanceClassificationTest.java",
+        "blob": "678528f489450302a4a772774318bbc3a093fd06"
+      },
+      {
+        "path": "extended/backend/src/test/java/edu/orgresource/extended/service/ReportingExportLimitTest.java",
+        "blob": "87757bbbba2503d8ae7be3ee7a8eca2fbdd6226b"
+      },
+      {
+        "path": "extended/frontend/e2e/c9-recovered-browser.mjs",
+        "blob": "0f144543ade5eefd6027f5e8597de1c57bdf6fb0"
+      },
+      {
+        "path": "extended/frontend/e2e/orgresource.spec.ts",
+        "blob": "798a7ed69ce1b4e8bc52b81dda948c6655e8c8b5"
+      },
+      {
+        "path": "extended/frontend/package-lock.json",
+        "blob": "aca7c7a1d094535ceabb9ee01f3536b839d93efe"
+      },
+      {
+        "path": "extended/frontend/package.json",
+        "blob": "98bbadf846495f05b284cac211487336ff059d92"
+      },
+      {
+        "path": "extended/frontend/src/App.test.tsx",
+        "blob": "81d64afdffa5b904c2a56653a2c0f21573ae3944"
+      },
+      {
+        "path": "extended/frontend/src/App.tsx",
+        "blob": "8b5249431706a0c5fb5322d62ee8c45e8e8fc641"
+      },
+      {
+        "path": "extended/frontend/src/api/client.test.ts",
+        "blob": "52b85588198bfa6e51fd3961835678dbf663bcf5"
+      },
+      {
+        "path": "extended/frontend/src/api/client.ts",
+        "blob": "c29cd8da1defac357a0314c6ce6953b0bde425eb"
+      },
+      {
+        "path": "extended/frontend/src/api/extended.ts",
+        "blob": "2ec1c504b0b13e58f5b74951d8171441a60404e0"
+      },
+      {
+        "path": "extended/frontend/src/api/project-work.ts",
+        "blob": "27403d55ceb90c3bb16eb01e890e5f4494725887"
+      },
+      {
+        "path": "extended/frontend/src/api/types.ts",
+        "blob": "d24cd61365e96cff4a38083221e5654fa59fbdf7"
+      },
+      {
+        "path": "extended/frontend/src/domain.test.ts",
+        "blob": "81401bc46cefc3f87ebcc96cc10be10a9f3da47d"
+      },
+      {
+        "path": "extended/frontend/src/pages/AboutPage.tsx",
+        "blob": "48adbf9fe8251108b245df7155b5e269d0ce3b87"
+      },
+      {
+        "path": "extended/frontend/src/pages/AllocationsPage.tsx",
+        "blob": "82d91855e5ab52e6d96c0be8e4dd8687675a9a0d"
+      },
+      {
+        "path": "extended/frontend/src/pages/DepartmentsPage.tsx",
+        "blob": "3b750be898baf024d3034dc503a4e87c8cdae047"
+      },
+      {
+        "path": "extended/frontend/src/pages/OverviewPage.tsx",
+        "blob": "f6fe1e85a0ef12e67c068b1922c5dd21697f3855"
+      },
+      {
+        "path": "extended/frontend/src/pages/ProjectWorkPages.tsx",
+        "blob": "01706cb216cf20d006717b12c62030efe68b0e78"
+      },
+      {
+        "path": "extended/frontend/src/pages/ProjectsPage.tsx",
+        "blob": "54c2f4b452a0b042247a512202c98564300c0028"
+      },
+      {
+        "path": "extended/frontend/src/pages/RemindersPage.tsx",
+        "blob": "22e394362fb30792e74cf8c5df4a1aa1e964fdc9"
+      },
+      {
+        "path": "extended/frontend/src/pages/ReportingPages.tsx",
+        "blob": "42f2c3c0f1b7cbc215bad3d0d252dfad8c688f7d"
+      },
+      {
+        "path": "extended/frontend/src/pages/RequirementsPage.tsx",
+        "blob": "3267d1deafcdd9011150543ea76f9c89383b1d03"
+      },
+      {
+        "path": "extended/frontend/src/pages/ResourcesPage.tsx",
+        "blob": "342fc063dde2c5d562eae51bf08fa5bc9766c551"
+      },
+      {
+        "path": "postman/OrgResource-Extended-C3-28-Operations.postman_collection.json",
+        "blob": "e6c61a10adbfa54a140c493d97b48b36b6c56e39"
+      },
+      {
+        "path": "postman/OrgResource-Extended-C3-Local.postman_environment.json",
+        "blob": "2a8de54592d85869400b4ec98ca4e0e668dc5839"
+      },
+      {
+        "path": "postman/OrgResource-Extended-C6a-Reporting.postman_collection.json",
+        "blob": "0c21fd2a53f1b6a25517a492708bbd0850440b84"
+      }
+    ]
+  },
+  "remaining_advisory": [
+    "G16",
+    "D11",
+    "H05"
+  ]
+}
