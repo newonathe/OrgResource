@@ -241,7 +241,7 @@
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
-      "next": "Report170: 95/96 initial upstream evidence, one unresolved OSGi Resource Locator1.0.1 (third-party lead only; CDDL version conflict). Recover exact original POM/license, then original/shaded ASM (HK2 6.0_ALPHA vs manifest5.1; Byte Buddy7.0), actual packaged notices/binary correspondence, ANTLR exceptions/SnakeYAML external/DOM4J conflict, rights. Separate Extended actual inventory open. All96 distribution BLOCKED and binary correspondence NOT_RUN. No redundant CI; private L06 HOLD/no WSL; native/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
+      "next": "Report171: 95/96 initial upstream evidence; one unresolved OSGi original declaration, now exact external reported SHA256 and license URL corroboration. 15/96 bounded external digest comparisons matched; direct publisher binary comparison NOT_RUN for all96, distribution BLOCKED. Next expand exact digest corroboration only where useful; obtain actual artifacts and verified publisher bytes, embedded POM/text/class inventories, OSGi original POM/terms and ASM6.0_ALPHA/7.0 notices; ANTLR label conflict, DOM4J five-condition text, SnakeYAML external code; separate Extended inventory. No redundant CI; L06 HOLD/no WSL, native/private/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/122_ACADEMIC_FIRST_EXTENDED_C_OBJECTIVE.md",
@@ -458,6 +458,24 @@
           "blob": "e2a896c192084a77d1505ba1105c4eb8c6d0e2a6",
           "ref": "32d470749e3cb0369245294c6c85dc47fed3e1f0",
           "review": "FULL 96-row join, 95 initial mappings, one unresolved"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/171_COURSE_A_EXTERNAL_SHA256_CORROBORATION_AND_ASM7_DECLARATION.md",
+          "blob": "3da907b6e4774bd6ffc8b6e614de22730e589a82",
+          "ref": "795936c175ff03e2487d64666537b61dddb27268",
+          "review": "FULL report; historical digest and license URL corroboration, ASM7 published declaration"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+          "blob": "f1028a3b852cb480e479cb33869d1d855e12a8f1",
+          "ref": "795936c175ff03e2487d64666537b61dddb27268",
+          "review": "FULL 96-row join, 95 initial mappings, one unresolved"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-external-hash-corroboration.csv",
+          "blob": "d81669d471c1e39e5aaf46eaf9e5205c3d8ad9fe",
+          "ref": "795936c175ff03e2487d64666537b61dddb27268",
+          "review": "FULL 15 selected exact external reported digest matches, not publisher-byte verification"
         }
       ]
     },
@@ -502,7 +520,7 @@
         }
       ],
       "authority": "Immutable A 7f8c0746; actual course code and evidence separate from Extended.",
-      "next": "Report170: 95/96 initial upstream evidence, one unresolved OSGi Resource Locator1.0.1 (third-party lead only; CDDL version conflict). Recover exact original POM/license, then original/shaded ASM (HK2 6.0_ALPHA vs manifest5.1; Byte Buddy7.0), actual packaged notices/binary correspondence, ANTLR exceptions/SnakeYAML external/DOM4J conflict, rights. Separate Extended actual inventory open. All96 distribution BLOCKED and binary correspondence NOT_RUN. No redundant CI; private L06 HOLD/no WSL; native/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
+      "next": "Report171: 95/96 initial upstream evidence; one unresolved OSGi original declaration, now exact external reported SHA256 and license URL corroboration. 15/96 bounded external digest comparisons matched; direct publisher binary comparison NOT_RUN for all96, distribution BLOCKED. Next expand exact digest corroboration only where useful; obtain actual artifacts and verified publisher bytes, embedded POM/text/class inventories, OSGi original POM/terms and ASM6.0_ALPHA/7.0 notices; ANTLR label conflict, DOM4J five-condition text, SnakeYAML external code; separate Extended inventory. No redundant CI; L06 HOLD/no WSL, native/private/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -651,6 +669,24 @@
           "blob": "e2a896c192084a77d1505ba1105c4eb8c6d0e2a6",
           "ref": "32d470749e3cb0369245294c6c85dc47fed3e1f0",
           "review": "FULL 96-row join, 95 initial mappings, one unresolved"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/171_COURSE_A_EXTERNAL_SHA256_CORROBORATION_AND_ASM7_DECLARATION.md",
+          "blob": "3da907b6e4774bd6ffc8b6e614de22730e589a82",
+          "ref": "795936c175ff03e2487d64666537b61dddb27268",
+          "review": "FULL report; historical digest and license URL corroboration, ASM7 published declaration"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+          "blob": "f1028a3b852cb480e479cb33869d1d855e12a8f1",
+          "ref": "795936c175ff03e2487d64666537b61dddb27268",
+          "review": "FULL 96-row join, 95 initial mappings, one unresolved"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-external-hash-corroboration.csv",
+          "blob": "d81669d471c1e39e5aaf46eaf9e5205c3d8ad9fe",
+          "ref": "795936c175ff03e2487d64666537b61dddb27268",
+          "review": "FULL 15 selected exact external reported digest matches, not publisher-byte verification"
         }
       ]
     },
@@ -872,7 +908,7 @@
         }
       ],
       "authority": "Parallel PR24 source inventory and publication vetoes; metadata != content inspection.",
-      "next": "Report170: 95/96 initial upstream evidence, one unresolved OSGi Resource Locator1.0.1 (third-party lead only; CDDL version conflict). Recover exact original POM/license, then original/shaded ASM (HK2 6.0_ALPHA vs manifest5.1; Byte Buddy7.0), actual packaged notices/binary correspondence, ANTLR exceptions/SnakeYAML external/DOM4J conflict, rights. Separate Extended actual inventory open. All96 distribution BLOCKED and binary correspondence NOT_RUN. No redundant CI; private L06 HOLD/no WSL; native/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
+      "next": "Report171: 95/96 initial upstream evidence; one unresolved OSGi original declaration, now exact external reported SHA256 and license URL corroboration. 15/96 bounded external digest comparisons matched; direct publisher binary comparison NOT_RUN for all96, distribution BLOCKED. Next expand exact digest corroboration only where useful; obtain actual artifacts and verified publisher bytes, embedded POM/text/class inventories, OSGi original POM/terms and ASM6.0_ALPHA/7.0 notices; ANTLR label conflict, DOM4J five-condition text, SnakeYAML external code; separate Extended inventory. No redundant CI; L06 HOLD/no WSL, native/private/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -1193,6 +1229,24 @@
           "blob": "e2a896c192084a77d1505ba1105c4eb8c6d0e2a6",
           "ref": "32d470749e3cb0369245294c6c85dc47fed3e1f0",
           "review": "FULL 96-row join, 95 initial mappings, one unresolved"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/171_COURSE_A_EXTERNAL_SHA256_CORROBORATION_AND_ASM7_DECLARATION.md",
+          "blob": "3da907b6e4774bd6ffc8b6e614de22730e589a82",
+          "ref": "795936c175ff03e2487d64666537b61dddb27268",
+          "review": "FULL report; historical digest and license URL corroboration, ASM7 published declaration"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+          "blob": "f1028a3b852cb480e479cb33869d1d855e12a8f1",
+          "ref": "795936c175ff03e2487d64666537b61dddb27268",
+          "review": "FULL 96-row join, 95 initial mappings, one unresolved"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-external-hash-corroboration.csv",
+          "blob": "d81669d471c1e39e5aaf46eaf9e5205c3d8ad9fe",
+          "ref": "795936c175ff03e2487d64666537b61dddb27268",
+          "review": "FULL 15 selected exact external reported digest matches, not publisher-byte verification"
         }
       ]
     },
@@ -2299,7 +2353,7 @@
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Report170: 95/96 initial upstream evidence, one unresolved OSGi Resource Locator1.0.1 (third-party lead only; CDDL version conflict). Recover exact original POM/license, then original/shaded ASM (HK2 6.0_ALPHA vs manifest5.1; Byte Buddy7.0), actual packaged notices/binary correspondence, ANTLR exceptions/SnakeYAML external/DOM4J conflict, rights. Separate Extended actual inventory open. All96 distribution BLOCKED and binary correspondence NOT_RUN. No redundant CI; private L06 HOLD/no WSL; native/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
+      "next": "Report171: 95/96 initial upstream evidence; one unresolved OSGi original declaration, now exact external reported SHA256 and license URL corroboration. 15/96 bounded external digest comparisons matched; direct publisher binary comparison NOT_RUN for all96, distribution BLOCKED. Next expand exact digest corroboration only where useful; obtain actual artifacts and verified publisher bytes, embedded POM/text/class inventories, OSGi original POM/terms and ASM6.0_ALPHA/7.0 notices; ANTLR label conflict, DOM4J five-condition text, SnakeYAML external code; separate Extended inventory. No redundant CI; L06 HOLD/no WSL, native/private/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -3328,6 +3382,24 @@
           "blob": "e2a896c192084a77d1505ba1105c4eb8c6d0e2a6",
           "ref": "32d470749e3cb0369245294c6c85dc47fed3e1f0",
           "review": "FULL 96-row join, 95 initial mappings, one unresolved"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/171_COURSE_A_EXTERNAL_SHA256_CORROBORATION_AND_ASM7_DECLARATION.md",
+          "blob": "3da907b6e4774bd6ffc8b6e614de22730e589a82",
+          "ref": "795936c175ff03e2487d64666537b61dddb27268",
+          "review": "FULL report; historical digest and license URL corroboration, ASM7 published declaration"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+          "blob": "f1028a3b852cb480e479cb33869d1d855e12a8f1",
+          "ref": "795936c175ff03e2487d64666537b61dddb27268",
+          "review": "FULL 96-row join, 95 initial mappings, one unresolved"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-external-hash-corroboration.csv",
+          "blob": "d81669d471c1e39e5aaf46eaf9e5205c3d8ad9fe",
+          "ref": "795936c175ff03e2487d64666537b61dddb27268",
+          "review": "FULL 15 selected exact external reported digest matches, not publisher-byte verification"
         }
       ]
     },
@@ -3474,7 +3546,7 @@
         }
       ],
       "authority": "Read exact current policy, user's latest request; no merge/deploy/host/later-phase without consent.",
-      "next": "Report170: 95/96 initial upstream evidence, one unresolved OSGi Resource Locator1.0.1 (third-party lead only; CDDL version conflict). Recover exact original POM/license, then original/shaded ASM (HK2 6.0_ALPHA vs manifest5.1; Byte Buddy7.0), actual packaged notices/binary correspondence, ANTLR exceptions/SnakeYAML external/DOM4J conflict, rights. Separate Extended actual inventory open. All96 distribution BLOCKED and binary correspondence NOT_RUN. No redundant CI; private L06 HOLD/no WSL; native/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
+      "next": "Report171: 95/96 initial upstream evidence; one unresolved OSGi original declaration, now exact external reported SHA256 and license URL corroboration. 15/96 bounded external digest comparisons matched; direct publisher binary comparison NOT_RUN for all96, distribution BLOCKED. Next expand exact digest corroboration only where useful; obtain actual artifacts and verified publisher bytes, embedded POM/text/class inventories, OSGi original POM/terms and ASM6.0_ALPHA/7.0 notices; ANTLR label conflict, DOM4J five-condition text, SnakeYAML external code; separate Extended inventory. No redundant CI; L06 HOLD/no WSL, native/private/independent/off-host/student/rights gates unchanged; P0/V7 freeze; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/72_STRUCTURED_PRIVACY_AND_CONTINUITY_INTEGRITY.md",
@@ -4271,6 +4343,24 @@
           "blob": "e2a896c192084a77d1505ba1105c4eb8c6d0e2a6",
           "ref": "32d470749e3cb0369245294c6c85dc47fed3e1f0",
           "review": "FULL 96-row join, 95 initial mappings, one unresolved"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/171_COURSE_A_EXTERNAL_SHA256_CORROBORATION_AND_ASM7_DECLARATION.md",
+          "blob": "3da907b6e4774bd6ffc8b6e614de22730e589a82",
+          "ref": "795936c175ff03e2487d64666537b61dddb27268",
+          "review": "FULL report; historical digest and license URL corroboration, ASM7 published declaration"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-upstream-license-evidence.csv",
+          "blob": "f1028a3b852cb480e479cb33869d1d855e12a8f1",
+          "ref": "795936c175ff03e2487d64666537b61dddb27268",
+          "review": "FULL 96-row join, 95 initial mappings, one unresolved"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/distribution-notice-draft/course-a-artifact-15256323196-external-hash-corroboration.csv",
+          "blob": "d81669d471c1e39e5aaf46eaf9e5205c3d8ad9fe",
+          "ref": "795936c175ff03e2487d64666537b61dddb27268",
+          "review": "FULL 15 selected exact external reported digest matches, not publisher-byte verification"
         }
       ]
     }
