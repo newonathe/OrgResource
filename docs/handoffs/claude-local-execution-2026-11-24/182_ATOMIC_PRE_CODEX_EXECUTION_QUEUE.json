@@ -1132,13 +1132,18 @@
       "title": "Resolve exact Connector/J 9.7.0 packaged LICENSE byte difference",
       "depends_on": [],
       "executor": "CHAT_GITHUB_GUARDED_CI",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Report178 exact JAR/member hashes; actual byte diff, failure retained if unresolved.",
       "canonical": [
         "R04",
         "G01",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/201_CONNECTOR_J_EXACT_DIFF_AND_SPRING_SESSION_PUBLISHING.md",
+        "blob": "7bdfb8cf1a8adccb13560c3fd537be3e9dd69eaa",
+        "scope": "Actual exact hash and edit replay; date only, rights blocked"
+      }
     },
     {
       "id": "L02",
@@ -1146,13 +1151,18 @@
       "title": "Trace Spring Session 4.1.1 publishing metadata conflict",
       "depends_on": [],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Exact source/build/POM evidence; rightsholder decision remains external if unresolved.",
       "canonical": [
         "R04",
         "G01",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/201_CONNECTOR_J_EXACT_DIFF_AND_SPRING_SESSION_PUBLISHING.md",
+        "blob": "7bdfb8cf1a8adccb13560c3fd537be3e9dd69eaa",
+        "scope": "Exact publishing source trace; rights blocked"
+      }
     },
     {
       "id": "L03",
@@ -1416,13 +1426,13 @@
     }
   ],
   "limits": "READ tasks finish source-bound technical outputs not external sign-off. GIT_CI needs authorized safe runner and exact receipt; RENDER requires actual artifact runtime and inspection. Container ClientError at intake. No final distribution or student certification. No duplicate verified work. If no material gap stop.",
-  "next": "Report200: S08 VERIFIED_BOUNDED (51/69 complete,18 open). Reconciled guide and demo successors against actual 291-file verified projection:42/42 edition-specific paths,54 explicit path forms classified, A28/C93/40 shots preserved. S07 actual receipts retained. G16/D11 rendering blocked by container and Python ClientError; no retained release files. Auto Verify46190290143 terminal actual logs and four Windows reruns reconciled, not PR61 or native acceptance; H02 broader live fixture reconciliation open. Next eligible L01 exact Connector/J byte diff or other L/H source tasks; render when runtime is available. Rights/privacy remediation/native/private/independent/student gates open. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
+  "next": "Report201: L01/L02 VERIFIED_BOUNDED (53/69 complete,16 open). Connector/J exact publisher/source/LICENSE hashes verified; 2 edits replayed, February to March 2026 only. Spring Session4.1.1 publishing chain hardcodes Broadcom POM license while packaging Apache2 LICENSE; rights BLOCKED. Next L03–L05 provenance/L07 security/H tasks. G16/D11 runtime blocked; no retained deliverable. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
   "latest_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/200_PACKAGE_PATH_RECONCILIATION_AND_AUTOMATIC_RECEIPTS.md",
-    "blob": "7c3280695064dd72e7215f64fe27274992f0228c",
-    "completed": 51,
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/201_CONNECTOR_J_EXACT_DIFF_AND_SPRING_SESSION_PUBLISHING.md",
+    "blob": "7bdfb8cf1a8adccb13560c3fd537be3e9dd69eaa",
+    "completed": 53,
     "in_progress": 0,
-    "open": 18,
+    "open": 16,
     "candidate": "677e98f01e6d067350c1198790210925b2bb1e6f",
     "run": 46176848139
   }

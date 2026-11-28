@@ -149,7 +149,7 @@
         }
       ],
       "authority": "Parallel PR9 requirements research; course PDFs still primary.",
-      "next": "Report200: S08 VERIFIED_BOUNDED (51/69 complete,18 open). Reconciled guide and demo successors against actual 291-file verified projection:42/42 edition-specific paths,54 explicit path forms classified, A28/C93/40 shots preserved. S07 actual receipts retained. G16/D11 rendering blocked by container and Python ClientError; no retained release files. Auto Verify46190290143 terminal actual logs and four Windows reruns reconciled, not PR61 or native acceptance; H02 broader live fixture reconciliation open. Next eligible L01 exact Connector/J byte diff or other L/H source tasks; render when runtime is available. Rights/privacy remediation/native/private/independent/student gates open. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
+      "next": "Report201: L01/L02 VERIFIED_BOUNDED (53/69 complete,16 open). Connector/J exact publisher/source/LICENSE hashes verified; 2 edits replayed, February to March 2026 only. Spring Session4.1.1 publishing chain hardcodes Broadcom POM license while packaging Apache2 LICENSE; rights BLOCKED. Next L03–L05 provenance/L07 security/H tasks. G16/D11 runtime blocked; no retained deliverable. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -362,6 +362,12 @@
           "blob": "9034275ecbd70b90b7f088fc00264746511a40a2",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL reconciled demonstration manuscript"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/201_CONNECTOR_J_EXACT_DIFF_AND_SPRING_SESSION_PUBLISHING.md",
+          "blob": "7bdfb8cf1a8adccb13560c3fd537be3e9dd69eaa",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL actual license diff and upstream publishing trace"
         }
       ]
     },
@@ -770,7 +776,7 @@
         }
       ],
       "authority": "Immutable A 7f8c0746; actual course code and evidence separate from Extended.",
-      "next": "Report200: S08 VERIFIED_BOUNDED (51/69 complete,18 open). Reconciled guide and demo successors against actual 291-file verified projection:42/42 edition-specific paths,54 explicit path forms classified, A28/C93/40 shots preserved. S07 actual receipts retained. G16/D11 rendering blocked by container and Python ClientError; no retained release files. Auto Verify46190290143 terminal actual logs and four Windows reruns reconciled, not PR61 or native acceptance; H02 broader live fixture reconciliation open. Next eligible L01 exact Connector/J byte diff or other L/H source tasks; render when runtime is available. Rights/privacy remediation/native/private/independent/student gates open. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
+      "next": "Report201: L01/L02 VERIFIED_BOUNDED (53/69 complete,16 open). Connector/J exact publisher/source/LICENSE hashes verified; 2 edits replayed, February to March 2026 only. Spring Session4.1.1 publishing chain hardcodes Broadcom POM license while packaging Apache2 LICENSE; rights BLOCKED. Next L03–L05 provenance/L07 security/H tasks. G16/D11 runtime blocked; no retained deliverable. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -1157,6 +1163,12 @@
           "blob": "9034275ecbd70b90b7f088fc00264746511a40a2",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL reconciled demonstration manuscript"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/201_CONNECTOR_J_EXACT_DIFF_AND_SPRING_SESSION_PUBLISHING.md",
+          "blob": "7bdfb8cf1a8adccb13560c3fd537be3e9dd69eaa",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL actual license diff and upstream publishing trace"
         }
       ]
     },
@@ -1266,7 +1278,7 @@
         }
       ],
       "authority": "Actual exact-main integration and historical phase receipts; exact head and bounded scope only.",
-      "next": "Report200: S08 VERIFIED_BOUNDED (51/69 complete,18 open). Reconciled guide and demo successors against actual 291-file verified projection:42/42 edition-specific paths,54 explicit path forms classified, A28/C93/40 shots preserved. S07 actual receipts retained. G16/D11 rendering blocked by container and Python ClientError; no retained release files. Auto Verify46190290143 terminal actual logs and four Windows reruns reconciled, not PR61 or native acceptance; H02 broader live fixture reconciliation open. Next eligible L01 exact Connector/J byte diff or other L/H source tasks; render when runtime is available. Rights/privacy remediation/native/private/independent/student gates open. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
+      "next": "Report201: L01/L02 VERIFIED_BOUNDED (53/69 complete,16 open). Connector/J exact publisher/source/LICENSE hashes verified; 2 edits replayed, February to March 2026 only. Spring Session4.1.1 publishing chain hardcodes Broadcom POM license while packaging Apache2 LICENSE; rights BLOCKED. Next L03–L05 provenance/L07 security/H tasks. G16/D11 runtime blocked; no retained deliverable. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/129_PACKAGE_MIGRATION_BYTE_INTEGRITY_AND_OVERLAP.md",
@@ -1443,6 +1455,12 @@
           "blob": "9034275ecbd70b90b7f088fc00264746511a40a2",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL reconciled demonstration manuscript"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/201_CONNECTOR_J_EXACT_DIFF_AND_SPRING_SESSION_PUBLISHING.md",
+          "blob": "7bdfb8cf1a8adccb13560c3fd537be3e9dd69eaa",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL actual license diff and upstream publishing trace"
         }
       ]
     },
@@ -3085,7 +3103,7 @@
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Report200: S08 VERIFIED_BOUNDED (51/69 complete,18 open). Reconciled guide and demo successors against actual 291-file verified projection:42/42 edition-specific paths,54 explicit path forms classified, A28/C93/40 shots preserved. S07 actual receipts retained. G16/D11 rendering blocked by container and Python ClientError; no retained release files. Auto Verify46190290143 terminal actual logs and four Windows reruns reconciled, not PR61 or native acceptance; H02 broader live fixture reconciliation open. Next eligible L01 exact Connector/J byte diff or other L/H source tasks; render when runtime is available. Rights/privacy remediation/native/private/independent/student gates open. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
+      "next": "Report201: L01/L02 VERIFIED_BOUNDED (53/69 complete,16 open). Connector/J exact publisher/source/LICENSE hashes verified; 2 edits replayed, February to March 2026 only. Spring Session4.1.1 publishing chain hardcodes Broadcom POM license while packaging Apache2 LICENSE; rights BLOCKED. Next L03–L05 provenance/L07 security/H tasks. G16/D11 runtime blocked; no retained deliverable. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -4352,6 +4370,12 @@
           "blob": "9034275ecbd70b90b7f088fc00264746511a40a2",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL reconciled demonstration manuscript"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/201_CONNECTOR_J_EXACT_DIFF_AND_SPRING_SESSION_PUBLISHING.md",
+          "blob": "7bdfb8cf1a8adccb13560c3fd537be3e9dd69eaa",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL actual license diff and upstream publishing trace"
         }
       ]
     },
@@ -4506,7 +4530,7 @@
         }
       ],
       "authority": "Read exact current policy, user's latest request; no merge/deploy/host/later-phase without consent.",
-      "next": "Report184: I07, A02, A03 and S01 VERIFIED_BOUNDED in their defined scopes (12/69 completed, I08 still running, 56 open). PR61 Verify46176848139 actual guard/A/React jobs passed; C141077374230 still in progress at observation. Next consume terminal C receipt, I09/I10; independently A05 proposal differences, A04 exact C route/source classification, G05 query catalog, G08/G09 course integration/image reference, G02 actual setup and S02 when A07 complete. Use Report184 exact inventory and course-source map, do not reread verified materials without drift. Report181 three-item format/Report183 export requirements unchanged. No native, independent, legal, private, production or student acceptance; no merge/deploy/release, L06 HOLD, no WSL, frozen A/V1-V7, P0 gates.",
+      "next": "Report201: L01/L02 VERIFIED_BOUNDED (53/69 complete,16 open). Connector/J exact publisher/source/LICENSE hashes verified; 2 edits replayed, February to March 2026 only. Spring Session4.1.1 publishing chain hardcodes Broadcom POM license while packaging Apache2 LICENSE; rights BLOCKED. Next L03–L05 provenance/L07 security/H tasks. G16/D11 runtime blocked; no retained deliverable. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/72_STRUCTURED_PRIVACY_AND_CONTINUITY_INTEGRITY.md",
@@ -5435,6 +5459,12 @@
           "blob": "544cc90eb1a0033b43a211516a4d936c72332808",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL report, bounded source course mapping and actual partial CI receipts; C pending"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/201_CONNECTOR_J_EXACT_DIFF_AND_SPRING_SESSION_PUBLISHING.md",
+          "blob": "7bdfb8cf1a8adccb13560c3fd537be3e9dd69eaa",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL actual license diff and upstream publishing trace"
         }
       ]
     }
