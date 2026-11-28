@@ -486,7 +486,7 @@
     "issue": 50,
     "entry": "14_CONTINUE_PRE_CLAUDE.md",
     "ledger": "15_CONTINUATION_LEDGER.jsonl",
-    "next_action": "Report182 atomic pre-Codex queue (advisory aliases, canonical 33 unchanged): execute I01 first with live-head recheck, then I02/I03/I04 and independent A/L/H eligible slices. Close each task only with its exact acceptance receipt, no unnecessary repeat. Conditional CI and artifact runtime tasks stay blocked/not-run when unavailable; no local/native/private/rights/student acceptance inferred. Follow Report181 three-item delivery, preserve frozen A/V1-V7, L06 HOLD/no WSL, 93 independent/13 privacy, P0/L07/G02–05 and publication/rights/student gates. No merge/deploy/release."
+    "next_action": "Report183: advisory I01–I06 and A01/A06 VERIFIED_BOUNDED; PR61 combined candidate 677e98f01e6d067350c1198790210925b2bb1e6f, Verify46176848139 in progress at observation. Consume actual exact-head focused and application job logs for I07/I08, repair observed defects for I09, pin I10. In parallel A02 original course source/lab/transcript mapping, then A03/A05/A04/A07 and eligible S/G/D/L/H tasks. New owner requirement: final Software folder must preserve course-required exported/importable Eclipse Java project format and actual specifications; no invented final ZIP rule. Course-compatible A first, C separate, all28 A Postman routes, Java8 vs21 and no source freeze breach; actual Canvas format and student obligations separate. Report181 three items unchanged. No merge/deploy/release, no L06 private launch/WSL, V1-V7/P0/independent93/privacy13/rights gates unchanged."
   },
   "r06b2_candidate": {
     "sha": "17bd5bf05dba9481a5aff14af1bdb6654f0505b6",
@@ -2828,7 +2828,7 @@
       "native_execution": "NOT_RUN",
       "private_l06_ready": false
     },
-    "pre_handoff_next": "Report182 atomic pre-Codex queue (advisory aliases, canonical 33 unchanged): execute I01 first with live-head recheck, then I02/I03/I04 and independent A/L/H eligible slices. Close each task only with its exact acceptance receipt, no unnecessary repeat. Conditional CI and artifact runtime tasks stay blocked/not-run when unavailable; no local/native/private/rights/student acceptance inferred. Follow Report181 three-item delivery, preserve frozen A/V1-V7, L06 HOLD/no WSL, 93 independent/13 privacy, P0/L07/G02–05 and publication/rights/student gates. No merge/deploy/release.",
+    "pre_handoff_next": "Report183: advisory I01–I06 and A01/A06 VERIFIED_BOUNDED; PR61 combined candidate 677e98f01e6d067350c1198790210925b2bb1e6f, Verify46176848139 in progress at observation. Consume actual exact-head focused and application job logs for I07/I08, repair observed defects for I09, pin I10. In parallel A02 original course source/lab/transcript mapping, then A03/A05/A04/A07 and eligible S/G/D/L/H tasks. New owner requirement: final Software folder must preserve course-required exported/importable Eclipse Java project format and actual specifications; no invented final ZIP rule. Course-compatible A first, C separate, all28 A Postman routes, Java8 vs21 and no source freeze breach; actual Canvas format and student obligations separate. Report181 three items unchanged. No merge/deploy/release, no L06 private launch/WSL, V1-V7/P0/independent93/privacy13/rights gates unchanged.",
     "release_inventory_candidate": {
       "report": "docs/handoffs/claude-local-execution-2026-11-24/125_RELEASE_MIGRATION_INVENTORY_CORRECTION.md",
       "pr": 59,
@@ -4385,7 +4385,8 @@
     "artifact_state": "NOT_RUN",
     "private_l06_ready": false,
     "distribution": "BLOCKED",
-    "next": "Report181: owner requires exactly one professor-facing folder with 01 Software folder, 02 complete direct project guide, 03 course-first E2E demonstration script. Treat all actually course-aligned functionality as core including beyond original proposal, explicitly distinguish genuine extensions. Preserve frozen A and distinct C build/runtime; clean presentation without removing mandatory notices, directives, attribution or protected source; no fake authorship or submission. Additional pre-Codex Batch01 integration/protected-source audit next; Batch02 actual academic deliverables follow exact inspected sources and final tested package, then bounded security/licensing, residual contracts, efficiency and reconciliation as useful. Report180 remains valid baseline but final delivery must satisfy Report181. No merge/deploy/release or distribution clearance; existing L06 HOLD/no WSL, P0/V7, independent/privacy/rights/student gates unchanged."
+    "next": "Report183: advisory I01–I06 and A01/A06 VERIFIED_BOUNDED; PR61 combined candidate 677e98f01e6d067350c1198790210925b2bb1e6f, Verify46176848139 in progress at observation. Consume actual exact-head focused and application job logs for I07/I08, repair observed defects for I09, pin I10. In parallel A02 original course source/lab/transcript mapping, then A03/A05/A04/A07 and eligible S/G/D/L/H tasks. New owner requirement: final Software folder must preserve course-required exported/importable Eclipse Java project format and actual specifications; no invented final ZIP rule. Course-compatible A first, C separate, all28 A Postman routes, Java8 vs21 and no source freeze breach; actual Canvas format and student obligations separate. Report181 three items unchanged. No merge/deploy/release, no L06 private launch/WSL, V1-V7/P0/independent93/privacy13/rights gates unchanged.",
+    "course_export_contract": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md"
   },
   "atomic_pre_codex_queue": {
     "date": "2026-11-29 PHT",
@@ -4402,6 +4403,43 @@
     "state": "OPEN",
     "unknown_dependencies": 0,
     "cycles": 0,
-    "next": "Report182 atomic pre-Codex queue (advisory aliases, canonical 33 unchanged): execute I01 first with live-head recheck, then I02/I03/I04 and independent A/L/H eligible slices. Close each task only with its exact acceptance receipt, no unnecessary repeat. Conditional CI and artifact runtime tasks stay blocked/not-run when unavailable; no local/native/private/rights/student acceptance inferred. Follow Report181 three-item delivery, preserve frozen A/V1-V7, L06 HOLD/no WSL, 93 independent/13 privacy, P0/L07/G02–05 and publication/rights/student gates. No merge/deploy/release."
+    "next": "Report183: advisory I01–I06 and A01/A06 VERIFIED_BOUNDED; PR61 combined candidate 677e98f01e6d067350c1198790210925b2bb1e6f, Verify46176848139 in progress at observation. Consume actual exact-head focused and application job logs for I07/I08, repair observed defects for I09, pin I10. In parallel A02 original course source/lab/transcript mapping, then A03/A05/A04/A07 and eligible S/G/D/L/H tasks. New owner requirement: final Software folder must preserve course-required exported/importable Eclipse Java project format and actual specifications; no invented final ZIP rule. Course-compatible A first, C separate, all28 A Postman routes, Java8 vs21 and no source freeze breach; actual Canvas format and student obligations separate. Report181 three items unchanged. No merge/deploy/release, no L06 private launch/WSL, V1-V7/P0/independent93/privacy13/rights gates unchanged.",
+    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+    "current_report_blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
+    "completed": [
+      "I01",
+      "I02",
+      "I03",
+      "I04",
+      "I05",
+      "I06",
+      "A01",
+      "A06"
+    ],
+    "pending": [
+      "I07",
+      "I08"
+    ],
+    "current_manifest_blob": "071fbd0655f20cd382be70a1238ce47c0e75c76c"
+  },
+  "pre_codex_integration_candidate": {
+    "date": "2026-11-29 PHT",
+    "intake": "17939626486c494cf450cd43746b2efdb6a83371",
+    "main": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+    "pr": 61,
+    "head": "677e98f01e6d067350c1198790210925b2bb1e6f",
+    "branch": "verify/pre-codex-integration-20261129",
+    "tree": "f7eafc96489231c59ed0f86c6f02883f8ee5cc3f",
+    "draft": true,
+    "run": 46176848139,
+    "run_state": "in_progress",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+    "report_blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
+    "state": "CANDIDATE",
+    "pending_runs": [
+      46176848139
+    ],
+    "protected_scope": "125 A existing blobs +7 migrations; no changed paths",
+    "next": "Report183: advisory I01–I06 and A01/A06 VERIFIED_BOUNDED; PR61 combined candidate 677e98f01e6d067350c1198790210925b2bb1e6f, Verify46176848139 in progress at observation. Consume actual exact-head focused and application job logs for I07/I08, repair observed defects for I09, pin I10. In parallel A02 original course source/lab/transcript mapping, then A03/A05/A04/A07 and eligible S/G/D/L/H tasks. New owner requirement: final Software folder must preserve course-required exported/importable Eclipse Java project format and actual specifications; no invented final ZIP rule. Course-compatible A first, C separate, all28 A Postman routes, Java8 vs21 and no source freeze breach; actual Canvas format and student obligations separate. Report181 three items unchanged. No merge/deploy/release, no L06 private launch/WSL, V1-V7/P0/independent93/privacy13/rights gates unchanged."
   }
 }

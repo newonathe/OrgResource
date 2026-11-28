@@ -15,12 +15,17 @@
       "title": "Compare exact live main and PR58/59/60 ancestry and file inventory",
       "depends_on": [],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Verified shared base and per-file delta; recheck live heads before write.",
       "canonical": [
         "R00",
         "R09"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+        "blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
+        "scope": "Exact source and deterministic comparison"
+      }
     },
     {
       "id": "I02",
@@ -30,12 +35,17 @@
         "I01"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "PR58 outage and PR59 guard compatibility, exact conflict map and no weakened checks.",
       "canonical": [
         "R00",
         "R09"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+        "blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
+        "scope": "Exact source and deterministic comparison"
+      }
     },
     {
       "id": "I03",
@@ -45,12 +55,17 @@
         "I01"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Unique vs duplicate functions/tests; adopt only justified changes.",
       "canonical": [
         "R00",
         "R09"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+        "blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
+        "scope": "Exact source and deterministic comparison"
+      }
     },
     {
       "id": "I04",
@@ -60,12 +75,17 @@
         "I01"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Exact path/blob equality and refusal on unauthorized changes.",
       "canonical": [
         "R00",
         "R09"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+        "blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
+        "scope": "Exact source and deterministic comparison"
+      }
     },
     {
       "id": "I05",
@@ -77,12 +97,17 @@
         "I04"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Bounded reviewed source and test plan, no harness mixing.",
       "canonical": [
         "R00",
         "R09"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+        "blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
+        "scope": "Scoped integration review plus exact prior evidence; not independent review"
+      }
     },
     {
       "id": "I06",
@@ -92,12 +117,17 @@
         "I05"
       ],
       "executor": "CHAT_GITHUB_GUARDED_CI",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "New dedicated branch/draft PR, expected-base and non-force, no main merge.",
       "canonical": [
         "R00",
         "R09"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+        "blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
+        "scope": "Remote draft PR61 candidate created; runtime not accepted"
+      }
     },
     {
       "id": "I07",
@@ -107,12 +137,18 @@
         "I06"
       ],
       "executor": "CHAT_GITHUB_GUARDED_CI",
-      "state": "OPEN",
+      "state": "IN_PROGRESS",
       "acceptance": "Actual exact-head CI results including refusal cases, not staged assertions.",
       "canonical": [
         "R00",
         "R09"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+        "sha": "677e98f01e6d067350c1198790210925b2bb1e6f",
+        "run": 46176848139,
+        "actual": "Combined Verify in progress; no terminal acceptance"
+      }
     },
     {
       "id": "I08",
@@ -122,12 +158,18 @@
         "I07"
       ],
       "executor": "CHAT_GITHUB_GUARDED_CI",
-      "state": "OPEN",
+      "state": "IN_PROGRESS",
       "acceptance": "Actual required jobs, exact source, real isolated DB, failures/cleanup; no unnecessary repeat.",
       "canonical": [
         "R00",
         "R09"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+        "sha": "677e98f01e6d067350c1198790210925b2bb1e6f",
+        "run": 46176848139,
+        "actual": "Combined Verify in progress; no terminal acceptance"
+      }
     },
     {
       "id": "I09",
@@ -166,12 +208,17 @@
       "title": "Reconcile assignment, syllabus and original proposal into requirement rows",
       "depends_on": [],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Actual source pages and terminology, required vs optional vs interpretation; no invented requirements.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+        "blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
+        "scope": "Source authority and format checklist; actual Canvas not verified"
+      }
     },
     {
       "id": "A02",
@@ -242,12 +289,17 @@
         "A01"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Printed deadline, actual video/COA/peer/UI conditions, Canvas/Twilio interpretation unverified.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+        "blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
+        "scope": "Source authority and format checklist; actual Canvas not verified"
+      }
     },
     {
       "id": "A07",
@@ -1130,5 +1182,14 @@
     }
   ],
   "limits": "READ tasks finish source-bound technical outputs not external sign-off. GIT_CI needs authorized safe runner and exact receipt; RENDER requires actual artifact runtime and inspection. Container ClientError at intake. No final distribution or student certification. No duplicate verified work. If no material gap stop.",
-  "next": "Report182 atomic pre-Codex queue (advisory aliases, canonical 33 unchanged): execute I01 first with live-head recheck, then I02/I03/I04 and independent A/L/H eligible slices. Close each task only with its exact acceptance receipt, no unnecessary repeat. Conditional CI and artifact runtime tasks stay blocked/not-run when unavailable; no local/native/private/rights/student acceptance inferred. Follow Report181 three-item delivery, preserve frozen A/V1-V7, L06 HOLD/no WSL, 93 independent/13 privacy, P0/L07/G02–05 and publication/rights/student gates. No merge/deploy/release."
+  "next": "Report183: advisory I01–I06 and A01/A06 VERIFIED_BOUNDED; PR61 combined candidate 677e98f01e6d067350c1198790210925b2bb1e6f, Verify46176848139 in progress at observation. Consume actual exact-head focused and application job logs for I07/I08, repair observed defects for I09, pin I10. In parallel A02 original course source/lab/transcript mapping, then A03/A05/A04/A07 and eligible S/G/D/L/H tasks. New owner requirement: final Software folder must preserve course-required exported/importable Eclipse Java project format and actual specifications; no invented final ZIP rule. Course-compatible A first, C separate, all28 A Postman routes, Java8 vs21 and no source freeze breach; actual Canvas format and student obligations separate. Report181 three items unchanged. No merge/deploy/release, no L06 private launch/WSL, V1-V7/P0/independent93/privacy13/rights gates unchanged.",
+  "latest_checkpoint": {
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+    "blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
+    "completed": 8,
+    "in_progress": 2,
+    "open": 59,
+    "candidate": "677e98f01e6d067350c1198790210925b2bb1e6f",
+    "run": 46176848139
+  }
 }

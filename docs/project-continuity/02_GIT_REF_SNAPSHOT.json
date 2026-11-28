@@ -2059,5 +2059,19 @@
     ],
     "state": "CODEX_ENGINEERING_DISPATCH_PREPARED",
     "private_l06_ready": false
+  },
+  "pre_codex_integration_candidate": {
+    "date": "2026-11-29 PHT",
+    "intake": "17939626486c494cf450cd43746b2efdb6a83371",
+    "main": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+    "pr": 61,
+    "head": "677e98f01e6d067350c1198790210925b2bb1e6f",
+    "branch": "verify/pre-codex-integration-20261129",
+    "tree": "f7eafc96489231c59ed0f86c6f02883f8ee5cc3f",
+    "draft": true,
+    "run": 46176848139,
+    "run_state": "in_progress",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+    "report_blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7"
   }
 }
