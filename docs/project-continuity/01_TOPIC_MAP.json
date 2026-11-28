@@ -419,20 +419,20 @@
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
-          "blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL source cross-reference/dispatch and actual CI reconciliation; render/native/private NOT_RUN"
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/208_CURRENT_CODEX_MASTER_LAUNCH.md",
-          "blob": "6d0df1d1b814c0054b2f551727e4da8a91f2898a",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "3dc877958d82e5016e2f33f8d6829474497764e8",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL current manual launch, gates retained"
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_SPECIFIC_CODEX_DISPATCH.json",
-          "blob": "3b053fe34eecd4f94841051756ad0081e757c900",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "6b68cb2f15e7ad108ea3a89556e449f560af615d",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL task selection/permission map, source-only"
         }
       ]
@@ -801,20 +801,20 @@
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
-          "blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL source cross-reference/dispatch and actual CI reconciliation; render/native/private NOT_RUN"
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/208_CURRENT_CODEX_MASTER_LAUNCH.md",
-          "blob": "6d0df1d1b814c0054b2f551727e4da8a91f2898a",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "3dc877958d82e5016e2f33f8d6829474497764e8",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL current manual launch, gates retained"
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_SPECIFIC_CODEX_DISPATCH.json",
-          "blob": "3b053fe34eecd4f94841051756ad0081e757c900",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "6b68cb2f15e7ad108ea3a89556e449f560af615d",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL task selection/permission map, source-only"
         }
       ]
@@ -1304,20 +1304,20 @@
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
-          "blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL source cross-reference/dispatch and actual CI reconciliation; render/native/private NOT_RUN"
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/208_CURRENT_CODEX_MASTER_LAUNCH.md",
-          "blob": "6d0df1d1b814c0054b2f551727e4da8a91f2898a",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "3dc877958d82e5016e2f33f8d6829474497764e8",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL current manual launch, gates retained"
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_SPECIFIC_CODEX_DISPATCH.json",
-          "blob": "3b053fe34eecd4f94841051756ad0081e757c900",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "6b68cb2f15e7ad108ea3a89556e449f560af615d",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL task selection/permission map, source-only"
         }
       ]
@@ -1662,20 +1662,20 @@
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
-          "blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL source cross-reference/dispatch and actual CI reconciliation; render/native/private NOT_RUN"
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/208_CURRENT_CODEX_MASTER_LAUNCH.md",
-          "blob": "6d0df1d1b814c0054b2f551727e4da8a91f2898a",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "3dc877958d82e5016e2f33f8d6829474497764e8",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL current manual launch, gates retained"
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_SPECIFIC_CODEX_DISPATCH.json",
-          "blob": "3b053fe34eecd4f94841051756ad0081e757c900",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "6b68cb2f15e7ad108ea3a89556e449f560af615d",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL task selection/permission map, source-only"
         }
       ]
@@ -2796,20 +2796,20 @@
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
-          "blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL source cross-reference/dispatch and actual CI reconciliation; render/native/private NOT_RUN"
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/208_CURRENT_CODEX_MASTER_LAUNCH.md",
-          "blob": "6d0df1d1b814c0054b2f551727e4da8a91f2898a",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "3dc877958d82e5016e2f33f8d6829474497764e8",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL current manual launch, gates retained"
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_SPECIFIC_CODEX_DISPATCH.json",
-          "blob": "3b053fe34eecd4f94841051756ad0081e757c900",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "6b68cb2f15e7ad108ea3a89556e449f560af615d",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL task selection/permission map, source-only"
         }
       ]
@@ -3341,20 +3341,20 @@
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
-          "blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL source cross-reference/dispatch and actual CI reconciliation; render/native/private NOT_RUN"
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/208_CURRENT_CODEX_MASTER_LAUNCH.md",
-          "blob": "6d0df1d1b814c0054b2f551727e4da8a91f2898a",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "3dc877958d82e5016e2f33f8d6829474497764e8",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL current manual launch, gates retained"
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_SPECIFIC_CODEX_DISPATCH.json",
-          "blob": "3b053fe34eecd4f94841051756ad0081e757c900",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "6b68cb2f15e7ad108ea3a89556e449f560af615d",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL task selection/permission map, source-only"
         }
       ]
@@ -4709,20 +4709,20 @@
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
-          "blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL source cross-reference/dispatch and actual CI reconciliation; render/native/private NOT_RUN"
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/208_CURRENT_CODEX_MASTER_LAUNCH.md",
-          "blob": "6d0df1d1b814c0054b2f551727e4da8a91f2898a",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "3dc877958d82e5016e2f33f8d6829474497764e8",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL current manual launch, gates retained"
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_SPECIFIC_CODEX_DISPATCH.json",
-          "blob": "3b053fe34eecd4f94841051756ad0081e757c900",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "6b68cb2f15e7ad108ea3a89556e449f560af615d",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL task selection/permission map, source-only"
         }
       ]
@@ -5870,20 +5870,20 @@
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
-          "blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL source cross-reference/dispatch and actual CI reconciliation; render/native/private NOT_RUN"
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/208_CURRENT_CODEX_MASTER_LAUNCH.md",
-          "blob": "6d0df1d1b814c0054b2f551727e4da8a91f2898a",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "3dc877958d82e5016e2f33f8d6829474497764e8",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL current manual launch, gates retained"
         },
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_SPECIFIC_CODEX_DISPATCH.json",
-          "blob": "3b053fe34eecd4f94841051756ad0081e757c900",
-          "ref": "0b44cbee7f7a02d753004bd80c515e1edc0ef680",
+          "blob": "6b68cb2f15e7ad108ea3a89556e449f560af615d",
+          "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL task selection/permission map, source-only"
         }
       ]
