@@ -4403,9 +4403,9 @@
     "state": "OPEN",
     "unknown_dependencies": 0,
     "cycles": 0,
-    "next": "Report191: D02/D03/D06 VERIFIED_BOUNDED (35/69 complete,34 open); G10/G11/G12 then D04/D05/D07/D08/D09, S05 gated. No new native tests, source changes, recording, distribution, merge, deploy or release. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged; rights/privacy13/independent93/student gates remain.",
-    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/191_COURSE_DEMONSTRATION_SCENES_AND_CONTINUITY_RECONCILIATION.md",
-    "current_report_blob": "c6159f759dd98291507beac0510db7fe2e60b2e1",
+    "next": "Report192: G10/D05/D07 VERIFIED_BOUNDED (38/69 complete,31 open). All A/C routed screens and role-aware workflow guide, CRUD/inventory and image demonstration scenes. Next G11 exact C endpoint reference then G12/D04/D08/D09; S05 materialized projection/rights remain separate. Prior CI reused; no new browser/Java/MySQL run, recording, package, rights/independent/student acceptance. L06 HOLD/no WSL; frozen A/V1–V7/P0 unchanged; no merge/deploy/release.",
+    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/192_UI_NAVIGATION_CRUD_AND_IMAGE_DEMONSTRATION.md",
+    "current_report_blob": "5d7f84d19f9ea166634d3abbe7c854fb5c6bbc0e",
     "completed": [
       "I01",
       "I02",
@@ -4437,17 +4437,20 @@
       "G07",
       "G08",
       "G09",
+      "G10",
       "G13",
       "D01",
       "D02",
       "D03",
-      "D06"
+      "D05",
+      "D06",
+      "D07"
     ],
     "pending": [],
-    "current_manifest_blob": "7a4ff0d93aa0e96e00c270a58ce0c83390601d7f",
+    "current_manifest_blob": "f4851a8ed89f5109c719e256445ce90589ad27a8",
     "previous_checkpoint": {
-      "current_report": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md",
-      "current_report_blob": "544cc90eb1a0033b43a211516a4d936c72332808",
+      "current_report": "docs/handoffs/claude-local-execution-2026-11-24/191_COURSE_DEMONSTRATION_SCENES_AND_CONTINUITY_RECONCILIATION.md",
+      "current_report_blob": "c6159f759dd98291507beac0510db7fe2e60b2e1",
       "completed": [
         "I01",
         "I02",
@@ -4456,19 +4459,40 @@
         "I05",
         "I06",
         "I07",
+        "I08",
+        "I09",
+        "I10",
         "A01",
         "A02",
         "A03",
+        "A04",
+        "A05",
         "A06",
-        "S01"
+        "A07",
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G13",
+        "D01",
+        "D02",
+        "D03",
+        "D06"
       ],
-      "pending": [
-        "I08"
-      ],
-      "current_manifest_blob": "af9e004f9629069e3605fa3f0385b20633660b41",
-      "next": "Report184: I07, A02, A03 and S01 VERIFIED_BOUNDED in their defined scopes (12/69 completed, I08 still running, 56 open). PR61 Verify46176848139 actual guard/A/React jobs passed; C141077374230 still in progress at observation. Next consume terminal C receipt, I09/I10; independently A05 proposal differences, A04 exact C route/source classification, G05 query catalog, G08/G09 course integration/image reference, G02 actual setup and S02 when A07 complete. Use Report184 exact inventory and course-source map, do not reread verified materials without drift. Report181 three-item format/Report183 export requirements unchanged. No native, independent, legal, private, production or student acceptance; no merge/deploy/release, L06 HOLD, no WSL, frozen A/V1-V7, P0 gates."
+      "pending": [],
+      "current_manifest_blob": "7a4ff0d93aa0e96e00c270a58ce0c83390601d7f",
+      "next": "Report191: D02/D03/D06 VERIFIED_BOUNDED (35/69 complete,34 open); G10/G11/G12 then D04/D05/D07/D08/D09, S05 gated. No new native tests, source changes, recording, distribution, merge, deploy or release. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged; rights/privacy13/independent93/student gates remain."
     },
-    "open_count": 34
+    "open_count": 31
   },
   "pre_codex_integration_candidate": {
     "date": "2026-11-29 PHT",

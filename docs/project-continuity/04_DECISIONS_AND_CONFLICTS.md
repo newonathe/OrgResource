@@ -587,3 +587,6 @@ Report190: G07/D01/G01 VERIFIED_BOUNDED (32/69 complete,37 open). Actual busines
 
 ## Report191 — demo protocol evidence and stale-pointer supersession
 Report191: D02/D03/D06 VERIFIED_BOUNDED (35/69 complete,34 open); G10/G11/G12 then D04/D05/D07/D08/D09, S05 gated. No new native tests, source changes, recording, distribution, merge, deploy or release. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged; rights/privacy13/independent93/student gates remain.
+
+## Report192 — distinguish A Postman image contract from C UI and receipt recovery
+Report192: G10/D05/D07 VERIFIED_BOUNDED (38/69 complete,31 open). All A/C routed screens and role-aware workflow guide, CRUD/inventory and image demonstration scenes. Next G11 exact C endpoint reference then G12/D04/D08/D09; S05 materialized projection/rights remain separate. Prior CI reused; no new browser/Java/MySQL run, recording, package, rights/independent/student acceptance. L06 HOLD/no WSL; frozen A/V1–V7/P0 unchanged; no merge/deploy/release.

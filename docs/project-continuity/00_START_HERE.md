@@ -1,5 +1,9 @@
 # OrgResource — universal project context entry point
 
+## Current - UI navigation, CRUD and image demonstration (2026-11-29 PHT)
+
+[Report192](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/192_UI_NAVIGATION_CRUD_AND_IMAGE_DEMONSTRATION.md): Report192: G10/D05/D07 VERIFIED_BOUNDED (38/69 complete,31 open). All A/C routed screens and role-aware workflow guide, CRUD/inventory and image demonstration scenes. Next G11 exact C endpoint reference then G12/D04/D08/D09; S05 materialized projection/rights remain separate. Prior CI reused; no new browser/Java/MySQL run, recording, package, rights/independent/student acceptance. L06 HOLD/no WSL; frozen A/V1–V7/P0 unchanged; no merge/deploy/release.
+
 ## Current - Course demonstration scenes and continuity reconciliation (2026-11-29 PHT)
 
 [Report191](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/191_COURSE_DEMONSTRATION_SCENES_AND_CONTINUITY_RECONCILIATION.md): Report191: D02/D03/D06 VERIFIED_BOUNDED (35/69 complete,34 open); G10/G11/G12 then D04/D05/D07/D08/D09, S05 gated. No new native tests, source changes, recording, distribution, merge, deploy or release. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged; rights/privacy13/independent93/student gates remain.

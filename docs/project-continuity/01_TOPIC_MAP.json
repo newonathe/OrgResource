@@ -264,6 +264,14 @@
           "blob": "c6159f759dd98291507beac0510db7fe2e60b2e1",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "SOURCE_ONLY scene manuscript; prior actual terminal CI rechecked; native/student NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/192_UI_NAVIGATION_CRUD_AND_IMAGE_DEMONSTRATION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "5d7f84d19f9ea166634d3abbe7c854fb5c6bbc0e",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "SOURCE_ONLY UI routes, controls, practical workflows and demo manuscript; prior CI reused"
         }
       ]
     },
@@ -961,6 +969,14 @@
           "blob": "c6159f759dd98291507beac0510db7fe2e60b2e1",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "SOURCE_ONLY scene manuscript; prior actual terminal CI rechecked; native/student NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/192_UI_NAVIGATION_CRUD_AND_IMAGE_DEMONSTRATION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "5d7f84d19f9ea166634d3abbe7c854fb5c6bbc0e",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "SOURCE_ONLY UI routes, controls, practical workflows and demo manuscript; prior CI reused"
         }
       ]
     },
@@ -1149,6 +1165,14 @@
           "blob": "544cc90eb1a0033b43a211516a4d936c72332808",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL report, bounded source course mapping and actual partial CI receipts; C pending"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/192_UI_NAVIGATION_CRUD_AND_IMAGE_DEMONSTRATION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "5d7f84d19f9ea166634d3abbe7c854fb5c6bbc0e",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "SOURCE_ONLY UI routes, controls, practical workflows and demo manuscript; prior CI reused"
         }
       ]
     },
@@ -3952,6 +3976,14 @@
           "blob": "c6159f759dd98291507beac0510db7fe2e60b2e1",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "SOURCE_ONLY scene manuscript; prior actual terminal CI rechecked; native/student NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/192_UI_NAVIGATION_CRUD_AND_IMAGE_DEMONSTRATION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "5d7f84d19f9ea166634d3abbe7c854fb5c6bbc0e",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "SOURCE_ONLY UI routes, controls, practical workflows and demo manuscript; prior CI reused"
         }
       ]
     },
@@ -4043,6 +4075,14 @@
           "blob": "1920c144374346d6be41f522a39d0256db95781b",
           "ref": "56e03c004d15ad89b708ec2e02348a74aa9c399f",
           "review": "SOURCE_ONLY recovered design / privacy / decision and reviewer dispatch"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/192_UI_NAVIGATION_CRUD_AND_IMAGE_DEMONSTRATION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "5d7f84d19f9ea166634d3abbe7c854fb5c6bbc0e",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "SOURCE_ONLY UI routes, controls, practical workflows and demo manuscript; prior CI reused"
         }
       ]
     },
