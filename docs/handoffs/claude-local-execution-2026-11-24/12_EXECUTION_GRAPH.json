@@ -4403,9 +4403,9 @@
     "state": "OPEN",
     "unknown_dependencies": 0,
     "cycles": 0,
-    "next": "Report205: L09/L10 VERIFIED_BOUNDED (60/69 complete,9 open). New metadata-only exclusion guard actual CI46197291095/job141141268816:1466 rows,291 included,1173 excluded,2 held,13 privacy flags excluded,12 mutation+7 unsafe-path refusals. No membership/source/history change. Owner decision packet OD205-01–15 prepared, no approval, rights/security/native/private/independent/student gates retained. Next H01 exact CPX contract reconciliation and H02 portable fixture reconciliation, then H03/H04/H06/H07 as dependencies permit. G16/D11/H05 actual render/layout blocked; no retained distribution; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
-    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/205_EXCLUSION_GUARD_AND_OWNER_DECISIONS.md",
-    "current_report_blob": "2b3c8c1718ddd3f8ae766556284c5b3c06a1764e",
+    "next": "Report206: H01/H02 VERIFIED_BOUNDED (62/69 complete,7 open). CPX01–10 reconciled against exact PR61 source, all feature implementation/acceptance still PROPOSED/NOT_RUN and P0 HOLD. Actual Windows pure fixture failure CI46198562633/job141145272153 (file handle on early scope refusal); two-file harness-only correction 62417864, actual corrected CI46198689546/job141145659925 success, both markers and exclusive reopen. Historical harness768418c9 retained; correction branch separate, not native accepted. Next H03 task-specific source/evidence/test/permission dispatch and H04 guide/script/package consistency, then H06 exact receipts/refs and H07 launch; G16/D11/H05 actual render/layout remain blocked. No native/ConPTY/private/off-host/rights/independent/student clearance; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/206_CPX_RECONCILIATION_AND_PORTABLE_DISPOSAL_RECEIPT.md",
+    "current_report_blob": "a344196d4db5662a0c22077f2d830fef90e87591",
     "completed": [
       "I01",
       "I02",
@@ -4428,6 +4428,10 @@
       "S02",
       "S03",
       "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
       "G01",
       "G02",
       "G03",
@@ -4442,6 +4446,7 @@
       "G12",
       "G13",
       "G14",
+      "G15",
       "D01",
       "D02",
       "D03",
@@ -4452,27 +4457,24 @@
       "D08",
       "D09",
       "D10",
-      "G15",
-      "S05",
-      "S06",
-      "L08",
-      "S07",
-      "S08",
       "L01",
       "L02",
-      "L04",
       "L03",
+      "L04",
       "L05",
       "L06",
       "L07",
+      "L08",
       "L09",
-      "L10"
+      "L10",
+      "H01",
+      "H02"
     ],
     "pending": [],
-    "current_manifest_blob": "258151adddfb44e588d57019f5d0723fcbddd076",
+    "current_manifest_blob": "2317c351bf33d07f140769d707f29c1543c3ccc9",
     "previous_checkpoint": {
-      "current_report": "docs/handoffs/claude-local-execution-2026-11-24/204_SECURITY_SCREEN_AND_NOTICE_REGISTER.md",
-      "current_report_blob": "77c09c01ae0d10c5e165cf7896ffbe8dea42389a",
+      "current_report": "docs/handoffs/claude-local-execution-2026-11-24/205_EXCLUSION_GUARD_AND_OWNER_DECISIONS.md",
+      "current_report_blob": "2b3c8c1718ddd3f8ae766556284c5b3c06a1764e",
       "completed": [
         "I01",
         "I02",
@@ -4531,13 +4533,15 @@
         "L03",
         "L05",
         "L06",
-        "L07"
+        "L07",
+        "L09",
+        "L10"
       ],
       "pending": [],
-      "current_manifest_blob": "852005e7ff8939ddc2d4e3cdb747dcab4bd732a2",
-      "next": "Report204: L06/L07 VERIFIED_BOUNDED (58/69 complete,11 open). 4 actual exact-head OSV jobs; 514 submitted version queries,788 mapped entries, A196 distinct advisory IDs/27 Maven JARs (29 critical,98 high,58 moderate,11 low), C127 and 544 npm lock entries zero returned; Guava embedded candidates4 IDs, applicability unresolved. No runtime/security clearance. Notice register223/223 JARs,249 members,27 specific prior source correspondence/222 filename-hash only, all rights BLOCKED. Next L10 rights/security/independent owner packet, L09 authorized exclusion fixes and H01/H02/H03/H04/H06/H07 as dependencies permit. G16/D11 render blocked; no retained distribution, native/private/independent/student acceptance. Private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release."
+      "current_manifest_blob": "258151adddfb44e588d57019f5d0723fcbddd076",
+      "next": "Report205: L09/L10 VERIFIED_BOUNDED (60/69 complete,9 open). New metadata-only exclusion guard actual CI46197291095/job141141268816:1466 rows,291 included,1173 excluded,2 held,13 privacy flags excluded,12 mutation+7 unsafe-path refusals. No membership/source/history change. Owner decision packet OD205-01–15 prepared, no approval, rights/security/native/private/independent/student gates retained. Next H01 exact CPX contract reconciliation and H02 portable fixture reconciliation, then H03/H04/H06/H07 as dependencies permit. G16/D11/H05 actual render/layout blocked; no retained distribution; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release."
     },
-    "open_count": 9
+    "open_count": 7
   },
   "pre_codex_integration_candidate": {
     "date": "2026-11-29 PHT",
@@ -4678,5 +4682,25 @@
     "decision_count": 15,
     "approval": "NOT_GRANTED",
     "rights": "BLOCKED"
+  },
+  "cpx_portable_residual_receipt": {
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/206_CPX_RECONCILIATION_AND_PORTABLE_DISPOSAL_RECEIPT.md",
+    "report_blob": "a344196d4db5662a0c22077f2d830fef90e87591",
+    "candidate": "677e98f01e6d067350c1198790210925b2bb1e6f",
+    "original_harness": "768418c9b503e280fa363668d5362fcce3cb6dba",
+    "corrected_harness": "62417864f54ce5ad9a5561a29553f41cfd090f20",
+    "correction_branch": "verify/windows-l06-portable-disposal-20261129",
+    "original_failure": {
+      "run": 46198562633,
+      "job": 141145272153,
+      "state": "FAILED"
+    },
+    "corrected": {
+      "run": 46198689546,
+      "job": 141145659925,
+      "state": "VERIFIED_BOUNDED"
+    },
+    "native": "NOT_RUN",
+    "next": "Report206: H01/H02 VERIFIED_BOUNDED (62/69 complete,7 open). CPX01–10 reconciled against exact PR61 source, all feature implementation/acceptance still PROPOSED/NOT_RUN and P0 HOLD. Actual Windows pure fixture failure CI46198562633/job141145272153 (file handle on early scope refusal); two-file harness-only correction 62417864, actual corrected CI46198689546/job141145659925 success, both markers and exclusive reopen. Historical harness768418c9 retained; correction branch separate, not native accepted. Next H03 task-specific source/evidence/test/permission dispatch and H04 guide/script/package consistency, then H06 exact receipts/refs and H07 launch; G16/D11/H05 actual render/layout remain blocked. No native/ConPTY/private/off-host/rights/independent/student clearance; protected A/V1–V7/P0 unchanged; no merge/deploy/release."
   }
 }
