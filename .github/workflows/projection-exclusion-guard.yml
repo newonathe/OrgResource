@@ -1,0 +1,19 @@
+name: Professor projection exclusion guard
+on:
+  push:
+    branches: [verify/projection-exclusion-guard-20261129]
+    paths:
+      - 'docs/handoffs/claude-local-execution-2026-11-24/205_VERIFY_PROJECTION_EXCLUSIONS.py'
+      - '.github/workflows/projection-exclusion-guard.yml'
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: python3 'docs/handoffs/claude-local-execution-2026-11-24/205_VERIFY_PROJECTION_EXCLUSIONS.py'
