@@ -149,7 +149,7 @@
         }
       ],
       "authority": "Parallel PR9 requirements research; course PDFs still primary.",
-      "next": "Report204: L06/L07 VERIFIED_BOUNDED (58/69 complete,11 open). 4 actual exact-head OSV jobs; 514 submitted version queries,788 mapped entries, A196 distinct advisory IDs/27 Maven JARs (29 critical,98 high,58 moderate,11 low), C127 and 544 npm lock entries zero returned; Guava embedded candidates4 IDs, applicability unresolved. No runtime/security clearance. Notice register223/223 JARs,249 members,27 specific prior source correspondence/222 filename-hash only, all rights BLOCKED. Next L10 rights/security/independent owner packet, L09 authorized exclusion fixes and H01/H02/H03/H04/H06/H07 as dependencies permit. G16/D11 render blocked; no retained distribution, native/private/independent/student acceptance. Private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report205: L09/L10 VERIFIED_BOUNDED (60/69 complete,9 open). New metadata-only exclusion guard actual CI46197291095/job141141268816:1466 rows,291 included,1173 excluded,2 held,13 privacy flags excluded,12 mutation+7 unsafe-path refusals. No membership/source/history change. Owner decision packet OD205-01–15 prepared, no approval, rights/security/native/private/independent/student gates retained. Next H01 exact CPX contract reconciliation and H02 portable fixture reconciliation, then H03/H04/H06/H07 as dependencies permit. G16/D11/H05 actual render/layout blocked; no retained distribution; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -404,6 +404,18 @@
           "blob": "79444fc8bb88e3f7310f1c078b5b0fabb59d1f3d",
           "ref": "53825013d8c8b3abac9444f2626c607cf5c9228f",
           "review": "223 exact JAR/POM rows with 249 notice members"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/205_EXCLUSION_GUARD_AND_OWNER_DECISIONS.md",
+          "blob": "2b3c8c1718ddd3f8ae766556284c5b3c06a1764e",
+          "ref": "9b8736a2ca3c43fde901d8806fe7e5503bcc67ae",
+          "review": "FULL actual metadata exclusion guard receipt and decision packet"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md",
+          "blob": "1160c59c26019c00c9ac2675831cdd03894a2d94",
+          "ref": "9b8736a2ca3c43fde901d8806fe7e5503bcc67ae",
+          "review": "FULL 15 decisions, no approvals"
         }
       ]
     },
@@ -812,7 +824,7 @@
         }
       ],
       "authority": "Immutable A 7f8c0746; actual course code and evidence separate from Extended.",
-      "next": "Report204: L06/L07 VERIFIED_BOUNDED (58/69 complete,11 open). 4 actual exact-head OSV jobs; 514 submitted version queries,788 mapped entries, A196 distinct advisory IDs/27 Maven JARs (29 critical,98 high,58 moderate,11 low), C127 and 544 npm lock entries zero returned; Guava embedded candidates4 IDs, applicability unresolved. No runtime/security clearance. Notice register223/223 JARs,249 members,27 specific prior source correspondence/222 filename-hash only, all rights BLOCKED. Next L10 rights/security/independent owner packet, L09 authorized exclusion fixes and H01/H02/H03/H04/H06/H07 as dependencies permit. G16/D11 render blocked; no retained distribution, native/private/independent/student acceptance. Private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report205: L09/L10 VERIFIED_BOUNDED (60/69 complete,9 open). New metadata-only exclusion guard actual CI46197291095/job141141268816:1466 rows,291 included,1173 excluded,2 held,13 privacy flags excluded,12 mutation+7 unsafe-path refusals. No membership/source/history change. Owner decision packet OD205-01–15 prepared, no approval, rights/security/native/private/independent/student gates retained. Next H01 exact CPX contract reconciliation and H02 portable fixture reconciliation, then H03/H04/H06/H07 as dependencies permit. G16/D11/H05 actual render/layout blocked; no retained distribution; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -1241,6 +1253,18 @@
           "blob": "79444fc8bb88e3f7310f1c078b5b0fabb59d1f3d",
           "ref": "53825013d8c8b3abac9444f2626c607cf5c9228f",
           "review": "223 exact JAR/POM rows with 249 notice members"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/205_EXCLUSION_GUARD_AND_OWNER_DECISIONS.md",
+          "blob": "2b3c8c1718ddd3f8ae766556284c5b3c06a1764e",
+          "ref": "9b8736a2ca3c43fde901d8806fe7e5503bcc67ae",
+          "review": "FULL actual metadata exclusion guard receipt and decision packet"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md",
+          "blob": "1160c59c26019c00c9ac2675831cdd03894a2d94",
+          "ref": "9b8736a2ca3c43fde901d8806fe7e5503bcc67ae",
+          "review": "FULL 15 decisions, no approvals"
         }
       ]
     },
@@ -1350,7 +1374,7 @@
         }
       ],
       "authority": "Actual exact-main integration and historical phase receipts; exact head and bounded scope only.",
-      "next": "Report204: L06/L07 VERIFIED_BOUNDED (58/69 complete,11 open). 4 actual exact-head OSV jobs; 514 submitted version queries,788 mapped entries, A196 distinct advisory IDs/27 Maven JARs (29 critical,98 high,58 moderate,11 low), C127 and 544 npm lock entries zero returned; Guava embedded candidates4 IDs, applicability unresolved. No runtime/security clearance. Notice register223/223 JARs,249 members,27 specific prior source correspondence/222 filename-hash only, all rights BLOCKED. Next L10 rights/security/independent owner packet, L09 authorized exclusion fixes and H01/H02/H03/H04/H06/H07 as dependencies permit. G16/D11 render blocked; no retained distribution, native/private/independent/student acceptance. Private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report205: L09/L10 VERIFIED_BOUNDED (60/69 complete,9 open). New metadata-only exclusion guard actual CI46197291095/job141141268816:1466 rows,291 included,1173 excluded,2 held,13 privacy flags excluded,12 mutation+7 unsafe-path refusals. No membership/source/history change. Owner decision packet OD205-01–15 prepared, no approval, rights/security/native/private/independent/student gates retained. Next H01 exact CPX contract reconciliation and H02 portable fixture reconciliation, then H03/H04/H06/H07 as dependencies permit. G16/D11/H05 actual render/layout blocked; no retained distribution; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/129_PACKAGE_MIGRATION_BYTE_INTEGRITY_AND_OVERLAP.md",
@@ -1563,6 +1587,18 @@
           "blob": "79444fc8bb88e3f7310f1c078b5b0fabb59d1f3d",
           "ref": "53825013d8c8b3abac9444f2626c607cf5c9228f",
           "review": "223 exact JAR/POM rows with 249 notice members"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/205_EXCLUSION_GUARD_AND_OWNER_DECISIONS.md",
+          "blob": "2b3c8c1718ddd3f8ae766556284c5b3c06a1764e",
+          "ref": "9b8736a2ca3c43fde901d8806fe7e5503bcc67ae",
+          "review": "FULL actual metadata exclusion guard receipt and decision packet"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md",
+          "blob": "1160c59c26019c00c9ac2675831cdd03894a2d94",
+          "ref": "9b8736a2ca3c43fde901d8806fe7e5503bcc67ae",
+          "review": "FULL 15 decisions, no approvals"
         }
       ]
     },
@@ -1614,7 +1650,7 @@
         }
       ],
       "authority": "Parallel PR24 source inventory and publication vetoes; metadata != content inspection.",
-      "next": "Report183: advisory I01–I06 and A01/A06 VERIFIED_BOUNDED; PR61 combined candidate 677e98f01e6d067350c1198790210925b2bb1e6f, Verify46176848139 in progress at observation. Consume actual exact-head focused and application job logs for I07/I08, repair observed defects for I09, pin I10. In parallel A02 original course source/lab/transcript mapping, then A03/A05/A04/A07 and eligible S/G/D/L/H tasks. New owner requirement: final Software folder must preserve course-required exported/importable Eclipse Java project format and actual specifications; no invented final ZIP rule. Course-compatible A first, C separate, all28 A Postman routes, Java8 vs21 and no source freeze breach; actual Canvas format and student obligations separate. Report181 three items unchanged. No merge/deploy/release, no L06 private launch/WSL, V1-V7/P0/independent93/privacy13/rights gates unchanged.",
+      "next": "Report205: L09/L10 VERIFIED_BOUNDED (60/69 complete,9 open). New metadata-only exclusion guard actual CI46197291095/job141141268816:1466 rows,291 included,1173 excluded,2 held,13 privacy flags excluded,12 mutation+7 unsafe-path refusals. No membership/source/history change. Owner decision packet OD205-01–15 prepared, no approval, rights/security/native/private/independent/student gates retained. Next H01 exact CPX contract reconciliation and H02 portable fixture reconciliation, then H03/H04/H06/H07 as dependencies permit. G16/D11/H05 actual render/layout blocked; no retained distribution; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -2061,6 +2097,18 @@
           "blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "FULL report; exact integration tree; runtime pending; course export authority"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/205_EXCLUSION_GUARD_AND_OWNER_DECISIONS.md",
+          "blob": "2b3c8c1718ddd3f8ae766556284c5b3c06a1764e",
+          "ref": "9b8736a2ca3c43fde901d8806fe7e5503bcc67ae",
+          "review": "FULL actual metadata exclusion guard receipt and decision packet"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md",
+          "blob": "1160c59c26019c00c9ac2675831cdd03894a2d94",
+          "ref": "9b8736a2ca3c43fde901d8806fe7e5503bcc67ae",
+          "review": "FULL 15 decisions, no approvals"
         }
       ]
     },
@@ -3205,7 +3253,7 @@
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Report204: L06/L07 VERIFIED_BOUNDED (58/69 complete,11 open). 4 actual exact-head OSV jobs; 514 submitted version queries,788 mapped entries, A196 distinct advisory IDs/27 Maven JARs (29 critical,98 high,58 moderate,11 low), C127 and 544 npm lock entries zero returned; Guava embedded candidates4 IDs, applicability unresolved. No runtime/security clearance. Notice register223/223 JARs,249 members,27 specific prior source correspondence/222 filename-hash only, all rights BLOCKED. Next L10 rights/security/independent owner packet, L09 authorized exclusion fixes and H01/H02/H03/H04/H06/H07 as dependencies permit. G16/D11 render blocked; no retained distribution, native/private/independent/student acceptance. Private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report205: L09/L10 VERIFIED_BOUNDED (60/69 complete,9 open). New metadata-only exclusion guard actual CI46197291095/job141141268816:1466 rows,291 included,1173 excluded,2 held,13 privacy flags excluded,12 mutation+7 unsafe-path refusals. No membership/source/history change. Owner decision packet OD205-01–15 prepared, no approval, rights/security/native/private/independent/student gates retained. Next H01 exact CPX contract reconciliation and H02 portable fixture reconciliation, then H03/H04/H06/H07 as dependencies permit. G16/D11/H05 actual render/layout blocked; no retained distribution; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -4514,6 +4562,18 @@
           "blob": "79444fc8bb88e3f7310f1c078b5b0fabb59d1f3d",
           "ref": "53825013d8c8b3abac9444f2626c607cf5c9228f",
           "review": "223 exact JAR/POM rows with 249 notice members"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/205_EXCLUSION_GUARD_AND_OWNER_DECISIONS.md",
+          "blob": "2b3c8c1718ddd3f8ae766556284c5b3c06a1764e",
+          "ref": "9b8736a2ca3c43fde901d8806fe7e5503bcc67ae",
+          "review": "FULL actual metadata exclusion guard receipt and decision packet"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md",
+          "blob": "1160c59c26019c00c9ac2675831cdd03894a2d94",
+          "ref": "9b8736a2ca3c43fde901d8806fe7e5503bcc67ae",
+          "review": "FULL 15 decisions, no approvals"
         }
       ]
     },
@@ -4668,7 +4728,7 @@
         }
       ],
       "authority": "Read exact current policy, user's latest request; no merge/deploy/host/later-phase without consent.",
-      "next": "Report204: L06/L07 VERIFIED_BOUNDED (58/69 complete,11 open). 4 actual exact-head OSV jobs; 514 submitted version queries,788 mapped entries, A196 distinct advisory IDs/27 Maven JARs (29 critical,98 high,58 moderate,11 low), C127 and 544 npm lock entries zero returned; Guava embedded candidates4 IDs, applicability unresolved. No runtime/security clearance. Notice register223/223 JARs,249 members,27 specific prior source correspondence/222 filename-hash only, all rights BLOCKED. Next L10 rights/security/independent owner packet, L09 authorized exclusion fixes and H01/H02/H03/H04/H06/H07 as dependencies permit. G16/D11 render blocked; no retained distribution, native/private/independent/student acceptance. Private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report205: L09/L10 VERIFIED_BOUNDED (60/69 complete,9 open). New metadata-only exclusion guard actual CI46197291095/job141141268816:1466 rows,291 included,1173 excluded,2 held,13 privacy flags excluded,12 mutation+7 unsafe-path refusals. No membership/source/history change. Owner decision packet OD205-01–15 prepared, no approval, rights/security/native/private/independent/student gates retained. Next H01 exact CPX contract reconciliation and H02 portable fixture reconciliation, then H03/H04/H06/H07 as dependencies permit. G16/D11/H05 actual render/layout blocked; no retained distribution; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/72_STRUCTURED_PRIVACY_AND_CONTINUITY_INTEGRITY.md",
@@ -5639,6 +5699,18 @@
           "blob": "79444fc8bb88e3f7310f1c078b5b0fabb59d1f3d",
           "ref": "53825013d8c8b3abac9444f2626c607cf5c9228f",
           "review": "223 exact JAR/POM rows with 249 notice members"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/205_EXCLUSION_GUARD_AND_OWNER_DECISIONS.md",
+          "blob": "2b3c8c1718ddd3f8ae766556284c5b3c06a1764e",
+          "ref": "9b8736a2ca3c43fde901d8806fe7e5503bcc67ae",
+          "review": "FULL actual metadata exclusion guard receipt and decision packet"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md",
+          "blob": "1160c59c26019c00c9ac2675831cdd03894a2d94",
+          "ref": "9b8736a2ca3c43fde901d8806fe7e5503bcc67ae",
+          "review": "FULL 15 decisions, no approvals"
         }
       ]
     }

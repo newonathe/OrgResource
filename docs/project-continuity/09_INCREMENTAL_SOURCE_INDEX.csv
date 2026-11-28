@@ -634,3 +634,7 @@
 "docs/handoffs/claude-local-execution-2026-11-24/204_DEPENDENCY_NOTICE_REGISTER.jsonl","79444fc8bb88e3f7310f1c078b5b0fabb59d1f3d","","100644","53825013d8c8b3abac9444f2626c607cf5c9228f","FULL 223 exact register rows / 249 members"
 "docs/handoffs/claude-local-execution-2026-11-24/204_DEPENDENCY_ADVISORY_SCREEN.py","631425847c89577be8aaf87e9cdfe5e45bb7e3bc","","100644","dd1bdd86a858e191879cf426d16f98aa004cf5f5","FULL executed screen"
 ".github/workflows/dependency-advisory-screen.yml","fecd73b1a6cfe459fd24fd156f8506b1cc426549","","100644","dd1bdd86a858e191879cf426d16f98aa004cf5f5","FULL executed workflow"
+"docs/handoffs/claude-local-execution-2026-11-24/205_EXCLUSION_GUARD_AND_OWNER_DECISIONS.md","2b3c8c1718ddd3f8ae766556284c5b3c06a1764e","","100644","9b8736a2ca3c43fde901d8806fe7e5503bcc67ae","FULL actual exclusion guard and decision receipt"
+"docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md","1160c59c26019c00c9ac2675831cdd03894a2d94","","100644","9b8736a2ca3c43fde901d8806fe7e5503bcc67ae","FULL 15 owner decisions; no consent"
+"docs/handoffs/claude-local-execution-2026-11-24/205_VERIFY_PROJECTION_EXCLUSIONS.py","de3eae9d204e3581056a1e0366aa30d71e18d661","","100644","5764568554273bdb57d13339f02d785a200975ee","FULL executed metadata guard"
+".github/workflows/projection-exclusion-guard.yml","141c72df3f2ac45f686a202fd9960497f63a913a","","100644","5764568554273bdb57d13339f02d785a200975ee","FULL executed workflow"
