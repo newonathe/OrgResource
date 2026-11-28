@@ -1,0 +1,23 @@
+name: Historical dependency license residual
+on:
+  push:
+    branches: [verify/historical-license-residual-20261129]
+    paths:
+      - 'docs/handoffs/claude-local-execution-2026-11-24/202_HISTORICAL_LICENSE_RESIDUAL.py'
+      - '.github/workflows/historical-license-residual.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        artifact: [dom4j, antlr, osgi]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: python3 'docs/handoffs/claude-local-execution-2026-11-24/202_HISTORICAL_LICENSE_RESIDUAL.py' '${{ matrix.artifact }}'
