@@ -11,16 +11,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 768418c9b503e280fa363668d5362fcce3cb6dba
+          ref: 62417864f54ce5ad9a5561a29553f41cfd090f20
           persist-credentials: false
       - name: Exact source and fictional-only checks
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          if ((git rev-parse HEAD) -cne '768418c9b503e280fa363668d5362fcce3cb6dba') { throw 'wrong source head' }
+          if ((git rev-parse HEAD) -cne '62417864f54ce5ad9a5561a29553f41cfd090f20') { throw 'wrong source head' }
           $expected = @{
-            'scripts/windows-l06/test-scoped-additive.ps1' = '1ca5611a910c93a00c764fbd34d3f32b1ac41994'
-            'scripts/windows-l06/scoped_additive.ps1' = 'ee809f61f9b0726a794c4b63a1c8c77839f80c3d'
+            'scripts/windows-l06/test-scoped-additive.ps1' = 'cc03fd7b4dd2eb5839e8fa117fb3c187165215da'
+            'scripts/windows-l06/scoped_additive.ps1' = 'ad9e3f0cc5cd33ba6a09f87827ade0f1c3b837ff'
             'scripts/windows-l06/test-protected-login-refusals.ps1' = '0027d61a477ffd3cad9fbb2c3a9a2eb3f9fb3208'
             'scripts/windows-l06/windows_common.ps1' = '33215a7e3d8747d82ea26e2915231501c5e5103c'
           }
