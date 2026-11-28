@@ -486,7 +486,7 @@
     "issue": 50,
     "entry": "14_CONTINUE_PRE_CLAUDE.md",
     "ledger": "15_CONTINUATION_LEDGER.jsonl",
-    "next_action": "Reports179/180: final bounded pre-Codex audit complete; owner may manually start the authorized Codex CLI engineering program on a clean dedicated worktree after M0 preflight. This is NOT private L06 readiness (ready_to_launch=false). Start M1 academic delivery and eligible M2 fictional native/portable fixtures, M3 independent/privacy and Report178 byte/rights residuals in parallel only where isolated. Exact main96741bb, PR58 4545fdd, PR59 c868c90, reference-only PR60 5e013a8, harness768418c, frozen A7f8c074. No repeat passing tests absent drift. All P0/V7, independent93, privacy13, H01–H06 native/owner, L06 direct challenge/L07 off-host, G02–05 and student/rights gates unchanged. No merge/deploy/release. Next executor owner then Codex CLI; ChatGPT resumes upon actual return, changed refs or specific eligible request."
+    "next_action": "Report181: owner requires exactly one professor-facing folder with 01 Software folder, 02 complete direct project guide, 03 course-first E2E demonstration script. Treat all actually course-aligned functionality as core including beyond original proposal, explicitly distinguish genuine extensions. Preserve frozen A and distinct C build/runtime; clean presentation without removing mandatory notices, directives, attribution or protected source; no fake authorship or submission. Additional pre-Codex Batch01 integration/protected-source audit next; Batch02 actual academic deliverables follow exact inspected sources and final tested package, then bounded security/licensing, residual contracts, efficiency and reconciliation as useful. Report180 remains valid baseline but final delivery must satisfy Report181. No merge/deploy/release or distribution clearance; existing L06 HOLD/no WSL, P0/V7, independent/privacy/rights/student gates unchanged."
   },
   "r06b2_candidate": {
     "sha": "17bd5bf05dba9481a5aff14af1bdb6654f0505b6",
@@ -2768,7 +2768,7 @@
   },
   "master_completion_dispatch": {
     "executor": "CODEX_CLI",
-    "state": "OWNER_MANUAL_CODEX_ENGINEERING_START_PREPARED",
+    "state": "ADDITIONAL_PRE_CODEX_BOUNDED_WORK_REQUESTED",
     "report": "docs/handoffs/claude-local-execution-2026-11-24/121_CODEX_MASTER_COMPLETION_PROGRAM.md",
     "candidate": "768418c9b503e280fa363668d5362fcce3cb6dba",
     "scope": "Existing H/L/G/CPX completion program; implementation/qualification subject to dependencies",
@@ -2828,7 +2828,7 @@
       "native_execution": "NOT_RUN",
       "private_l06_ready": false
     },
-    "pre_handoff_next": "Reports179/180: final bounded pre-Codex audit complete; owner may manually start the authorized Codex CLI engineering program on a clean dedicated worktree after M0 preflight. This is NOT private L06 readiness (ready_to_launch=false). Start M1 academic delivery and eligible M2 fictional native/portable fixtures, M3 independent/privacy and Report178 byte/rights residuals in parallel only where isolated. Exact main96741bb, PR58 4545fdd, PR59 c868c90, reference-only PR60 5e013a8, harness768418c, frozen A7f8c074. No repeat passing tests absent drift. All P0/V7, independent93, privacy13, H01–H06 native/owner, L06 direct challenge/L07 off-host, G02–05 and student/rights gates unchanged. No merge/deploy/release. Next executor owner then Codex CLI; ChatGPT resumes upon actual return, changed refs or specific eligible request.",
+    "pre_handoff_next": "Report181: owner requires exactly one professor-facing folder with 01 Software folder, 02 complete direct project guide, 03 course-first E2E demonstration script. Treat all actually course-aligned functionality as core including beyond original proposal, explicitly distinguish genuine extensions. Preserve frozen A and distinct C build/runtime; clean presentation without removing mandatory notices, directives, attribution or protected source; no fake authorship or submission. Additional pre-Codex Batch01 integration/protected-source audit next; Batch02 actual academic deliverables follow exact inspected sources and final tested package, then bounded security/licensing, residual contracts, efficiency and reconciliation as useful. Report180 remains valid baseline but final delivery must satisfy Report181. No merge/deploy/release or distribution clearance; existing L06 HOLD/no WSL, P0/V7, independent/privacy/rights/student gates unchanged.",
     "release_inventory_candidate": {
       "report": "docs/handoffs/claude-local-execution-2026-11-24/125_RELEASE_MIGRATION_INVENTORY_CORRECTION.md",
       "pr": 59,
@@ -2878,7 +2878,8 @@
       "actual": "91 Maven/66 identity,110 Newman assertions,19 browser,3/36/97 and8/960/3013 fictional additive"
     },
     "historical_candidate": "b762c4195393ae92e03ee149531ca0ab944f438b",
-    "current_entry": "docs/handoffs/claude-local-execution-2026-11-24/180_CURRENT_CODEX_MASTER_LAUNCH.md"
+    "current_entry": "docs/handoffs/claude-local-execution-2026-11-24/180_CURRENT_CODEX_MASTER_LAUNCH.md",
+    "current_delivery_contract": "docs/handoffs/claude-local-execution-2026-11-24/181_PROFESSOR_FACING_THREE_ITEM_FINAL_DELIVERY_CONTRACT.md"
   },
   "packaging_byte_integrity_checkpoint": {
     "report": "docs/handoffs/claude-local-execution-2026-11-24/130_PACKAGE_INTEGRATION_WINDOWS_ARCHIVE_FAILURE_AND_R038_RECEIPT.md",
@@ -4369,5 +4370,21 @@
     "production": "BLOCKED",
     "distribution": "BLOCKED",
     "next": "Reports179/180: final bounded pre-Codex audit complete; owner may manually start the authorized Codex CLI engineering program on a clean dedicated worktree after M0 preflight. This is NOT private L06 readiness (ready_to_launch=false). Start M1 academic delivery and eligible M2 fictional native/portable fixtures, M3 independent/privacy and Report178 byte/rights residuals in parallel only where isolated. Exact main96741bb, PR58 4545fdd, PR59 c868c90, reference-only PR60 5e013a8, harness768418c, frozen A7f8c074. No repeat passing tests absent drift. All P0/V7, independent93, privacy13, H01–H06 native/owner, L06 direct challenge/L07 off-host, G02–05 and student/rights gates unchanged. No merge/deploy/release. Next executor owner then Codex CLI; ChatGPT resumes upon actual return, changed refs or specific eligible request."
+  },
+  "professor_facing_delivery": {
+    "date": "2026-11-29 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/181_PROFESSOR_FACING_THREE_ITEM_FINAL_DELIVERY_CONTRACT.md",
+    "report_blob": "220ec4a17834137141f182f592faef2224bf077c",
+    "intake": "d0c136fb1d09457a0699db840938a8b73657226b",
+    "state": "CURRENT",
+    "top_level_items": [
+      "01 - OrgResource Software",
+      "02 - OrgResource Project Guide.pdf",
+      "03 - OrgResource Demonstration Script.docx"
+    ],
+    "artifact_state": "NOT_RUN",
+    "private_l06_ready": false,
+    "distribution": "BLOCKED",
+    "next": "Report181: owner requires exactly one professor-facing folder with 01 Software folder, 02 complete direct project guide, 03 course-first E2E demonstration script. Treat all actually course-aligned functionality as core including beyond original proposal, explicitly distinguish genuine extensions. Preserve frozen A and distinct C build/runtime; clean presentation without removing mandatory notices, directives, attribution or protected source; no fake authorship or submission. Additional pre-Codex Batch01 integration/protected-source audit next; Batch02 actual academic deliverables follow exact inspected sources and final tested package, then bounded security/licensing, residual contracts, efficiency and reconciliation as useful. Report180 remains valid baseline but final delivery must satisfy Report181. No merge/deploy/release or distribution clearance; existing L06 HOLD/no WSL, P0/V7, independent/privacy/rights/student gates unchanged."
   }
 }
