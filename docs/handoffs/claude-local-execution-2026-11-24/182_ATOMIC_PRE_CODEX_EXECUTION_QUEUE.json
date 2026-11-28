@@ -1441,13 +1441,20 @@
         "H02"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Minimal context slices and one writer, precise permissions/owner gates; reuse existing graph.",
       "canonical": [
         "R09",
         "G06",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
+        "blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
+        "scope": "11-lane exact task source/test/evidence/permission map and 16 native pins; no native acceptance",
+        "map": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_SPECIFIC_CODEX_DISPATCH.json",
+        "map_blob": "3b053fe34eecd4f94841051756ad0081e757c900"
+      }
     },
     {
       "id": "H04",
@@ -1460,13 +1467,18 @@
         "L10"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Exact paths/feature claims and source version, verify every referenced item.",
       "canonical": [
         "R09",
         "G06",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
+        "blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
+        "scope": "42 exact path counts,28 A/93 C route identities,40 shots and unobserved placeholders,136 refs; source-only, no render"
+      }
     },
     {
       "id": "H05",
@@ -1499,13 +1511,22 @@
         "H04"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "No pending eligible receipt ignored; failures/unrun recorded; actual final refs.",
       "canonical": [
         "R09",
         "G06",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
+        "blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
+        "scope": "30 recent terminal metadata at cutoff, actual older failure/later repeat, existing PR61 correction and actual restore; no new runtime",
+        "failed_run": 46198984542,
+        "failed_job": 141146654331,
+        "actual_run": 46199086858,
+        "actual_job": 141146991575
+      }
     },
     {
       "id": "H07",
@@ -1517,24 +1538,31 @@
         "H04"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Exact dispatch, remaining native/private/reviewer/local artifact/rights/student actions; no stale refs or inflated completion.",
       "canonical": [
         "R09",
         "G06",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
+        "blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
+        "scope": "Current manual launch exact source and residuals; owner initiation NOT_RUN",
+        "launch": "docs/handoffs/claude-local-execution-2026-11-24/208_CURRENT_CODEX_MASTER_LAUNCH.md",
+        "launch_blob": "6d0df1d1b814c0054b2f551727e4da8a91f2898a"
+      }
     }
   ],
   "limits": "READ tasks finish source-bound technical outputs not external sign-off. GIT_CI needs authorized safe runner and exact receipt; RENDER requires actual artifact runtime and inspection. Container ClientError at intake. No final distribution or student certification. No duplicate verified work. If no material gap stop.",
-  "next": "Report206: H01/H02 VERIFIED_BOUNDED (62/69 complete,7 open). CPX01–10 reconciled against exact PR61 source, all feature implementation/acceptance still PROPOSED/NOT_RUN and P0 HOLD. Actual Windows pure fixture failure CI46198562633/job141145272153 (file handle on early scope refusal); two-file harness-only correction 62417864, actual corrected CI46198689546/job141145659925 success, both markers and exclusive reopen. Historical harness768418c9 retained; correction branch separate, not native accepted. Next H03 task-specific source/evidence/test/permission dispatch and H04 guide/script/package consistency, then H06 exact receipts/refs and H07 launch; G16/D11/H05 actual render/layout remain blocked. No native/ConPTY/private/off-host/rights/independent/student clearance; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+  "next": "Report207/208: H03/H04/H06/H07 VERIFIED_BOUNDED (66/69 complete; 3 artifact-runtime tasks OPEN). Exact 28/93 route identities,42 path counts,40 shots,136 refs; 11-lane source/evidence/test/permission map and native 16-pin overlay. Older handoff restore socket failure recorded; already corrected in exact PR61 with actual distinct restore/cleanup, no duplicate patch. Current single Codex launch Report208, owner manually starts M0/M1 and eligible M2/M3. G16 PDF, D11 DOCX, H05 actual layout OPEN; local tools ClientError. Native/private/off-host/rights/security/independent/student/P0 gates unchanged; no WSL/merge/deploy/release/submission; A/V1–V7 unchanged.",
   "latest_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/206_CPX_RECONCILIATION_AND_PORTABLE_DISPOSAL_RECEIPT.md",
-    "blob": "a344196d4db5662a0c22077f2d830fef90e87591",
-    "completed": 62,
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
+    "blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
+    "completed": 66,
     "in_progress": 0,
-    "open": 7,
+    "open": 3,
     "candidate": "677e98f01e6d067350c1198790210925b2bb1e6f",
-    "run": 46198689546
+    "run": 46199086858
   }
 }

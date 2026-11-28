@@ -4293,83 +4293,44 @@
     "next": "Reports179/180: final bounded pre-Codex audit complete; owner may manually start the authorized Codex CLI engineering program on a clean dedicated worktree after M0 preflight. This is NOT private L06 readiness (ready_to_launch=false). Start M1 academic delivery and eligible M2 fictional native/portable fixtures, M3 independent/privacy and Report178 byte/rights residuals in parallel only where isolated. Exact main96741bb, PR58 4545fdd, PR59 c868c90, reference-only PR60 5e013a8, harness768418c, frozen A7f8c074. No repeat passing tests absent drift. All P0/V7, independent93, privacy13, H01–H06 native/owner, L06 direct challenge/L07 off-host, G02–05 and student/rights gates unchanged. No merge/deploy/release. Next executor owner then Codex CLI; ChatGPT resumes upon actual return, changed refs or specific eligible request."
   },
   "final_pre_codex_dispatch": {
-    "observed": "2026-11-29 PHT",
-    "handoff_intake": "2bd29252ca16f4c605538f9c943038066beb5beb",
+    "date": "2026-11-29 PHT",
+    "state": "CODEX_ENGINEERING_DISPATCH_PREPARED",
+    "handoff_intake": "a8407dd870367bc83fa6ae071538212516f9acb3",
     "main": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
     "course_a": "7f8c0746da18fd54b47f430ac1435ac36e605d67",
-    "pr58": {
-      "head": "4545fdd81a09772f1ac667af9a0f0c034b9e31ee",
-      "base": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
-      "state": "open",
-      "draft": true
-    },
-    "pr59": {
-      "head": "c868c90320539d29963f8ee063c7eaa9d9562a07",
-      "base": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
-      "state": "open",
-      "draft": true
-    },
-    "pr60": {
-      "head": "5e013a87386d151e215ac131a14652c465aa05c2",
-      "base": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
-      "state": "open",
+    "pr61": {
+      "head": "677e98f01e6d067350c1198790210925b2bb1e6f",
       "draft": true,
-      "role": "reference only"
+      "branch": "verify/pre-codex-integration-20261129",
+      "run": 46176848139
     },
     "harness": {
-      "head": "768418c9b503e280fa363668d5362fcce3cb6dba",
-      "branch": "verify/windows-l06-successor-20261126",
+      "original": "768418c9b503e280fa363668d5362fcce3cb6dba",
+      "head": "62417864f54ce5ad9a5561a29553f41cfd090f20",
+      "branch": "verify/windows-l06-portable-disposal-20261129",
+      "tree": "62417864f54ce5ad9a5561a29553f41cfd090f20",
       "native": "NOT_RUN"
     },
-    "reports": [
-      {
-        "path": "docs/handoffs/claude-local-execution-2026-11-24/179_FINAL_PRE_CODEX_CRITICAL_PATH_AUDIT.md",
-        "blob": "285c983a360af7c890fa086aacc9ba89ff22bb26"
-      },
-      {
-        "path": "docs/handoffs/claude-local-execution-2026-11-24/180_CURRENT_CODEX_MASTER_LAUNCH.md",
-        "blob": "a2a385e964d3e2f19462748e685770c008ae28e7"
-      }
-    ],
-    "state": "CODEX_ENGINEERING_DISPATCH_PREPARED",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
+    "report_blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
+    "map": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_SPECIFIC_CODEX_DISPATCH.json",
+    "map_blob": "3b053fe34eecd4f94841051756ad0081e757c900",
+    "launch": "docs/handoffs/claude-local-execution-2026-11-24/208_CURRENT_CODEX_MASTER_LAUNCH.md",
+    "launch_blob": "6d0df1d1b814c0054b2f551727e4da8a91f2898a",
     "private_l06_ready": false,
-    "audit": "docs/handoffs/claude-local-execution-2026-11-24/179_FINAL_PRE_CODEX_CRITICAL_PATH_AUDIT.md",
-    "audit_blob": "285c983a360af7c890fa086aacc9ba89ff22bb26",
-    "launch": "docs/handoffs/claude-local-execution-2026-11-24/180_CURRENT_CODEX_MASTER_LAUNCH.md",
-    "launch_blob": "a2a385e964d3e2f19462748e685770c008ae28e7",
-    "canonical_tasks": 33,
-    "chat_bounded": 15,
-    "chat_source_reconciled": 1,
-    "unknown_dependencies": 0,
-    "cycles": 0,
-    "independent_routes_open": 93,
-    "privacy_flags_open": 13,
-    "matrix_native_not_run": 32,
-    "terminal_historical_pending_metadata": {
-      "h06_fictional_conpty_candidate": [
-        46058439689,
-        46058439665,
-        46058439673
-      ],
-      "h06_outer_watchdog_surrogate": [
-        46059231885,
-        46059231910,
-        46059231903,
-        46058439689
-      ],
-      "h06_fixed_compiled_helper_binding": [
-        46061327443,
-        46061327513,
-        46061327535,
-        46061146014,
-        46061146097,
-        46061146008
-      ]
-    },
     "owner_start_required": true,
+    "advisory_completed": 66,
+    "advisory_open": [
+      "G16",
+      "D11",
+      "H05"
+    ],
     "production": "BLOCKED",
     "distribution": "BLOCKED",
-    "next": "Reports179/180: final bounded pre-Codex audit complete; owner may manually start the authorized Codex CLI engineering program on a clean dedicated worktree after M0 preflight. This is NOT private L06 readiness (ready_to_launch=false). Start M1 academic delivery and eligible M2 fictional native/portable fixtures, M3 independent/privacy and Report178 byte/rights residuals in parallel only where isolated. Exact main96741bb, PR58 4545fdd, PR59 c868c90, reference-only PR60 5e013a8, harness768418c, frozen A7f8c074. No repeat passing tests absent drift. All P0/V7, independent93, privacy13, H01–H06 native/owner, L06 direct challenge/L07 off-host, G02–05 and student/rights gates unchanged. No merge/deploy/release. Next executor owner then Codex CLI; ChatGPT resumes upon actual return, changed refs or specific eligible request."
+    "independent_routes_open": 93,
+    "privacy_flags_open": 13,
+    "native_matrix_not_run": 32,
+    "next": "Report207/208: H03/H04/H06/H07 VERIFIED_BOUNDED (66/69 complete; 3 artifact-runtime tasks OPEN). Exact 28/93 route identities,42 path counts,40 shots,136 refs; 11-lane source/evidence/test/permission map and native 16-pin overlay. Older handoff restore socket failure recorded; already corrected in exact PR61 with actual distinct restore/cleanup, no duplicate patch. Current single Codex launch Report208, owner manually starts M0/M1 and eligible M2/M3. G16 PDF, D11 DOCX, H05 actual layout OPEN; local tools ClientError. Native/private/off-host/rights/security/independent/student/P0 gates unchanged; no WSL/merge/deploy/release/submission; A/V1–V7 unchanged."
   },
   "professor_facing_delivery": {
     "date": "2026-11-29 PHT",
@@ -4385,8 +4346,17 @@
     "artifact_state": "NOT_RUN",
     "private_l06_ready": false,
     "distribution": "BLOCKED",
-    "next": "Report183: advisory I01–I06 and A01/A06 VERIFIED_BOUNDED; PR61 combined candidate 677e98f01e6d067350c1198790210925b2bb1e6f, Verify46176848139 in progress at observation. Consume actual exact-head focused and application job logs for I07/I08, repair observed defects for I09, pin I10. In parallel A02 original course source/lab/transcript mapping, then A03/A05/A04/A07 and eligible S/G/D/L/H tasks. New owner requirement: final Software folder must preserve course-required exported/importable Eclipse Java project format and actual specifications; no invented final ZIP rule. Course-compatible A first, C separate, all28 A Postman routes, Java8 vs21 and no source freeze breach; actual Canvas format and student obligations separate. Report181 three items unchanged. No merge/deploy/release, no L06 private launch/WSL, V1-V7/P0/independent93/privacy13/rights gates unchanged.",
-    "course_export_contract": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md"
+    "next": "Report207/208: H03/H04/H06/H07 VERIFIED_BOUNDED (66/69 complete; 3 artifact-runtime tasks OPEN). Exact 28/93 route identities,42 path counts,40 shots,136 refs; 11-lane source/evidence/test/permission map and native 16-pin overlay. Older handoff restore socket failure recorded; already corrected in exact PR61 with actual distinct restore/cleanup, no duplicate patch. Current single Codex launch Report208, owner manually starts M0/M1 and eligible M2/M3. G16 PDF, D11 DOCX, H05 actual layout OPEN; local tools ClientError. Native/private/off-host/rights/security/independent/student/P0 gates unchanged; no WSL/merge/deploy/release/submission; A/V1–V7 unchanged.",
+    "course_export_contract": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+    "previous_next": "Report183: advisory I01–I06 and A01/A06 VERIFIED_BOUNDED; PR61 combined candidate 677e98f01e6d067350c1198790210925b2bb1e6f, Verify46176848139 in progress at observation. Consume actual exact-head focused and application job logs for I07/I08, repair observed defects for I09, pin I10. In parallel A02 original course source/lab/transcript mapping, then A03/A05/A04/A07 and eligible S/G/D/L/H tasks. New owner requirement: final Software folder must preserve course-required exported/importable Eclipse Java project format and actual specifications; no invented final ZIP rule. Course-compatible A first, C separate, all28 A Postman routes, Java8 vs21 and no source freeze breach; actual Canvas format and student obligations separate. Report181 three items unchanged. No merge/deploy/release, no L06 private launch/WSL, V1-V7/P0/independent93/privacy13/rights gates unchanged.",
+    "current_guide": {
+      "path": "docs/handoffs/claude-local-execution-2026-11-24/200_PROJECT_GUIDE_PACKAGE_RECONCILED.md",
+      "blob": "82acfde003751dc03d93dac20481c106d189c7b9"
+    },
+    "current_demo": {
+      "path": "docs/handoffs/claude-local-execution-2026-11-24/200_DEMONSTRATION_SCRIPT_PACKAGE_RECONCILED.md",
+      "blob": "9034275ecbd70b90b7f088fc00264746511a40a2"
+    }
   },
   "atomic_pre_codex_queue": {
     "date": "2026-11-29 PHT",
@@ -4403,9 +4373,9 @@
     "state": "OPEN",
     "unknown_dependencies": 0,
     "cycles": 0,
-    "next": "Report206: H01/H02 VERIFIED_BOUNDED (62/69 complete,7 open). CPX01–10 reconciled against exact PR61 source, all feature implementation/acceptance still PROPOSED/NOT_RUN and P0 HOLD. Actual Windows pure fixture failure CI46198562633/job141145272153 (file handle on early scope refusal); two-file harness-only correction 62417864, actual corrected CI46198689546/job141145659925 success, both markers and exclusive reopen. Historical harness768418c9 retained; correction branch separate, not native accepted. Next H03 task-specific source/evidence/test/permission dispatch and H04 guide/script/package consistency, then H06 exact receipts/refs and H07 launch; G16/D11/H05 actual render/layout remain blocked. No native/ConPTY/private/off-host/rights/independent/student clearance; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
-    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/206_CPX_RECONCILIATION_AND_PORTABLE_DISPOSAL_RECEIPT.md",
-    "current_report_blob": "a344196d4db5662a0c22077f2d830fef90e87591",
+    "next": "Report207/208: H03/H04/H06/H07 VERIFIED_BOUNDED (66/69 complete; 3 artifact-runtime tasks OPEN). Exact 28/93 route identities,42 path counts,40 shots,136 refs; 11-lane source/evidence/test/permission map and native 16-pin overlay. Older handoff restore socket failure recorded; already corrected in exact PR61 with actual distinct restore/cleanup, no duplicate patch. Current single Codex launch Report208, owner manually starts M0/M1 and eligible M2/M3. G16 PDF, D11 DOCX, H05 actual layout OPEN; local tools ClientError. Native/private/off-host/rights/security/independent/student/P0 gates unchanged; no WSL/merge/deploy/release/submission; A/V1–V7 unchanged.",
+    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
+    "current_report_blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
     "completed": [
       "I01",
       "I02",
@@ -4468,13 +4438,17 @@
       "L09",
       "L10",
       "H01",
-      "H02"
+      "H02",
+      "H03",
+      "H04",
+      "H06",
+      "H07"
     ],
     "pending": [],
-    "current_manifest_blob": "2317c351bf33d07f140769d707f29c1543c3ccc9",
+    "current_manifest_blob": "4930716873259efd0cb65c0765b9f1f3997b0230",
     "previous_checkpoint": {
-      "current_report": "docs/handoffs/claude-local-execution-2026-11-24/205_EXCLUSION_GUARD_AND_OWNER_DECISIONS.md",
-      "current_report_blob": "2b3c8c1718ddd3f8ae766556284c5b3c06a1764e",
+      "current_report": "docs/handoffs/claude-local-execution-2026-11-24/206_CPX_RECONCILIATION_AND_PORTABLE_DISPOSAL_RECEIPT.md",
+      "current_report_blob": "a344196d4db5662a0c22077f2d830fef90e87591",
       "completed": [
         "I01",
         "I02",
@@ -4497,6 +4471,10 @@
         "S02",
         "S03",
         "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
         "G01",
         "G02",
         "G03",
@@ -4511,6 +4489,7 @@
         "G12",
         "G13",
         "G14",
+        "G15",
         "D01",
         "D02",
         "D03",
@@ -4521,27 +4500,24 @@
         "D08",
         "D09",
         "D10",
-        "G15",
-        "S05",
-        "S06",
-        "L08",
-        "S07",
-        "S08",
         "L01",
         "L02",
-        "L04",
         "L03",
+        "L04",
         "L05",
         "L06",
         "L07",
+        "L08",
         "L09",
-        "L10"
+        "L10",
+        "H01",
+        "H02"
       ],
       "pending": [],
-      "current_manifest_blob": "258151adddfb44e588d57019f5d0723fcbddd076",
-      "next": "Report205: L09/L10 VERIFIED_BOUNDED (60/69 complete,9 open). New metadata-only exclusion guard actual CI46197291095/job141141268816:1466 rows,291 included,1173 excluded,2 held,13 privacy flags excluded,12 mutation+7 unsafe-path refusals. No membership/source/history change. Owner decision packet OD205-01–15 prepared, no approval, rights/security/native/private/independent/student gates retained. Next H01 exact CPX contract reconciliation and H02 portable fixture reconciliation, then H03/H04/H06/H07 as dependencies permit. G16/D11/H05 actual render/layout blocked; no retained distribution; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release."
+      "current_manifest_blob": "2317c351bf33d07f140769d707f29c1543c3ccc9",
+      "next": "Report206: H01/H02 VERIFIED_BOUNDED (62/69 complete,7 open). CPX01–10 reconciled against exact PR61 source, all feature implementation/acceptance still PROPOSED/NOT_RUN and P0 HOLD. Actual Windows pure fixture failure CI46198562633/job141145272153 (file handle on early scope refusal); two-file harness-only correction 62417864, actual corrected CI46198689546/job141145659925 success, both markers and exclusive reopen. Historical harness768418c9 retained; correction branch separate, not native accepted. Next H03 task-specific source/evidence/test/permission dispatch and H04 guide/script/package consistency, then H06 exact receipts/refs and H07 launch; G16/D11/H05 actual render/layout remain blocked. No native/ConPTY/private/off-host/rights/independent/student clearance; protected A/V1–V7/P0 unchanged; no merge/deploy/release."
     },
-    "open_count": 7
+    "open_count": 3
   },
   "pre_codex_integration_candidate": {
     "date": "2026-11-29 PHT",
@@ -4702,5 +4678,320 @@
     },
     "native": "NOT_RUN",
     "next": "Report206: H01/H02 VERIFIED_BOUNDED (62/69 complete,7 open). CPX01–10 reconciled against exact PR61 source, all feature implementation/acceptance still PROPOSED/NOT_RUN and P0 HOLD. Actual Windows pure fixture failure CI46198562633/job141145272153 (file handle on early scope refusal); two-file harness-only correction 62417864, actual corrected CI46198689546/job141145659925 success, both markers and exclusive reopen. Historical harness768418c9 retained; correction branch separate, not native accepted. Next H03 task-specific source/evidence/test/permission dispatch and H04 guide/script/package consistency, then H06 exact receipts/refs and H07 launch; G16/D11/H05 actual render/layout remain blocked. No native/ConPTY/private/off-host/rights/independent/student clearance; protected A/V1–V7/P0 unchanged; no merge/deploy/release."
+  },
+  "historical_final_pre_codex_dispatch": {
+    "observed": "2026-11-29 PHT",
+    "handoff_intake": "2bd29252ca16f4c605538f9c943038066beb5beb",
+    "main": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+    "course_a": "7f8c0746da18fd54b47f430ac1435ac36e605d67",
+    "pr58": {
+      "head": "4545fdd81a09772f1ac667af9a0f0c034b9e31ee",
+      "base": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+      "state": "open",
+      "draft": true
+    },
+    "pr59": {
+      "head": "c868c90320539d29963f8ee063c7eaa9d9562a07",
+      "base": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+      "state": "open",
+      "draft": true
+    },
+    "pr60": {
+      "head": "5e013a87386d151e215ac131a14652c465aa05c2",
+      "base": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+      "state": "open",
+      "draft": true,
+      "role": "reference only"
+    },
+    "harness": {
+      "head": "768418c9b503e280fa363668d5362fcce3cb6dba",
+      "branch": "verify/windows-l06-successor-20261126",
+      "native": "NOT_RUN"
+    },
+    "reports": [
+      {
+        "path": "docs/handoffs/claude-local-execution-2026-11-24/179_FINAL_PRE_CODEX_CRITICAL_PATH_AUDIT.md",
+        "blob": "285c983a360af7c890fa086aacc9ba89ff22bb26"
+      },
+      {
+        "path": "docs/handoffs/claude-local-execution-2026-11-24/180_CURRENT_CODEX_MASTER_LAUNCH.md",
+        "blob": "a2a385e964d3e2f19462748e685770c008ae28e7"
+      }
+    ],
+    "state": "CODEX_ENGINEERING_DISPATCH_PREPARED",
+    "private_l06_ready": false,
+    "audit": "docs/handoffs/claude-local-execution-2026-11-24/179_FINAL_PRE_CODEX_CRITICAL_PATH_AUDIT.md",
+    "audit_blob": "285c983a360af7c890fa086aacc9ba89ff22bb26",
+    "launch": "docs/handoffs/claude-local-execution-2026-11-24/180_CURRENT_CODEX_MASTER_LAUNCH.md",
+    "launch_blob": "a2a385e964d3e2f19462748e685770c008ae28e7",
+    "canonical_tasks": 33,
+    "chat_bounded": 15,
+    "chat_source_reconciled": 1,
+    "unknown_dependencies": 0,
+    "cycles": 0,
+    "independent_routes_open": 93,
+    "privacy_flags_open": 13,
+    "matrix_native_not_run": 32,
+    "terminal_historical_pending_metadata": {
+      "h06_fictional_conpty_candidate": [
+        46058439689,
+        46058439665,
+        46058439673
+      ],
+      "h06_outer_watchdog_surrogate": [
+        46059231885,
+        46059231910,
+        46059231903,
+        46058439689
+      ],
+      "h06_fixed_compiled_helper_binding": [
+        46061327443,
+        46061327513,
+        46061327535,
+        46061146014,
+        46061146097,
+        46061146008
+      ]
+    },
+    "owner_start_required": true,
+    "production": "BLOCKED",
+    "distribution": "BLOCKED",
+    "next": "Reports179/180: final bounded pre-Codex audit complete; owner may manually start the authorized Codex CLI engineering program on a clean dedicated worktree after M0 preflight. This is NOT private L06 readiness (ready_to_launch=false). Start M1 academic delivery and eligible M2 fictional native/portable fixtures, M3 independent/privacy and Report178 byte/rights residuals in parallel only where isolated. Exact main96741bb, PR58 4545fdd, PR59 c868c90, reference-only PR60 5e013a8, harness768418c, frozen A7f8c074. No repeat passing tests absent drift. All P0/V7, independent93, privacy13, H01–H06 native/owner, L06 direct challenge/L07 off-host, G02–05 and student/rights gates unchanged. No merge/deploy/release. Next executor owner then Codex CLI; ChatGPT resumes upon actual return, changed refs or specific eligible request."
+  },
+  "final_pre_codex_receipt_reconciliation": {
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
+    "report_blob": "bc1bc3a9dabc96702f7b772bfe57620e0d672b2e",
+    "failed": {
+      "run": 46198984542,
+      "job": 141146654331,
+      "head": "1b285d22d854f7f9edbb8a93abcfdcc2c8239a33",
+      "status": "FAILED"
+    },
+    "candidate_corrected_existing": {
+      "head": "677e98f01e6d067350c1198790210925b2bb1e6f",
+      "script_blob": "063a440daec581d1d832c2633f1dab0b40416d73",
+      "run": 46176848139,
+      "job": 141077374230,
+      "status": "VERIFIED_BOUNDED"
+    },
+    "repeat": {
+      "run": 46199086858,
+      "job": 141146991575,
+      "status": "VERIFIED_BOUNDED"
+    },
+    "cutoff": [
+      {
+        "run": 46199086847,
+        "head": "a8407dd870367bc83fa6ae071538212516f9acb3",
+        "name": "Windows L06 portable fictional fixtures",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46199086860,
+        "head": "a8407dd870367bc83fa6ae071538212516f9acb3",
+        "name": "Windows L06 isolated fixture compile closure",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46199086857,
+        "head": "a8407dd870367bc83fa6ae071538212516f9acb3",
+        "name": "Windows L06 compile-only dependency closure",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46199086856,
+        "head": "a8407dd870367bc83fa6ae071538212516f9acb3",
+        "name": "Windows L06 fictional guard fixtures",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46199086858,
+        "head": "a8407dd870367bc83fa6ae071538212516f9acb3",
+        "name": "Verify",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46199057783,
+        "head": "62397859dddc221c54c163e8e6e53a35957f3bb8",
+        "name": "Windows L06 portable fictional fixtures",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46199057779,
+        "head": "62397859dddc221c54c163e8e6e53a35957f3bb8",
+        "name": "Windows L06 fictional guard fixtures",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46199057784,
+        "head": "62397859dddc221c54c163e8e6e53a35957f3bb8",
+        "name": "Windows L06 isolated fixture compile closure",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46199057786,
+        "head": "62397859dddc221c54c163e8e6e53a35957f3bb8",
+        "name": "Windows L06 compile-only dependency closure",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46199057782,
+        "head": "62397859dddc221c54c163e8e6e53a35957f3bb8",
+        "name": "Verify",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46198984439,
+        "head": "1b285d22d854f7f9edbb8a93abcfdcc2c8239a33",
+        "name": "Windows L06 portable fictional fixtures",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46198984423,
+        "head": "1b285d22d854f7f9edbb8a93abcfdcc2c8239a33",
+        "name": "Windows L06 isolated fixture compile closure",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46198984445,
+        "head": "1b285d22d854f7f9edbb8a93abcfdcc2c8239a33",
+        "name": "Windows L06 fictional guard fixtures",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46198984452,
+        "head": "1b285d22d854f7f9edbb8a93abcfdcc2c8239a33",
+        "name": "Windows L06 compile-only dependency closure",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46198984542,
+        "head": "1b285d22d854f7f9edbb8a93abcfdcc2c8239a33",
+        "name": "Verify",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "run": 46197625526,
+        "head": "9c79ab09d4b58eb0c3ff50c2ba1e1e5b0d83a523",
+        "name": "Windows L06 portable fictional fixtures",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46197625514,
+        "head": "9c79ab09d4b58eb0c3ff50c2ba1e1e5b0d83a523",
+        "name": "Windows L06 fictional guard fixtures",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46197625515,
+        "head": "9c79ab09d4b58eb0c3ff50c2ba1e1e5b0d83a523",
+        "name": "Windows L06 isolated fixture compile closure",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46197625558,
+        "head": "9c79ab09d4b58eb0c3ff50c2ba1e1e5b0d83a523",
+        "name": "Windows L06 compile-only dependency closure",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46197625533,
+        "head": "9c79ab09d4b58eb0c3ff50c2ba1e1e5b0d83a523",
+        "name": "Verify",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46197565832,
+        "head": "9b8736a2ca3c43fde901d8806fe7e5503bcc67ae",
+        "name": "Windows L06 portable fictional fixtures",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46197565789,
+        "head": "9b8736a2ca3c43fde901d8806fe7e5503bcc67ae",
+        "name": "Windows L06 isolated fixture compile closure",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46197565844,
+        "head": "9b8736a2ca3c43fde901d8806fe7e5503bcc67ae",
+        "name": "Windows L06 fictional guard fixtures",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46197565813,
+        "head": "9b8736a2ca3c43fde901d8806fe7e5503bcc67ae",
+        "name": "Windows L06 compile-only dependency closure",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46197565814,
+        "head": "9b8736a2ca3c43fde901d8806fe7e5503bcc67ae",
+        "name": "Verify",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46196885615,
+        "head": "66998cf0dfa22391ba33256d0b7090d654bd7a06",
+        "name": "Windows L06 portable fictional fixtures",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46196885608,
+        "head": "66998cf0dfa22391ba33256d0b7090d654bd7a06",
+        "name": "Windows L06 isolated fixture compile closure",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46196885638,
+        "head": "66998cf0dfa22391ba33256d0b7090d654bd7a06",
+        "name": "Windows L06 fictional guard fixtures",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46196885625,
+        "head": "66998cf0dfa22391ba33256d0b7090d654bd7a06",
+        "name": "Windows L06 compile-only dependency closure",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 46196885611,
+        "head": "66998cf0dfa22391ba33256d0b7090d654bd7a06",
+        "name": "Verify",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "render": "BLOCKED",
+    "next": "Report207/208: H03/H04/H06/H07 VERIFIED_BOUNDED (66/69 complete; 3 artifact-runtime tasks OPEN). Exact 28/93 route identities,42 path counts,40 shots,136 refs; 11-lane source/evidence/test/permission map and native 16-pin overlay. Older handoff restore socket failure recorded; already corrected in exact PR61 with actual distinct restore/cleanup, no duplicate patch. Current single Codex launch Report208, owner manually starts M0/M1 and eligible M2/M3. G16 PDF, D11 DOCX, H05 actual layout OPEN; local tools ClientError. Native/private/off-host/rights/security/independent/student/P0 gates unchanged; no WSL/merge/deploy/release/submission; A/V1–V7 unchanged."
   }
 }
