@@ -4258,5 +4258,17 @@
     "matched": 2,
     "distribution": "BLOCKED",
     "next": "Report176: both C Spring Session4.1.1 packaged META-INF/LICENSE.txt digests and lengths match exact upstream tag Apache2.0 text (2/2); conflicting Broadcom Foundation License POM labels retained; applicability/rights BLOCKED. Oracle Universal FOSS Exception1.0 terms recovered; MySQL9.7.0 packaged LICENSE text still open. Next obtain exact MySQL license text and match recorded digest, then Jersey component terms, A DOM4J/ANTLR/OSGi/ASM/SnakeYAML and notice completeness. No repeat 223 binary comparisons or full CI; native/independent/off-host/student gates unchanged, L06 HOLD/no WSL, P0/V7 freeze, no merge/deploy/release."
+  },
+  "mysql_license_and_jersey_notice_correspondence": {
+    "date": "2026-11-29 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/177_MYSQL_LICENSE_MISMATCH_AND_JERSEY_NOTICE_CORRESPONDENCE.md",
+    "report_blob": "2e4a8a8486edab4546bdbfd6216b07608881e562",
+    "intake": "f3bae699ffae939c5e787fc94daf67655c4d7a91",
+    "state": "VERIFIED_BOUNDED",
+    "mysql": "FAILED",
+    "jersey_raw": 23,
+    "jersey_normalized": 1,
+    "distribution": "BLOCKED",
+    "next": "Report177: C MySQL9.7.0 exact upstream LICENSE 82899 bytes vs actual 82896, SHA256 mismatch, ordinary CRLF normalization and single trailing LF removal do not explain; obtain actual publisher JAR LICENSE bytes and byte diff, do not weaken oracle. C Jersey4.0.3 all10 shared LICENSE.md and10 NOTICE.md exact matches, three module notices exact and common module CRLF-to-LF match (24/24 recorded notice/license members reconciled, 23 raw/1 normalized). Source notices give module-specific terms; common Guava18 vs root33.3.0-jre discrepancy and embedded versions still open. Next actual MySQL text diff, A DOM4J/ANTLR/OSGi/ASM/SnakeYAML and remaining C embedded applicability, Spring Session POM conflict. Distribution BLOCKED; no repeat 223 binary comparisons or full CI, L06 HOLD/no WSL, native/independent/off-host/student gates unchanged, P0/V7 freeze, no merge/deploy/release."
   }
 }
