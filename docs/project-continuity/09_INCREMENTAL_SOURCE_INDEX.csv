@@ -609,3 +609,6 @@
 "docs/handoffs/claude-local-execution-2026-11-24/196_EPHEMERAL_PROJECTION_ARCHIVE_RECEIPT.md","28ddb465af0b576d5803708ead78b829ee4c48dc","","100644","docs/claude-local-execution-handoff-2026-11-24","FULL actual projection archive receipt"
 "docs/handoffs/claude-local-execution-2026-11-24/196_VERIFY_PROFESSOR_PROJECTION.py","ffa974584f087c6314b94fb82511f38b582a9d29","","100644","docs/claude-local-execution-handoff-2026-11-24","FULL executed projection verifier"
 ".github/workflows/professor-projection-ephemeral.yml","fe640a3f45ac2c6b893dd45b8800575664ed72c0","","100644","docs/claude-local-execution-handoff-2026-11-24","FULL executed focused CI workflow"
+"docs/handoffs/claude-local-execution-2026-11-24/197_EXTRACTED_BUILD_FAILURES_TARGETED_RETRIES_AND_PRIVACY_EXCLUSIONS.md","ae0b093d5f630434a9e599c54d7c954ec30bed86","","100644","docs/claude-local-execution-handoff-2026-11-24","FULL observed failure and privacy receipt"
+"docs/handoffs/claude-local-execution-2026-11-24/197_BUILD_SMOKE_PROFESSOR_PROJECTION.py","017d07e60c2a26158f0b4f15ceb61c669767eb3a","","100644","docs/claude-local-execution-handoff-2026-11-24","FULL executed build-smoke candidate"
+".github/workflows/professor-projection-build-smoke.yml","97b230f97711cf9d625040ae1ae3358900d4aa6e","","100644","docs/claude-local-execution-handoff-2026-11-24","FULL executed focused CI workflow"

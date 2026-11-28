@@ -2099,13 +2099,13 @@
     "next": "Report191: D02/D03/D06 VERIFIED_BOUNDED (35/69 complete,34 open); G10/G11/G12 then D04/D05/D07/D08/D09, S05 gated. No new native tests, source changes, recording, distribution, merge, deploy or release. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged; rights/privacy13/independent93/student gates remain."
   },
   "latest_advisory_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/196_EPHEMERAL_PROJECTION_ARCHIVE_RECEIPT.md",
-    "blob": "28ddb465af0b576d5803708ead78b829ee4c48dc",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/197_EXTRACTED_BUILD_FAILURES_TARGETED_RETRIES_AND_PRIVACY_EXCLUSIONS.md",
+    "blob": "ae0b093d5f630434a9e599c54d7c954ec30bed86",
     "manifest": "docs/handoffs/claude-local-execution-2026-11-24/182_ATOMIC_PRE_CODEX_EXECUTION_QUEUE.json",
-    "manifest_blob": "22e8ad54adbb36a644dc556a5e62cd7244751b19",
-    "completed": 48,
-    "open": 21,
-    "in_progress": 0
+    "manifest_blob": "bf84683301675d0167cfb50273929829dde403ae",
+    "completed": 49,
+    "open": 19,
+    "in_progress": 1
   },
   "professor_ephemeral_projection": {
     "sha": "c9b85bc7ef77521429b1b568980b4ee938cc6c6f",
@@ -2114,5 +2114,21 @@
     "archive_sha256": "fd17ab228ee8188b107408da455fbb5f93b66055394f10fb45e44e992f70b846",
     "archive_retained": false,
     "state": "VERIFIED_BOUNDED"
+  },
+  "professor_extracted_build_smoke": {
+    "initial_sha": "ac530f2e8d8b6a0fce375c4a65c79cf4bac88299",
+    "initial_run": 46190285405,
+    "initial_jobs": [
+      141119273335,
+      141119273639
+    ],
+    "initial_state": "FAILED",
+    "C_build_sha256": "76e5977499edb6a01a0c6de95ce166c2975d08f70bcdbd57680049d1af32c10a",
+    "A_retry_sha": "267adc7c13b5dd6fa83e11c97fffc51070f52e1a",
+    "A_retry_run": 46190430729,
+    "C_retry_sha": "38fb16860e494a7aecaed480369e809e978949d7",
+    "C_retry_run": 46190500127,
+    "automatic_verify": 46190290143,
+    "state": "IN_PROGRESS"
   }
 }

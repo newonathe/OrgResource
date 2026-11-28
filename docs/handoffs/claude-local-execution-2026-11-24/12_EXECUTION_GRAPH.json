@@ -4403,9 +4403,9 @@
     "state": "OPEN",
     "unknown_dependencies": 0,
     "cycles": 0,
-    "next": "Report196: S05/S06 VERIFIED_BOUNDED (48/69 complete,21 open). Actual ephemeral source projection and ZIP inspection, 1466 exact source dispositions,291 regular byte/mode-matched files,12 observed refusals and cleanup. Next S07 actual extracted build/smoke for separate A/C, then S08 and G16/D11; independent eligible L/H tasks remain. No package distribution, rights/native/private/independent/student acceptance; L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
-    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/196_EPHEMERAL_PROJECTION_ARCHIVE_RECEIPT.md",
-    "current_report_blob": "28ddb465af0b576d5803708ead78b829ee4c48dc",
+    "next": "Report197: L08 VERIFIED_BOUNDED, S07 IN_PROGRESS (49/69 complete,1 in progress,19 open). Initial S07 A compiler-output guard failed before build; C extracted Java21 build and 7 migration bytes passed, HTTP406 at JSON-only HTML request. Targeted A retry 46190430729 exact267adc7, C media-negotiation retry 46190500127 exact38fb168; inspect terminal actual logs, fix only observed failure. Auto Verify46190290143 and four Windows workflow metadata successes need receipt reconciliation. All13 flagged privacy blobs excluded from C, absent A; actual remediation/rights/native/private/independent/student gates open. S08 then G16/D11 depend on S07. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
+    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/197_EXTRACTED_BUILD_FAILURES_TARGETED_RETRIES_AND_PRIVACY_EXCLUSIONS.md",
+    "current_report_blob": "ae0b093d5f630434a9e599c54d7c954ec30bed86",
     "completed": [
       "I01",
       "I02",
@@ -4454,13 +4454,16 @@
       "D10",
       "G15",
       "S05",
-      "S06"
+      "S06",
+      "L08"
     ],
-    "pending": [],
-    "current_manifest_blob": "22e8ad54adbb36a644dc556a5e62cd7244751b19",
+    "pending": [
+      "S07"
+    ],
+    "current_manifest_blob": "bf84683301675d0167cfb50273929829dde403ae",
     "previous_checkpoint": {
-      "current_report": "docs/handoffs/claude-local-execution-2026-11-24/195_COMPLETE_GUIDE_ASSEMBLY_AND_EDITORIAL_CHECK.md",
-      "current_report_blob": "0d11acfb5c2a225a49e3baa4ed538d77ab6d8cf3",
+      "current_report": "docs/handoffs/claude-local-execution-2026-11-24/196_EPHEMERAL_PROJECTION_ARCHIVE_RECEIPT.md",
+      "current_report_blob": "28ddb465af0b576d5803708ead78b829ee4c48dc",
       "completed": [
         "I01",
         "I02",
@@ -4507,13 +4510,15 @@
         "D08",
         "D09",
         "D10",
-        "G15"
+        "G15",
+        "S05",
+        "S06"
       ],
       "pending": [],
-      "current_manifest_blob": "b7b7d7ebc812bb3c4f840e5977e42ba0ea6057a0",
-      "next": "Report195: G15 VERIFIED_BOUNDED (46/69 complete,23 open). Single guide manuscript with G01–G14, candidate layout, academic crosswalk and exact C93 route index. Next S05–S08 materialized projection/inspection/build and eligible L/H tasks; G16/D11 depend on S08. Local container ClientError, no PDF/DOCX render, actual package, native/private/rights/independent/student acceptance. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release."
+      "current_manifest_blob": "22e8ad54adbb36a644dc556a5e62cd7244751b19",
+      "next": "Report196: S05/S06 VERIFIED_BOUNDED (48/69 complete,21 open). Actual ephemeral source projection and ZIP inspection, 1466 exact source dispositions,291 regular byte/mode-matched files,12 observed refusals and cleanup. Next S07 actual extracted build/smoke for separate A/C, then S08 and G16/D11; independent eligible L/H tasks remain. No package distribution, rights/native/private/independent/student acceptance; L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release."
     },
-    "open_count": 21
+    "open_count": 19
   },
   "pre_codex_integration_candidate": {
     "date": "2026-11-29 PHT",

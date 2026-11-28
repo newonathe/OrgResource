@@ -495,12 +495,23 @@
         "S06"
       ],
       "executor": "CHAT_GITHUB_GUARDED_CI",
-      "state": "OPEN",
+      "state": "IN_PROGRESS",
       "acceptance": "Guarded actual runtime tests, distinct DBs/JDKs, no local Windows acceptance inference.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/197_EXTRACTED_BUILD_FAILURES_TARGETED_RETRIES_AND_PRIVACY_EXCLUSIONS.md",
+        "blob": "ae0b093d5f630434a9e599c54d7c954ec30bed86",
+        "scope": "Initial actual A compiler guard and C HTTP406 failures; C build+7 migration bytes passed; targeted retries pending",
+        "runs": [
+          46190285405,
+          46190430729,
+          46190500127
+        ],
+        "sha": "ac530f2e8d8b6a0fce375c4a65c79cf4bac88299"
+      }
     },
     {
       "id": "S08",
@@ -1214,13 +1225,18 @@
         "S03"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Exact safe remediation options, private custody, no public raw data.",
       "canonical": [
         "R04",
         "G01",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/197_EXTRACTED_BUILD_FAILURES_TARGETED_RETRIES_AND_PRIVACY_EXCLUSIONS.md",
+        "blob": "ae0b093d5f630434a9e599c54d7c954ec30bed86",
+        "scope": "13 exact flagged blobs excluded C, absent A; historical remediation/rights open"
+      }
     },
     {
       "id": "L09",
@@ -1385,13 +1401,13 @@
     }
   ],
   "limits": "READ tasks finish source-bound technical outputs not external sign-off. GIT_CI needs authorized safe runner and exact receipt; RENDER requires actual artifact runtime and inspection. Container ClientError at intake. No final distribution or student certification. No duplicate verified work. If no material gap stop.",
-  "next": "Report196: S05/S06 VERIFIED_BOUNDED (48/69 complete,21 open). Actual ephemeral source projection and ZIP inspection, 1466 exact source dispositions,291 regular byte/mode-matched files,12 observed refusals and cleanup. Next S07 actual extracted build/smoke for separate A/C, then S08 and G16/D11; independent eligible L/H tasks remain. No package distribution, rights/native/private/independent/student acceptance; L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+  "next": "Report197: L08 VERIFIED_BOUNDED, S07 IN_PROGRESS (49/69 complete,1 in progress,19 open). Initial S07 A compiler-output guard failed before build; C extracted Java21 build and 7 migration bytes passed, HTTP406 at JSON-only HTML request. Targeted A retry 46190430729 exact267adc7, C media-negotiation retry 46190500127 exact38fb168; inspect terminal actual logs, fix only observed failure. Auto Verify46190290143 and four Windows workflow metadata successes need receipt reconciliation. All13 flagged privacy blobs excluded from C, absent A; actual remediation/rights/native/private/independent/student gates open. S08 then G16/D11 depend on S07. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
   "latest_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/196_EPHEMERAL_PROJECTION_ARCHIVE_RECEIPT.md",
-    "blob": "28ddb465af0b576d5803708ead78b829ee4c48dc",
-    "completed": 48,
-    "in_progress": 0,
-    "open": 21,
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/197_EXTRACTED_BUILD_FAILURES_TARGETED_RETRIES_AND_PRIVACY_EXCLUSIONS.md",
+    "blob": "ae0b093d5f630434a9e599c54d7c954ec30bed86",
+    "completed": 49,
+    "in_progress": 1,
+    "open": 19,
     "candidate": "677e98f01e6d067350c1198790210925b2bb1e6f",
     "run": 46176848139
   }

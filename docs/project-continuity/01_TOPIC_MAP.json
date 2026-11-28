@@ -149,7 +149,7 @@
         }
       ],
       "authority": "Parallel PR9 requirements research; course PDFs still primary.",
-      "next": "Report196: S05/S06 VERIFIED_BOUNDED (48/69 complete,21 open). Actual ephemeral source projection and ZIP inspection, 1466 exact source dispositions,291 regular byte/mode-matched files,12 observed refusals and cleanup. Next S07 actual extracted build/smoke for separate A/C, then S08 and G16/D11; independent eligible L/H tasks remain. No package distribution, rights/native/private/independent/student acceptance; L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report197: L08 VERIFIED_BOUNDED, S07 IN_PROGRESS (49/69 complete,1 in progress,19 open). Initial S07 A compiler-output guard failed before build; C extracted Java21 build and 7 migration bytes passed, HTTP406 at JSON-only HTML request. Targeted A retry 46190430729 exact267adc7, C media-negotiation retry 46190500127 exact38fb168; inspect terminal actual logs, fix only observed failure. Auto Verify46190290143 and four Windows workflow metadata successes need receipt reconciliation. All13 flagged privacy blobs excluded from C, absent A; actual remediation/rights/native/private/independent/student gates open. S08 then G16/D11 depend on S07. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -320,6 +320,18 @@
           "blob": "ffa974584f087c6314b94fb82511f38b582a9d29",
           "ref": "c9b85bc7ef77521429b1b568980b4ee938cc6c6f",
           "review": "FULL source and actual CI receipt"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/197_EXTRACTED_BUILD_FAILURES_TARGETED_RETRIES_AND_PRIVACY_EXCLUSIONS.md",
+          "blob": "ae0b093d5f630434a9e599c54d7c954ec30bed86",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL observed failures and privacy exclusion receipt"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/197_BUILD_SMOKE_PROFESSOR_PROJECTION.py",
+          "blob": "017d07e60c2a26158f0b4f15ceb61c669767eb3a",
+          "ref": "ac530f2e8d8b6a0fce375c4a65c79cf4bac88299",
+          "review": "FULL source and actual partial execution"
         }
       ]
     },
@@ -728,7 +740,7 @@
         }
       ],
       "authority": "Immutable A 7f8c0746; actual course code and evidence separate from Extended.",
-      "next": "Report196: S05/S06 VERIFIED_BOUNDED (48/69 complete,21 open). Actual ephemeral source projection and ZIP inspection, 1466 exact source dispositions,291 regular byte/mode-matched files,12 observed refusals and cleanup. Next S07 actual extracted build/smoke for separate A/C, then S08 and G16/D11; independent eligible L/H tasks remain. No package distribution, rights/native/private/independent/student acceptance; L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report197: L08 VERIFIED_BOUNDED, S07 IN_PROGRESS (49/69 complete,1 in progress,19 open). Initial S07 A compiler-output guard failed before build; C extracted Java21 build and 7 migration bytes passed, HTTP406 at JSON-only HTML request. Targeted A retry 46190430729 exact267adc7, C media-negotiation retry 46190500127 exact38fb168; inspect terminal actual logs, fix only observed failure. Auto Verify46190290143 and four Windows workflow metadata successes need receipt reconciliation. All13 flagged privacy blobs excluded from C, absent A; actual remediation/rights/native/private/independent/student gates open. S08 then G16/D11 depend on S07. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -1073,6 +1085,18 @@
           "blob": "ffa974584f087c6314b94fb82511f38b582a9d29",
           "ref": "c9b85bc7ef77521429b1b568980b4ee938cc6c6f",
           "review": "FULL source and actual CI receipt"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/197_EXTRACTED_BUILD_FAILURES_TARGETED_RETRIES_AND_PRIVACY_EXCLUSIONS.md",
+          "blob": "ae0b093d5f630434a9e599c54d7c954ec30bed86",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL observed failures and privacy exclusion receipt"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/197_BUILD_SMOKE_PROFESSOR_PROJECTION.py",
+          "blob": "017d07e60c2a26158f0b4f15ceb61c669767eb3a",
+          "ref": "ac530f2e8d8b6a0fce375c4a65c79cf4bac88299",
+          "review": "FULL source and actual partial execution"
         }
       ]
     },
@@ -1182,7 +1206,7 @@
         }
       ],
       "authority": "Actual exact-main integration and historical phase receipts; exact head and bounded scope only.",
-      "next": "Report196: S05/S06 VERIFIED_BOUNDED (48/69 complete,21 open). Actual ephemeral source projection and ZIP inspection, 1466 exact source dispositions,291 regular byte/mode-matched files,12 observed refusals and cleanup. Next S07 actual extracted build/smoke for separate A/C, then S08 and G16/D11; independent eligible L/H tasks remain. No package distribution, rights/native/private/independent/student acceptance; L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report197: L08 VERIFIED_BOUNDED, S07 IN_PROGRESS (49/69 complete,1 in progress,19 open). Initial S07 A compiler-output guard failed before build; C extracted Java21 build and 7 migration bytes passed, HTTP406 at JSON-only HTML request. Targeted A retry 46190430729 exact267adc7, C media-negotiation retry 46190500127 exact38fb168; inspect terminal actual logs, fix only observed failure. Auto Verify46190290143 and four Windows workflow metadata successes need receipt reconciliation. All13 flagged privacy blobs excluded from C, absent A; actual remediation/rights/native/private/independent/student gates open. S08 then G16/D11 depend on S07. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/129_PACKAGE_MIGRATION_BYTE_INTEGRITY_AND_OVERLAP.md",
@@ -1317,6 +1341,18 @@
           "blob": "ffa974584f087c6314b94fb82511f38b582a9d29",
           "ref": "c9b85bc7ef77521429b1b568980b4ee938cc6c6f",
           "review": "FULL source and actual CI receipt"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/197_EXTRACTED_BUILD_FAILURES_TARGETED_RETRIES_AND_PRIVACY_EXCLUSIONS.md",
+          "blob": "ae0b093d5f630434a9e599c54d7c954ec30bed86",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL observed failures and privacy exclusion receipt"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/197_BUILD_SMOKE_PROFESSOR_PROJECTION.py",
+          "blob": "017d07e60c2a26158f0b4f15ceb61c669767eb3a",
+          "ref": "ac530f2e8d8b6a0fce375c4a65c79cf4bac88299",
+          "review": "FULL source and actual partial execution"
         }
       ]
     },
@@ -2959,7 +2995,7 @@
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Report196: S05/S06 VERIFIED_BOUNDED (48/69 complete,21 open). Actual ephemeral source projection and ZIP inspection, 1466 exact source dispositions,291 regular byte/mode-matched files,12 observed refusals and cleanup. Next S07 actual extracted build/smoke for separate A/C, then S08 and G16/D11; independent eligible L/H tasks remain. No package distribution, rights/native/private/independent/student acceptance; L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
+      "next": "Report197: L08 VERIFIED_BOUNDED, S07 IN_PROGRESS (49/69 complete,1 in progress,19 open). Initial S07 A compiler-output guard failed before build; C extracted Java21 build and 7 migration bytes passed, HTTP406 at JSON-only HTML request. Targeted A retry 46190430729 exact267adc7, C media-negotiation retry 46190500127 exact38fb168; inspect terminal actual logs, fix only observed failure. Auto Verify46190290143 and four Windows workflow metadata successes need receipt reconciliation. All13 flagged privacy blobs excluded from C, absent A; actual remediation/rights/native/private/independent/student gates open. S08 then G16/D11 depend on S07. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -4184,6 +4220,18 @@
           "blob": "ffa974584f087c6314b94fb82511f38b582a9d29",
           "ref": "c9b85bc7ef77521429b1b568980b4ee938cc6c6f",
           "review": "FULL source and actual CI receipt"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/197_EXTRACTED_BUILD_FAILURES_TARGETED_RETRIES_AND_PRIVACY_EXCLUSIONS.md",
+          "blob": "ae0b093d5f630434a9e599c54d7c954ec30bed86",
+          "ref": "docs/claude-local-execution-handoff-2026-11-24",
+          "review": "FULL observed failures and privacy exclusion receipt"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/197_BUILD_SMOKE_PROFESSOR_PROJECTION.py",
+          "blob": "017d07e60c2a26158f0b4f15ceb61c669767eb3a",
+          "ref": "ac530f2e8d8b6a0fce375c4a65c79cf4bac88299",
+          "review": "FULL source and actual partial execution"
         }
       ]
     },
