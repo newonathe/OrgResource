@@ -2266,5 +2266,26 @@
     "decision_count": 15,
     "approval": "NOT_GRANTED",
     "rights": "BLOCKED"
+  },
+  "cpx_portable_residual_receipt": {
+    "date": "2026-11-29 PHT",
+    "handoff_checkpoint": "62397859dddc221c54c163e8e6e53a35957f3bb8",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/206_CPX_RECONCILIATION_AND_PORTABLE_DISPOSAL_RECEIPT.md",
+    "report_blob": "a344196d4db5662a0c22077f2d830fef90e87591",
+    "main": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+    "pr61": {
+      "head": "677e98f01e6d067350c1198790210925b2bb1e6f",
+      "draft": true
+    },
+    "original_harness": "768418c9b503e280fa363668d5362fcce3cb6dba",
+    "corrected_harness": "62417864f54ce5ad9a5561a29553f41cfd090f20",
+    "verification_branch": "1b79b4c10aa44ccf890823db922e41de116d0416",
+    "failed_run": 46198562633,
+    "failed_job": 141145272153,
+    "actual_run": 46198689546,
+    "actual_job": 141145659925,
+    "native": "NOT_RUN",
+    "state": "VERIFIED_BOUNDED",
+    "next": "Report206: H01/H02 VERIFIED_BOUNDED (62/69 complete,7 open). CPX01–10 reconciled against exact PR61 source, all feature implementation/acceptance still PROPOSED/NOT_RUN and P0 HOLD. Actual Windows pure fixture failure CI46198562633/job141145272153 (file handle on early scope refusal); two-file harness-only correction 62417864, actual corrected CI46198689546/job141145659925 success, both markers and exclusive reopen. Historical harness768418c9 retained; correction branch separate, not native accepted. Next H03 task-specific source/evidence/test/permission dispatch and H04 guide/script/package consistency, then H06 exact receipts/refs and H07 launch; G16/D11/H05 actual render/layout remain blocked. No native/ConPTY/private/off-host/rights/independent/student clearance; protected A/V1–V7/P0 unchanged; no merge/deploy/release."
   }
 }
