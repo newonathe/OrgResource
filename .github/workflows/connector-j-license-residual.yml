@@ -1,0 +1,19 @@
+name: Connector J exact license residual
+on:
+  push:
+    branches: [verify/connector-j-license-byte-diff-20261129]
+    paths:
+      - 'docs/handoffs/claude-local-execution-2026-11-24/201_CONNECTOR_J_LICENSE_DIFF.py'
+      - '.github/workflows/connector-j-license-residual.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: python3 'docs/handoffs/claude-local-execution-2026-11-24/201_CONNECTOR_J_LICENSE_DIFF.py'
