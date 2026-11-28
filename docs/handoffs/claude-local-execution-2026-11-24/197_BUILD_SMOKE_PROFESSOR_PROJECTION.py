@@ -127,7 +127,7 @@ def make_archive(work):
     return root/projection.PINS[EDITION][1],chosen
 
 def build(root):
-    version=output(["javac","-version"])
+    version=subprocess.check_output(["javac","-version"],stderr=subprocess.STDOUT,timeout=30).decode().strip()
     require(version.startswith("javac 1.8.") if EDITION=="A" else re.match(r"^javac 21(?:\.|$)",version) is not None,"wrong compiler")
     require(re.match(r"^v24\.",output(["node","--version"])) is not None,"wrong Node")
     print("PROJECTION_SMOKE_TOOLCHAIN:"+EDITION+":"+version+":"+output(["node","--version"]),flush=True)
