@@ -598,12 +598,17 @@
         "G03"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Each method/URL/body/filter/output/error/delegated method; verified source and Postman mapping.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/188_COURSE_A_API_SCHEDULING_IMAGE_AND_DEBUG_GUIDE.md",
+        "blob": "84147fa79fefeb696fcb97b26d7b416b7b2da212",
+        "scope": "All 28 actual controller/DTO/Postman operation mappings and error boundaries"
+      }
     },
     {
       "id": "G07",
@@ -631,12 +636,17 @@
         "G03"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Actual configuration, local call, response/outcome and no live delivery claim.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/188_COURSE_A_API_SCHEDULING_IMAGE_AND_DEBUG_GUIDE.md",
+        "blob": "84147fa79fefeb696fcb97b26d7b416b7b2da212",
+        "scope": "Actual scheduler/Retrofit/Gson/consent workflow; protocol test versus mocked lifecycle distinguished; standalone simulator unverified"
+      }
     },
     {
       "id": "G09",
@@ -647,12 +657,17 @@
         "G04"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Actual media/body/storage/retrieval/validation, no invented UI upload.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/188_COURSE_A_API_SCHEDULING_IMAGE_AND_DEBUG_GUIDE.md",
+        "blob": "84147fa79fefeb696fcb97b26d7b416b7b2da212",
+        "scope": "Actual bounded multipart, BLOB persistence and binary retrieval/hash verification workflow"
+      }
     },
     {
       "id": "G10",
@@ -711,12 +726,17 @@
         "G05"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Read-only SQL, exact breakpoint and expected observed state; native/manual checks labelled.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/188_COURSE_A_API_SCHEDULING_IMAGE_AND_DEBUG_GUIDE.md",
+        "blob": "84147fa79fefeb696fcb97b26d7b416b7b2da212",
+        "scope": "Read-only DB/debug/restart manuscript; local execution not observed"
+      }
     },
     {
       "id": "G14",
@@ -1252,13 +1272,13 @@
     }
   ],
   "limits": "READ tasks finish source-bound technical outputs not external sign-off. GIT_CI needs authorized safe runner and exact receipt; RENDER requires actual artifact runtime and inspection. Container ClientError at intake. No final distribution or student certification. No duplicate verified work. If no material gap stop.",
-  "next": "Report187: G02/G04/A07/S02/G03 VERIFIED_BOUNDED (23/69 complete, 46 open). Guide setup, 37-field ERD/dictionary, unified academic map, proposed separate edition layout, actual request trace. Next S03/S04 actual allowlist/comment audit, G06 complete A28 operations, G08/G09 integration/image, G11 C extension and G13 setup/debug; then dependent G07/G10/D tasks. No actual package/render/native/student/independent/rights acceptance. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged, no merge/deploy/release.",
+  "next": "Report188: G06/G08/G09/G13 VERIFIED_BOUNDED (27/69 complete,42 open). Full A28 API, reminder/Retrofit, image and DB/debug guide sections. FakeTwilio redirect claim qualified, standalone course simulator custody/availability unverified; no protected code change. Next S03/S04, G07 business rules, G11 C endpoint reference, G10 UI and D01 once dependencies met. No new CI, package/render/native/student/independent/rights acceptance; L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged, no merge/deploy/release.",
   "latest_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/187_SETUP_DATA_DICTIONARY_AND_ACADEMIC_TRACEABILITY.md",
-    "blob": "19fbca5890933db4d82fda5672960b04277af023",
-    "completed": 23,
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/188_COURSE_A_API_SCHEDULING_IMAGE_AND_DEBUG_GUIDE.md",
+    "blob": "84147fa79fefeb696fcb97b26d7b416b7b2da212",
+    "completed": 27,
     "in_progress": 0,
-    "open": 46,
+    "open": 42,
     "candidate": "677e98f01e6d067350c1198790210925b2bb1e6f",
     "run": 46176848139
   }

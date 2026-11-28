@@ -1,5 +1,9 @@
 # OrgResource — read first in every project chat
 
+## Current - Course A API, scheduling, image and debug guide (2026-11-29 PHT)
+
+[Report188](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/188_COURSE_A_API_SCHEDULING_IMAGE_AND_DEBUG_GUIDE.md): Report188: G06/G08/G09/G13 VERIFIED_BOUNDED (27/69 complete,42 open). Full A28 API, reminder/Retrofit, image and DB/debug guide sections. FakeTwilio redirect claim qualified, standalone course simulator custody/availability unverified; no protected code change. Next S03/S04, G07 business rules, G11 C endpoint reference, G10 UI and D01 once dependencies met. No new CI, package/render/native/student/independent/rights acceptance; L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged, no merge/deploy/release.
+
 ## Current - Setup, data dictionary and academic traceability (2026-11-29 PHT)
 
 [Report187](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/187_SETUP_DATA_DICTIONARY_AND_ACADEMIC_TRACEABILITY.md): Report187: G02/G04/A07/S02/G03 VERIFIED_BOUNDED (23/69 complete, 46 open). Guide setup, 37-field ERD/dictionary, unified academic map, proposed separate edition layout, actual request trace. Next S03/S04 actual allowlist/comment audit, G06 complete A28 operations, G08/G09 integration/image, G11 C extension and G13 setup/debug; then dependent G07/G10/D tasks. No actual package/render/native/student/independent/rights acceptance. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged, no merge/deploy/release.
