@@ -1,7 +1,7 @@
-name: Professor extracted Course A compiler-capture retry
+name: Professor extracted Extended C media-negotiation retry
 on:
   push:
-    branches: [verify/professor-projection-a-smoke-20261129]
+    branches: [verify/professor-projection-c-smoke-20261129]
     paths:
       - 'docs/handoffs/claude-local-execution-2026-11-24/197_BUILD_SMOKE_PROFESSOR_PROJECTION.py'
       - '.github/workflows/professor-projection-build-smoke.yml'
@@ -13,10 +13,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - edition: A
-            java: '8'
-            distribution: zulu
-            schema: orgresource_test
+          - edition: C
+            java: '21'
+            distribution: temurin
+            schema: orgresource_c1_ci
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:

@@ -64,9 +64,9 @@ def http_client():
     return urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect(),
                                       urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
-def request(client,path,status=200,body=None,csrf=None,method=None):
+def request(client,path,status=200,body=None,csrf=None,method=None,accept="application/json"):
     require(path.startswith("/") and not path.startswith("//"),"invalid local HTTP path")
-    headers={"Accept":"application/json"}
+    headers={"Accept":accept}
     data=None
     if body is not None:
         data=json.dumps(body).encode()
@@ -195,7 +195,7 @@ def smoke(jar,work,html,asset,js):
             for attempt in range(75):
                 require(app.poll() is None,"application exited before ready")
                 try:
-                    served,_=request(client,"/")
+                    served,_=request(client,"/",accept="text/html")
                     if served==html:
                         break
                 except (urllib.error.URLError,TimeoutError):
@@ -203,7 +203,7 @@ def smoke(jar,work,html,asset,js):
                 time.sleep(2)
             else:
                 raise ValueError("application readiness timed out")
-            served_js,_=request(client,"/"+asset)
+            served_js,_=request(client,"/"+asset,accept="application/javascript, text/javascript, */*;q=0.1")
             require(served_js==js,"served JS differs from built JAR")
             print("PROJECTION_SMOKE_BUNDLED_UI_OK:"+EDITION,flush=True)
             csrf=None
