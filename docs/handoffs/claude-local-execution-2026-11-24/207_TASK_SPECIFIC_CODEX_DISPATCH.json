@@ -7,7 +7,7 @@
     "main": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
     "H_original": "768418c9b503e280fa363668d5362fcce3cb6dba",
     "H_candidate": "62417864f54ce5ad9a5561a29553f41cfd090f20",
-    "harness_tree": "62417864f54ce5ad9a5561a29553f41cfd090f20",
+    "harness_tree": "d98fe1838113847af6825589454a3965d9944a75",
     "handoff_intake": "a8407dd870367bc83fa6ae071538212516f9acb3",
     "R09": "fbfe961f861478c1727efa1ebf5df209f81f2c5d"
   },
@@ -19,7 +19,7 @@
     "original_candidate": "768418c9b503e280fa363668d5362fcce3cb6dba",
     "original_tree": "d9b062c971795a08fb3e9a7e040fe3cf88eef52c",
     "corrected_candidate": "62417864f54ce5ad9a5561a29553f41cfd090f20",
-    "corrected_tree": "62417864f54ce5ad9a5561a29553f41cfd090f20",
+    "corrected_tree": "d98fe1838113847af6825589454a3965d9944a75",
     "corrected_branch": "verify/windows-l06-portable-disposal-20261129",
     "pins": [
       {
@@ -87,7 +87,7 @@
         "blob": "daab4849b25a0d3cadfec6f947c6678bb4530485"
       }
     ],
-    "check": "16/16 equal on nontruncated corrected tree; zero overlap with two-file change. Original manifest and compile receipt historical; verify corrected HEAD/tree plus actual working-file pins and prerequisites. No native/compile execution inferred.",
+    "check": "16/16 equal on nontruncated corrected tree; zero overlap with two-file change. Original manifest and compile receipt historical; verify corrected HEAD/tree plus actual working-file pins and prerequisites. No native/compile execution inferred. Tree identity separately verified from commit.tree and direct tree API; commit-addressed response was not used as tree ID.",
     "actual_failed": {
       "run": 46198562633,
       "job": 141145272153
