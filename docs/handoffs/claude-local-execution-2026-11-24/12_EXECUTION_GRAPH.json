@@ -4403,9 +4403,9 @@
     "state": "OPEN",
     "unknown_dependencies": 0,
     "cycles": 0,
-    "next": "Report201: L01/L02 VERIFIED_BOUNDED (53/69 complete,16 open). Connector/J exact publisher/source/LICENSE hashes verified; 2 edits replayed, February to March 2026 only. Spring Session4.1.1 publishing chain hardcodes Broadcom POM license while packaging Apache2 LICENSE; rights BLOCKED. Next L03–L05 provenance/L07 security/H tasks. G16/D11 runtime blocked; no retained deliverable. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.",
-    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/201_CONNECTOR_J_EXACT_DIFF_AND_SPRING_SESSION_PUBLISHING.md",
-    "current_report_blob": "7bdfb8cf1a8adccb13560c3fd537be3e9dd69eaa",
+    "next": "Report202: L04 VERIFIED_BOUNDED (54/69 complete,15 open). Three actual exact-binary/source-archive checks succeeded; DOM4J 169/169, ANTLR 216/216, OSGi 5/5 outer class roots have matching source paths, not bytecode equivalence. DOM4J five-condition vs BSD3 conflict, ANTLR public-domain/fallback and component exceptions, OSGi CDDL version/rights remain open. Next L03/L05 embedded provenance, L07 security and eligible H tasks; G16/D11 render blocked (container ClientError). No retained distribution, native/private/independent/student acceptance; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
+    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/202_HISTORICAL_DEPENDENCY_SOURCE_AND_LICENSE_RECEIPTS.md",
+    "current_report_blob": "8b7fc6cf749c5dfa27b9bedd2e9ca5bd9a46d7cc",
     "completed": [
       "I01",
       "I02",
@@ -4459,13 +4459,14 @@
       "S07",
       "S08",
       "L01",
-      "L02"
+      "L02",
+      "L04"
     ],
     "pending": [],
-    "current_manifest_blob": "802100d1dbdfd3819fe445adab9c14b22aafaa2f",
+    "current_manifest_blob": "1247c072abceb64de7e9735bfb13e10a6520c127",
     "previous_checkpoint": {
-      "current_report": "docs/handoffs/claude-local-execution-2026-11-24/200_PACKAGE_PATH_RECONCILIATION_AND_AUTOMATIC_RECEIPTS.md",
-      "current_report_blob": "7c3280695064dd72e7215f64fe27274992f0228c",
+      "current_report": "docs/handoffs/claude-local-execution-2026-11-24/201_CONNECTOR_J_EXACT_DIFF_AND_SPRING_SESSION_PUBLISHING.md",
+      "current_report_blob": "7bdfb8cf1a8adccb13560c3fd537be3e9dd69eaa",
       "completed": [
         "I01",
         "I02",
@@ -4517,13 +4518,15 @@
         "S06",
         "L08",
         "S07",
-        "S08"
+        "S08",
+        "L01",
+        "L02"
       ],
       "pending": [],
-      "current_manifest_blob": "e261decbbca3f1fd085066e80107cf43e2f77ea8",
-      "next": "Report200: S08 VERIFIED_BOUNDED (51/69 complete,18 open). Reconciled guide and demo successors against actual 291-file verified projection:42/42 edition-specific paths,54 explicit path forms classified, A28/C93/40 shots preserved. S07 actual receipts retained. G16/D11 rendering blocked by container and Python ClientError; no retained release files. Auto Verify46190290143 terminal actual logs and four Windows reruns reconciled, not PR61 or native acceptance; H02 broader live fixture reconciliation open. Next eligible L01 exact Connector/J byte diff or other L/H source tasks; render when runtime is available. Rights/privacy remediation/native/private/independent/student gates open. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged, no merge/deploy/release."
+      "current_manifest_blob": "802100d1dbdfd3819fe445adab9c14b22aafaa2f",
+      "next": "Report201: L01/L02 VERIFIED_BOUNDED (53/69 complete,16 open). Connector/J exact publisher/source/LICENSE hashes verified; 2 edits replayed, February to March 2026 only. Spring Session4.1.1 publishing chain hardcodes Broadcom POM license while packaging Apache2 LICENSE; rights BLOCKED. Next L03–L05 provenance/L07 security/H tasks. G16/D11 runtime blocked; no retained deliverable. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release."
     },
-    "open_count": 16
+    "open_count": 15
   },
   "pre_codex_integration_candidate": {
     "date": "2026-11-29 PHT",
@@ -4574,5 +4577,24 @@
     "scope": "12 decks extracted text; targeted lab examples/transcripts; CLO1–10; exact A/C tracked module paths",
     "state": "VERIFIED_BOUNDED",
     "next": "Report184: I07, A02, A03 and S01 VERIFIED_BOUNDED in their defined scopes (12/69 completed, I08 still running, 56 open). PR61 Verify46176848139 actual guard/A/React jobs passed; C141077374230 still in progress at observation. Next consume terminal C receipt, I09/I10; independently A05 proposal differences, A04 exact C route/source classification, G05 query catalog, G08/G09 course integration/image reference, G02 actual setup and S02 when A07 complete. Use Report184 exact inventory and course-source map, do not reread verified materials without drift. Report181 three-item format/Report183 export requirements unchanged. No native, independent, legal, private, production or student acceptance; no merge/deploy/release, L06 HOLD, no WSL, frozen A/V1-V7, P0 gates."
+  },
+  "historical_dependency_source_receipt": {
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/202_HISTORICAL_DEPENDENCY_SOURCE_AND_LICENSE_RECEIPTS.md",
+    "blob": "8b7fc6cf749c5dfa27b9bedd2e9ca5bd9a46d7cc",
+    "sha": "2c66984c0140d748a914f7dd0b9d0622089bd123",
+    "run": 46194064015,
+    "jobs": [
+      141131163488,
+      141131163712,
+      141131163681
+    ],
+    "state": "VERIFIED_BOUNDED",
+    "rights": "BLOCKED",
+    "outer_roots": [
+      169,
+      216,
+      5
+    ],
+    "bytecode_equivalence": false
   }
 }

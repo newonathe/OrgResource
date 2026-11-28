@@ -1,5 +1,10 @@
 # OrgResource — read first in every project chat
 
+## Current - Historical dependency source receipts (2026-11-29 PHT)
+
+[Report202](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/202_HISTORICAL_DEPENDENCY_SOURCE_AND_LICENSE_RECEIPTS.md) · [CI46194064015](https://github.com/newonathe/OrgResource/actions/runs/46194064015): Report202: L04 VERIFIED_BOUNDED (54/69 complete,15 open). Three actual exact-binary/source-archive checks succeeded; DOM4J 169/169, ANTLR 216/216, OSGi 5/5 outer class roots have matching source paths, not bytecode equivalence. DOM4J five-condition vs BSD3 conflict, ANTLR public-domain/fallback and component exceptions, OSGi CDDL version/rights remain open. Next L03/L05 embedded provenance, L07 security and eligible H tasks; G16/D11 render blocked (container ClientError). No retained distribution, native/private/independent/student acceptance; private L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.
+
+
 ## Current - Exact license discrepancy and publishing trace (2026-11-29 PHT)
 
 [Report201](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/201_CONNECTOR_J_EXACT_DIFF_AND_SPRING_SESSION_PUBLISHING.md) · [CI46192884252](https://github.com/newonathe/OrgResource/actions/runs/46192884252): Report201: L01/L02 VERIFIED_BOUNDED (53/69 complete,16 open). Connector/J exact publisher/source/LICENSE hashes verified; 2 edits replayed, February to March 2026 only. Spring Session4.1.1 publishing chain hardcodes Broadcom POM license while packaging Apache2 LICENSE; rights BLOCKED. Next L03–L05 provenance/L07 security/H tasks. G16/D11 runtime blocked; no retained deliverable. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged; no merge/deploy/release.

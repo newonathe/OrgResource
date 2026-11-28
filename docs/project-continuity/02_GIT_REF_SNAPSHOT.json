@@ -2099,12 +2099,12 @@
     "next": "Report191: D02/D03/D06 VERIFIED_BOUNDED (35/69 complete,34 open); G10/G11/G12 then D04/D05/D07/D08/D09, S05 gated. No new native tests, source changes, recording, distribution, merge, deploy or release. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged; rights/privacy13/independent93/student gates remain."
   },
   "latest_advisory_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/201_CONNECTOR_J_EXACT_DIFF_AND_SPRING_SESSION_PUBLISHING.md",
-    "blob": "7bdfb8cf1a8adccb13560c3fd537be3e9dd69eaa",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/202_HISTORICAL_DEPENDENCY_SOURCE_AND_LICENSE_RECEIPTS.md",
+    "blob": "8b7fc6cf749c5dfa27b9bedd2e9ca5bd9a46d7cc",
     "manifest": "docs/handoffs/claude-local-execution-2026-11-24/182_ATOMIC_PRE_CODEX_EXECUTION_QUEUE.json",
-    "manifest_blob": "802100d1dbdfd3819fe445adab9c14b22aafaa2f",
-    "completed": 53,
-    "open": 16,
+    "manifest_blob": "1247c072abceb64de7e9735bfb13e10a6520c127",
+    "completed": 54,
+    "open": 15,
     "in_progress": 0
   },
   "professor_ephemeral_projection": {
@@ -2176,5 +2176,24 @@
     "connector_sha": "7d4c09a403fd849a81069514e3582fa414b51ae0",
     "spring_source": "7b66dd0b42b131cb1191b30cec1a689de4e06a3b",
     "rights": "BLOCKED"
+  },
+  "historical_dependency_source_receipt": {
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/202_HISTORICAL_DEPENDENCY_SOURCE_AND_LICENSE_RECEIPTS.md",
+    "blob": "8b7fc6cf749c5dfa27b9bedd2e9ca5bd9a46d7cc",
+    "sha": "2c66984c0140d748a914f7dd0b9d0622089bd123",
+    "run": 46194064015,
+    "jobs": [
+      141131163488,
+      141131163712,
+      141131163681
+    ],
+    "state": "VERIFIED_BOUNDED",
+    "rights": "BLOCKED",
+    "outer_roots": [
+      169,
+      216,
+      5
+    ],
+    "bytecode_equivalence": false
   }
 }
