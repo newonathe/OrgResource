@@ -157,17 +157,18 @@
         "I07"
       ],
       "executor": "CHAT_GITHUB_GUARDED_CI",
-      "state": "IN_PROGRESS",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Actual required jobs, exact source, real isolated DB, failures/cleanup; no unnecessary repeat.",
       "canonical": [
         "R00",
         "R09"
       ],
       "receipt": {
-        "report": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md",
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/185_COMBINED_TERMINAL_RECEIPT_AND_A_REPOSITORY_CATALOG.md",
+        "blob": "be57c6da56cf188ad03d2e717fd1364e3b3c59cb",
+        "scope": "Actual terminal combined four-job receipt, no merge/release/native approval",
         "sha": "677e98f01e6d067350c1198790210925b2bb1e6f",
-        "run": 46176848139,
-        "actual": "A and React jobs success; C141077374230 in_progress"
+        "run": 46176848139
       }
     },
     {
@@ -179,12 +180,19 @@
         "I08"
       ],
       "executor": "CHAT_GITHUB_GUARDED_CI",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Smallest necessary correction with focused retest; protected source invariant.",
       "canonical": [
         "R00",
         "R09"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/185_COMBINED_TERMINAL_RECEIPT_AND_A_REPOSITORY_CATALOG.md",
+        "blob": "be57c6da56cf188ad03d2e717fd1364e3b3c59cb",
+        "scope": "Exact nine-path scope, no observed failure requiring correction; prior semantic review reused",
+        "sha": "677e98f01e6d067350c1198790210925b2bb1e6f",
+        "run": 46176848139
+      }
     },
     {
       "id": "I10",
@@ -194,12 +202,19 @@
         "I09"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Exact commit/run/jobs and residual limits; no release/merge approval.",
       "canonical": [
         "R00",
         "R09"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/185_COMBINED_TERMINAL_RECEIPT_AND_A_REPOSITORY_CATALOG.md",
+        "blob": "be57c6da56cf188ad03d2e717fd1364e3b3c59cb",
+        "scope": "Actual terminal combined four-job receipt, no merge/release/native approval",
+        "sha": "677e98f01e6d067350c1198790210925b2bb1e6f",
+        "run": 46176848139
+      }
     },
     {
       "id": "A01",
@@ -526,12 +541,18 @@
         "A03"
       ],
       "executor": "CHAT_GITHUB_SOURCE",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "All custom method signatures, inputs, purpose, actual predicates; no invented query.",
       "canonical": [
         "R04",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/185_COMBINED_TERMINAL_RECEIPT_AND_A_REPOSITORY_CATALOG.md",
+        "blob": "be57c6da56cf188ad03d2e717fd1364e3b3c59cb",
+        "scope": "All five frozen A repositories, 28 custom declarations; full source",
+        "sha": "7f8c0746da18fd54b47f430ac1435ac36e605d67"
+      }
     },
     {
       "id": "G06",
@@ -1196,13 +1217,13 @@
     }
   ],
   "limits": "READ tasks finish source-bound technical outputs not external sign-off. GIT_CI needs authorized safe runner and exact receipt; RENDER requires actual artifact runtime and inspection. Container ClientError at intake. No final distribution or student certification. No duplicate verified work. If no material gap stop.",
-  "next": "Report184: I07, A02, A03 and S01 VERIFIED_BOUNDED in their defined scopes (12/69 completed, I08 still running, 56 open). PR61 Verify46176848139 actual guard/A/React jobs passed; C141077374230 still in progress at observation. Next consume terminal C receipt, I09/I10; independently A05 proposal differences, A04 exact C route/source classification, G05 query catalog, G08/G09 course integration/image reference, G02 actual setup and S02 when A07 complete. Use Report184 exact inventory and course-source map, do not reread verified materials without drift. Report181 three-item format/Report183 export requirements unchanged. No native, independent, legal, private, production or student acceptance; no merge/deploy/release, L06 HOLD, no WSL, frozen A/V1-V7, P0 gates.",
+  "next": "Report185: I08/I09/I10 and G05 VERIFIED_BOUNDED (16/69 completed, 53 open). PR61 exact combined pin 677e98f0, Verify46176848139 all four actual jobs success; prior Report184 A/React/guard receipts retained, C109 Maven/84 identity, 38 React, 110 Newman assertions,19 browser; fictional recovery/restart/cleanup receipts. No new fix or CI necessary. Next A05 original proposal/current model and operations, A04 exact C feature classification, G02 setup, then A07/S02/G03 and dependencies. G08/G09 wait for their listed prerequisites. No merge/deploy/release/distribution, no local/native/private/independent/student acceptance, L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged.",
   "latest_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md",
-    "blob": "544cc90eb1a0033b43a211516a4d936c72332808",
-    "completed": 12,
-    "in_progress": 1,
-    "open": 56,
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/185_COMBINED_TERMINAL_RECEIPT_AND_A_REPOSITORY_CATALOG.md",
+    "blob": "be57c6da56cf188ad03d2e717fd1364e3b3c59cb",
+    "completed": 16,
+    "in_progress": 0,
+    "open": 53,
     "candidate": "677e98f01e6d067350c1198790210925b2bb1e6f",
     "run": 46176848139
   }
