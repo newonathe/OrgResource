@@ -4403,9 +4403,9 @@
     "state": "OPEN",
     "unknown_dependencies": 0,
     "cycles": 0,
-    "next": "Report197: L08 VERIFIED_BOUNDED, S07 IN_PROGRESS (49/69 complete,1 in progress,19 open). Initial S07 A compiler-output guard failed before build; C extracted Java21 build and 7 migration bytes passed, HTTP406 at JSON-only HTML request. Targeted A retry 46190430729 exact267adc7, C media-negotiation retry 46190500127 exact38fb168; inspect terminal actual logs, fix only observed failure. Auto Verify46190290143 and four Windows workflow metadata successes need receipt reconciliation. All13 flagged privacy blobs excluded from C, absent A; actual remediation/rights/native/private/independent/student gates open. S08 then G16/D11 depend on S07. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
-    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/197_EXTRACTED_BUILD_FAILURES_TARGETED_RETRIES_AND_PRIVACY_EXCLUSIONS.md",
-    "current_report_blob": "ae0b093d5f630434a9e599c54d7c954ec30bed86",
+    "next": "Report198: S07 IN_PROGRESS,49/69 complete,1 in progress,19 open. Actual A retry Java8 build passed, HTTP404 at JSON-only root; C retry Java21 build/7 migration bytes and exact served HTML/JS passed, login401 due omitted explicit offline bootstrap source contract. Fixture-corrected two-edition retry 46190773330 exacta6315149 queued at observation; consume actual terminal logs and repair only observed failures. Auto Verify46190290143 A/React success metadata, Extended pending; four Windows automatic runs success metadata only, reconcile actual receipts. L08 exact13 exclusion verified; rights/privacy remediation/native/private/independent/student gates open. S08/G16/D11 depend on S07. L06 HOLD/no WSL, protected A/V1–V7/P0 unchanged, no merge/deploy/release.",
+    "current_report": "docs/handoffs/claude-local-execution-2026-11-24/198_EXTRACTED_BUILD_AND_BOOTSTRAP_FIXTURE_RETRY.md",
+    "current_report_blob": "bb4a1072636a242da72659d6363dfc19ccec5c63",
     "completed": [
       "I01",
       "I02",
@@ -4460,10 +4460,10 @@
     "pending": [
       "S07"
     ],
-    "current_manifest_blob": "bf84683301675d0167cfb50273929829dde403ae",
+    "current_manifest_blob": "3f718acebfc8dff07b9497e2e16f3543f90a0581",
     "previous_checkpoint": {
-      "current_report": "docs/handoffs/claude-local-execution-2026-11-24/196_EPHEMERAL_PROJECTION_ARCHIVE_RECEIPT.md",
-      "current_report_blob": "28ddb465af0b576d5803708ead78b829ee4c48dc",
+      "current_report": "docs/handoffs/claude-local-execution-2026-11-24/197_EXTRACTED_BUILD_FAILURES_TARGETED_RETRIES_AND_PRIVACY_EXCLUSIONS.md",
+      "current_report_blob": "ae0b093d5f630434a9e599c54d7c954ec30bed86",
       "completed": [
         "I01",
         "I02",
@@ -4512,11 +4512,14 @@
         "D10",
         "G15",
         "S05",
-        "S06"
+        "S06",
+        "L08"
       ],
-      "pending": [],
-      "current_manifest_blob": "22e8ad54adbb36a644dc556a5e62cd7244751b19",
-      "next": "Report196: S05/S06 VERIFIED_BOUNDED (48/69 complete,21 open). Actual ephemeral source projection and ZIP inspection, 1466 exact source dispositions,291 regular byte/mode-matched files,12 observed refusals and cleanup. Next S07 actual extracted build/smoke for separate A/C, then S08 and G16/D11; independent eligible L/H tasks remain. No package distribution, rights/native/private/independent/student acceptance; L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged; no merge/deploy/release."
+      "pending": [
+        "S07"
+      ],
+      "current_manifest_blob": "bf84683301675d0167cfb50273929829dde403ae",
+      "next": "Report197: L08 VERIFIED_BOUNDED, S07 IN_PROGRESS (49/69 complete,1 in progress,19 open). Initial S07 A compiler-output guard failed before build; C extracted Java21 build and 7 migration bytes passed, HTTP406 at JSON-only HTML request. Targeted A retry 46190430729 exact267adc7, C media-negotiation retry 46190500127 exact38fb168; inspect terminal actual logs, fix only observed failure. Auto Verify46190290143 and four Windows workflow metadata successes need receipt reconciliation. All13 flagged privacy blobs excluded from C, absent A; actual remediation/rights/native/private/independent/student gates open. S08 then G16/D11 depend on S07. L06 HOLD/no WSL; protected A/V1–V7/P0 unchanged, no merge/deploy/release."
     },
     "open_count": 19
   },

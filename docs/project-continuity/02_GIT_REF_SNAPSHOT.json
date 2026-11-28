@@ -2099,10 +2099,10 @@
     "next": "Report191: D02/D03/D06 VERIFIED_BOUNDED (35/69 complete,34 open); G10/G11/G12 then D04/D05/D07/D08/D09, S05 gated. No new native tests, source changes, recording, distribution, merge, deploy or release. L06 HOLD/no WSL, frozen A/V1–V7/P0 unchanged; rights/privacy13/independent93/student gates remain."
   },
   "latest_advisory_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/197_EXTRACTED_BUILD_FAILURES_TARGETED_RETRIES_AND_PRIVACY_EXCLUSIONS.md",
-    "blob": "ae0b093d5f630434a9e599c54d7c954ec30bed86",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/198_EXTRACTED_BUILD_AND_BOOTSTRAP_FIXTURE_RETRY.md",
+    "blob": "bb4a1072636a242da72659d6363dfc19ccec5c63",
     "manifest": "docs/handoffs/claude-local-execution-2026-11-24/182_ATOMIC_PRE_CODEX_EXECUTION_QUEUE.json",
-    "manifest_blob": "bf84683301675d0167cfb50273929829dde403ae",
+    "manifest_blob": "3f718acebfc8dff07b9497e2e16f3543f90a0581",
     "completed": 49,
     "open": 19,
     "in_progress": 1
@@ -2129,6 +2129,10 @@
     "C_retry_sha": "38fb16860e494a7aecaed480369e809e978949d7",
     "C_retry_run": 46190500127,
     "automatic_verify": 46190290143,
-    "state": "IN_PROGRESS"
+    "state": "IN_PROGRESS",
+    "A_retry_state": "FAILED_HTTP404_AFTER_BUILD",
+    "C_retry_state": "FAILED_LOGIN401_AFTER_BUILD_AND_UI_BYTES",
+    "fixture_corrected_sha": "a63151498e3be70e77499998f2dcdd6f526a9082",
+    "fixture_corrected_run": 46190773330
   }
 }
