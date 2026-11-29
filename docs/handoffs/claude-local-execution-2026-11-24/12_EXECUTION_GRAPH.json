@@ -5134,5 +5134,17 @@
     "next": "Read Report215 resume prompt and authority map; execute controlling Report214 ACD214-01–11, recover actual interrupted local state, implement sole Extended C and finish export/Postman/authorized deployed data/academic evidence. No further general planning; acceptance gates unchanged.",
     "production": "BLOCKED",
     "private_L06": "HOLD"
+  },
+  "bounded_resume_cursor": {
+    "date": "2026-11-30 PHT",
+    "path": "docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md",
+    "ref": "495c87d375c9d6f2a43c789cd15c6adc08a49a77",
+    "blob": "645be808964ab43d90561613d3bf8df8fe4b15fd",
+    "state": "CURRENT",
+    "user_report": "Sol High allowance exhausted in approximately five minutes; local metrics unknown",
+    "next": "Resume from ACTIVE_CODEX_EXECUTION_CURSOR.md using bounded active-task retrieval; execute Report214 scope without reloading historical context. Recover actual local state first.",
+    "scope": "UNCHANGED_REPORT214",
+    "production": "BLOCKED",
+    "private_L06": "HOLD"
   }
 }

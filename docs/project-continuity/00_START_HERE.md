@@ -1,5 +1,9 @@
 # OrgResource — universal project context entry point
 
+## Current — bounded execution intake (read before historical context)
+
+[ACTIVE_CODEX_EXECUTION_CURSOR.md](https://github.com/newonathe/OrgResource/blob/495c87d375c9d6f2a43c789cd15c6adc08a49a77/docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md) is the small resume cursor. Owner reports rapid Codex usage exhaustion; exact local cause unknown. Read this header and cursor, then only active task sections, not these accumulated entry files or complete graph/ledger/topic/events. Report214 remains controlling; Report215 retains history and full prompt. Scope, evidence and permissions unchanged.
+
 ## Current resume packet — Report215
 
 [Report215](https://github.com/newonathe/OrgResource/blob/cffcc826ba40daa2e3286c7ba707edf00a09d0ce/docs/handoffs/claude-local-execution-2026-11-24/215_FINAL_RESUME_PROMPT_AND_CONTINUITY_CHECKPOINT.md) preserves the exact compact Codex resume prompt, pinned authority map, final guide/video presentation decisions and continuation/handback contract. Report214 remains controlling, no new scope or acceptance. Planning ready; resume actual local execution after usage limit, not another general planning cycle. Deadline Dec4 23:59 PHT; Extended C sole academic submission. Local unpublished state unknown.
