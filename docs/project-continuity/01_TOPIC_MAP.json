@@ -194,10 +194,18 @@
           "blob": "123f7868eec2feea3a32b0173c596ac6dd579a2d",
           "ref": "2ec162ac99de53153701ac740de08ce193851b4c",
           "review": "FULL owner direction and bounded sequencing amendment; no new acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/213_SINGLE_ACADEMIC_PRODUCT_RESUME_CONTRACT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "12e522ce4d8055f10ceaaf544b986b9002f827a4",
+          "ref": "f212bf755dbdd042ea3665ee63b0ce42241c3225",
+          "review": "FULL owner direction, course-text and selected source evidence, resume and delivery contract"
         }
       ],
       "authority": "Parallel PR9 requirements research; course PDFs still primary.",
-      "next": "Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
+      "next": "Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -518,10 +526,18 @@
           "blob": "123f7868eec2feea3a32b0173c596ac6dd579a2d",
           "ref": "2ec162ac99de53153701ac740de08ce193851b4c",
           "review": "FULL owner direction and bounded sequencing amendment; no new acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/213_SINGLE_ACADEMIC_PRODUCT_RESUME_CONTRACT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "12e522ce4d8055f10ceaaf544b986b9002f827a4",
+          "ref": "f212bf755dbdd042ea3665ee63b0ce42241c3225",
+          "review": "FULL owner direction, course-text and selected source evidence, resume and delivery contract"
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
-      "next": "Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
+      "next": "Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/122_ACADEMIC_FIRST_EXTENDED_C_OBJECTIVE.md",
@@ -937,10 +953,18 @@
           "blob": "f074626c4041a7e82f0e74a7ff3ee23ca7c31d8a",
           "ref": "1b843b70a4147cdc2ca3fd409b1911d65d5ee0bd",
           "review": "FULL integrated owner instruction register, actual Git comparison and conditional timebox; no new acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/213_SINGLE_ACADEMIC_PRODUCT_RESUME_CONTRACT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "12e522ce4d8055f10ceaaf544b986b9002f827a4",
+          "ref": "f212bf755dbdd042ea3665ee63b0ce42241c3225",
+          "review": "FULL owner direction, course-text and selected source evidence, resume and delivery contract"
         }
       ],
       "authority": "Immutable A 7f8c0746; actual course code and evidence separate from Extended.",
-      "next": "Report207/208: H03/H04/H06/H07 VERIFIED_BOUNDED (66/69 complete; 3 artifact-runtime tasks OPEN). Exact 28/93 route identities,42 path counts,40 shots,136 refs; 11-lane source/evidence/test/permission map and native 16-pin overlay. Older handoff restore socket failure recorded; already corrected in exact PR61 with actual distinct restore/cleanup, no duplicate patch. Current single Codex launch Report208, owner manually starts M0/M1 and eligible M2/M3. G16 PDF, D11 DOCX, H05 actual layout OPEN; local tools ClientError. Native/private/off-host/rights/security/independent/student/P0 gates unchanged; no WSL/merge/deploy/release/submission; A/V1–V7 unchanged.",
+      "next": "Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report207/208: H03/H04/H06/H07 VERIFIED_BOUNDED (66/69 complete; 3 artifact-runtime tasks OPEN). Exact 28/93 route identities,42 path counts,40 shots,136 refs; 11-lane source/evidence/test/permission map and native 16-pin overlay. Older handoff restore socket failure recorded; already corrected in exact PR61 with actual distinct restore/cleanup, no duplicate patch. Current single Codex launch Report208, owner manually starts M0/M1 and eligible M2/M3. G16 PDF, D11 DOCX, H05 actual layout OPEN; local tools ClientError. Native/private/off-host/rights/security/independent/student/P0 gates unchanged; no WSL/merge/deploy/release/submission; A/V1–V7 unchanged.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -1529,10 +1553,18 @@
           "blob": "123f7868eec2feea3a32b0173c596ac6dd579a2d",
           "ref": "2ec162ac99de53153701ac740de08ce193851b4c",
           "review": "FULL owner direction and bounded sequencing amendment; no new acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/213_SINGLE_ACADEMIC_PRODUCT_RESUME_CONTRACT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "12e522ce4d8055f10ceaaf544b986b9002f827a4",
+          "ref": "f212bf755dbdd042ea3665ee63b0ce42241c3225",
+          "review": "FULL owner direction, course-text and selected source evidence, resume and delivery contract"
         }
       ],
       "authority": "Actual exact-main integration and historical phase receipts; exact head and bounded scope only.",
-      "next": "Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report207/208: H03/H04/H06/H07 VERIFIED_BOUNDED (66/69 complete; 3 artifact-runtime tasks OPEN). Exact 28/93 route identities,42 path counts,40 shots,136 refs; 11-lane source/evidence/test/permission map and native 16-pin overlay. Older handoff restore socket failure recorded; already corrected in exact PR61 with actual distinct restore/cleanup, no duplicate patch. Current single Codex launch Report208, owner manually starts M0/M1 and eligible M2/M3. G16 PDF, D11 DOCX, H05 actual layout OPEN; local tools ClientError. Native/private/off-host/rights/security/independent/student/P0 gates unchanged; no WSL/merge/deploy/release/submission; A/V1–V7 unchanged.",
+      "next": "Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report207/208: H03/H04/H06/H07 VERIFIED_BOUNDED (66/69 complete; 3 artifact-runtime tasks OPEN). Exact 28/93 route identities,42 path counts,40 shots,136 refs; 11-lane source/evidence/test/permission map and native 16-pin overlay. Older handoff restore socket failure recorded; already corrected in exact PR61 with actual distinct restore/cleanup, no duplicate patch. Current single Codex launch Report208, owner manually starts M0/M1 and eligible M2/M3. G16 PDF, D11 DOCX, H05 actual layout OPEN; local tools ClientError. Native/private/off-host/rights/security/independent/student/P0 gates unchanged; no WSL/merge/deploy/release/submission; A/V1–V7 unchanged.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/129_PACKAGE_MIGRATION_BYTE_INTEGRITY_AND_OVERLAP.md",
@@ -2335,10 +2367,18 @@
           "blob": "f074626c4041a7e82f0e74a7ff3ee23ca7c31d8a",
           "ref": "1b843b70a4147cdc2ca3fd409b1911d65d5ee0bd",
           "review": "FULL integrated owner instruction register, actual Git comparison and conditional timebox; no new acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/213_SINGLE_ACADEMIC_PRODUCT_RESUME_CONTRACT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "12e522ce4d8055f10ceaaf544b986b9002f827a4",
+          "ref": "f212bf755dbdd042ea3665ee63b0ce42241c3225",
+          "review": "FULL owner direction, course-text and selected source evidence, resume and delivery contract"
         }
       ],
       "authority": "93 route candidate mapping, independent issue34 blocked; current code and actual test evidence.",
-      "next": "Report183: advisory I01–I06 and A01/A06 VERIFIED_BOUNDED; PR61 combined candidate 677e98f01e6d067350c1198790210925b2bb1e6f, Verify46176848139 in progress at observation. Consume actual exact-head focused and application job logs for I07/I08, repair observed defects for I09, pin I10. In parallel A02 original course source/lab/transcript mapping, then A03/A05/A04/A07 and eligible S/G/D/L/H tasks. New owner requirement: final Software folder must preserve course-required exported/importable Eclipse Java project format and actual specifications; no invented final ZIP rule. Course-compatible A first, C separate, all28 A Postman routes, Java8 vs21 and no source freeze breach; actual Canvas format and student obligations separate. Report181 three items unchanged. No merge/deploy/release, no L06 private launch/WSL, V1-V7/P0/independent93/privacy13/rights gates unchanged.",
+      "next": "Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report183: advisory I01–I06 and A01/A06 VERIFIED_BOUNDED; PR61 combined candidate 677e98f01e6d067350c1198790210925b2bb1e6f, Verify46176848139 in progress at observation. Consume actual exact-head focused and application job logs for I07/I08, repair observed defects for I09, pin I10. In parallel A02 original course source/lab/transcript mapping, then A03/A05/A04/A07 and eligible S/G/D/L/H tasks. New owner requirement: final Software folder must preserve course-required exported/importable Eclipse Java project format and actual specifications; no invented final ZIP rule. Course-compatible A first, C separate, all28 A Postman routes, Java8 vs21 and no source freeze breach; actual Canvas format and student obligations separate. Report181 three items unchanged. No merge/deploy/release, no L06 private launch/WSL, V1-V7/P0/independent93/privacy13/rights gates unchanged.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/74_STRUCTURED_PRIVACY_AND_RECOVERED_ROUTE_RECEIPTS.md",
@@ -2731,10 +2771,18 @@
           "blob": "123f7868eec2feea3a32b0173c596ac6dd579a2d",
           "ref": "2ec162ac99de53153701ac740de08ce193851b4c",
           "review": "FULL owner direction and bounded sequencing amendment; no new acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/213_SINGLE_ACADEMIC_PRODUCT_RESUME_CONTRACT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "12e522ce4d8055f10ceaaf544b986b9002f827a4",
+          "ref": "f212bf755dbdd042ea3665ee63b0ce42241c3225",
+          "review": "FULL owner direction, course-text and selected source evidence, resume and delivery contract"
         }
       ],
       "authority": "P0 issue26 live import not run; exact private plan/IR4 owner-local; historical provider claims need current verification.",
-      "next": "Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
+      "next": "Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/121_CODEX_MASTER_COMPLETION_PROGRAM.md",
@@ -2785,10 +2833,18 @@
           "blob": "123f7868eec2feea3a32b0173c596ac6dd579a2d",
           "ref": "2ec162ac99de53153701ac740de08ce193851b4c",
           "review": "FULL owner direction and bounded sequencing amendment; no new acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/213_SINGLE_ACADEMIC_PRODUCT_RESUME_CONTRACT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "12e522ce4d8055f10ceaaf544b986b9002f827a4",
+          "ref": "f212bf755dbdd042ea3665ee63b0ce42241c3225",
+          "review": "FULL owner direction, course-text and selected source evidence, resume and delivery contract"
         }
       ],
       "authority": "Exact staging Git ref, not proof of actual deployed version or runtime.",
-      "next": "Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex."
+      "next": "Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex."
     },
     {
       "id": "T14_PRODUCT_DECISIONS",
@@ -2831,10 +2887,18 @@
           "blob": "123f7868eec2feea3a32b0173c596ac6dd579a2d",
           "ref": "2ec162ac99de53153701ac740de08ce193851b4c",
           "review": "FULL owner direction and bounded sequencing amendment; no new acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/213_SINGLE_ACADEMIC_PRODUCT_RESUME_CONTRACT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "12e522ce4d8055f10ceaaf544b986b9002f827a4",
+          "ref": "f212bf755dbdd042ea3665ee63b0ce42241c3225",
+          "review": "FULL owner direction, course-text and selected source evidence, resume and delivery contract"
         }
       ],
       "authority": "DEC-D01 proposed only; existing role/data contracts govern until approved.",
-      "next": "Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report207/208: H03/H04/H06/H07 VERIFIED_BOUNDED (66/69 complete; 3 artifact-runtime tasks OPEN). Exact 28/93 route identities,42 path counts,40 shots,136 refs; 11-lane source/evidence/test/permission map and native 16-pin overlay. Older handoff restore socket failure recorded; already corrected in exact PR61 with actual distinct restore/cleanup, no duplicate patch. Current single Codex launch Report208, owner manually starts M0/M1 and eligible M2/M3. G16 PDF, D11 DOCX, H05 actual layout OPEN; local tools ClientError. Native/private/off-host/rights/security/independent/student/P0 gates unchanged; no WSL/merge/deploy/release/submission; A/V1–V7 unchanged.",
+      "next": "Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report207/208: H03/H04/H06/H07 VERIFIED_BOUNDED (66/69 complete; 3 artifact-runtime tasks OPEN). Exact 28/93 route identities,42 path counts,40 shots,136 refs; 11-lane source/evidence/test/permission map and native 16-pin overlay. Older handoff restore socket failure recorded; already corrected in exact PR61 with actual distinct restore/cleanup, no duplicate patch. Current single Codex launch Report208, owner manually starts M0/M1 and eligible M2/M3. G16 PDF, D11 DOCX, H05 actual layout OPEN; local tools ClientError. Native/private/off-host/rights/security/independent/student/P0 gates unchanged; no WSL/merge/deploy/release/submission; A/V1–V7 unchanged.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -3584,10 +3648,18 @@
           "blob": "123f7868eec2feea3a32b0173c596ac6dd579a2d",
           "ref": "2ec162ac99de53153701ac740de08ce193851b4c",
           "review": "FULL owner direction and bounded sequencing amendment; no new acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/213_SINGLE_ACADEMIC_PRODUCT_RESUME_CONTRACT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "12e522ce4d8055f10ceaaf544b986b9002f827a4",
+          "ref": "f212bf755dbdd042ea3665ee63b0ce42241c3225",
+          "review": "FULL owner direction, course-text and selected source evidence, resume and delivery contract"
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
+      "next": "Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -4967,10 +5039,18 @@
           "blob": "123f7868eec2feea3a32b0173c596ac6dd579a2d",
           "ref": "2ec162ac99de53153701ac740de08ce193851b4c",
           "review": "FULL owner direction and bounded sequencing amendment; no new acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/213_SINGLE_ACADEMIC_PRODUCT_RESUME_CONTRACT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "12e522ce4d8055f10ceaaf544b986b9002f827a4",
+          "ref": "f212bf755dbdd042ea3665ee63b0ce42241c3225",
+          "review": "FULL owner direction, course-text and selected source evidence, resume and delivery contract"
         }
       ],
       "authority": "Actual code plus Academic Glass Commons and UI amendments; visual review not inferred.",
-      "next": "Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Retain existing UI and actual bounded browser evidence; CPX UI proposals require separate approval after P0. No redesign or new local dispatch.",
+      "next": "Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Retain existing UI and actual bounded browser evidence; CPX UI proposals require separate approval after P0. No redesign or new local dispatch.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
