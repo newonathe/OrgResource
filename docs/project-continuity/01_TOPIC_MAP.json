@@ -39,6 +39,14 @@
           "count": 37,
           "ref": "17bd5bf05dba9481a5aff14af1bdb6654f0505b6",
           "review": "METADATA_LOCATOR; see original evidence and reopen content"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/209_INTEGRATED_PROJECT_DIRECTION_AND_THREE_DAY_EXECUTION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f074626c4041a7e82f0e74a7ff3ee23ca7c31d8a",
+          "ref": "1b843b70a4147cdc2ca3fd409b1911d65d5ee0bd",
+          "review": "FULL integrated owner instruction register, actual Git comparison and conditional timebox; no new acceptance"
         }
       ],
       "authority": "Original course attachments and current Canvas govern; old plan historical.",
@@ -53,6 +61,14 @@
           "count": 14,
           "ref": "b95a669209a6c027ba568ebf46084d5dc902ecc3",
           "review": "METADATA_LOCATOR; see original evidence and reopen content"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/209_INTEGRATED_PROJECT_DIRECTION_AND_THREE_DAY_EXECUTION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f074626c4041a7e82f0e74a7ff3ee23ca7c31d8a",
+          "ref": "1b843b70a4147cdc2ca3fd409b1911d65d5ee0bd",
+          "review": "FULL integrated owner instruction register, actual Git comparison and conditional timebox; no new acceptance"
         }
       ],
       "authority": "Historical decisions, O1/O3 snapshot, early risks; not present on active lineage.",
@@ -125,6 +141,14 @@
           "blob": "27b59e308b6a1199d540efe247a8de461056ca54",
           "ref": "dfda6434450c3e57a621bf23373ce6f4f68aa148",
           "review": "METADATA_LOCATOR; see original evidence and reopen content"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/209_INTEGRATED_PROJECT_DIRECTION_AND_THREE_DAY_EXECUTION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f074626c4041a7e82f0e74a7ff3ee23ca7c31d8a",
+          "ref": "1b843b70a4147cdc2ca3fd409b1911d65d5ee0bd",
+          "review": "FULL integrated owner instruction register, actual Git comparison and conditional timebox; no new acceptance"
         }
       ],
       "authority": "Historical research CP0–CP45, decisions, sources, risks, two-edition pivot; primary current evidence supersedes.",
@@ -154,10 +178,18 @@
           "blob": "e1cc7d443dfedcc77e82360a54864e35d6c8aca0",
           "ref": "727b92fef9e968b0ad09eb12b5e145102f5e59b7",
           "review": "FULL; Report124 owner-reconfirmed objective correction, no new acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/209_INTEGRATED_PROJECT_DIRECTION_AND_THREE_DAY_EXECUTION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f074626c4041a7e82f0e74a7ff3ee23ca7c31d8a",
+          "ref": "1b843b70a4147cdc2ca3fd409b1911d65d5ee0bd",
+          "review": "FULL integrated owner instruction register, actual Git comparison and conditional timebox; no new acceptance"
         }
       ],
       "authority": "Parallel PR9 requirements research; course PDFs still primary.",
-      "next": "Report124 controls combined production-ready Extended C plus frozen Course Final A academic completion by printed Dec5 2026 (Canvas unverified). M1 intermediate artifacts and eligible M2–M9 critical-path qualification advance concurrently; applicable production acceptance before combined academic acceptance/submission. No post-academic deferral without explicit owner decision; no authorization or evidence change. Owner starts M0, surfaces critical-path deadline risk, and resolves external gates. Private L06 HOLD; 66/69 advisory, G16/D11/H05 OPEN.",
+      "next": "Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -462,10 +494,18 @@
           "blob": "e1cc7d443dfedcc77e82360a54864e35d6c8aca0",
           "ref": "727b92fef9e968b0ad09eb12b5e145102f5e59b7",
           "review": "FULL; Report124 owner-reconfirmed objective correction, no new acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/209_INTEGRATED_PROJECT_DIRECTION_AND_THREE_DAY_EXECUTION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f074626c4041a7e82f0e74a7ff3ee23ca7c31d8a",
+          "ref": "1b843b70a4147cdc2ca3fd409b1911d65d5ee0bd",
+          "review": "FULL integrated owner instruction register, actual Git comparison and conditional timebox; no new acceptance"
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
-      "next": "Report124 controls combined production-ready Extended C plus frozen Course Final A academic completion by printed Dec5 2026 (Canvas unverified). M1 intermediate artifacts and eligible M2–M9 critical-path qualification advance concurrently; applicable production acceptance before combined academic acceptance/submission. No post-academic deferral without explicit owner decision; no authorization or evidence change. Owner starts M0, surfaces critical-path deadline risk, and resolves external gates. Private L06 HOLD; 66/69 advisory, G16/D11/H05 OPEN.",
+      "next": "Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/122_ACADEMIC_FIRST_EXTENDED_C_OBJECTIVE.md",
@@ -873,6 +913,14 @@
           "count": 30,
           "ref": "7f8c0746da18fd54b47f430ac1435ac36e605d67",
           "review": "METADATA_LOCATOR; see original evidence and reopen content"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/209_INTEGRATED_PROJECT_DIRECTION_AND_THREE_DAY_EXECUTION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f074626c4041a7e82f0e74a7ff3ee23ca7c31d8a",
+          "ref": "1b843b70a4147cdc2ca3fd409b1911d65d5ee0bd",
+          "review": "FULL integrated owner instruction register, actual Git comparison and conditional timebox; no new acceptance"
         }
       ],
       "authority": "Immutable A 7f8c0746; actual course code and evidence separate from Extended.",
@@ -1355,6 +1403,14 @@
           "blob": "4078221cb89f710e9418efbaf1eede5e3fe7f421",
           "ref": "17bd5bf05dba9481a5aff14af1bdb6654f0505b6",
           "review": "METADATA_LOCATOR; see original evidence and reopen content"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/209_INTEGRATED_PROJECT_DIRECTION_AND_THREE_DAY_EXECUTION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f074626c4041a7e82f0e74a7ff3ee23ca7c31d8a",
+          "ref": "1b843b70a4147cdc2ca3fd409b1911d65d5ee0bd",
+          "review": "FULL integrated owner instruction register, actual Git comparison and conditional timebox; no new acceptance"
         }
       ],
       "authority": "Historical local demo/phase evidence; recording/submission not inferred.",
@@ -1441,6 +1497,14 @@
           "blob": "e0c971192a8008cbd64e93bab02d8fa0aa1ac2aa",
           "ref": "17bd5bf05dba9481a5aff14af1bdb6654f0505b6",
           "review": "METADATA_LOCATOR; see original evidence and reopen content"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/209_INTEGRATED_PROJECT_DIRECTION_AND_THREE_DAY_EXECUTION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f074626c4041a7e82f0e74a7ff3ee23ca7c31d8a",
+          "ref": "1b843b70a4147cdc2ca3fd409b1911d65d5ee0bd",
+          "review": "FULL integrated owner instruction register, actual Git comparison and conditional timebox; no new acceptance"
         }
       ],
       "authority": "Actual exact-main integration and historical phase receipts; exact head and bounded scope only.",
@@ -1720,6 +1784,14 @@
           "blob": "f2fd5bf7cc64706c847580538b59536606550ca4",
           "ref": "d794e8d2a9db1167729a54dcab844f03642d2c36",
           "review": "METADATA_LOCATOR; see original evidence and reopen content"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/209_INTEGRATED_PROJECT_DIRECTION_AND_THREE_DAY_EXECUTION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f074626c4041a7e82f0e74a7ff3ee23ca7c31d8a",
+          "ref": "1b843b70a4147cdc2ca3fd409b1911d65d5ee0bd",
+          "review": "FULL integrated owner instruction register, actual Git comparison and conditional timebox; no new acceptance"
         }
       ],
       "authority": "Parallel PR23 exact GOAT/Superpowers/C6–C11 research; active root AGENTS controls current execution.",
@@ -2231,6 +2303,14 @@
           "blob": "3c09d11eec51c7ed79b7c244e9b8816df0031519",
           "ref": "17bd5bf05dba9481a5aff14af1bdb6654f0505b6",
           "review": "METADATA_LOCATOR; see original evidence and reopen content"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/209_INTEGRATED_PROJECT_DIRECTION_AND_THREE_DAY_EXECUTION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f074626c4041a7e82f0e74a7ff3ee23ca7c31d8a",
+          "ref": "1b843b70a4147cdc2ca3fd409b1911d65d5ee0bd",
+          "review": "FULL integrated owner instruction register, actual Git comparison and conditional timebox; no new acceptance"
         }
       ],
       "authority": "93 route candidate mapping, independent issue34 blocked; current code and actual test evidence.",
@@ -2611,10 +2691,18 @@
           "count": 7,
           "ref": "17bd5bf05dba9481a5aff14af1bdb6654f0505b6",
           "review": "METADATA_LOCATOR; see original evidence and reopen content"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/209_INTEGRATED_PROJECT_DIRECTION_AND_THREE_DAY_EXECUTION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f074626c4041a7e82f0e74a7ff3ee23ca7c31d8a",
+          "ref": "1b843b70a4147cdc2ca3fd409b1911d65d5ee0bd",
+          "review": "FULL integrated owner instruction register, actual Git comparison and conditional timebox; no new acceptance"
         }
       ],
       "authority": "P0 issue26 live import not run; exact private plan/IR4 owner-local; historical provider claims need current verification.",
-      "next": "Reports179/180: final bounded pre-Codex audit complete; owner may manually start the authorized Codex CLI engineering program on a clean dedicated worktree after M0 preflight. This is NOT private L06 readiness (ready_to_launch=false). Start M1 academic delivery and eligible M2 fictional native/portable fixtures, M3 independent/privacy and Report178 byte/rights residuals in parallel only where isolated. Exact main96741bb, PR58 4545fdd, PR59 c868c90, reference-only PR60 5e013a8, harness768418c, frozen A7f8c074. No repeat passing tests absent drift. All P0/V7, independent93, privacy13, H01–H06 native/owner, L06 direct challenge/L07 off-host, G02–05 and student/rights gates unchanged. No merge/deploy/release. Next executor owner then Codex CLI; ChatGPT resumes upon actual return, changed refs or specific eligible request.",
+      "next": "Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/121_CODEX_MASTER_COMPLETION_PROGRAM.md",
@@ -2649,10 +2737,18 @@
           "count": 4,
           "ref": "32a4687bd745bfd37b547867e5a72ae1ea623794",
           "review": "METADATA_LOCATOR; see original evidence and reopen content"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/209_INTEGRATED_PROJECT_DIRECTION_AND_THREE_DAY_EXECUTION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f074626c4041a7e82f0e74a7ff3ee23ca7c31d8a",
+          "ref": "1b843b70a4147cdc2ca3fd409b1911d65d5ee0bd",
+          "review": "FULL integrated owner instruction register, actual Git comparison and conditional timebox; no new acceptance"
         }
       ],
       "authority": "Exact staging Git ref, not proof of actual deployed version or runtime.",
-      "next": "Separate operator verification after authorization; no access to host now."
+      "next": "Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex."
     },
     {
       "id": "T14_PRODUCT_DECISIONS",
@@ -2679,6 +2775,14 @@
           "blob": "d609e72fe2856d334cde36939d27e0ee0a22caa4",
           "ref": "17bd5bf05dba9481a5aff14af1bdb6654f0505b6",
           "review": "METADATA_LOCATOR; see original evidence and reopen content"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/209_INTEGRATED_PROJECT_DIRECTION_AND_THREE_DAY_EXECUTION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f074626c4041a7e82f0e74a7ff3ee23ca7c31d8a",
+          "ref": "1b843b70a4147cdc2ca3fd409b1911d65d5ee0bd",
+          "review": "FULL integrated owner instruction register, actual Git comparison and conditional timebox; no new acceptance"
         }
       ],
       "authority": "DEC-D01 proposed only; existing role/data contracts govern until approved.",
@@ -2846,6 +2950,14 @@
           "count": 33,
           "ref": "17bd5bf05dba9481a5aff14af1bdb6654f0505b6",
           "review": "METADATA_LOCATOR; see original evidence and reopen content"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/209_INTEGRATED_PROJECT_DIRECTION_AND_THREE_DAY_EXECUTION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f074626c4041a7e82f0e74a7ff3ee23ca7c31d8a",
+          "ref": "1b843b70a4147cdc2ca3fd409b1911d65d5ee0bd",
+          "review": "FULL integrated owner instruction register, actual Git comparison and conditional timebox; no new acceptance"
         }
       ],
       "authority": "Bounded actual C5 recovery receipts and staged R06B candidate; no local/full/independent conflation.",
@@ -3400,10 +3512,18 @@
           "blob": "e1cc7d443dfedcc77e82360a54864e35d6c8aca0",
           "ref": "727b92fef9e968b0ad09eb12b5e145102f5e59b7",
           "review": "FULL; Report124 owner-reconfirmed objective correction, no new acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/209_INTEGRATED_PROJECT_DIRECTION_AND_THREE_DAY_EXECUTION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f074626c4041a7e82f0e74a7ff3ee23ca7c31d8a",
+          "ref": "1b843b70a4147cdc2ca3fd409b1911d65d5ee0bd",
+          "review": "FULL integrated owner instruction register, actual Git comparison and conditional timebox; no new acceptance"
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Report124 controls combined production-ready Extended C plus frozen Course Final A academic completion by printed Dec5 2026 (Canvas unverified). M1 intermediate artifacts and eligible M2–M9 critical-path qualification advance concurrently; applicable production acceptance before combined academic acceptance/submission. No post-academic deferral without explicit owner decision; no authorization or evidence change. Owner starts M0, surfaces critical-path deadline risk, and resolves external gates. Private L06 HOLD; 66/69 advisory, G16/D11/H05 OPEN.",
+      "next": "Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -4767,6 +4887,14 @@
           "count": 38,
           "ref": "17bd5bf05dba9481a5aff14af1bdb6654f0505b6",
           "review": "METADATA_LOCATOR; see original evidence and reopen content"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/209_INTEGRATED_PROJECT_DIRECTION_AND_THREE_DAY_EXECUTION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f074626c4041a7e82f0e74a7ff3ee23ca7c31d8a",
+          "ref": "1b843b70a4147cdc2ca3fd409b1911d65d5ee0bd",
+          "review": "FULL integrated owner instruction register, actual Git comparison and conditional timebox; no new acceptance"
         }
       ],
       "authority": "Actual code plus Academic Glass Commons and UI amendments; visual review not inferred.",
@@ -4899,6 +5027,14 @@
           "blob": "f71d46b31f46cf548d6df8bf9ca8a1758acdcbe3",
           "ref": "17bd5bf05dba9481a5aff14af1bdb6654f0505b6",
           "review": "METADATA_LOCATOR; see original evidence and reopen content"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/209_INTEGRATED_PROJECT_DIRECTION_AND_THREE_DAY_EXECUTION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "f074626c4041a7e82f0e74a7ff3ee23ca7c31d8a",
+          "ref": "1b843b70a4147cdc2ca3fd409b1911d65d5ee0bd",
+          "review": "FULL integrated owner instruction register, actual Git comparison and conditional timebox; no new acceptance"
         }
       ],
       "authority": "Read exact current policy, user's latest request; no merge/deploy/host/later-phase without consent.",
