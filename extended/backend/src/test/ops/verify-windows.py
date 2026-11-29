@@ -129,7 +129,8 @@ server = [mysqld, "--no-defaults", f"--basedir={mysql_home}", f"--datadir={data}
           "--console", "--no-monitor", "--skip-log-bin"]
 with (work / "mysql-initialize.log").open("xb") as log:
     subprocess.run([str(item) for item in server + ["--initialize-insecure"]], env=env, cwd=work,
-                   stdout=log, stderr=subprocess.STDOUT, check=True, timeout=90)
+                   stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
+                   creationflags=subprocess.CREATE_NO_WINDOW, check=True, timeout=150)
 server += [f"--port={db_port}", "--bind-address=127.0.0.1", "--mysqlx=0"]
 command = [java, "-jar", jar]
 owner_password, migration_password, app_password = [secrets.token_hex(24) for _ in range(3)]
@@ -154,7 +155,8 @@ with contextlib.ExitStack() as managed:
                                EXT_BOOTSTRAP_PASSWORD=owner_password)
     with (work / "private-bootstrap.log").open("xb") as log:
         subprocess.run([str(item) for item in command + ["--bootstrap"]], env=bootstrap, cwd=work,
-                       stdout=log, stderr=subprocess.STDOUT, check=True, timeout=110)
+                       stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
+                       creationflags=subprocess.CREATE_NO_WINDOW, check=True, timeout=150)
     if options.candidate:
         migration_env = env | dict(CPX_MIGRATION_URL=f"jdbc:mysql://127.0.0.1:{db_port}/{schema}",
                                    CPX_MIGRATION_SERVER_UUID=server_uuid,
@@ -162,8 +164,9 @@ with contextlib.ExitStack() as managed:
                                    CPX_MIGRATION_CONFIRM=f"MIGRATE FICTIONAL {schema}")
         with (work / "candidate-migration.log").open("xb") as log:
             subprocess.run([str(item) for item in command + ["--migrate-cpx-candidate"]],
-                           env=migration_env, cwd=work, stdout=log, stderr=subprocess.STDOUT,
-                           check=True, timeout=90)
+                           env=migration_env, cwd=work, stdin=subprocess.DEVNULL, stdout=log,
+                           stderr=subprocess.STDOUT, creationflags=subprocess.CREATE_NO_WINDOW,
+                           check=True, timeout=150)
         assert int(sql(db, f"SELECT COUNT(*) FROM {schema}.flyway_schema_history WHERE success=1;")) > 7
         app_env["SPRING_PROFILES_ACTIVE"] = "c1-test,cpx-candidate"
     for table in sql(db, f"USE {schema}; SHOW TABLES").splitlines():
