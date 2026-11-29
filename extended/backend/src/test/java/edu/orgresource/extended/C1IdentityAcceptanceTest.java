@@ -4546,9 +4546,9 @@ class C1IdentityAcceptanceTest {
                 protectedCount++;
             }
         }
-        assertEquals(93, actualRoutes.size(), "Audit exactly the registered C8 route surface");
+        assertEquals(95, actualRoutes.size(), "Audit the baseline and both added governance reads");
         assertTrue(actualRoutes.containsAll(publicRoutes), "Public route skip set must match actual handlers");
-        assertEquals(88, protectedCount, "Every non-public registered endpoint must be denied to anonymous users");
+        assertEquals(90, protectedCount, "Every non-public registered endpoint must be denied to anonymous users");
         assertArrayEquals(before, new int[] {
             jdbc.queryForObject("SELECT COUNT(*) FROM organization", Integer.class),
             jdbc.queryForObject("SELECT COUNT(*) FROM resource", Integer.class),
@@ -5118,8 +5118,8 @@ class C1IdentityAcceptanceTest {
         }
 
         // A drifted HTTP operation inventory is a review blocker; the static
-        // checked-in policy inventory independently expects these 93 signatures.
-        assertEquals(93, registered.size(), "Test all source-registered Jersey routes");
+        // successor adds two GET operations to the 93 baseline signatures.
+        assertEquals(95, registered.size(), "Test all Jersey routes registered by the default profile");
         assertEquals(55, protectedPosts, "Expected all 55 declared POST operations, including public login/recovery/redeem");
         long[] after = new long[tables.length];
         for (int i = 0; i < tables.length; i++) {

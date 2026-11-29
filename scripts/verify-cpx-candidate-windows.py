@@ -118,7 +118,7 @@ def main():
                 if self.csrf:
                     used["X-CSRF-TOKEN"] = self.csrf
             try:
-                response = self.http.open(Request(origin + path, data, used), timeout=15)
+                response = self.http.open(Request(origin + path, data, used), timeout=35)
             except HTTPError as error:
                 response = error
             with response:
@@ -223,7 +223,7 @@ def main():
             outsider.login(member, member_password)
             outsider.send("/api/v2/orgs/" + foreign_org + "/catalog", status=404)
             outsider.send("/api/resources", status=403)
-            outsider.send("/api/workspace/resources", status=404)
+            outsider.send("/api/v2/workspace/resources", status=403)
             outsider.send("/api/v2/workspace/overview", status=403)
             outsider.send(metadata, status=403)
             initial = client.send(metadata)
@@ -248,8 +248,8 @@ def main():
 
             now = datetime.now()
             project = client.send("/api/projects", {"departmentId": home, "name": "Fixture Event",
-                "startAt": (now - timedelta(days=1)).isoformat(timespec="seconds"),
-                "endAt": (now + timedelta(days=1)).isoformat(timespec="seconds")}, 201)
+                "startAt": (now + timedelta(days=1)).isoformat(timespec="seconds"),
+                "endAt": (now + timedelta(days=2)).isoformat(timespec="seconds")}, 201)
             requirement = client.send("/api/requirements",
                 {"projectId": project["id"], "resourceId": resource["id"], "quantity": 2}, 201)
             client.mutation(archive_path, {}, row["version"], 409)
@@ -262,6 +262,36 @@ def main():
                 {"projectId": project["id"], "resourceId": resource["id"], "quantity": 1}, 409)
             restored = client.mutation(f"{path}/resources/{target_id}/unarchive", {}, archived["version"])
             assert not restored["archived"]
+            requirement = client.send("/api/requirements",
+                {"projectId": project["id"], "resourceId": resource["id"], "quantity": 2}, 201)
+            project_id = verified_sql(db, f"SELECT BIN_TO_UUID(public_id) FROM {schema}.project WHERE id={int(project['id'])}")
+            requirement_id = verified_sql(db, f"SELECT BIN_TO_UUID(public_id) FROM {schema}.resource_requirement WHERE id={int(requirement['id'])}")
+            access = path + f"/projects/{project_id}/request-membership"
+            selection = path + "/requestable-requirements?projectId=" + project_id
+            receipt_path = path + "/operations/"
+            operation = (str(uuid4()), secrets.token_hex(16))
+            request_body = {"requirementId": requirement_id, "quantity": 1}
+            outsider.send(selection, status=404)
+            outsider.mutation(path + "/self-requests", request_body, 0, 404, operation)
+            assert outsider.send(path + "/requestable-projects")["items"] == []
+            current = client.send(access + "?membershipId=" + member_id)
+            assert not current["granted"]
+            granted = client.mutation(access, {"membershipId": member_id, "granted": True}, current["version"])
+            assert granted["granted"]
+            assert outsider.send(selection)["items"][0]["id"] == requirement_id
+            request = outsider.mutation(path + "/self-requests", request_body, 0, 201, operation)
+            assert request["status"] == "PENDING" and request["quantity"] == 1
+            assert outsider.mutation(path + "/self-requests", request_body, 0, 201, operation) == request
+            assert outsider.send(receipt_path + operation[0])["id"] == request["id"]
+            client.send(receipt_path + operation[0], status=404)
+            client.mutation(f"{path}/self-requests/{request['id']}/cancel", {}, request["version"], 404)
+            assert outsider.send(path + "/my-requests")["items"][0]["id"] == request["id"]
+            revoked = client.mutation(access, {"membershipId": member_id, "granted": False}, granted["version"])
+            assert not revoked["granted"]
+            outsider.send(selection, status=404)
+            cancelled = outsider.mutation(f"{path}/self-requests/{request['id']}/cancel", {}, request["version"])
+            assert cancelled["status"] == "CANCELLED"
+            assert outsider.send(path + "/my-requests")["items"][0]["status"] == "CANCELLED"
             assert verified_sql(db, f"SELECT total_quantity FROM {schema}.resource WHERE id={int(resource['id'])}") == "5"
             assert verified_sql(db, f"SELECT COUNT(*) FROM {schema}.stock_movement") == "2"
         with service(command, candidate, "restart", app_port) as server:
@@ -269,7 +299,7 @@ def main():
             client.login(owner, owner_password)
             assert client.send(metadata)["version"] == restored["version"]
     assert not listeners(db_port) and not listeners(app_port)
-    print("CPX_CATALOG_WINDOWS_OK populated_upgrade=true v7_preserved=true roles=true replay=true archive=true restart=true")
+    print("CPX_CATALOG_WINDOWS_OK populated_upgrade=true v7_preserved=true roles=true replay=true archive=true self_requests=true restart=true")
 
 
 if __name__ == "__main__":

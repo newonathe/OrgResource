@@ -12,6 +12,7 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.junit.jupiter.api.Test;
+import org.springframework.mock.env.MockEnvironment;
 import edu.orgresource.extended.rest.*;
 
 class C8JerseyRegistrationTest {
@@ -20,7 +21,7 @@ class C8JerseyRegistrationTest {
     private static final Map<Class<?>, Integer> EXPECTED = Map.ofEntries(
         Map.entry(AllocationResource.class, 9),
         Map.entry(C1AuthResource.class, 4),
-        Map.entry(C1GovernanceResource.class, 8),
+        Map.entry(C1GovernanceResource.class, 10),
         Map.entry(C1InvitationResource.class, 1),
         Map.entry(C1SessionResource.class, 7),
         Map.entry(DemoMetadataResource.class, 1),
@@ -36,8 +37,21 @@ class C8JerseyRegistrationTest {
     );
 
     @Test
-    void allFifteenResourceClassesAndNinetyThreeOperationsAreRegistered() {
-        ResourceConfig config = new C1JerseyConfiguration().c1ResourceConfig();
+    void baseProfileRegistersLegacyAndGovernanceOperations() {
+        assertRoutes(new C1JerseyConfiguration().c1ResourceConfig(), EXPECTED, 95);
+    }
+
+    @Test
+    void candidateProfileRegistersTheAdditionalCatalogAndRequestOperations() {
+        var environment = new MockEnvironment();
+        environment.setActiveProfiles("cpx-candidate");
+        var expected = new java.util.HashMap<>(EXPECTED);
+        expected.put(CpxCatalogResource.class, 8);
+        expected.put(CpxRequestResource.class, 7);
+        assertRoutes(new C1JerseyConfiguration().runtimeResourceConfig(environment), expected, 110);
+    }
+
+    private static void assertRoutes(ResourceConfig config, Map<Class<?>, Integer> expectedClasses, int expectedRoutes) {
         Set<Class<?>> registeredResources = new HashSet<>();
         for (Class<?> type : config.getClasses()) {
             if (type.getPackageName().equals("edu.orgresource.extended.rest")
@@ -45,11 +59,11 @@ class C8JerseyRegistrationTest {
                 registeredResources.add(type);
             }
         }
-        assertEquals(EXPECTED.keySet(), registeredResources, "Missing or unexpected Jersey resource");
+        assertEquals(expectedClasses.keySet(), registeredResources, "Missing or unexpected Jersey resource");
 
         Set<String> keys = new HashSet<>();
         int count = 0;
-        for (Map.Entry<Class<?>, Integer> expected : EXPECTED.entrySet()) {
+        for (Map.Entry<Class<?>, Integer> expected : expectedClasses.entrySet()) {
             Class<?> type = expected.getKey();
             Path root = type.getAnnotation(Path.class);
             assertNotNull(root, "Missing resource @Path: " + type.getSimpleName());
@@ -83,6 +97,6 @@ class C8JerseyRegistrationTest {
             assertEquals(expected.getValue(), perClass, "Route count drift in " + type.getSimpleName());
             count += perClass;
         }
-        assertEquals(93, count);
+        assertEquals(expectedRoutes, count);
     }
 }

@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "baseline_route_count": 93,
+  "expected_route_count": 110,
+  "routes": [
+    {
+      "verb": "GET",
+      "path": "/api/v2/orgs/{organizationId}/members/{membershipId}/department",
+      "java_class": "CpxCatalogResource",
+      "java_method": "memberDepartment"
+    },
+    {
+      "verb": "POST",
+      "path": "/api/v2/orgs/{organizationId}/members/{membershipId}/department",
+      "java_class": "CpxCatalogResource",
+      "java_method": "updateDepartment"
+    },
+    {
+      "verb": "GET",
+      "path": "/api/v2/orgs/{organizationId}/catalog",
+      "java_class": "CpxCatalogResource",
+      "java_method": "catalog"
+    },
+    {
+      "verb": "GET",
+      "path": "/api/v2/orgs/{organizationId}/my-department",
+      "java_class": "CpxCatalogResource",
+      "java_method": "myDepartment"
+    },
+    {
+      "verb": "GET",
+      "path": "/api/v2/orgs/{organizationId}/resources/{resourceId}/metadata",
+      "java_class": "CpxCatalogResource",
+      "java_method": "metadata"
+    },
+    {
+      "verb": "POST",
+      "path": "/api/v2/orgs/{organizationId}/resources/{resourceId}/metadata",
+      "java_class": "CpxCatalogResource",
+      "java_method": "updateMetadata"
+    },
+    {
+      "verb": "POST",
+      "path": "/api/v2/orgs/{organizationId}/resources/{resourceId}/archive",
+      "java_class": "CpxCatalogResource",
+      "java_method": "archive"
+    },
+    {
+      "verb": "POST",
+      "path": "/api/v2/orgs/{organizationId}/resources/{resourceId}/unarchive",
+      "java_class": "CpxCatalogResource",
+      "java_method": "restore"
+    },
+    {
+      "verb": "GET",
+      "path": "/api/v2/orgs/{organizationId}/requestable-projects",
+      "java_class": "CpxRequestResource",
+      "java_method": "projects"
+    },
+    {
+      "verb": "GET",
+      "path": "/api/v2/orgs/{organizationId}/requestable-requirements",
+      "java_class": "CpxRequestResource",
+      "java_method": "requirements"
+    },
+    {
+      "verb": "GET",
+      "path": "/api/v2/orgs/{organizationId}/my-requests",
+      "java_class": "CpxRequestResource",
+      "java_method": "ownRequests"
+    },
+    {
+      "verb": "GET",
+      "path": "/api/v2/orgs/{organizationId}/projects/{projectId}/request-membership",
+      "java_class": "CpxRequestResource",
+      "java_method": "entitlement"
+    },
+    {
+      "verb": "POST",
+      "path": "/api/v2/orgs/{organizationId}/projects/{projectId}/request-membership",
+      "java_class": "CpxRequestResource",
+      "java_method": "changeEntitlement"
+    },
+    {
+      "verb": "POST",
+      "path": "/api/v2/orgs/{organizationId}/self-requests",
+      "java_class": "CpxRequestResource",
+      "java_method": "create"
+    },
+    {
+      "verb": "POST",
+      "path": "/api/v2/orgs/{organizationId}/self-requests/{requestId}/cancel",
+      "java_class": "CpxRequestResource",
+      "java_method": "cancel"
+    },
+    {
+      "verb": "GET",
+      "path": "/api/v2/orgs/{orgId}/invitations",
+      "java_class": "C1GovernanceResource",
+      "java_method": "invitations"
+    },
+    {
+      "verb": "GET",
+      "path": "/api/v2/orgs/{orgId}/transfers/pending",
+      "java_class": "C1GovernanceResource",
+      "java_method": "pendingTransfer"
+    }
+  ]
+}
