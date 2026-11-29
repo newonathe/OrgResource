@@ -1,5 +1,9 @@
 # OrgResource — read first in every project chat
 
+## Current — Report211
+
+[Report211](docs/handoffs/claude-local-execution-2026-11-24/211_NATIVE_MATRIX66_COMPONENTS_AND_ECLIPSE_RECEIPT.md) records the latest Windows Matrix66 component results, isolated 8/960 MySQL proof, Eclipse import/debug evidence, and internal guide checksum. Report210 retains the previously verified package and container evidence. Full production and release acceptance remain open.
+
 ## Current local execution checkpoint — November 29 PHT
 
 [Report210](docs/handoffs/claude-local-execution-2026-11-24/210_CODEX_NATIVE_ARTIFACT_AND_CONTAINER_RECEIPT.md) records the completed M0 intake, rendered internal three-item package, actual isolated Windows A/C runtime and recovery, six fictional native fixtures, and the isolated container build. Use its exact source/receipts and remaining gates before the older launch instructions. Production and distribution remain gated.

@@ -1,5 +1,9 @@
 # OrgResource — universal project context entry point
 
+## Current — Report211
+
+[Report211](../handoffs/claude-local-execution-2026-11-24/211_NATIVE_MATRIX66_COMPONENTS_AND_ECLIPSE_RECEIPT.md) records the latest Windows Matrix66 component results, isolated 8/960 MySQL proof, Eclipse import/debug evidence, and internal guide checksum. Report210 retains the previously verified package and container evidence. Full production and release acceptance remain open.
+
 ## Current local execution checkpoint — November 29 PHT
 
 [Report210](../handoffs/claude-local-execution-2026-11-24/210_CODEX_NATIVE_ARTIFACT_AND_CONTAINER_RECEIPT.md) records live M0, the internal package, executed Windows and container checks and exact remaining production gates. G16/D11/H05 are verified for the local candidate. The earlier launch and pre-render states below are historical.
