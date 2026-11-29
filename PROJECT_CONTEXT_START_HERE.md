@@ -2,7 +2,7 @@
 
 ## Current — Report211
 
-[Report211](docs/handoffs/claude-local-execution-2026-11-24/211_NATIVE_MATRIX66_COMPONENTS_AND_ECLIPSE_RECEIPT.md) records the latest Windows Matrix66 component results, isolated 8/960 MySQL proof, Eclipse import/debug evidence, and internal guide checksum. Report210 retains the previously verified package and container evidence. Full production and release acceptance remain open.
+[Report211](docs/handoffs/claude-local-execution-2026-11-24/211_NATIVE_MATRIX66_COMPONENTS_AND_ECLIPSE_RECEIPT.md) records the latest Windows Matrix66 component results, isolated 8/960 MySQL proof, Eclipse and native launcher evidence, and internal guide checksum. Report210 retains the previously verified package and container evidence. Full production and release acceptance remain open.
 
 ## Current local execution checkpoint — November 29 PHT
 
