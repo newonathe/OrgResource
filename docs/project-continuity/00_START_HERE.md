@@ -1,5 +1,9 @@
 # OrgResource — universal project context entry point
 
+## Current — Report214 Extended C sole submission and Eclipse export
+
+Owner confirms completed Extended C successor is sole final academic software; no Course A module/submission. Canvas owner-reported Dec 4 23:59 PHT: whole exported Eclipse project, Guide, actual recorded walkthrough of initialization, relevant operations, outputs and DB changes. Three local items retained (Software, PDF, DOCX recording aid). New exact baseline gaps: Extended C lacks committed Eclipse metadata; two checked Postman collections map 35/93 routes (58 absent). Report214 controls course-first navigation, all-route definitions, actual Eclipse export/re-import and demo/guide acceptance. Report212 safety and protected source gates retained. [Report214](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/214_EXTENDED_C_SOLE_SUBMISSION_ECLIPSE_EXPORT_AND_DEMO_CONTRACT.md).
+
 ## Current — Report213 single academic product and resume contract
 
 Owner reached Codex usage limit; resume actual local work, not another intake. One completed production-oriented academic software deliverable (no two-edition professor-facing split), one PDF guide and one editable DOCX script; course core prominently demonstrated, extensions integrated. Deadline Dec 4 23:59 PHT. Report212 implementation-first and protected/hosted/private gates retained; Report213 supersedes prior presentation layout. Actual modern source already implements explicit javax Validation with BVal; prove actual course compliance and do not assume instructor acceptance. [Report213](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/213_SINGLE_ACADEMIC_PRODUCT_RESUME_CONTRACT.md).

@@ -2,7 +2,7 @@
   "schema": "orgresource.pre_handoff.execution_graph.v2",
   "date": "2026-11-24 PHT",
   "ready_to_launch": false,
-  "decision": "Report213 one academic product delivery and Report212 implementation-first isolated development; actual production/private/release gates unchanged.",
+  "decision": "Report214 sole Extended C submission, actual Eclipse export, all-route Postman and recorded demo requirements; Report212 implementation-first isolated development and formal safety gates retained.",
   "verified_source": {
     "sha": "fbfe961f861478c1727efa1ebf5df209f81f2c5d",
     "tree": "180f9708b78a9479d50531edbd04e0dee48a57e7",
@@ -5096,5 +5096,29 @@
     "production": "BLOCKED",
     "private_L06": "HOLD",
     "local_unpublished_state": "UNKNOWN"
+  },
+  "extended_c_sole_submission_contract": {
+    "date": "2026-11-30 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/214_EXTENDED_C_SOLE_SUBMISSION_ECLIPSE_EXPORT_AND_DEMO_CONTRACT.md",
+    "blob": "ab9fe3c53173468b7936aa929f7a4f13de86e118",
+    "state": "CURRENT",
+    "deadline_owner_reported": "2026-12-04T23:59:00+08:00",
+    "canvas_owner_reported": [
+      "whole Eclipse project export",
+      "guide",
+      "recorded walkthrough with initialization, operations, outputs and DB changes"
+    ],
+    "baseline": {
+      "ref": "e25310952c97cd0f37e42915a782d30a21ce6b58",
+      "routes": 93,
+      "get": 38,
+      "post": 55,
+      "postman_checked_unique": 35,
+      "postman_absent": 58,
+      "extended_eclipse_metadata": "NOT_PRESENT_IN_TRACKED_TREE"
+    },
+    "next": "Resume actual local Codex state; sole Extended C implementation, course crosswalk, all-route Postman and real Eclipse export/re-import, build/authorized deployment/data, final academic evidence and docs. Existing acceptance gates unchanged.",
+    "production": "BLOCKED",
+    "private_L06": "HOLD"
   }
 }
