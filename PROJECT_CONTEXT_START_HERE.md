@@ -1,5 +1,9 @@
 # OrgResource — read first in every project chat
 
+## Current local execution checkpoint — November 29 PHT
+
+[Report210](docs/handoffs/claude-local-execution-2026-11-24/210_CODEX_NATIVE_ARTIFACT_AND_CONTAINER_RECEIPT.md) records the completed M0 intake, rendered internal three-item package, actual isolated Windows A/C runtime and recovery, six fictional native fixtures, and the isolated container build. Use its exact source/receipts and remaining gates before the older launch instructions. Production and distribution remain gated.
+
 ## CURRENT — Report209 integrated owner direction and three-day deployed-demo execution
 
 [Report209](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/209_INTEGRATED_PROJECT_DIRECTION_AND_THREE_DAY_EXECUTION.md) consolidates recovered owner instructions OR209-01–12, Report124 production-ready academic objective, Report181/183 delivery, Report208 launch, Report207 execution map and Report205 decisions. Three focused days target strongest genuinely qualified Extended C reflected in existing Northflank deployment plus frozen A and final package. New material Git observation: staging32a4687b diverges from PR61 677e98f0, missing Dockerfile/.dockerignore; actual running revision UNKNOWN. Report209 controls timebox/hosted convergence, no Git merge/host mutation/release or relaxed gates. Codex not started; begin M0 then concurrent eligible M1/M2/M3 and hosted candidate, exact critical paths. No new app/test acceptance; 66/69 advisory, G16/D11/H05 OPEN; L06 HOLD.

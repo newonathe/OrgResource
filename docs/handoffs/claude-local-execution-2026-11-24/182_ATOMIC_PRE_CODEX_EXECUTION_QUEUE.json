@@ -870,16 +870,16 @@
         "S08"
       ],
       "executor": "CHAT_ARTIFACT_RUNTIME_CONDITIONAL",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Actual file rendered and page-inspected if runtime available; otherwise manuscript ready, rendering blocked.",
       "canonical": [
         "R04",
         "G07"
       ],
       "receipt": {
-        "report": "docs/handoffs/claude-local-execution-2026-11-24/200_PACKAGE_PATH_RECONCILIATION_AND_AUTOMATIC_RECEIPTS.md",
-        "blob": "7c3280695064dd72e7215f64fe27274992f0228c",
-        "scope": "Manuscript reconciled; container and Python ClientError before render; actual render/page inspection NOT_RUN; remains OPEN"
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/210_CODEX_NATIVE_ARTIFACT_AND_CONTAINER_RECEIPT.md",
+        "blob": "88cd423729450a97a212a62c5436759527b331ed",
+        "scope": "Actual searchable 34-page PDF, all-page render review, 19 section bookmarks and internal TOC links, 308 body rows and ERD. Internal candidate."
       }
     },
     {
@@ -1114,16 +1114,16 @@
         "S08"
       ],
       "executor": "CHAT_ARTIFACT_RUNTIME_CONDITIONAL",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Actual paginated DOCX if runtime available; otherwise complete manuscript and explicit render block.",
       "canonical": [
         "R04",
         "G07"
       ],
       "receipt": {
-        "report": "docs/handoffs/claude-local-execution-2026-11-24/200_PACKAGE_PATH_RECONCILIATION_AND_AUTOMATIC_RECEIPTS.md",
-        "blob": "7c3280695064dd72e7215f64fe27274992f0228c",
-        "scope": "Manuscript reconciled; container and Python ClientError before render; actual render/page inspection NOT_RUN; remains OPEN"
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/210_CODEX_NATIVE_ARTIFACT_AND_CONTAINER_RECEIPT.md",
+        "blob": "88cd423729450a97a212a62c5436759527b331ed",
+        "scope": "Actual editable 13-page DOCX, all-page render review, body text and all 40 shot/observation blocks preserved. No student recording or submission."
       }
     },
     {
@@ -1491,13 +1491,18 @@
         "H04"
       ],
       "executor": "CHAT_ARTIFACT_RUNTIME_CONDITIONAL",
-      "state": "OPEN",
+      "state": "VERIFIED_BOUNDED",
       "acceptance": "Actual page/file/manifest validation; pending rights/native/student gates retained.",
       "canonical": [
         "R09",
         "G06",
         "G07"
-      ]
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/210_CODEX_NATIVE_ARTIFACT_AND_CONTAINER_RECEIPT.md",
+        "blob": "88cd423729450a97a212a62c5436759527b331ed",
+        "scope": "Actual three items, 293 files, exact 291 A/C source blobs, 13 exclusions, two held scripts, all member SHA-256 hashes. Rights and final distribution remain gated."
+      }
     },
     {
       "id": "H06",
@@ -1555,14 +1560,15 @@
     }
   ],
   "limits": "READ tasks finish source-bound technical outputs not external sign-off. GIT_CI needs authorized safe runner and exact receipt; RENDER requires actual artifact runtime and inspection. Container ClientError at intake. No final distribution or student certification. No duplicate verified work. If no material gap stop.",
-  "next": "Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
+  "next": "G16/D11/H05 native artifacts verified for the internal candidate; Windows A/C and six fictional fixtures checked. Resume Report210 and Report120/66 at the first eligible unperformed native row. Obtain independent IR4/harness and rights/security review, exact host runtime/CD evidence and student Canvas confirmation. L06 HOLD; genuine L07, P0, formal C9, CPX/V8 and C10/C11 remain gated.",
   "latest_checkpoint": {
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
-    "blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
-    "completed": 66,
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/210_CODEX_NATIVE_ARTIFACT_AND_CONTAINER_RECEIPT.md",
+    "blob": "88cd423729450a97a212a62c5436759527b331ed",
+    "completed": 69,
     "in_progress": 0,
-    "open": 3,
+    "open": 0,
     "candidate": "677e98f01e6d067350c1198790210925b2bb1e6f",
-    "run": 46199086858
+    "run": 46267793151,
+    "scope": "Advisory preparation complete. Windows academic, private, rights, production acceptance and distributor/student gates remain distinct."
   }
 }

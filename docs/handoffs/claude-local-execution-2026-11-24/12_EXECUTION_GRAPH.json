@@ -5011,5 +5011,35 @@
     "actual_host": "NOT_VERIFIED",
     "production": "BLOCKED",
     "next": "Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex."
+  },
+  "codex_native_artifact_and_container_checkpoint": {
+    "date": "2026-11-29 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/210_CODEX_NATIVE_ARTIFACT_AND_CONTAINER_RECEIPT.md",
+    "blob": "88cd423729450a97a212a62c5436759527b331ed",
+    "state": "CURRENT",
+    "advisory": {
+      "completed": 69,
+      "open": 0,
+      "G16": "VERIFIED_BOUNDED",
+      "D11": "VERIFIED_BOUNDED",
+      "H05": "VERIFIED_BOUNDED"
+    },
+    "source": {
+      "frozen_course_a": "7f8c0746da18fd54b47f430ac1435ac36e605d67",
+      "pr61": "677e98f01e6d067350c1198790210925b2bb1e6f",
+      "windows_verifier": "e25310952c97cd0f37e42915a782d30a21ce6b58",
+      "fictional_harness": "cfde90cd8ade5b1c3af2757b6e2ad457dfa8259d",
+      "container": "206471aa181484cdc0fc962140a1f60730d4c2d1"
+    },
+    "container_ci": {
+      "run": 46267793151,
+      "job": 141361605980,
+      "state": "VERIFIED_BOUNDED"
+    },
+    "host_runtime": "NOT_VERIFIED",
+    "private_L06": "HOLD",
+    "separate_machine_L07": "NOT_RUN",
+    "production": "BLOCKED",
+    "next": "G16/D11/H05 native artifacts verified for the internal candidate; Windows A/C and six fictional fixtures checked. Resume Report210 and Report120/66 at the first eligible unperformed native row. Obtain independent IR4/harness and rights/security review, exact host runtime/CD evidence and student Canvas confirmation. L06 HOLD; genuine L07, P0, formal C9, CPX/V8 and C10/C11 remain gated."
   }
 }

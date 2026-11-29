@@ -1,5 +1,7 @@
 # 04 — Decisions, contradictions and supersession register
 
+**November 29 execution update.** [Report210](../handoffs/claude-local-execution-2026-11-24/210_CODEX_NATIVE_ARTIFACT_AND_CONTAINER_RECEIPT.md) records owner-authorized fictional Windows roots, current source and statuses. Exact private challenge, separate recovery machine, qualified independent acceptance, rights and deployment remain open. The internal artifacts are retained locally pending the existing gates.
+
 Status as of 2026-11-25 PHT. This is a high-signal navigation register, not a replacement for exact original decisions or independent verification. IDs PC-Dxx are stable; add new entries and record explicit supersession, never erase earlier reasoning. Earlier source content and branch history remain accessible via 01/02/03.
 
 | ID | Classification / current disposition | Decision, historical finding, or unresolved issue | Source / required follow-through |

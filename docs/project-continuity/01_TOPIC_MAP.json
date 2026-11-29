@@ -6072,5 +6072,18 @@
     "status": "VERIFIED_BOUNDED_ACTUAL_RECEIPTS",
     "source_index_delta": "09_INCREMENTAL_SOURCE_INDEX.csv",
     "handoff_graph": "../handoffs/claude-local-execution-2026-11-24/12_EXECUTION_GRAPH.json"
+  },
+  "codex_native_artifact_and_container_checkpoint": {
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/210_CODEX_NATIVE_ARTIFACT_AND_CONTAINER_RECEIPT.md",
+    "blob": "88cd423729450a97a212a62c5436759527b331ed",
+    "topic_ids": [
+      "T05_ACADEMIC_EXECUTION_AND_AGENT_PLAN",
+      "T06_FROZEN_COURSE_FINAL_A",
+      "T11_C8_DOMAIN_AUTH_AND_ROUTE_EVIDENCE",
+      "T13_STAGING_BRANCH",
+      "T15_C9_RELIABILITY_AND_RECOVERY",
+      "T18_QUALITY_AND_GOVERNANCE"
+    ],
+    "next": "G16/D11/H05 native artifacts verified for the internal candidate; Windows A/C and six fictional fixtures checked. Resume Report210 and Report120/66 at the first eligible unperformed native row. Obtain independent IR4/harness and rights/security review, exact host runtime/CD evidence and student Canvas confirmation. L06 HOLD; genuine L07, P0, formal C9, CPX/V8 and C10/C11 remain gated."
   }
 }
