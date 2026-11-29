@@ -1,5 +1,9 @@
 # 04 — Decisions, contradictions and supersession register
 
+## Current — Report212 implementation-first deadline direction
+
+Owner reports Dec 4 2026 23:59 PHT final deadline and only owner/Codex reviewers. Prioritize isolated CPX implementation and deployable build immediately, broader validation afterward. Formal gates remain open; no hosted mutation/private import or independent acceptance inferred. See [Report212](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/212_IMPLEMENTATION_FIRST_DEADLINE_DIRECTION.md) and [issue50](https://github.com/newonathe/OrgResource/issues/50#issuecomment-7257599188). Earlier verification-first sequencing is historical for isolated development. Preserve frozen A and V1–V7.
+
 **November 29 execution update.** [Report210](../handoffs/claude-local-execution-2026-11-24/210_CODEX_NATIVE_ARTIFACT_AND_CONTAINER_RECEIPT.md) records owner-authorized fictional Windows roots, current source and statuses. Exact private challenge, separate recovery machine, qualified independent acceptance, rights and deployment remain open. The internal artifacts are retained locally pending the existing gates.
 
 Status as of 2026-11-25 PHT. This is a high-signal navigation register, not a replacement for exact original decisions or independent verification. IDs PC-Dxx are stable; add new entries and record explicit supersession, never erase earlier reasoning. Earlier source content and branch history remain accessible via 01/02/03.

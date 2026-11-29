@@ -1,5 +1,9 @@
 # OrgResource — universal project context entry point
 
+## Current — Report212 implementation-first deadline direction
+
+Owner reports Dec 4 2026 23:59 PHT final deadline and only owner/Codex reviewers. Prioritize isolated CPX implementation and deployable build immediately, broader validation afterward. Formal gates remain open; no hosted mutation/private import or independent acceptance inferred. See [Report212](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/212_IMPLEMENTATION_FIRST_DEADLINE_DIRECTION.md) and [issue50](https://github.com/newonathe/OrgResource/issues/50#issuecomment-7257599188). Earlier verification-first sequencing is historical for isolated development. Preserve frozen A and V1–V7.
+
 ## Current — Report211
 
 [Report211](../handoffs/claude-local-execution-2026-11-24/211_NATIVE_MATRIX66_COMPONENTS_AND_ECLIPSE_RECEIPT.md) records the latest Windows Matrix66 component results, isolated 8/960 MySQL proof, Eclipse and native launcher evidence, and internal guide checksum. Report210 retains the previously verified package and container evidence. Full production and release acceptance remain open.
