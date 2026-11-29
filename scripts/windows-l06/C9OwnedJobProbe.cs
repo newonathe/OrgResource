@@ -98,9 +98,9 @@ public static partial class C9OwnedJobProbe {
             case "zero": return "raise SystemExit(0)";
             case "nonzero": return "raise SystemExit(23)";
             case "root-hang": return "import time; time.sleep(120)";
-            case "child-zero": return "import sys,subprocess; raise SystemExit(subprocess.call([sys.executable,'-I','-S','-B','-c','raise SystemExit(0)']))";
-            case "descendant-hang": return "import sys,subprocess; subprocess.Popen([sys.executable,'-I','-S','-B','-c','import time; time.sleep(120)']); raise SystemExit(0)";
-            case "helper-tree-hang": return "import sys,subprocess,time; child=subprocess.Popen([sys.executable,'-I','-S','-B','-c','import time; time.sleep(120)']); time.sleep(120)";
+            case "child-zero": return "import sys,subprocess; raise SystemExit(subprocess.call([sys.executable,'-I','-S','-B','-c','raise SystemExit(0)'], creationflags=subprocess.DETACHED_PROCESS))";
+            case "descendant-hang": return "import sys,subprocess; subprocess.Popen([sys.executable,'-I','-S','-B','-c','import time; time.sleep(120)'], creationflags=subprocess.DETACHED_PROCESS); raise SystemExit(0)";
+            case "helper-tree-hang": return "import sys,subprocess,time; child=subprocess.Popen([sys.executable,'-I','-S','-B','-c','import time; time.sleep(120)'], creationflags=subprocess.DETACHED_PROCESS); time.sleep(120)";
             default: throw new InvalidOperationException("C9W_WATCHDOG_MODE");
         }
     }
@@ -236,8 +236,11 @@ public static partial class C9OwnedJobProbe {
                 if (clock.ElapsedMilliseconds >= timeoutMillis)
                     throw new InvalidOperationException("C9W_OUTER_SETUP_TIMEOUT");
             }
+            // The fictional console-free surrogate needs no console host process.
+            // Keep the compiled pseudoconsole helper's creation flags unchanged.
+            const uint detachedProcess=0x8u, createNoWindow=0x08000000u;
             if (!N.CreateProcessW(executable,cmd,IntPtr.Zero,IntPtr.Zero,helper!=null,
-                 0x80000u|0x400u|0x4u|0x08000000u,environment,owner.ControlPath,ref si,out var pi))
+                 0x80000u|0x400u|0x4u|(helper==null ? detachedProcess : createNoWindow),environment,owner.ControlPath,ref si,out var pi))
                 throw Native("C9W_WATCHDOG_CREATE");
             root=pi.hProcess; thread=pi.hThread;
             Close(ref parentWitness); // parent retains the sole private job handle
@@ -505,8 +508,10 @@ public static partial class C9OwnedJobProbe {
                 // If this fails, CreateProcessW must never be reached.
                 owner.MarkJournalWorkerUncertain();
                 owner.AssertWatchdogCustody();
+                // The fictional worker uses the three explicit pipe handles and needs no console host.
+                const uint detachedProcess=0x8u;
                 if (!N.CreateProcessW(python,cmd,IntPtr.Zero,IntPtr.Zero,true,
-                     0x80000u|0x400u|0x4u|0x08000000u,environment,owner.ControlPath,ref si,out var pi))
+                     0x80000u|0x400u|0x4u|detachedProcess,environment,owner.ControlPath,ref si,out var pi))
                     throw Native("C9W_WORKER_CREATE");
                 root=pi.hProcess; thread=pi.hThread;
                 if (!N.IsProcessInJob(root,job,out bool inJob)) throw Native("C9W_WORKER_JOB_QUERY");
