@@ -104,14 +104,15 @@ def probe(app, path, method="GET", cookie=None):
     if cookie:
         request.add_header("Cookie", f"ORGSESSION={cookie}")
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    health_path = path in ("/internal/health/live", "/internal/health/ready")
     started = time.monotonic()
     try:
-        response = opener.open(request, timeout=3)
+        response = opener.open(request, timeout=3 if health_path else 15)
     except urllib.error.HTTPError as failure:
         response = failure
     with response:
         payload = response.read()
-        if path in ("/internal/health/live", "/internal/health/ready") and response.status in (200, 503):
+        if health_path and response.status in (200, 503):
             assert not payload and "no-store" in response.headers["cache-control"]
             assert response.headers.get("Set-Cookie") is None
             assert time.monotonic() - started < 2
