@@ -1,0 +1,2144 @@
+{
+  "info": {"name":"OrgResource Extended C — Supplementary V7 workflows","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json","description":"Companion to Extended C3 28 Operations and Extended C6a Reporting. Its requests use an isolated HTTP loopback c1-test runtime with a fresh database and dedicated bootstrap organization slug postman-fixture. Import the supplementary environment, privately provide the fictional owner credentials and local port, and run from the repository root with the tracked PNG. The last workflow transfers ownership. Run existing independent collections first or on their own disposable databases. Do not export the runner environment, request data, invitation tokens or recovery responses."},
+  "event": [
+    {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+      "const port = String(pm.environment.get('fixturePort') || '');",
+      "const valid = /^[1-9][0-9]{0,4}$/.test(port) && Number(port) <= 65535 &&",
+      "  Boolean(pm.environment.get('fixtureOwnerUsername')) && Boolean(pm.environment.get('fixtureOwnerPassword'));",
+      "pm.variables.set('postmanLoopbackPort', valid ? port : '1');",
+      "if (!valid) {",
+      "  if (pm.execution && typeof pm.execution.skipRequest === 'function') pm.execution.skipRequest();",
+      "  throw new Error('Configure the fictional owner credentials and numeric loopback port first.');",
+      "}",
+      "if (pm.info.requestName === '001 Inspect the workspace demo classification') {",
+      "  Object.keys(pm.environment.toObject()).filter(key => key.startsWith('postman')).forEach(key => pm.environment.unset(key));",
+      "  const tag = pm.variables.replaceIn('{{$guid}}').replace(/-/g, '').slice(0, 12);",
+      "  pm.environment.set('postmanRun',tag);",
+      "  for (const role of ['Lead','Admin']) {",
+      "    pm.environment.set('postman'+role+'Username','postman-'+role.toLowerCase()+'-'+tag);",
+      "    pm.environment.set('postman'+role+'Password','Fictional-'+pm.variables.replaceIn('{{$guid}}'));",
+      "  }",
+      "}",
+      "if (pm.info.requestName.endsWith('Set up a fictional loan project') || pm.info.requestName.endsWith('Set up a fictional deletion project')) {",
+      "  const start = pm.info.requestName.endsWith('loan project') ? 'postmanStart' : 'postmanDeleteStart';",
+      "  const manila = Date.now() + 8*60*60*1000;",
+      "  pm.environment.set(start, new Date(manila + 10*1000).toISOString().slice(0, 19));",
+      "  const end = start === 'postmanStart' ? 'postmanEnd' : 'postmanDeleteEnd';",
+      "  pm.environment.set(end, new Date(manila + 4*24*60*60*1000).toISOString().slice(0, 19));",
+      "}",
+      "if (pm.info.requestName.endsWith('Issue the loan allocation')) {",
+      "  const delay = Date.parse(pm.environment.get('postmanStart') + '+08:00') - Date.now();",
+      "  if (delay > 0 && delay <= 12000) setTimeout(() => {}, delay + 100);",
+      "}",
+      "const readsImage = pm.request.method === 'GET' && pm.request.url.toString().endsWith('/image');",
+      "pm.request.headers.upsert({key:'Accept', value:readsImage ? 'image/png, image/jpeg' : 'application/json'});",
+      "if (pm.request.method === 'POST') {",
+      "  pm.request.headers.upsert({key:'Origin',value:'http://127.0.0.1:'+port});",
+      "  const token = pm.environment.get('postmanCsrf');",
+      "  if (token) pm.request.headers.upsert({key:'X-CSRF-TOKEN',value:token});",
+      "}"
+    ]}}
+  ],
+  "item": [
+    {
+      "name": "01 Session and local fixtures",
+      "description": "Run these in order on a fresh c1-test bootstrap named postman-fixture. The flow creates its own records and uses date windows relative to Philippine time.",
+      "item": [
+        {
+          "name": "001 Inspect the workspace demo classification",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/demo/metadata"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.synthetic).to.eql(false);",
+              "  pm.expect(data.notice).to.eql(null);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "002 Open Owner session CSRF",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/csrf"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.csrfToken).to.be.a('string').and.not.empty;",
+              "  pm.environment.set(\"postmanCsrf\", data.csrfToken);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "003 Sign in as Owner",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/login","body":{"mode":"raw","raw":"{{postmanIdentityRequest}}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "pm.variables.set('postmanIdentityRequest', JSON.stringify({username:pm.environment.get(\"fixtureOwnerUsername\"),password:pm.environment.get(\"fixtureOwnerPassword\")}));"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.environment.set(\"postmanCsrf\", data.csrfToken);",
+              "  pm.expect(typeof data.session.accountId).to.eql('string');",
+              "  pm.expect(data.session.activeOrgId).to.eql(null);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "004 Find the dedicated fictional workspace",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"array\");",
+              "  const selected = data.find(row => row.slug === 'postman-fixture' && row.role === \"OWNER\");",
+              "  pm.expect(selected, 'Bootstrap the dedicated fictional postman-fixture workspace first').to.be.an('object');",
+              "  pm.environment.set(\"postmanOrg\", selected.id);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "005 Select workspace and rotate session",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/session/active-org","body":{"mode":"raw","raw":"{\"organizationId\":\"{{postmanOrg}}\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.activeOrgId).to.eql(pm.environment.get(\"postmanOrg\"));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "006 Refresh CSRF after selecting workspace",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/csrf"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and rotated CSRF token', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const token = pm.response.json().data.csrfToken;",
+              "  pm.expect(token).to.be.a('string').and.not.empty;",
+              "  pm.environment.set('postmanCsrf', token);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "007 Read current session",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/session"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.activeOrgId).to.eql(pm.environment.get(\"postmanOrg\"));",
+              "  const membership = data.memberships.find(row => row.organizationId === pm.environment.get(\"postmanOrg\") && row.role === 'OWNER');",
+              "  pm.expect(membership).to.be.an('object');",
+              "  pm.environment.set(\"postmanOwnerMembership\", membership.id);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "008 Read account status",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/account"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.status).to.eql('ACTIVE');",
+              "  pm.expect(data.username).to.eql(pm.environment.get(\"fixtureOwnerUsername\"));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "009 Read the v2 department CSRF token",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/csrf"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.token).to.be.a('string').and.not.empty;",
+              "  pm.environment.set(\"postmanCsrf\", data.token);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "010 Create a fictional department via v2",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/departments","body":{"mode":"raw","raw":"{\"name\":\"Postman {{postmanRun}} department\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 201 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.name).to.eql('Postman ' + pm.environment.get(\"postmanRun\") + ' department');",
+              "  pm.environment.set(\"postmanNumericDepartment\", data.id);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "011 Read the created department via v2",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/departments/{{postmanNumericDepartment}}"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.id).to.eql(Number(pm.environment.get(\"postmanNumericDepartment\")));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "012 Set up a fictional loan project",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/projects","body":{"mode":"raw","raw":"{\"departmentId\":{{postmanNumericDepartment}},\"name\":\"Postman {{postmanRun}} loan project\",\"startAt\":\"{{postmanStart}}\",\"endAt\":\"{{postmanEnd}}\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 201 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.departmentId).to.eql(Number(pm.environment.get(\"postmanNumericDepartment\")));",
+              "  pm.environment.set(\"postmanNumericProjectMain\", data.id);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "013 Set up a fictional deletion project",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/projects","body":{"mode":"raw","raw":"{\"departmentId\":{{postmanNumericDepartment}},\"name\":\"Postman {{postmanRun}} deletion project\",\"startAt\":\"{{postmanDeleteStart}}\",\"endAt\":\"{{postmanDeleteEnd}}\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 201 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.departmentId).to.eql(Number(pm.environment.get(\"postmanNumericDepartment\")));",
+              "  pm.environment.set(\"postmanNumericProjectDelete\", data.id);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "014 Set up a fictional reusable resource",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/resources","body":{"mode":"raw","raw":"{\"name\":\"Postman {{postmanRun}} reusable\",\"type\":\"REUSABLE\",\"totalQuantity\":10}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 201 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.type).to.eql(\"REUSABLE\");",
+              "  pm.expect(data.totalQuantity).to.eql(10);",
+              "  pm.environment.set(\"postmanNumericReusable\", data.id);",
+              "  pm.expect(data.publicId).to.be.a('string').and.not.empty;",
+              "  pm.environment.set(\"postmanReusable\", data.publicId);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "015 Set up a fictional consumable resource",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/resources","body":{"mode":"raw","raw":"{\"name\":\"Postman {{postmanRun}} consumable\",\"type\":\"CONSUMABLE\",\"totalQuantity\":10}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 201 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.type).to.eql(\"CONSUMABLE\");",
+              "  pm.expect(data.totalQuantity).to.eql(10);",
+              "  pm.environment.set(\"postmanNumericConsumable\", data.id);",
+              "  pm.expect(data.publicId).to.be.a('string').and.not.empty;",
+              "  pm.environment.set(\"postmanConsumable\", data.publicId);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "016 Set up a fictional spare resource",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/resources","body":{"mode":"raw","raw":"{\"name\":\"Postman {{postmanRun}} spare\",\"type\":\"REUSABLE\",\"totalQuantity\":0}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 201 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.type).to.eql(\"REUSABLE\");",
+              "  pm.expect(data.totalQuantity).to.eql(0);",
+              "  pm.environment.set(\"postmanNumericSpare\", data.id);",
+              "  pm.expect(data.publicId).to.be.a('string').and.not.empty;",
+              "  pm.environment.set(\"postmanSpare\", data.publicId);",
+              "});"
+            ]}}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 Project ownership and version checks",
+      "description": "Resolve persistent UUIDs using the project page. The owner grants project-level LEAD assignment and the LEAD cannot list governance members.",
+      "item": [
+        {
+          "name": "017 Issue a fictional LEAD invitation",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/invitations","description":"Requires a fictional OWNER. A newly issued bearer token is shown once. Keep it out of exports and recordings.","body":{"mode":"raw","raw":"{\"role\":\"LEAD\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 201 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.role).to.eql(\"LEAD\");",
+              "  pm.expect(data.status).to.eql('INVITED');",
+              "  pm.environment.set(\"postmanInvite\", data.bearerToken);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "018 Sign out as Owner before invitation redemption",
+          "request": {"method":"POST","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/logout"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 204 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(204);",
+              "  pm.environment.unset('postmanCsrf');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "019 Open anonymous session for Lead invitation CSRF",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/csrf"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.csrfToken).to.be.a('string').and.not.empty;",
+              "  pm.environment.set(\"postmanCsrf\", data.csrfToken);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "020 Redeem Lead invitation",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/invitations/redeem","description":"Redeems a new fictional user from a signed-out session. The response contains one-time recovery codes. Keep the response private.","body":{"mode":"raw","raw":"{{postmanIdentityRequest}}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "pm.variables.set('postmanIdentityRequest', JSON.stringify({bearerToken:pm.environment.get(\"postmanInvite\"),username:pm.environment.get(\"postmanLeadUsername\"),password:pm.environment.get(\"postmanLeadPassword\"),displayName:\"Postman fictional Lead\"}));"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 201 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.newAccount).to.eql(true);",
+              "  pm.expect(data.role).to.eql(\"LEAD\");",
+              "  pm.expect(data.organizationId).to.eql(pm.environment.get(\"postmanOrg\"));",
+              "  pm.environment.set(\"postmanLeadMembership\", data.membershipId);",
+              "  pm.environment.set(\"postmanCsrf\", data.csrfToken);",
+              "  pm.environment.unset('postmanInvite');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "021 Deny governance directory to LEAD",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/members?limit=10"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 403 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(403);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.code).to.eql('FORBIDDEN');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "022 Finish the LEAD session",
+          "request": {"method":"POST","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/logout"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 204 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(204);",
+              "  pm.environment.unset('postmanCsrf');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "023 Open Owner session CSRF",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/csrf"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.csrfToken).to.be.a('string').and.not.empty;",
+              "  pm.environment.set(\"postmanCsrf\", data.csrfToken);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "024 Sign in as Owner",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/login","body":{"mode":"raw","raw":"{{postmanIdentityRequest}}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "pm.variables.set('postmanIdentityRequest', JSON.stringify({username:pm.environment.get(\"fixtureOwnerUsername\"),password:pm.environment.get(\"fixtureOwnerPassword\")}));"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.environment.set(\"postmanCsrf\", data.csrfToken);",
+              "  pm.expect(typeof data.session.accountId).to.eql('string');",
+              "  pm.expect(data.session.activeOrgId).to.eql(null);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "025 Find the dedicated fictional workspace",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"array\");",
+              "  const selected = data.find(row => row.slug === 'postman-fixture' && row.role === \"OWNER\");",
+              "  pm.expect(selected, 'Bootstrap the dedicated fictional postman-fixture workspace first').to.be.an('object');",
+              "  pm.environment.set(\"postmanOrg\", selected.id);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "026 Select workspace and rotate session",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/session/active-org","body":{"mode":"raw","raw":"{\"organizationId\":\"{{postmanOrg}}\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.activeOrgId).to.eql(pm.environment.get(\"postmanOrg\"));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "027 Refresh CSRF after selecting workspace",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/csrf"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and rotated CSRF token', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const token = pm.response.json().data.csrfToken;",
+              "  pm.expect(token).to.be.a('string').and.not.empty;",
+              "  pm.environment.set('postmanCsrf', token);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "028 List visible versioned projects",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/projects?limit=50"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.items).to.be.an('array');",
+              "  pm.expect(data).to.have.property('nextCursor');",
+              "  const tag = 'Postman ' + pm.environment.get(\"postmanRun\") + ' ';",
+              "  const main = data.items.find(row => row.name === tag + 'loan project');",
+              "  const unused = data.items.find(row => row.name === tag + 'deletion project');",
+              "  pm.expect(main).to.be.an('object'); pm.expect(unused).to.be.an('object');",
+              "  pm.environment.set(\"postmanProject\", main.id);",
+              "  pm.environment.set(\"postmanDeleteProject\", unused.id);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "029 Read a project and capture its version",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/projects/{{postmanProject}}"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.id).to.eql(pm.environment.get(\"postmanProject\"));",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanProjectEtag\", pm.response.headers.get('ETag'));",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanOldProjectEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "030 Reject a page limit below the documented range",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/projects?limit=0"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 400 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(400);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.code).to.eql('INVALID_PAGE_SIZE');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "031 Update the project with its strong If-Match",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"If-Match","value":"{{postmanProjectEtag}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/projects/{{postmanProject}}/update","body":{"mode":"raw","raw":"{\"name\":\"Postman {{postmanRun}} updated loan project\",\"startAt\":\"{{postmanStart}}\",\"endAt\":\"{{postmanEnd}}\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.name).to.eql('Postman ' + pm.environment.get(\"postmanRun\") + ' updated loan project');",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanProjectEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "032 Reject a stale project update",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"If-Match","value":"{{postmanOldProjectEtag}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/projects/{{postmanProject}}/update","body":{"mode":"raw","raw":"{\"name\":\"Postman {{postmanRun}} stale name\",\"startAt\":\"{{postmanStart}}\",\"endAt\":\"{{postmanEnd}}\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 412 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(412);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.code).to.eql('STALE_VERSION');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "033 Check the refused update did not overwrite the project",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/projects/{{postmanProject}}"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.name).to.eql('Postman ' + pm.environment.get(\"postmanRun\") + ' updated loan project');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "034 List active LEAD options",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/projects/{{postmanProject}}/lead-options?limit=10"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.items).to.be.an('array');",
+              "  pm.expect(data).to.have.property('nextCursor');",
+              "  pm.expect(data.items.some(row => row.membershipId === pm.environment.get(\"postmanLeadMembership\"))).to.eql(true);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "035 Assign the eligible LEAD to this project",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"If-Match","value":"{{postmanProjectEtag}}"},{"key":"Idempotency-Key","value":"{{postmanOperationKey}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/projects/{{postmanProject}}/lead-assignment","body":{"mode":"raw","raw":"{\"operationId\":\"{{postmanOperationId}}\",\"leadMembershipId\":\"{{postmanLeadMembership}}\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "const operationId = pm.variables.replaceIn('{{$guid}}');",
+              "pm.variables.set('postmanOperationId', operationId);",
+              "pm.variables.set('postmanOperationKey', pm.variables.replaceIn('{{$guid}}').replace(/-/g, ''));",
+              "pm.environment.set(\"postmanLastOperation\", operationId);"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.leadMembershipId).to.eql(pm.environment.get(\"postmanLeadMembership\"));",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanProjectEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "036 List active borrower membership options",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/borrowers?projectId={{postmanProject}}&limit=10"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.items).to.be.an('array');",
+              "  pm.expect(data).to.have.property('nextCursor');",
+              "  pm.expect(data.items.some(row => row.membershipId === pm.environment.get(\"postmanOwnerMembership\"))).to.eql(true);",
+              "});"
+            ]}}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 Resource versioning, stock and images",
+      "description": "Inspect current stock and ETags. Compare available quantities and ledger deltas. The PNG upload uses a tracked fictional fixture.",
+      "item": [
+        {
+          "name": "037 List inventory resources",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/resources?limit=50"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.items).to.be.an('array');",
+              "  pm.expect(data).to.have.property('nextCursor');",
+              "  pm.expect(data.items.some(row => row.id === pm.environment.get(\"postmanReusable\") && row.totalQuantity === 10)).to.eql(true);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "038 Read exact reusable state and ETag",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/resources/{{postmanReusable}}"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.id).to.eql(pm.environment.get(\"postmanReusable\"));",
+              "  pm.expect(data.totalQuantity).to.eql(10);",
+              "  pm.expect(data.availableQuantity).to.eql(10);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanResourceEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "039 Receive five reusable units",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"If-Match","value":"{{postmanResourceEtag}}"},{"key":"Idempotency-Key","value":"{{postmanOperationKey}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/resources/{{postmanReusable}}/receive","body":{"mode":"raw","raw":"{\"operationId\":\"{{postmanOperationId}}\",\"quantity\":5}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "const operationId = pm.variables.replaceIn('{{$guid}}');",
+              "pm.variables.set('postmanOperationId', operationId);",
+              "pm.variables.set('postmanOperationKey', pm.variables.replaceIn('{{$guid}}').replace(/-/g, ''));",
+              "pm.environment.set(\"postmanLastOperation\", operationId);"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 201 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.action).to.eql('RECEIPT');",
+              "  pm.expect(data.totalQuantity).to.eql(15);",
+              "  pm.expect(data.availableQuantity).to.eql(15);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanResourceEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "040 Read the authorized receive operation receipt",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/operations/{{postmanLastOperation}}"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.operationId).to.eql(pm.environment.get(\"postmanLastOperation\"));",
+              "  pm.expect(data.resourceId).to.eql(pm.environment.get(\"postmanReusable\"));",
+              "  pm.expect(data.quantity).to.eql(5);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "041 Adjust reusable stock total from fifteen to twenty",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"If-Match","value":"{{postmanResourceEtag}}"},{"key":"Idempotency-Key","value":"{{postmanOperationKey}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/resources/{{postmanReusable}}/adjust","body":{"mode":"raw","raw":"{\"operationId\":\"{{postmanOperationId}}\",\"newTotalQuantity\":20}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "const operationId = pm.variables.replaceIn('{{$guid}}');",
+              "pm.variables.set('postmanOperationId', operationId);",
+              "pm.variables.set('postmanOperationKey', pm.variables.replaceIn('{{$guid}}').replace(/-/g, ''));",
+              "pm.environment.set(\"postmanLastOperation\", operationId);"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.action).to.eql('ADJUST');",
+              "  pm.expect(data.totalQuantity).to.eql(20);",
+              "  pm.expect(data.availableQuantity).to.eql(20);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanResourceEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "042 Read the movements ledger for the resource",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/resources/{{postmanReusable}}/movements?limit=25"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.items).to.be.an('array');",
+              "  pm.expect(data).to.have.property('nextCursor');",
+              "  pm.expect(data.items.map(row => row.kind)).to.eql(['INITIAL','RECEIPT','ADJUST']);",
+              "  pm.expect(data.items.map(row => row.deltaTotal)).to.eql([10,5,5]);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "043 Seed a tracked fictional PNG",
+          "request": {"method":"POST","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/resources/{{postmanNumericReusable}}/image","body":{"mode":"formdata","formdata":[{"key":"file","type":"file","src":"postman/fixtures/academic-demo-image.png","contentType":"image/png"}]}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.contentType).to.eql('image/png');",
+              "  pm.expect(data.sha256).to.eql('0024c959ec105099bb1925a3e6e28c7db8802f2d9b760dcad36d6b2634cfee77');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "044 Refresh resource ETag after image upload",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/resources/{{postmanReusable}}"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.id).to.eql(pm.environment.get(\"postmanReusable\"));",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanResourceEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "045 Delete the resource image with its current ETag",
+          "request": {"method":"POST","header":[{"key":"If-Match","value":"{{postmanResourceEtag}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/resources/{{postmanReusable}}/image/delete"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.id).to.eql(pm.environment.get(\"postmanReusable\"));",
+              "  pm.expect(data.totalQuantity).to.eql(20);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanResourceEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "046 Verify deleted image is unavailable",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/resources/{{postmanNumericReusable}}/image"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 404 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(404);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.code).to.eql('NOT_FOUND');",
+              "});"
+            ]}}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 Requirements and allocation lifecycle",
+      "description": "Create disposable requirements and allocations. A reusable unit leaves and returns to stock, a consumable is consumed, and a never-approved allocation can be canceled and deleted.",
+      "item": [
+        {
+          "name": "047 Create reusable requirement",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/requirements","body":{"mode":"raw","raw":"{\"projectId\":\"{{postmanProject}}\",\"resourceId\":\"{{postmanReusable}}\",\"quantity\":6}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 201 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.projectId).to.eql(pm.environment.get(\"postmanProject\"));",
+              "  pm.expect(data.resourceId).to.eql(pm.environment.get(\"postmanReusable\"));",
+              "  pm.expect(data.quantity).to.eql(6);",
+              "  pm.environment.set(\"postmanRequirementReusable\", data.id);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanRequirementReusableEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "048 Create consumable requirement",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/requirements","body":{"mode":"raw","raw":"{\"projectId\":\"{{postmanProject}}\",\"resourceId\":\"{{postmanConsumable}}\",\"quantity\":6}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 201 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.projectId).to.eql(pm.environment.get(\"postmanProject\"));",
+              "  pm.expect(data.resourceId).to.eql(pm.environment.get(\"postmanConsumable\"));",
+              "  pm.expect(data.quantity).to.eql(6);",
+              "  pm.environment.set(\"postmanRequirementConsumable\", data.id);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanRequirementConsumableEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "049 Create delete requirement",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/requirements","body":{"mode":"raw","raw":"{\"projectId\":\"{{postmanDeleteProject}}\",\"resourceId\":\"{{postmanSpare}}\",\"quantity\":1}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 201 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.projectId).to.eql(pm.environment.get(\"postmanDeleteProject\"));",
+              "  pm.expect(data.resourceId).to.eql(pm.environment.get(\"postmanSpare\"));",
+              "  pm.expect(data.quantity).to.eql(1);",
+              "  pm.environment.set(\"postmanRequirementDelete\", data.id);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanRequirementDeleteEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "050 Read a versioned requirement",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/requirements/{{postmanRequirementReusable}}"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.id).to.eql(pm.environment.get(\"postmanRequirementReusable\"));",
+              "  pm.expect(data.quantity).to.eql(6);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanRequirementReusableEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "051 Update required reusable quantity",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"If-Match","value":"{{postmanRequirementReusableEtag}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/requirements/{{postmanRequirementReusable}}/update","body":{"mode":"raw","raw":"{\"quantity\":8}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.quantity).to.eql(8);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanRequirementReusableEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "052 List requirements scoped to the selected project",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/requirements?projectId={{postmanProject}}&limit=50"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.items).to.be.an('array');",
+              "  pm.expect(data).to.have.property('nextCursor');",
+              "  pm.expect(data.items.length).to.eql(2);",
+              "  pm.expect(data.items.map(row => row.id)).to.include(pm.environment.get(\"postmanRequirementReusable\"));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "053 Delete the unreferenced spare requirement",
+          "request": {"method":"POST","header":[{"key":"If-Match","value":"{{postmanRequirementDeleteEtag}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/requirements/{{postmanRequirementDelete}}/delete"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.message).to.eql('Record deleted.');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "054 Read current version of the unused project",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/projects/{{postmanDeleteProject}}"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanDeleteProjectEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "055 Delete the now-empty project",
+          "request": {"method":"POST","header":[{"key":"If-Match","value":"{{postmanDeleteProjectEtag}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/projects/{{postmanDeleteProject}}/delete"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.message).to.eql('Record deleted.');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "056 Verify deletion through the project read",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/projects/{{postmanDeleteProject}}"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 404 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(404);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.code).to.eql('NOT_FOUND');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "057 Create pending loan allocation",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"Idempotency-Key","value":"{{postmanOperationKey}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/allocations","body":{"mode":"raw","raw":"{\"operationId\":\"{{postmanOperationId}}\",\"requirementId\":\"{{postmanRequirementReusable}}\",\"borrowerMembershipId\":\"{{postmanOwnerMembership}}\",\"quantity\":2}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "const operationId = pm.variables.replaceIn('{{$guid}}');",
+              "pm.variables.set('postmanOperationId', operationId);",
+              "pm.variables.set('postmanOperationKey', pm.variables.replaceIn('{{$guid}}').replace(/-/g, ''));",
+              "pm.environment.set(\"postmanLastOperation\", operationId);"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 201 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.status).to.eql('PENDING');",
+              "  pm.expect(data.quantity).to.eql(2);",
+              "  pm.expect(data.borrowerMembershipId).to.eql(pm.environment.get(\"postmanOwnerMembership\"));",
+              "  pm.environment.set(\"postmanAllocationLoan\", data.id);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanAllocationLoanEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "058 Create pending use allocation",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"Idempotency-Key","value":"{{postmanOperationKey}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/allocations","body":{"mode":"raw","raw":"{\"operationId\":\"{{postmanOperationId}}\",\"requirementId\":\"{{postmanRequirementConsumable}}\",\"borrowerMembershipId\":\"{{postmanOwnerMembership}}\",\"quantity\":3}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "const operationId = pm.variables.replaceIn('{{$guid}}');",
+              "pm.variables.set('postmanOperationId', operationId);",
+              "pm.variables.set('postmanOperationKey', pm.variables.replaceIn('{{$guid}}').replace(/-/g, ''));",
+              "pm.environment.set(\"postmanLastOperation\", operationId);"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 201 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.status).to.eql('PENDING');",
+              "  pm.expect(data.quantity).to.eql(3);",
+              "  pm.expect(data.borrowerMembershipId).to.eql(pm.environment.get(\"postmanOwnerMembership\"));",
+              "  pm.environment.set(\"postmanAllocationUse\", data.id);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanAllocationUseEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "059 Create pending cancel allocation",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"Idempotency-Key","value":"{{postmanOperationKey}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/allocations","body":{"mode":"raw","raw":"{\"operationId\":\"{{postmanOperationId}}\",\"requirementId\":\"{{postmanRequirementReusable}}\",\"borrowerMembershipId\":\"{{postmanOwnerMembership}}\",\"quantity\":1}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "const operationId = pm.variables.replaceIn('{{$guid}}');",
+              "pm.variables.set('postmanOperationId', operationId);",
+              "pm.variables.set('postmanOperationKey', pm.variables.replaceIn('{{$guid}}').replace(/-/g, ''));",
+              "pm.environment.set(\"postmanLastOperation\", operationId);"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 201 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.status).to.eql('PENDING');",
+              "  pm.expect(data.quantity).to.eql(1);",
+              "  pm.expect(data.borrowerMembershipId).to.eql(pm.environment.get(\"postmanOwnerMembership\"));",
+              "  pm.environment.set(\"postmanAllocationCancel\", data.id);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanAllocationCancelEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "060 List pending allocations",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/allocations?limit=50"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.items).to.be.an('array');",
+              "  pm.expect(data).to.have.property('nextCursor');",
+              "  pm.expect(data.items.some(row => row.id === pm.environment.get(\"postmanAllocationLoan\") && row.status === 'PENDING')).to.eql(true);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "061 Read the allocation state and its ETag",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/allocations/{{postmanAllocationLoan}}"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.status).to.eql('PENDING');",
+              "  pm.expect(data.quantity).to.eql(2);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanAllocationLoanEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "062 List allocations linked to the specific project",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/projects/{{postmanProject}}/allocations?limit=50"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.items).to.be.an('array');",
+              "  pm.expect(data).to.have.property('nextCursor');",
+              "  pm.expect(data.items.length).to.eql(3);",
+              "  pm.expect(data.items.map(row => row.id)).to.include(pm.environment.get(\"postmanAllocationLoan\"));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "063 List only the signed-in borrower's records",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/borrowed-allocations?limit=50"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.items).to.be.an('array');",
+              "  pm.expect(data).to.have.property('nextCursor');",
+              "  pm.expect(data.items.map(row => row.id)).to.include(pm.environment.get(\"postmanAllocationLoan\"));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "064 Read the borrower's detail with no contact fields",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/borrowed-allocations/{{postmanAllocationLoan}}"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.status).to.eql('PENDING');",
+              "  pm.expect(data.quantity).to.eql(2);",
+              "  pm.expect(data).not.to.have.property('phoneNumber');",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanBorrowedEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "065 Confirm borrowed resource reminder consent is revoked",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"If-Match","value":"{{postmanBorrowedEtag}}"},{"key":"Idempotency-Key","value":"{{postmanOperationKey}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/borrowed-allocations/{{postmanAllocationLoan}}/revoke-sms-consent","description":"The linked fixture starts opted out. The authenticated borrower still exercises the endpoint and verifies the final consent flag is false. No SMS is sent.","body":{"mode":"raw","raw":"{\"operationId\":\"{{postmanOperationId}}\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "const operationId = pm.variables.replaceIn('{{$guid}}');",
+              "pm.variables.set('postmanOperationId', operationId);",
+              "pm.variables.set('postmanOperationKey', pm.variables.replaceIn('{{$guid}}').replace(/-/g, ''));",
+              "pm.environment.set(\"postmanLastOperation\", operationId);"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.smsConsent).to.eql(false);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanAllocationLoanEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "066 Approve the loan allocation",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"If-Match","value":"{{postmanAllocationLoanEtag}}"},{"key":"Idempotency-Key","value":"{{postmanOperationKey}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/allocations/{{postmanAllocationLoan}}/approve","body":{"mode":"raw","raw":"{\"operationId\":\"{{postmanOperationId}}\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "const operationId = pm.variables.replaceIn('{{$guid}}');",
+              "pm.variables.set('postmanOperationId', operationId);",
+              "pm.variables.set('postmanOperationKey', pm.variables.replaceIn('{{$guid}}').replace(/-/g, ''));",
+              "pm.environment.set(\"postmanLastOperation\", operationId);"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.allocationStatus).to.eql(\"APPROVED\");",
+              "  pm.expect(data.availableQuantity).to.eql(18);",
+              "  pm.expect(data.totalQuantity).to.eql(20);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanAllocationLoanEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "067 Issue the loan allocation",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"If-Match","value":"{{postmanAllocationLoanEtag}}"},{"key":"Idempotency-Key","value":"{{postmanOperationKey}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/allocations/{{postmanAllocationLoan}}/issue","body":{"mode":"raw","raw":"{\"operationId\":\"{{postmanOperationId}}\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "const operationId = pm.variables.replaceIn('{{$guid}}');",
+              "pm.variables.set('postmanOperationId', operationId);",
+              "pm.variables.set('postmanOperationKey', pm.variables.replaceIn('{{$guid}}').replace(/-/g, ''));",
+              "pm.environment.set(\"postmanLastOperation\", operationId);"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.allocationStatus).to.eql(\"ISSUED\");",
+              "  pm.expect(data.availableQuantity).to.eql(18);",
+              "  pm.expect(data.totalQuantity).to.eql(20);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanAllocationLoanEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "068 Return the loan allocation",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"If-Match","value":"{{postmanAllocationLoanEtag}}"},{"key":"Idempotency-Key","value":"{{postmanOperationKey}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/allocations/{{postmanAllocationLoan}}/return","body":{"mode":"raw","raw":"{\"operationId\":\"{{postmanOperationId}}\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "const operationId = pm.variables.replaceIn('{{$guid}}');",
+              "pm.variables.set('postmanOperationId', operationId);",
+              "pm.variables.set('postmanOperationKey', pm.variables.replaceIn('{{$guid}}').replace(/-/g, ''));",
+              "pm.environment.set(\"postmanLastOperation\", operationId);"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.allocationStatus).to.eql(\"RETURNED\");",
+              "  pm.expect(data.availableQuantity).to.eql(20);",
+              "  pm.expect(data.totalQuantity).to.eql(20);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanAllocationLoanEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "069 Approve the use allocation",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"If-Match","value":"{{postmanAllocationUseEtag}}"},{"key":"Idempotency-Key","value":"{{postmanOperationKey}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/allocations/{{postmanAllocationUse}}/approve","body":{"mode":"raw","raw":"{\"operationId\":\"{{postmanOperationId}}\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "const operationId = pm.variables.replaceIn('{{$guid}}');",
+              "pm.variables.set('postmanOperationId', operationId);",
+              "pm.variables.set('postmanOperationKey', pm.variables.replaceIn('{{$guid}}').replace(/-/g, ''));",
+              "pm.environment.set(\"postmanLastOperation\", operationId);"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.allocationStatus).to.eql(\"APPROVED\");",
+              "  pm.expect(data.availableQuantity).to.eql(7);",
+              "  pm.expect(data.totalQuantity).to.eql(10);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanAllocationUseEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "070 Consume the use allocation",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"If-Match","value":"{{postmanAllocationUseEtag}}"},{"key":"Idempotency-Key","value":"{{postmanOperationKey}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/allocations/{{postmanAllocationUse}}/consume","body":{"mode":"raw","raw":"{\"operationId\":\"{{postmanOperationId}}\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "const operationId = pm.variables.replaceIn('{{$guid}}');",
+              "pm.variables.set('postmanOperationId', operationId);",
+              "pm.variables.set('postmanOperationKey', pm.variables.replaceIn('{{$guid}}').replace(/-/g, ''));",
+              "pm.environment.set(\"postmanLastOperation\", operationId);"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.allocationStatus).to.eql(\"CONSUMED\");",
+              "  pm.expect(data.availableQuantity).to.eql(7);",
+              "  pm.expect(data.totalQuantity).to.eql(7);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanAllocationUseEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "071 Cancel the cancel allocation",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"If-Match","value":"{{postmanAllocationCancelEtag}}"},{"key":"Idempotency-Key","value":"{{postmanOperationKey}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/allocations/{{postmanAllocationCancel}}/cancel","body":{"mode":"raw","raw":"{\"operationId\":\"{{postmanOperationId}}\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "const operationId = pm.variables.replaceIn('{{$guid}}');",
+              "pm.variables.set('postmanOperationId', operationId);",
+              "pm.variables.set('postmanOperationKey', pm.variables.replaceIn('{{$guid}}').replace(/-/g, ''));",
+              "pm.environment.set(\"postmanLastOperation\", operationId);"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.allocationStatus).to.eql(\"CANCELLED\");",
+              "  pm.expect(data.availableQuantity).to.eql(20);",
+              "  pm.expect(data.totalQuantity).to.eql(20);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanAllocationCancelEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "072 Delete a canceled allocation that was never approved",
+          "request": {"method":"POST","header":[{"key":"If-Match","value":"{{postmanAllocationCancelEtag}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/allocations/{{postmanAllocationCancel}}/delete"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.message).to.eql('Record deleted.');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "073 Refuse deletion of permanently recorded allocation history",
+          "request": {"method":"POST","header":[{"key":"If-Match","value":"{{postmanAllocationLoanEtag}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/allocations/{{postmanAllocationLoan}}/delete"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 409 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(409);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.code).to.eql('HISTORY_PROTECTED');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "074 Verify refused history deletion retained the returned allocation",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/allocations/{{postmanAllocationLoan}}"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.status).to.eql('RETURNED');",
+              "  pm.expect(data.quantity).to.eql(2);",
+              "});"
+            ]}}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 Workspace projections",
+      "description": "These reads use the active organization selected earlier. Filters use numeric compatibility IDs. Modern resource and project routes use UUIDs.",
+      "item": [
+        {
+          "name": "075 Read organization overview",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/workspace/overview"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.departmentCount).to.be.greaterThan(0);",
+              "  pm.expect(data.projectActiveCount).to.be.greaterThan(0);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "076 Page departments with actual workspace filters",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/workspace/departments?limit=10&search=Postman%20{{postmanRun}}"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.items).to.be.an('array');",
+              "  pm.expect(data).to.have.property('nextCursor');",
+              "  pm.expect(data.items.some(row => row.id === Number(pm.environment.get(\"postmanNumericDepartment\")))).to.eql(true);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "077 Page projects with actual workspace filters",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/workspace/projects?limit=10&departmentId={{postmanNumericDepartment}}&period=ACTIVE"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.items).to.be.an('array');",
+              "  pm.expect(data).to.have.property('nextCursor');",
+              "  pm.expect(data.items.some(row => row.id === Number(pm.environment.get(\"postmanNumericProjectMain\")))).to.eql(true);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "078 Page resources with actual workspace filters",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/workspace/resources?limit=10&type=REUSABLE&search=Postman%20{{postmanRun}}"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.items).to.be.an('array');",
+              "  pm.expect(data).to.have.property('nextCursor');",
+              "  pm.expect(data.items.some(row => row.id === Number(pm.environment.get(\"postmanNumericReusable\")))).to.eql(true);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "079 Page requirements with actual workspace filters",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/workspace/requirements?limit=10&projectId={{postmanNumericProjectMain}}"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.items).to.be.an('array');",
+              "  pm.expect(data).to.have.property('nextCursor');",
+              "  pm.expect(data.items.some(row => row.projectId === Number(pm.environment.get(\"postmanNumericProjectMain\")))).to.eql(true);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "080 Page allocations with actual workspace filters",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/workspace/allocations?limit=10&projectId={{postmanNumericProjectMain}}&status=RETURNED"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.items).to.be.an('array');",
+              "  pm.expect(data).to.have.property('nextCursor');",
+              "  pm.expect(data.items.some(row => row.requirement?.projectId === Number(pm.environment.get(\"postmanNumericProjectMain\")))).to.eql(true);",
+              "});"
+            ]}}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06 Governance, recovery and account lifecycle",
+      "description": "Private fictional accounts only. This folder creates and revokes invitations, changes role and suspends membership, then exercises an invited user's credential lifecycle. Never record recovery-code responses.",
+      "item": [
+        {
+          "name": "081 List active organization members",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/members?limit=20"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.items).to.be.an('array');",
+              "  pm.expect(data).to.have.property('nextCursor');",
+              "  const lead = data.items.find(row => row.id === pm.environment.get(\"postmanLeadMembership\"));",
+              "  pm.expect(lead.role).to.eql('LEAD');",
+              "  pm.environment.set(\"postmanLeadMembershipEtag\", '\"v' + lead.version + '\"');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "082 Issue a disposable invitation to revoke",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/invitations","description":"Requires a fictional OWNER. A newly issued bearer token is shown once. Keep it out of exports and recordings.","body":{"mode":"raw","raw":"{\"role\":\"MEMBER\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 201 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.role).to.eql(\"MEMBER\");",
+              "  pm.expect(data.status).to.eql('INVITED');",
+              "  pm.environment.set(\"postmanRevokeInvite\", data.id);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanRevokeInviteEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "083 Revoke the unused invitation",
+          "request": {"method":"POST","header":[{"key":"If-Match","value":"{{postmanRevokeInviteEtag}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/invitations/{{postmanRevokeInvite}}/revoke"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.status).to.eql('REVOKED');",
+              "  pm.expect(data.bearerToken).to.eql(null);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "084 Change the fictional LEAD membership to MEMBER",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"If-Match","value":"{{postmanLeadMembershipEtag}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/members/{{postmanLeadMembership}}/role","body":{"mode":"raw","raw":"{\"role\":\"MEMBER\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.role).to.eql('MEMBER');",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanLeadMembershipEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "085 Suspend the changed membership",
+          "request": {"method":"POST","header":[{"key":"If-Match","value":"{{postmanLeadMembershipEtag}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/members/{{postmanLeadMembership}}/suspend"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.status).to.eql('SUSPENDED');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "086 Check demotion cleared project LEAD assignment",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/projects/{{postmanProject}}"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.leadMembershipId).to.eql(null);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "087 Sign out before managing the fictional account",
+          "request": {"method":"POST","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/logout"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 204 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(204);",
+              "  pm.environment.unset('postmanCsrf');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "088 Open Lead session CSRF",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/csrf"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.csrfToken).to.be.a('string').and.not.empty;",
+              "  pm.environment.set(\"postmanCsrf\", data.csrfToken);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "089 Sign in as Lead",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/login","body":{"mode":"raw","raw":"{{postmanIdentityRequest}}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "pm.variables.set('postmanIdentityRequest', JSON.stringify({username:pm.environment.get(\"postmanLeadUsername\"),password:pm.environment.get(\"postmanLeadPassword\")}));"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.environment.set(\"postmanCsrf\", data.csrfToken);",
+              "  pm.expect(typeof data.session.accountId).to.eql('string');",
+              "  pm.expect(data.session.activeOrgId).to.eql(null);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "090 Rotate the fictional account's one-time recovery codes",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/account/recovery-codes/rotate","description":"Use only the generated invited user. Keep the response and recovery code private.","body":{"mode":"raw","raw":"{{postmanIdentityRequest}}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "pm.variables.set('postmanIdentityRequest', JSON.stringify({currentPassword:pm.environment.get(\"postmanLeadPassword\")}));"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.codes).to.be.an('array').and.have.lengthOf(5);",
+              "  pm.environment.set(\"postmanRecoveryCode\", data.codes[0]);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "091 Change the fictional account password",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/account/password","body":{"mode":"raw","raw":"{{postmanIdentityRequest}}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "pm.variables.set('postmanIdentityRequest', JSON.stringify({currentPassword:pm.environment.get(\"postmanLeadPassword\"),newPassword:'Changed-'+pm.variables.replaceIn('{{$guid}}')}));"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.message).to.be.a('string').and.not.empty;",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "092 Refresh CSRF after password change CSRF",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/csrf"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.csrfToken).to.be.a('string').and.not.empty;",
+              "  pm.environment.set(\"postmanCsrf\", data.csrfToken);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "093 Sign out before testing one-time recovery",
+          "request": {"method":"POST","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/logout"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 204 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(204);",
+              "  pm.environment.unset('postmanCsrf');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "094 Open anonymous recovery session CSRF",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/csrf"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.csrfToken).to.be.a('string').and.not.empty;",
+              "  pm.environment.set(\"postmanCsrf\", data.csrfToken);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "095 Recover the fictional sign-in with a rotated one-time code",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/recover","description":"The response is generic by design. The next sign-in with the recovered password proves a successful recovery.","body":{"mode":"raw","raw":"{{postmanIdentityRequest}}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "pm.environment.set('postmanRecoveredPassword', 'Recovered-'+pm.variables.replaceIn('{{$guid}}'));",
+              "pm.variables.set('postmanIdentityRequest', JSON.stringify({username:pm.environment.get(\"postmanLeadUsername\"),oneTimeCode:pm.environment.get(\"postmanRecoveryCode\"),newPassword:pm.environment.get(\"postmanRecoveredPassword\")}));"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.message).to.include('password recovery');",
+              "  pm.environment.set(\"postmanLeadPassword\", pm.environment.get(\"postmanRecoveredPassword\"));",
+              "  pm.environment.unset('postmanRecoveryCode'); pm.environment.unset('postmanRecoveredPassword');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "096 Open Lead session CSRF",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/csrf"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.csrfToken).to.be.a('string').and.not.empty;",
+              "  pm.environment.set(\"postmanCsrf\", data.csrfToken);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "097 Sign in as Lead",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/login","body":{"mode":"raw","raw":"{{postmanIdentityRequest}}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "pm.variables.set('postmanIdentityRequest', JSON.stringify({username:pm.environment.get(\"postmanLeadUsername\"),password:pm.environment.get(\"postmanLeadPassword\")}));"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.environment.set(\"postmanCsrf\", data.csrfToken);",
+              "  pm.expect(typeof data.session.accountId).to.eql('string');",
+              "  pm.expect(data.session.activeOrgId).to.eql(null);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "098 Disable the generated invited account",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/account/disable","body":{"mode":"raw","raw":"{{postmanIdentityRequest}}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "pm.variables.set('postmanIdentityRequest', JSON.stringify({currentPassword:pm.environment.get(\"postmanLeadPassword\")}));"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 204 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(204);",
+              "  pm.environment.unset('postmanLeadPassword'); pm.environment.unset('postmanCsrf');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "099 Verify the disabled account session was revoked",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/account"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 401 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(401);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.code).to.eql('AUTH_REQUIRED');",
+              "});"
+            ]}}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "07 Ownership transfer in the disposable organization",
+      "description": "The only transfer is between the bootstrap owner and an ADMIN generated by this collection. A fresh database is required for each run.",
+      "item": [
+        {
+          "name": "100 Open Owner session CSRF",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/csrf"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.csrfToken).to.be.a('string').and.not.empty;",
+              "  pm.environment.set(\"postmanCsrf\", data.csrfToken);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "101 Sign in as Owner",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/login","body":{"mode":"raw","raw":"{{postmanIdentityRequest}}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "pm.variables.set('postmanIdentityRequest', JSON.stringify({username:pm.environment.get(\"fixtureOwnerUsername\"),password:pm.environment.get(\"fixtureOwnerPassword\")}));"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.environment.set(\"postmanCsrf\", data.csrfToken);",
+              "  pm.expect(typeof data.session.accountId).to.eql('string');",
+              "  pm.expect(data.session.activeOrgId).to.eql(null);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "102 Find the dedicated fictional workspace",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"array\");",
+              "  const selected = data.find(row => row.slug === 'postman-fixture' && row.role === \"OWNER\");",
+              "  pm.expect(selected, 'Bootstrap the dedicated fictional postman-fixture workspace first').to.be.an('object');",
+              "  pm.environment.set(\"postmanOrg\", selected.id);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "103 Select workspace and rotate session",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/session/active-org","body":{"mode":"raw","raw":"{\"organizationId\":\"{{postmanOrg}}\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.activeOrgId).to.eql(pm.environment.get(\"postmanOrg\"));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "104 Refresh CSRF after selecting workspace",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/csrf"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and rotated CSRF token', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const token = pm.response.json().data.csrfToken;",
+              "  pm.expect(token).to.be.a('string').and.not.empty;",
+              "  pm.environment.set('postmanCsrf', token);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "105 Issue a fictional ADMIN invitation",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/invitations","description":"Requires a fictional OWNER. A newly issued bearer token is shown once. Keep it out of exports and recordings.","body":{"mode":"raw","raw":"{\"role\":\"ADMIN\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 201 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.role).to.eql(\"ADMIN\");",
+              "  pm.expect(data.status).to.eql('INVITED');",
+              "  pm.environment.set(\"postmanInvite\", data.bearerToken);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "106 Sign out as Owner before ADMIN redemption",
+          "request": {"method":"POST","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/logout"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 204 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(204);",
+              "  pm.environment.unset('postmanCsrf');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "107 Open anonymous session for Admin invitation CSRF",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/csrf"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.csrfToken).to.be.a('string').and.not.empty;",
+              "  pm.environment.set(\"postmanCsrf\", data.csrfToken);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "108 Redeem Admin invitation",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/invitations/redeem","description":"Redeems a new fictional user from a signed-out session. The response contains one-time recovery codes. Keep the response private.","body":{"mode":"raw","raw":"{{postmanIdentityRequest}}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "pm.variables.set('postmanIdentityRequest', JSON.stringify({bearerToken:pm.environment.get(\"postmanInvite\"),username:pm.environment.get(\"postmanAdminUsername\"),password:pm.environment.get(\"postmanAdminPassword\"),displayName:\"Postman fictional Admin\"}));"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 201 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.newAccount).to.eql(true);",
+              "  pm.expect(data.role).to.eql(\"ADMIN\");",
+              "  pm.expect(data.organizationId).to.eql(pm.environment.get(\"postmanOrg\"));",
+              "  pm.environment.set(\"postmanAdminMembership\", data.membershipId);",
+              "  pm.environment.set(\"postmanCsrf\", data.csrfToken);",
+              "  pm.environment.unset('postmanInvite');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "109 Finish the ADMIN invitation session",
+          "request": {"method":"POST","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/logout"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 204 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(204);",
+              "  pm.environment.unset('postmanCsrf');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "110 Open Owner session CSRF",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/csrf"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.csrfToken).to.be.a('string').and.not.empty;",
+              "  pm.environment.set(\"postmanCsrf\", data.csrfToken);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "111 Sign in as Owner",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/login","body":{"mode":"raw","raw":"{{postmanIdentityRequest}}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "pm.variables.set('postmanIdentityRequest', JSON.stringify({username:pm.environment.get(\"fixtureOwnerUsername\"),password:pm.environment.get(\"fixtureOwnerPassword\")}));"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.environment.set(\"postmanCsrf\", data.csrfToken);",
+              "  pm.expect(typeof data.session.accountId).to.eql('string');",
+              "  pm.expect(data.session.activeOrgId).to.eql(null);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "112 Find the dedicated fictional workspace",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"array\");",
+              "  const selected = data.find(row => row.slug === 'postman-fixture' && row.role === \"OWNER\");",
+              "  pm.expect(selected, 'Bootstrap the dedicated fictional postman-fixture workspace first').to.be.an('object');",
+              "  pm.environment.set(\"postmanOrg\", selected.id);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "113 Select workspace and rotate session",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/session/active-org","body":{"mode":"raw","raw":"{\"organizationId\":\"{{postmanOrg}}\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.activeOrgId).to.eql(pm.environment.get(\"postmanOrg\"));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "114 Refresh CSRF after selecting workspace",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/csrf"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and rotated CSRF token', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const token = pm.response.json().data.csrfToken;",
+              "  pm.expect(token).to.be.a('string').and.not.empty;",
+              "  pm.environment.set('postmanCsrf', token);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "115 Start a transfer to the generated ADMIN",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/transfer-ownership","body":{"mode":"raw","raw":"{{postmanIdentityRequest}}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "pm.variables.set('postmanIdentityRequest', JSON.stringify({currentPassword:pm.environment.get(\"fixtureOwnerPassword\"),toMembershipId:pm.environment.get(\"postmanAdminMembership\")}));"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 201 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.status).to.eql('PENDING');",
+              "  pm.expect(data.toMembershipId).to.eql(pm.environment.get(\"postmanAdminMembership\"));",
+              "  pm.environment.set(\"postmanTransfer\", data.id);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanTransferEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "116 Revoke the first pending transfer",
+          "request": {"method":"POST","header":[{"key":"If-Match","value":"{{postmanTransferEtag}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/transfers/{{postmanTransfer}}/revoke"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.status).to.eql('REVOKED');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "117 Start a fresh transfer to the same ADMIN",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/transfer-ownership","body":{"mode":"raw","raw":"{{postmanIdentityRequest}}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "pm.variables.set('postmanIdentityRequest', JSON.stringify({currentPassword:pm.environment.get(\"fixtureOwnerPassword\"),toMembershipId:pm.environment.get(\"postmanAdminMembership\")}));"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 201 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(201);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.status).to.eql('PENDING');",
+              "  pm.expect(data.toMembershipId).to.eql(pm.environment.get(\"postmanAdminMembership\"));",
+              "  pm.environment.set(\"postmanTransfer\", data.id);",
+              "  pm.expect(pm.response.headers.get('ETag')).to.match(/^\"v[0-9]+\"$/); pm.environment.set(\"postmanTransferEtag\", pm.response.headers.get('ETag'));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "118 Sign out as former transferring Owner",
+          "request": {"method":"POST","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/logout"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 204 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(204);",
+              "  pm.environment.unset('postmanCsrf');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "119 Open Admin session CSRF",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/csrf"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.csrfToken).to.be.a('string').and.not.empty;",
+              "  pm.environment.set(\"postmanCsrf\", data.csrfToken);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "120 Sign in as Admin",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/login","body":{"mode":"raw","raw":"{{postmanIdentityRequest}}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"prerequest","script":{"type":"text/javascript","exec":[
+              "pm.variables.set('postmanIdentityRequest', JSON.stringify({username:pm.environment.get(\"postmanAdminUsername\"),password:pm.environment.get(\"postmanAdminPassword\")}));"
+            ]}},
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.environment.set(\"postmanCsrf\", data.csrfToken);",
+              "  pm.expect(typeof data.session.accountId).to.eql('string');",
+              "  pm.expect(data.session.activeOrgId).to.eql(null);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "121 Find the dedicated fictional workspace",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"array\");",
+              "  const selected = data.find(row => row.slug === 'postman-fixture' && row.role === \"ADMIN\");",
+              "  pm.expect(selected, 'Bootstrap the dedicated fictional postman-fixture workspace first').to.be.an('object');",
+              "  pm.environment.set(\"postmanOrg\", selected.id);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "122 Select workspace and rotate session",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/session/active-org","body":{"mode":"raw","raw":"{\"organizationId\":\"{{postmanOrg}}\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.activeOrgId).to.eql(pm.environment.get(\"postmanOrg\"));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "123 Refresh CSRF after selecting workspace",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/csrf"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and rotated CSRF token', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const token = pm.response.json().data.csrfToken;",
+              "  pm.expect(token).to.be.a('string').and.not.empty;",
+              "  pm.environment.set('postmanCsrf', token);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "124 Accept ownership as the designated recipient",
+          "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"If-Match","value":"{{postmanTransferEtag}}"}],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/accept-transfer","body":{"mode":"raw","raw":"{\"transferId\":\"{{postmanTransfer}}\"}","options":{"raw":{"language":"json"}}}},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"object\");",
+              "  pm.expect(data.status).to.eql('ACCEPTED');",
+              "  pm.expect(data.toMembershipId).to.eql(pm.environment.get(\"postmanAdminMembership\"));",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "125 Confirm the recipient now owns the fictional workspace",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 200 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  const data = pm.response.json().data;",
+              "  pm.expect(data).to.be.an(\"array\");",
+              "  pm.expect(data.some(row => row.id === pm.environment.get(\"postmanOrg\") && row.role === 'OWNER')).to.eql(true);",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "126 Close the final fictional session",
+          "request": {"method":"POST","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/auth/logout"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 204 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(204);",
+              "  pm.environment.unset('postmanCsrf');",
+              "  Object.keys(pm.environment.toObject()).filter(key => key.startsWith('postman')).forEach(key => pm.environment.unset(key));",
+              "});"
+            ]}}
+          ]
+        }
+      ]
+    }
+  ]
+}
