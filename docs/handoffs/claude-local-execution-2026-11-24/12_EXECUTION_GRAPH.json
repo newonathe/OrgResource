@@ -5015,7 +5015,7 @@
   "codex_native_artifact_and_container_checkpoint": {
     "date": "2026-11-29 PHT",
     "report": "docs/handoffs/claude-local-execution-2026-11-24/210_CODEX_NATIVE_ARTIFACT_AND_CONTAINER_RECEIPT.md",
-    "blob": "88cd423729450a97a212a62c5436759527b331ed",
+    "blob": "49ea4d9523f9a2328db030080881fb6972f3ec1f",
     "state": "CURRENT",
     "advisory": {
       "completed": 69,
