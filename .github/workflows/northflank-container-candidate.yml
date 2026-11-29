@@ -1,0 +1,161 @@
+name: Inspect container candidate
+
+on:
+  push:
+    branches: [verify/northflank-container-20261129]
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build, verify exact packaged migrations and exercise isolated startup
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d "$RUNNER_TEMP/orgresource-image.XXXXXX")
+          app=
+          db=
+          probe_image=node:24-bookworm-slim@sha256:e0e989b967dacc279681ed81774b2ce9eeebbb0efb8e0c427573235bebf1eda1
+          mysql_image=mysql:8.0.46@sha256:62fb722c78b24245ddff1796a0fcee4a49cc5b87e0aaaf20c92d1da9e0a2497b
+          image="orgresource-candidate:$GITHUB_SHA"
+          cleanup() {
+            local status=0
+            if [[ -n "$app" ]]; then docker rm -f "$app" >/dev/null || status=1; fi
+            if [[ -n "$db" ]]; then docker rm -fv "$db" >/dev/null || status=1; fi
+            return "$status"
+          }
+          trap cleanup EXIT
+          mkdir "$work/context"
+          git archive "$GITHUB_SHA" -- extended/backend/pom.xml extended/backend/src \
+            extended/frontend/package.json extended/frontend/package-lock.json \
+            extended/frontend/index.html extended/frontend/eslint.config.js \
+            extended/frontend/playwright.config.ts extended/frontend/tsconfig.json \
+            extended/frontend/vite.config.ts extended/frontend/src extended/frontend/e2e \
+            | tar -xf - -C "$work/context"
+          test -z "$(find "$work/context" -type l -print -quit)"
+          docker build --platform linux/amd64 --build-arg "SOURCE_COMMIT=$GITHUB_SHA" \
+            --iidfile "$work/image.id" -f deployment/northflank/Dockerfile -t "$image" "$work/context"
+          test "$(docker image inspect "$image" --format '{{.Config.User}}')" = 10001:10001
+          test "$(docker image inspect "$image" --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}')" = "$GITHUB_SHA"
+          printf 'ORGRESOURCE_IMAGE_BUILT:%s\n' "$(cat "$work/image.id")"
+
+          app=$(docker create --network none "$image")
+          docker cp "$app:/app/app.jar" "$work/app.jar"
+          docker rm "$app" >/dev/null
+          app=
+          python3 - "$work/app.jar" "$work/context" <<'PY'
+          from pathlib import Path
+          import hashlib
+          import sys
+          import zipfile
+          jar = Path(sys.argv[1])
+          src = Path(sys.argv[2]) / "extended/backend/src/main/resources/db/migration"
+          with zipfile.ZipFile(jar) as archive:
+              prefix = "BOOT-INF/classes/db/migration/"
+              expected = {prefix + p.name: p for p in src.glob("V*.sql")}
+              actual = [name for name in archive.namelist() if name.startswith(prefix) and name.endswith(".sql")]
+              assert len(actual) == len(expected) == 7 and set(actual) == set(expected)
+              for name, path in expected.items():
+                  assert archive.read(name) == path.read_bytes()
+              assert "BOOT-INF/classes/static/index.html" in archive.namelist()
+          print("ORGRESOURCE_IMAGE_JAR_SHA256:" + hashlib.sha256(jar.read_bytes()).hexdigest())
+          PY
+
+          root_password=$(openssl rand -hex 24)
+          migration_password=$(openssl rand -hex 24)
+          app_password=$(openssl rand -hex 24)
+          printf '%s\n' "MYSQL_ROOT_PASSWORD=$root_password" > "$work/mysql.env"
+          chmod 600 "$work/mysql.env"
+          db=$(docker run -d --network none --env-file "$work/mysql.env" "$mysql_image" \
+               --bind-address=127.0.0.1 --mysqlx=0 --skip-log-bin)
+          sql() {
+            docker exec -i -e "MYSQL_PWD=$root_password" "$db" \
+              mysql --protocol=tcp --host=127.0.0.1 --user=root --batch --skip-column-names --connect-timeout=2
+          }
+          for attempt in $(seq 1 60); do
+            if [[ "$(printf 'SELECT 1;\n' | sql 2>/dev/null)" == 1 ]]; then break; fi
+            sleep 1
+          done
+          test "$(printf 'SELECT 1;\n' | sql)" = 1
+          sql <<SQL
+          CREATE DATABASE orgresource_c1_image;
+          CREATE USER 'image_migrator'@'127.0.0.1' IDENTIFIED BY '$migration_password';
+          CREATE USER 'image_runtime'@'127.0.0.1' IDENTIFIED BY '$app_password';
+          GRANT ALL PRIVILEGES ON orgresource_c1_image.* TO 'image_migrator'@'127.0.0.1';
+          SQL
+          url='jdbc:mysql://127.0.0.1:3306/orgresource_c1_image?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC'
+          cat > "$work/app.env" <<ENV
+          EXT_DB_URL=$url
+          EXT_DB_USER=image_runtime
+          EXT_DB_PASSWORD=$app_password
+          EXT_DB_MIGRATION_URL=$url
+          EXT_DB_MIGRATION_USER=image_migrator
+          EXT_DB_MIGRATION_PASSWORD=$migration_password
+          EXT_SMS_ENABLED=false
+          EXT_REMINDER_MODE=DISABLED
+          ENV
+          chmod 600 "$work/app.env"
+          umask 077
+          cat > "$work/bootstrap.env" <<ENV
+          EXT_BOOTSTRAP_SLUG=image-smoke-fixture
+          EXT_BOOTSTRAP_ORG_NAME=Fictional image smoke workspace
+          EXT_BOOTSTRAP_USERNAME=image-smoke-owner
+          EXT_BOOTSTRAP_DISPLAY_NAME=Fictional Owner
+          EXT_BOOTSTRAP_PASSWORD=$(openssl rand -hex 24)
+          EXT_DB_USER=image_migrator
+          EXT_DB_PASSWORD=$migration_password
+          ENV
+          app=$(docker create --network "container:$db" --env-file "$work/app.env" --env-file "$work/bootstrap.env" "$image" --bootstrap)
+          docker start -a "$app" > "$work/bootstrap.log" 2>&1
+          test "$(docker inspect "$app" --format '{{.State.ExitCode}}')" = 0
+          docker rm "$app" >/dev/null
+          app=
+          actual=$(printf 'SELECT version FROM orgresource_c1_image.flyway_schema_history WHERE success=1 AND version IS NOT NULL ORDER BY installed_rank;\n' | sql | paste -sd ,)
+          test "$actual" = 1,2,3,4,5,6,7
+          tables=$(printf 'SHOW TABLES IN orgresource_c1_image;\n' | sql)
+          test -n "$tables"
+          for table in $tables; do
+            [[ "$table" =~ ^[[:alnum:]_]+$ ]]
+            case "$table" in
+              flyway_schema_history) access='SELECT' ;;
+              stock_movement|audit_event) access='SELECT, INSERT' ;;
+              *) access='SELECT, INSERT, UPDATE, DELETE' ;;
+            esac
+            printf "GRANT %s ON orgresource_c1_image.%s TO 'image_runtime'@'127.0.0.1';\n" "$access" "$table" | sql
+          done
+          # The non-published isolated network namespace contains the app, database, and HTTP probe.
+          app=$(docker run -d --network "container:$db" --env-file "$work/app.env" "$image")
+          docker run --rm --network "container:$db" "$probe_image" node -e '
+          const base = "http://127.0.0.1:8085";
+          async function main() {
+            let response;
+            for (let i = 0; i < 60; i++) {
+              response = await fetch(base, { headers: { Accept: "text/html" }, signal: AbortSignal.timeout(2000) }).catch(() => undefined);
+              if (response?.ok) break;
+              await new Promise((resolve) => setTimeout(resolve, 1000));
+            }
+            if (!response?.ok) throw new Error("Packaged HTML unavailable");
+            const asset = (await response.text()).match(/\/assets\/index-[\w-]+\.js/);
+            if (!asset) throw new Error("Generated JavaScript entry missing");
+            const js = await fetch(base + asset[0]);
+            if (!js.ok || (await js.arrayBuffer()).byteLength < 1000) throw new Error("Generated JavaScript unavailable");
+            const denied = await fetch(base + "/api/departments", { headers: { Accept: "application/json" } });
+            if (denied.status !== 401) throw new Error("Anonymous department request was not refused");
+            console.log("ORGRESOURCE_IMAGE_PACKAGED_STARTUP_OK");
+          }
+          main().catch((error) => { console.error(error.message); process.exitCode = 1; });
+          '
+          echo "ORGRESOURCE_IMAGE_FLYWAY_OK:$actual"
+          test "$(docker inspect "$db" --format '{{.HostConfig.NetworkMode}}')" = none
+          test "$(docker inspect "$app" --format '{{.HostConfig.NetworkMode}}')" = "container:$db"
+          cleanup
+          app=
+          db=
+          echo ORGRESOURCE_IMAGE_OWNED_CONTAINERS_REMOVED
