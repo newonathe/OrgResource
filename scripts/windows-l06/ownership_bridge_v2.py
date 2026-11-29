@@ -110,7 +110,7 @@ def main():
         sys.stdout.buffer.write(transform(sys.stdin.buffer.read(MAX_ENVELOPE + 1)) + b"\n")
         return 0
     except Exception:
-        sys.stderr.write("C9W_JOURNAL_V2_BRIDGE_REFUSED\n")
+        sys.stderr.buffer.write(b"C9W_JOURNAL_V2_BRIDGE_REFUSED\n")
         return 1
 
 

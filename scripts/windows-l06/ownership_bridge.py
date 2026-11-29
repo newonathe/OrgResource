@@ -167,7 +167,7 @@ def main():
         sys.stdout.buffer.write(result + b"\n")
         return 0
     except Exception:
-        sys.stderr.write("C9W_JOURNAL_BRIDGE_REFUSED\n")
+        sys.stderr.buffer.write(b"C9W_JOURNAL_BRIDGE_REFUSED\n")
         return 1
 
 
