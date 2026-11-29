@@ -146,10 +146,18 @@
           "count": 82,
           "ref": "b0b648874608634ed8e113b0bc10ccc9a8be7284",
           "review": "METADATA_LOCATOR; see original evidence and reopen content"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/208_CURRENT_CODEX_MASTER_LAUNCH.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "e1cc7d443dfedcc77e82360a54864e35d6c8aca0",
+          "ref": "727b92fef9e968b0ad09eb12b5e145102f5e59b7",
+          "review": "FULL; Report124 owner-reconfirmed objective correction, no new acceptance"
         }
       ],
       "authority": "Parallel PR9 requirements research; course PDFs still primary.",
-      "next": "Report207/208: H03/H04/H06/H07 VERIFIED_BOUNDED (66/69 complete; 3 artifact-runtime tasks OPEN). Exact 28/93 route identities,42 path counts,40 shots,136 refs; 11-lane source/evidence/test/permission map and native 16-pin overlay. Older handoff restore socket failure recorded; already corrected in exact PR61 with actual distinct restore/cleanup, no duplicate patch. Current single Codex launch Report208, owner manually starts M0/M1 and eligible M2/M3. G16 PDF, D11 DOCX, H05 actual layout OPEN; local tools ClientError. Native/private/off-host/rights/security/independent/student/P0 gates unchanged; no WSL/merge/deploy/release/submission; A/V1–V7 unchanged.",
+      "next": "Report124 controls combined production-ready Extended C plus frozen Course Final A academic completion by printed Dec5 2026 (Canvas unverified). M1 intermediate artifacts and eligible M2–M9 critical-path qualification advance concurrently; applicable production acceptance before combined academic acceptance/submission. No post-academic deferral without explicit owner decision; no authorization or evidence change. Owner starts M0, surfaces critical-path deadline risk, and resolves external gates. Private L06 HOLD; 66/69 advisory, G16/D11/H05 OPEN.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -446,10 +454,18 @@
           "count": 15,
           "ref": "4a137b8acb4d1dda486bf03a4151835613240fd5",
           "review": "METADATA_LOCATOR; see original evidence and reopen content"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/208_CURRENT_CODEX_MASTER_LAUNCH.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "e1cc7d443dfedcc77e82360a54864e35d6c8aca0",
+          "ref": "727b92fef9e968b0ad09eb12b5e145102f5e59b7",
+          "review": "FULL; Report124 owner-reconfirmed objective correction, no new acceptance"
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
-      "next": "Report207/208: H03/H04/H06/H07 VERIFIED_BOUNDED (66/69 complete; 3 artifact-runtime tasks OPEN). Exact 28/93 route identities,42 path counts,40 shots,136 refs; 11-lane source/evidence/test/permission map and native 16-pin overlay. Older handoff restore socket failure recorded; already corrected in exact PR61 with actual distinct restore/cleanup, no duplicate patch. Current single Codex launch Report208, owner manually starts M0/M1 and eligible M2/M3. G16 PDF, D11 DOCX, H05 actual layout OPEN; local tools ClientError. Native/private/off-host/rights/security/independent/student/P0 gates unchanged; no WSL/merge/deploy/release/submission; A/V1–V7 unchanged.",
+      "next": "Report124 controls combined production-ready Extended C plus frozen Course Final A academic completion by printed Dec5 2026 (Canvas unverified). M1 intermediate artifacts and eligible M2–M9 critical-path qualification advance concurrently; applicable production acceptance before combined academic acceptance/submission. No post-academic deferral without explicit owner decision; no authorization or evidence change. Owner starts M0, surfaces critical-path deadline risk, and resolves external gates. Private L06 HOLD; 66/69 advisory, G16/D11/H05 OPEN.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/122_ACADEMIC_FIRST_EXTENDED_C_OBJECTIVE.md",
@@ -3376,10 +3392,18 @@
           "blob": "5b5f31223be24d2428b09100eb649ed30c08b559",
           "ref": "6ff1f2cebc69d3c490f6f469c6d3b119e04d6758",
           "review": "METADATA_LOCATOR; see original evidence and reopen content"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/208_CURRENT_CODEX_MASTER_LAUNCH.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "e1cc7d443dfedcc77e82360a54864e35d6c8aca0",
+          "ref": "727b92fef9e968b0ad09eb12b5e145102f5e59b7",
+          "review": "FULL; Report124 owner-reconfirmed objective correction, no new acceptance"
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Report207/208: H03/H04/H06/H07 VERIFIED_BOUNDED (66/69 complete; 3 artifact-runtime tasks OPEN). Exact 28/93 route identities,42 path counts,40 shots,136 refs; 11-lane source/evidence/test/permission map and native 16-pin overlay. Older handoff restore socket failure recorded; already corrected in exact PR61 with actual distinct restore/cleanup, no duplicate patch. Current single Codex launch Report208, owner manually starts M0/M1 and eligible M2/M3. G16 PDF, D11 DOCX, H05 actual layout OPEN; local tools ClientError. Native/private/off-host/rights/security/independent/student/P0 gates unchanged; no WSL/merge/deploy/release/submission; A/V1–V7 unchanged.",
+      "next": "Report124 controls combined production-ready Extended C plus frozen Course Final A academic completion by printed Dec5 2026 (Canvas unverified). M1 intermediate artifacts and eligible M2–M9 critical-path qualification advance concurrently; applicable production acceptance before combined academic acceptance/submission. No post-academic deferral without explicit owner decision; no authorization or evidence change. Owner starts M0, surfaces critical-path deadline risk, and resolves external gates. Private L06 HOLD; 66/69 advisory, G16/D11/H05 OPEN.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
