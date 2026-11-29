@@ -24,8 +24,14 @@ public final class IdentityDtos {
     public record MemberPage(List<GovernanceMemberView> items, UUID nextCursor) { }
     public record InvitationView(UUID id, UUID organizationId, String role, String status,
                                  String expiresAt, long version, String bearerToken) { }
+    public record InvitationMetadata(UUID id, String role, String status, String effectiveStatus,
+                                     String expiresAt, long version) { }
+    public record InvitationPage(List<InvitationMetadata> items, UUID nextCursor) { }
     public record TransferView(UUID id, UUID organizationId, UUID fromMembershipId, UUID toMembershipId,
                                String status, String expiresAt, String acceptedAt, long version) { }
+    public record PendingTransfer(UUID id, UUID fromMembershipId, UUID toMembershipId, String status,
+                                  String expiresAt, long version) { }
+    public record PendingTransferView(PendingTransfer transfer) { }
     public record InvitationRedemption(UUID organizationId, UUID membershipId, String role,
             boolean newAccount, List<String> recoveryCodes, SessionView session, String csrfToken) { }
     public record RecoveryCodes(List<String> codes) { }

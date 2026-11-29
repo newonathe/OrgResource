@@ -862,6 +862,136 @@ class C1IdentityAcceptanceTest {
                 "\"v" + expiredVersion + "\"").statusCode());
     }
 
+    @Test @Order(85)
+    void CPX04_invitationMetadataIsPagedGrantScopedAndUsesEffectiveStatusWithoutWrites() throws Exception {
+        Fixture owner = newTenant("CPX04-invites", Membership.Role.OWNER);
+        Fixture admin = fixtureInOrg(owner.orgDbId, Membership.Role.ADMIN);
+        Fixture member = fixtureInOrg(owner.orgDbId, Membership.Role.MEMBER);
+        Fixture outsider = newTenant("CPX04-foreign", Membership.Role.OWNER);
+        Session ownerSession = login(owner.username, owner.password);
+        Session adminSession = login(admin.username, admin.password);
+        Session memberSession = login(member.username, member.password);
+        Session outsiderSession = login(outsider.username, outsider.password);
+        String path = "/api/v2/orgs/" + owner.orgPublicId + "/invitations";
+        String outsiderPath = "/api/v2/orgs/" + outsider.orgPublicId + "/invitations";
+        var adminInvite = json(post(ownerSession, path, GSON.toJson(new RoleRequest("ADMIN")))).getAsJsonObject("data");
+        var memberInvite = json(post(ownerSession, path, GSON.toJson(new RoleRequest("MEMBER")))).getAsJsonObject("data");
+        var leadInvite = json(post(ownerSession, path, GSON.toJson(new RoleRequest("LEAD")))).getAsJsonObject("data");
+        var foreignInvite = json(post(outsiderSession, outsiderPath, GSON.toJson(new RoleRequest("MEMBER"))))
+                .getAsJsonObject("data");
+        String adminId = adminInvite.get("id").getAsString();
+        String memberId = memberInvite.get("id").getAsString();
+        String leadId = leadInvite.get("id").getAsString();
+        String outsiderId = foreignInvite.get("id").getAsString();
+        LocalDateTime expiredAt = now().minusMinutes(1);
+        assertEquals(1, jdbc.update("UPDATE invitation SET created_at=?,expires_at=? WHERE org_id=? AND public_id=UUID_TO_BIN(?)",
+                expiredAt.minusDays(1), expiredAt, owner.orgDbId, leadId));
+        assertEquals(1, jdbc.update("UPDATE organization SET status='FROZEN' WHERE id=?", owner.orgDbId));
+        var before = governanceDenialRows(owner.orgDbId, outsider.orgDbId);
+
+        var ownerPage = get(ownerSession.client, path + "?limit=1");
+        assertEquals(200, ownerPage.statusCode());
+        assertTrue(ownerPage.headers().firstValue("Cache-Control").orElseThrow().contains("no-store"));
+        var data = json(ownerPage).getAsJsonObject("data");
+        assertEquals(adminId, data.get("nextCursor").getAsString());
+        assertEquals(1, data.getAsJsonArray("items").size());
+        assertEquals(Set.of("id", "role", "status", "effectiveStatus", "expiresAt", "version"),
+                data.getAsJsonArray("items").get(0).getAsJsonObject().keySet());
+        assertFalse(ownerPage.body().contains(adminInvite.get("bearerToken").getAsString()));
+        var ownerSecond = json(get(ownerSession.client, path + "?limit=1&cursor=" + adminId)).getAsJsonObject("data");
+        assertEquals(memberId, ownerSecond.getAsJsonArray("items").get(0).getAsJsonObject().get("id").getAsString());
+        var active = json(get(adminSession.client, path + "?status=INVITED")).getAsJsonObject("data").getAsJsonArray("items");
+        assertEquals(1, active.size());
+        assertEquals(memberId, active.get(0).getAsJsonObject().get("id").getAsString());
+        var expired = json(get(adminSession.client, path + "?status=EXPIRED")).getAsJsonObject("data").getAsJsonArray("items");
+        assertEquals(1, expired.size());
+        var displayed = expired.get(0).getAsJsonObject();
+        assertEquals(leadId, displayed.get("id").getAsString());
+        assertEquals("INVITED", displayed.get("status").getAsString());
+        assertEquals("EXPIRED", displayed.get("effectiveStatus").getAsString());
+        assertTrue(displayed.get("expiresAt").getAsString().endsWith("Z"));
+        assertEquals(404, get(adminSession.client, path + "?cursor=" + adminId).statusCode());
+        assertEquals(404, get(ownerSession.client, path + "?cursor=" + outsiderId).statusCode());
+        assertEquals(404, get(ownerSession.client, path + "?status=INVITED&cursor=" + leadId).statusCode());
+        assertEquals(400, get(ownerSession.client, path + "?status=UNKNOWN").statusCode());
+        assertEquals(403, get(memberSession.client, path).statusCode());
+        assertEquals(404, get(outsiderSession.client, path).statusCode());
+        assertEquals(401, get(newClient(), path).statusCode());
+        assertEquals(before, governanceDenialRows(owner.orgDbId, outsider.orgDbId));
+        assertEquals(409, post(ownerSession, path + "/" + memberId + "/revoke", "", "\"v0\"").statusCode());
+    }
+
+    @Test @Order(86)
+    void CPX04_pendingTransferIsRedactedVersionedAndVisibleOnlyToExactCurrentParties() throws Exception {
+        Fixture owner = newTenant("CPX04-transfer", Membership.Role.OWNER);
+        Fixture recipient = fixtureInOrg(owner.orgDbId, Membership.Role.ADMIN);
+        Fixture otherAdmin = fixtureInOrg(owner.orgDbId, Membership.Role.ADMIN);
+        Fixture outsider = newTenant("CPX04-outsider", Membership.Role.OWNER);
+        Session ownerSession = login(owner.username, owner.password);
+        Session recipientSession = login(recipient.username, recipient.password);
+        Session otherAdminSession = login(otherAdmin.username, otherAdmin.password);
+        Session outsiderSession = login(outsider.username, outsider.password);
+        String prefix = "/api/v2/orgs/" + owner.orgPublicId;
+        String path = prefix + "/transfers/pending";
+        var started = post(ownerSession, prefix + "/transfer-ownership",
+                GSON.toJson(new TransferRequest(recipient.membershipPublicId, owner.password)));
+        assertEquals(201, started.statusCode(), started.body());
+        String id = json(started).getAsJsonObject("data").get("id").getAsString();
+        var before = governanceDenialRows(owner.orgDbId, outsider.orgDbId);
+        var ownerView = get(ownerSession.client, path);
+        var recipientView = get(recipientSession.client, path);
+        assertEquals(200, ownerView.statusCode());
+        assertEquals(200, recipientView.statusCode());
+        var pending = json(recipientView).getAsJsonObject("data").getAsJsonObject("transfer");
+        assertEquals(Set.of("id", "fromMembershipId", "toMembershipId", "status", "expiresAt", "version"), pending.keySet());
+        assertEquals(id, pending.get("id").getAsString());
+        assertEquals(0, pending.get("version").getAsLong());
+        assertEquals(owner.membershipPublicId.toString(), pending.get("fromMembershipId").getAsString());
+        assertEquals(recipient.membershipPublicId.toString(), pending.get("toMembershipId").getAsString());
+        assertEquals(pending, json(ownerView).getAsJsonObject("data").getAsJsonObject("transfer"));
+        assertEquals("\"v0\"", recipientView.headers().firstValue("ETag").orElseThrow());
+        var unrelated = get(otherAdminSession.client, path);
+        assertEquals(200, unrelated.statusCode());
+        assertTrue(json(unrelated).getAsJsonObject("data").get("transfer").isJsonNull());
+        assertTrue(unrelated.headers().firstValue("ETag").isEmpty());
+        assertEquals(404, get(outsiderSession.client, path).statusCode());
+        assertEquals(401, get(newClient(), path).statusCode());
+        assertEquals(before, governanceDenialRows(owner.orgDbId, outsider.orgDbId));
+
+        String recipientRole = prefix + "/members/" + recipient.membershipPublicId + "/role";
+        assertEquals(200, post(ownerSession, recipientRole, GSON.toJson(new RoleRequest("MEMBER")), "\"v0\"").statusCode());
+        assertTrue(json(get(recipientSession.client, path)).getAsJsonObject("data").get("transfer").isJsonNull());
+        assertEquals(id, json(get(ownerSession.client, path)).getAsJsonObject("data")
+                .getAsJsonObject("transfer").get("id").getAsString());
+        assertEquals(200, post(ownerSession, recipientRole, GSON.toJson(new RoleRequest("ADMIN")), "\"v1\"").statusCode());
+
+        assertEquals(1, jdbc.update("UPDATE organization SET status='FROZEN' WHERE id=?", owner.orgDbId));
+        assertEquals(id, json(get(recipientSession.client, path)).getAsJsonObject("data")
+                .getAsJsonObject("transfer").get("id").getAsString());
+        assertEquals(409, post(recipientSession, prefix + "/accept-transfer",
+                GSON.toJson(new TransferIdRequest(id)), "\"v0\"").statusCode());
+        assertEquals(1, jdbc.update("UPDATE organization SET status='ACTIVE' WHERE id=?", owner.orgDbId));
+        assertEquals(412, post(recipientSession, prefix + "/accept-transfer",
+                GSON.toJson(new TransferIdRequest(id)), "\"v3\"").statusCode());
+        var accepted = post(recipientSession, prefix + "/accept-transfer", GSON.toJson(new TransferIdRequest(id)),
+                recipientView.headers().firstValue("ETag").orElseThrow());
+        assertEquals(200, accepted.statusCode(), accepted.body());
+        assertTrue(json(get(recipientSession.client, path)).getAsJsonObject("data").get("transfer").isJsonNull());
+        assertEquals(1, memberships.countByOrganizationAndRoleAndStatus(owner.orgDbId, Membership.Role.OWNER, Membership.Status.ACTIVE));
+
+        var expiryCase = post(recipientSession, prefix + "/transfer-ownership",
+                GSON.toJson(new TransferRequest(owner.membershipPublicId, recipient.password)));
+        assertEquals(201, expiryCase.statusCode(), expiryCase.body());
+        var expiryId = json(expiryCase).getAsJsonObject("data").get("id").getAsString();
+        LocalDateTime expiredAt = now().minusMinutes(1);
+        assertEquals(1, jdbc.update("UPDATE ownership_transfer SET created_at=?,expires_at=? WHERE org_id=? AND public_id=UUID_TO_BIN(?)",
+                expiredAt.minusDays(1), expiredAt, owner.orgDbId, expiryId));
+        var expiredBefore = governanceDenialRows(owner.orgDbId, outsider.orgDbId);
+        assertTrue(json(get(recipientSession.client, path)).getAsJsonObject("data").get("transfer").isJsonNull());
+        assertTrue(json(get(ownerSession.client, path)).getAsJsonObject("data").get("transfer").isJsonNull());
+        assertEquals(expiredBefore, governanceDenialRows(owner.orgDbId, outsider.orgDbId));
+    }
+
     @Test @Order(12)
     void ID12_lastOwnerDisableAndConcurrentTransferAcceptCannotLeaveOrganizationOwnerless() throws Exception {
         Fixture owner = newTenant("ID12-owner", Membership.Role.OWNER);

@@ -323,14 +323,17 @@ describe("Extended C authentication and organization shell", () => {
           { id: "admin", displayName: "Peer Administrator", role: "ADMIN", status: "ACTIVE", version: 0 },
           { id: "member", displayName: "General Member", role: "MEMBER", status: "ACTIVE", version: 0 },
         ], nextCursor: null }))
+        : String(input).endsWith("/transfers/pending") ? Promise.resolve(envelope({ transfer: null }))
         : authenticated(input, init)));
     render(<App />);
     await screen.findByText("Peer Administrator");
     expect(screen.getAllByRole("button", { name: "Suspend" })).toHaveLength(1);
     expect(within(screen.getByLabelText("Grant role")).queryByRole("option", { name: "ADMIN" })).toBeNull();
     expect(within(screen.getByLabelText("Role", { exact: true })).queryByRole("option", { name: "ADMIN" })).toBeNull();
-    expect(screen.queryByRole("heading", { name: "Transfer ownership" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Start transfer" })).toBeNull();
     expect(screen.getByRole("heading", { name: "Accept ownership transfer" })).toBeInTheDocument();
+    expect(await screen.findByText("The server returned invalid governance metadata.")).toBeInTheDocument();
+    expect(await screen.findByText("No pending transfer is available.")).toBeInTheDocument();
   });
 
   it.each(["ADMIN", "CUSTODIAN"] as const)("gates allocation creation for the %s role", async role => {

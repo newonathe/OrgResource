@@ -67,7 +67,7 @@ async function postJson(page: Page, route: string, body: unknown) {
   return page.request.post(route, { data: body, headers: { "X-CSRF-TOKEN": csrfToken!, Origin: new URL(page.url()).origin } });
 }
 
-async function inviteFictionalAccount(page: Page, requests: APIRequest, orgPath: string, role: "MEMBER" | "LEAD",
+async function inviteFictionalAccount(page: Page, requests: APIRequest, orgPath: string, role: "MEMBER" | "LEAD" | "ADMIN",
   username: string, displayName: string) {
   const invited = await postJson(page, orgPath + "/invitations", { role });
   expect(invited.status(), "create a fictional invitation").toBe(201);
@@ -166,7 +166,7 @@ test(`connected invitation grants only ${role} Project and inventory access`, as
   test.setTimeout(90_000);
   await page.goto("/#/governance");
   await expect(page.getByRole("heading", { name: "Members and access", level: 1 })).toBeVisible();
-  await page.locator(".governance-grid > .form-panel").first().locator("select").selectOption(role);
+  await page.getByLabel("Grant role").selectOption(role);
   await page.getByRole("button", { name: "Create invitation", exact: true }).click();
   await expect(page.getByText("Invitation created.")).toBeVisible();
   const bearerToken = (await page.locator(".token-reveal code").textContent())?.trim();
@@ -298,7 +298,7 @@ test("switching organizations hides old tenant data, cancels stale reads, and de
 
   await page.goto("/#/governance");
   await expect(page.getByRole("heading", { name: "Members and access", level: 1 })).toBeVisible();
-  await page.locator(".governance-grid > .form-panel").first().locator("select").selectOption("MEMBER");
+  await page.getByLabel("Grant role").selectOption("MEMBER");
   await page.getByRole("button", { name: "Create invitation", exact: true }).click();
   await expect(page.getByText("Invitation created.")).toBeVisible();
   const bearerToken = (await page.locator(".token-reveal code").textContent())?.trim();
@@ -959,7 +959,7 @@ test("C8 traverses memberships and recorded activity using bounded pages", async
   const members = page.getByRole("navigation", { name: "Membership pages" });
   const nextMember = members.getByRole("button", { name: "Next page" });
   const previousMember = members.getByRole("button", { name: "Previous page" });
-  const memberNames = page.locator(".governance-grid .member-list article strong");
+  const memberNames = page.locator(".governance-grid > .list-panel .member-list article strong");
   await expect(members.getByRole("status")).toHaveText("Page 1 · 25 shown");
   await expect(previousMember).toBeDisabled();
   seen.push(...await memberNames.allTextContents());
@@ -1294,5 +1294,88 @@ test("Project work panels contain headings at desktop and mobile sizes", async (
       await accountLink.scrollIntoViewIfNeeded();
       await expect(accountLink).toBeInViewport();
     }
+  }
+});
+
+test("CPX04 governs invitation revocation and transfers through versioned discovery", async ({ page, browser, playwright }) => {
+  test.setTimeout(90_000);
+  const { activeOrgId } = await getJson<{ activeOrgId: string }>(page, "/api/v2/session");
+  const orgPath = "/api/v2/orgs/" + activeOrgId;
+  const original = (await getJson<{ memberships: Array<{ id: string; organizationId: string; role: string }> }>(
+    page, "/api/v2/session")).memberships.find(member => member.organizationId === activeOrgId);
+  expect(original?.role).toBe("OWNER");
+  const username = "cpx04-" + Date.now().toString(36);
+  const displayName = "Fictional CPX04 administrator " + username;
+  const recipientSession = await inviteFictionalAccount(page, playwright.request, orgPath, "ADMIN", username, displayName);
+  await page.goto("/#/governance");
+  await page.getByLabel("Grant role").selectOption("ADMIN");
+  await page.getByRole("button", { name: "Create invitation", exact: true }).click();
+  await expect(page.locator(".token-reveal code")).toBeVisible();
+  await page.getByRole("button", { name: "Hide token" }).click();
+  await expect(page.locator(".token-reveal")).toHaveCount(0);
+  await page.getByLabel("Invitation status").selectOption("INVITED");
+  const revoke = page.getByRole("button", { name: "Revoke ADMIN invitation", exact: true }).last();
+  await expect(revoke).toBeVisible();
+  page.once("dialog", dialog => dialog.accept());
+  await revoke.click();
+  await expect(page.getByText("Invitation revoked.", { exact: true })).toBeVisible();
+
+  const selectRecipient = async (target: Page, recipient: { name: string } | { value: string }) => {
+    const selector = target.getByLabel("Recipient membership");
+    const option = "name" in recipient ? { label: recipient.name } : recipient;
+    const navigation = target.getByRole("navigation", { name: "Membership pages" });
+    for (let attempt = 0; attempt < 10; attempt++) {
+      await expect(navigation).toHaveAttribute("aria-busy", "false");
+      const candidates = await selector.locator("option").evaluateAll(options =>
+        options.map(item => ({ label: item.textContent, value: (item as HTMLOptionElement).value })));
+      if (candidates.some(row => "label" in option ? row.label === option.label : row.value === option.value)) {
+        await selector.selectOption(option);
+        return;
+      }
+      await navigation.getByRole("button", { name: "Next page" }).click();
+    }
+    throw new Error("No eligible recipient on the bounded membership pages.");
+  };
+  const expectRole = async (target: Page, role: string) => {
+    await expect.poll(async () => (await getJson<{ memberships: Array<{ organizationId: string; role: string }> }>(
+      target, "/api/v2/session")).memberships.find(member => member.organizationId === activeOrgId)?.role).toBe(role);
+  };
+  const startTransfer = async (target: Page, recipient: { name: string } | { value: string }, password: string) => {
+    await selectRecipient(target, recipient);
+    await target.getByLabel("Current password").fill(password);
+    await target.getByRole("button", { name: "Start transfer", exact: true }).click();
+    await expect(target.getByRole("button", { name: "Revoke transfer", exact: true })).toBeVisible();
+  };
+  const acceptTransfer = async (target: Page) => {
+    await expect(target.getByLabel("Transfer ID", { exact: true })).toHaveCount(0);
+    await expect(target.getByLabel("Current transfer ETag", { exact: true })).toHaveCount(0);
+    target.once("dialog", dialog => dialog.accept());
+    await target.getByRole("button", { name: "Accept transfer", exact: true }).click();
+    await expectRole(target, "OWNER");
+  };
+  const recipientContext = await browser.newContext({ storageState: recipientSession, viewport: { width: 360, height: 750 } });
+  try {
+    const recipient = await recipientContext.newPage();
+    await recipient.goto("/#/governance");
+    const picker = recipient.getByRole("button", { name: "Open workspace", exact: true });
+    await expect(picker).toHaveCount(1);
+    await picker.click();
+    await recipient.goto("/#/governance");
+    await expect(recipient.getByText("No pending transfer is available.", { exact: true })).toBeVisible();
+    await expect(recipient.locator(".token-reveal")).toHaveCount(0);
+
+    await startTransfer(page, { name: displayName }, process.env.EXT_E2E_PASSWORD!);
+    await recipient.getByRole("button", { name: "Refresh transfer" }).click();
+    await acceptTransfer(recipient);
+    await expect(recipient.getByRole("button", { name: "Start transfer" })).toBeVisible();
+    expect(await recipient.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+
+    // Restore the fixture's initial owner before any other connected tests use it.
+    await startTransfer(recipient, { value: original!.id }, username + "-Local!25");
+    await page.reload();
+    await acceptTransfer(page);
+    await expectRole(recipient, "ADMIN");
+  } finally {
+    await recipientContext.close();
   }
 });

@@ -5,6 +5,7 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
@@ -71,6 +72,48 @@ public class C1GovernanceService {
         }).toList();
         UUID next = more && !rows.isEmpty() ? rows.get(rows.size() - 1).publicId : null;
         return new IdentityDtos.MemberPage(result, next);
+    }
+
+    @Transactional(readOnly = true)
+    public IdentityDtos.InvitationPage listInvitations(long actorId, UUID orgPublicId, int limit,
+            UUID cursor, Invitation.Status status) {
+        Organization org = organizations.findByPublicId(orgPublicId).orElseThrow(C1GovernanceService::notFound);
+        Membership actor = findActor(org, actorId);
+        requireActorCurrent(org, actor, false);
+        List<Membership.Role> grantable = Arrays.stream(Membership.Role.values())
+                .filter(role -> canGrant(actor.role, role)).toList();
+        if (grantable.isEmpty()) throw forbidden();
+        LocalDateTime sampledAt = now();
+        long afterId = 0;
+        if (cursor != null) {
+            afterId = invitations.findMetadataCursor(org.id, cursor, grantable)
+                    .filter(row -> status == null || effectiveStatus(row, sampledAt) == status)
+                    .orElseThrow(C1GovernanceService::notFound).getId();
+        }
+        int bounded = Math.min(100, Math.max(1, limit));
+        var rows = invitations.findMetadataPage(org.id, afterId, grantable, status,
+                sampledAt, status == Invitation.Status.EXPIRED, PageRequest.of(0, bounded + 1));
+        var items = rows.stream().limit(bounded).map(row -> new IdentityDtos.InvitationMetadata(
+                row.getPublicId(), row.getRole().name(), row.getStatus().name(), effectiveStatus(row, sampledAt).name(),
+                row.getExpiresAt().toInstant(ZoneOffset.UTC).toString(), row.getVersion())).toList();
+        UUID next = rows.size() > bounded ? rows.get(bounded - 1).getPublicId() : null;
+        return new IdentityDtos.InvitationPage(items, next);
+    }
+
+    private static Invitation.Status effectiveStatus(InvitationRepository.Metadata row, LocalDateTime now) {
+        return row.getStatus() == Invitation.Status.INVITED && !row.getExpiresAt().isAfter(now)
+                ? Invitation.Status.EXPIRED : row.getStatus();
+    }
+
+    @Transactional(readOnly = true)
+    public IdentityDtos.PendingTransfer pendingTransfer(long actorId, UUID orgPublicId) {
+        Organization org = organizations.findByPublicId(orgPublicId).orElseThrow(C1GovernanceService::notFound);
+        Membership actor = findActor(org, actorId);
+        requireActorCurrent(org, actor, false);
+        return transfers.findEligiblePendingMetadata(org.id, actor.id, now()).map(row ->
+                new IdentityDtos.PendingTransfer(row.getPublicId(), row.getFromPublicId(), row.getToPublicId(),
+                        OwnershipTransfer.Status.PENDING.name(), row.getExpiresAt().toInstant(ZoneOffset.UTC).toString(),
+                        row.getVersion())).orElse(null);
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
@@ -329,10 +372,12 @@ public class C1GovernanceService {
     }
 
     private static void requireGrant(Membership.Role actor, Membership.Role requested) {
-        boolean allowed = requested != null && requested != Membership.Role.OWNER &&
-                (actor == Membership.Role.OWNER || actor == Membership.Role.ADMIN
-                        && requested != Membership.Role.ADMIN);
-        if (!allowed) throw forbidden();
+        if (!canGrant(actor, requested)) throw forbidden();
+    }
+
+    private static boolean canGrant(Membership.Role actor, Membership.Role requested) {
+        return requested != null && requested != Membership.Role.OWNER
+                && (actor == Membership.Role.OWNER || actor == Membership.Role.ADMIN && requested != Membership.Role.ADMIN);
     }
 
     public static void requireVersion(String header, long version) {

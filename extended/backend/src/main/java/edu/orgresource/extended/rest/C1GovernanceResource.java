@@ -43,6 +43,22 @@ public class C1GovernanceResource {
         return C1HttpResponses.envelope(200, page, request, true);
     }
 
+    @GET @Path("/invitations")
+    public Response invitations(@PathParam("orgId") UUID orgId, @QueryParam("limit") Integer limit,
+            @QueryParam("cursor") UUID cursor, @QueryParam("status") String status,
+            @Context HttpServletRequest request) {
+        Invitation.Status filter = null;
+        if (status != null) {
+            try { filter = Invitation.Status.valueOf(status); }
+            catch (IllegalArgumentException invalid) {
+                throw new edu.orgresource.extended.api.C1ApiException(400, "VALIDATION_FAILED", "Invalid invitation status.");
+            }
+        }
+        var page = governance.listInvitations(organizationContext.currentUserId(), orgId,
+                limit == null ? 50 : limit, cursor, filter);
+        return C1HttpResponses.envelope(200, page, request, true);
+    }
+
     @POST @Path("/invitations") @Consumes(MediaType.APPLICATION_JSON)
     public Response invite(@PathParam("orgId") UUID orgId, IdentityDtos.CreateInvitationRequest body,
             @Context HttpServletRequest request) {
@@ -96,6 +112,13 @@ public class C1GovernanceResource {
         OwnershipTransfer transfer = governance.startTransfer(organizationContext.currentUserId(), orgId,
                 body.toMembershipId, body.currentPassword);
         return transferResponse(201, orgId, transfer, request);
+    }
+
+    @GET @Path("/transfers/pending")
+    public Response pendingTransfer(@PathParam("orgId") UUID orgId, @Context HttpServletRequest request) {
+        var transfer = governance.pendingTransfer(organizationContext.currentUserId(), orgId);
+        Response response = C1HttpResponses.envelope(200, new IdentityDtos.PendingTransferView(transfer), request, true);
+        return transfer == null ? response : etag(response, transfer.version());
     }
 
     @POST @Path("/accept-transfer") @Consumes(MediaType.APPLICATION_JSON)
