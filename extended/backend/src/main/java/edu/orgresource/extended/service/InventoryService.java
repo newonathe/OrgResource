@@ -74,12 +74,14 @@ public class InventoryService {
     private final Validator javaxValidator;
     private final UserAccountRepository accounts;
     private final C1AuditService audit;
+    private final CpxCatalogPolicy catalogPolicy;
 
     public InventoryService(OrganizationRepository organizations, MembershipRepository memberships,
             C1OrganizationContext organizationContext, ResourceRepository resources,
             ProjectRepository projects, ResourceRequirementRepository requirements,
             AllocationRepository allocations, JdbcTemplate jdbc, @Qualifier("businessClock") Clock clock, Clock applicationClock,
-            ObjectMapper objectMapper, Validator javaxValidator, UserAccountRepository accounts, C1AuditService audit) {
+            ObjectMapper objectMapper, Validator javaxValidator, UserAccountRepository accounts, C1AuditService audit,
+            CpxCatalogPolicy catalogPolicy) {
         this.organizations = organizations;
         this.memberships = memberships;
         this.organizationContext = organizationContext;
@@ -94,6 +96,7 @@ public class InventoryService {
         this.javaxValidator = javaxValidator;
         this.accounts = accounts;
         this.audit = audit;
+        this.catalogPolicy = catalogPolicy;
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
@@ -173,6 +176,7 @@ public class InventoryService {
         requireStockRole(actor.membership);
         if (resourceId <= 0) throw new C1ApiException(400, "VALIDATION_FAILED", "Resource ID must be positive.");
         Resource resource = resources.lockById(resourceId, organizationId).orElseThrow(InventoryService::notFound);
+        catalogPolicy.requireActiveResource(organizationId, resource.id);
         if (requirements.existsByOrganizationIdAndResourceId(organizationId, resourceId))
             throw new C1ApiException(409, "DEPENDENCY_EXISTS", "Resource still has ResourceRequirements.");
         if (resource.totalQuantity != 0)
@@ -652,9 +656,15 @@ public class InventoryService {
 
     Allocation persistLinkedRequest(Actor actor, ResourceRequirement observed, Project project, UUID borrowerPublicId,
             int quantity, UUID allocationPublicId) {
-        long org = actor.organization.id;
         requireProjectWriter(actor.membership, project);
+        return persistRequest(actor, observed, project, borrowerPublicId, quantity, allocationPublicId);
+    }
+
+    Allocation persistRequest(Actor actor, ResourceRequirement observed, Project project, UUID borrowerPublicId,
+            int quantity, UUID allocationPublicId) {
+        long org = actor.organization.id;
         Resource resource = resources.lockById(observed.resourceId, org).orElseThrow(InventoryService::notFound);
+        catalogPolicy.requireActiveResource(org, resource.id);
         ResourceRequirement requirement = requirements.lockById(observed.id, org).orElseThrow(InventoryService::notFound);
         LocalDateTime now = businessNow();
         if (!project.endAt.isAfter(now))
@@ -760,7 +770,9 @@ public class InventoryService {
         }
         Optional<Receipt> existing = findReceiptByOperation(actor.organization.id, operationId);
         boolean leadAssignment = existing.isPresent() && existing.get().route.startsWith(LEAD_ASSIGNMENT_ROUTE);
-        if (leadAssignment) {
+        if (existing.isPresent() && existing.get().route.startsWith("CPX:")) {
+            requireCandidateReceipt(actor, existing.get());
+        } else if (leadAssignment) {
             requireProjectManager(actor.membership);
             Receipt assignment = existing.get();
             UUID projectPublicId = UUID.fromString(assignment.route.substring(LEAD_ASSIGNMENT_ROUTE.length()));
@@ -837,6 +849,7 @@ public class InventoryService {
         Balance before = balance(resource, now);
         switch (action) {
             case APPROVE -> {
+                catalogPolicy.requireActiveResource(actor.organization.id, resource.id);
                 requireState(allocation, AllocationStatus.PENDING);
                 if (!locked.project.endAt.isAfter(now))
                     throw new C1ApiException(409, "PROJECT_ENDED", "The Project has ended.");
@@ -897,7 +910,30 @@ public class InventoryService {
             available(resource, now);
     }
 
-    private LockedAllocation lockAllocation(AllocationSnapshot snapshot, long organizationId) {
+    private void requireCandidateReceipt(Actor actor, Receipt receipt) {
+        if (!catalogPolicy.enabled() || actor.userId != receipt.actorUserId) throw notFound();
+        String[] route = receipt.route.split(":", 3);
+        switch (route[1]) {
+            case "department" -> {
+                if (actor.membership.role != Membership.Role.OWNER && actor.membership.role != Membership.Role.ADMIN)
+                    throw notFound();
+                Membership target = memberships.findByOrganizationIdAndPublicId(actor.organization.id, UUID.fromString(route[2]))
+                        .filter(this::isEffectiveMember).orElseThrow(InventoryService::notFound);
+                if (actor.membership.role == Membership.Role.ADMIN
+                        && (target.role == Membership.Role.ADMIN || target.role == Membership.Role.OWNER)) throw notFound();
+            }
+            case "entitlement" -> {
+                Project project = projects.findByPublicIdAndOrganizationId(UUID.fromString(route[2]), actor.organization.id)
+                        .orElseThrow(InventoryService::notFound);
+                requireProjectWriter(actor.membership, project);
+            }
+            case "self-request", "self-cancel" -> { } // Only the original active actor can recover their own response.
+            case "archive", "unarchive", "metadata" -> requireStockRole(actor.membership);
+            default -> throw notFound();
+        }
+    }
+
+    LockedAllocation lockAllocation(AllocationSnapshot snapshot, long organizationId) {
         Project project = projects.lockById(snapshot.projectId, organizationId).orElseThrow(InventoryService::notFound);
         Resource resource = resources.lockById(snapshot.resourceId, organizationId).orElseThrow(InventoryService::notFound);
         ResourceRequirement requirement = requirements.lockById(snapshot.requirementId, organizationId)
@@ -928,6 +964,11 @@ public class InventoryService {
 
     private IdempotencyClaim claim(Actor actor, String route, String suppliedKey, byte[] bodyHash, UUID operationId) {
         validateIdempotencyKey(suppliedKey);
+        if (catalogPolicy.enabled() && Boolean.TRUE.equals(jdbc.queryForObject("""
+                SELECT EXISTS(SELECT 1 FROM allocation
+                    WHERE organization_id=? AND self_request_operation_id=UUID_TO_BIN(?,0))
+                """, Boolean.class, actor.organization.id, operationId.toString())))
+            throw new C1ApiException(409, "OPERATION_ID_REUSED", "This operation is already bound to a self-request.");
         byte[] keyHash = fingerprint(suppliedKey);
         LocalDateTime created = utcNow();
         int inserted = jdbc.update("INSERT IGNORE INTO idempotency_key(organization_id,actor_user_id,route_fingerprint,key_hash,body_hash,"
@@ -954,7 +995,7 @@ public class InventoryService {
         return new IdempotencyClaim(null, receipt.response());
     }
 
-    private IdempotencyClaim accessClaim(Actor actor, String route, String key, byte[] bodyHash, UUID operationId) {
+    IdempotencyClaim accessClaim(Actor actor, String route, String key, byte[] bodyHash, UUID operationId) {
         validateIdempotencyKey(key);
         Optional<Receipt> earlier = findReceiptByOperation(actor.organization.id, operationId);
         if (earlier.isPresent()) {
@@ -1023,7 +1064,7 @@ public class InventoryService {
                 organizationId, operationId.toString());
     }
 
-    private OperationResponse complete(IdempotencyClaim claim, String requestId, int status, Object data, String etag) {
+    OperationResponse complete(IdempotencyClaim claim, String requestId, int status, Object data, String etag) {
         String responseJson = toJson(new IdentityDtos.Envelope<>(data, requestId));
         int updated = jdbc.update("UPDATE idempotency_key SET state='COMPLETED',http_status=?,response_json=?,response_etag=? "
                 + "WHERE id=? AND state='PROCESSING'", status, responseJson, etag, claim.id);
@@ -1116,7 +1157,7 @@ public class InventoryService {
         return name;
     }
 
-    private static void requireStockRole(Membership membership) {
+    static void requireStockRole(Membership membership) {
         if (!isStockRole(membership.role))
             throw new C1ApiException(403, "FORBIDDEN", "The current membership cannot perform stock operations.");
     }
@@ -1177,12 +1218,12 @@ public class InventoryService {
             throw new C1ApiException(409, "PROJECT_NOT_ACTIVE", "The Project must satisfy startAt <= now < endAt.");
     }
 
-    private String toJson(Object value) {
+    String toJson(Object value) {
         try { return objectMapper.writeValueAsString(value); }
         catch (JsonProcessingException failure) { throw new IllegalStateException("Could not encode an inventory response.", failure); }
     }
 
-    private static byte[] fingerprint(String value) {
+    static byte[] fingerprint(String value) {
         try { return MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8)); }
         catch (NoSuchAlgorithmException impossible) { throw new IllegalStateException("SHA-256 unavailable.", impossible); }
     }
@@ -1215,11 +1256,11 @@ public class InventoryService {
                                    long ledgerTotal, long ledgerIssued, long holds, long issued, long id) { }
     private record AllocationPageRow(UUID publicId, UUID resourcePublicId, String status,
                                      int quantity, long version, long id) { }
-    private record AllocationSnapshot(long allocationId, long projectId, long resourceId,
+    record AllocationSnapshot(long allocationId, long projectId, long resourceId,
                                       long requirementId, int requirementQuantity) { }
-    private record LockedAllocation(Project project, Resource resource, ResourceRequirement requirement,
+    record LockedAllocation(Project project, Resource resource, ResourceRequirement requirement,
                                     Allocation allocation) { }
-    private record IdempotencyClaim(Long id, OperationResponse replay) {
+    record IdempotencyClaim(Long id, OperationResponse replay) {
         static IdempotencyClaim none() { return new IdempotencyClaim(null, null); }
     }
     private record Receipt(Long id, byte[] bodyHash, String state, UUID operationId, int status,

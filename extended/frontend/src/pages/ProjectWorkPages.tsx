@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { workspaceApi, ApiError, type WorkspacePage } from "../api/client";
+import { workspaceApi, request, ApiError, type WorkspacePage } from "../api/client";
 import { projectWorkApi, type MembershipOption, type ProjectRequirement, type ProjectWork } from "../api/project-work";
-import type { Resource } from "../api/types";
 import type { Role } from "../api/extended";
 import { explainError, formatManila, inputDateTime, isUncertain, toDateTimeInput } from "../domain";
 import { RelatedSelect } from "../RelatedSelect";
 import { Button, GlassPanel, MutationReviewNotice, Notice, PageHeader, PageNavigation, PanelHeading, StatusBadge, usePageCursors } from "../ui";
 
-const loadResources = (cursor: string | null, search: string, signal: AbortSignal) =>
+type ResourceOption = { id: number | string; name: string; publicId: string };
+const loadResources = (cursor: string | null, search: string, signal: AbortSignal): Promise<WorkspacePage<ResourceOption>> =>
   workspaceApi.resources(cursor, { search }, signal);
 
 function useWorkPage<T>(scope: string, load: (cursor: string | null, signal: AbortSignal) => Promise<WorkspacePage<T>>, revision: number) {
@@ -75,7 +75,7 @@ function useWorkActions(orgId: string, refresh: () => void) {
   </> };
 }
 
-export function ProjectWorkPage({ orgId, role }: { orgId: string; role: Role }) {
+export function ProjectWorkPage({ orgId, role, catalogEnabled = false }: { orgId: string; role: Role; catalogEnabled?: boolean }) {
   const [selected, setSelected] = useState<ProjectWork | null>(null);
   const [revision, setRevision] = useState(0);
   const list = useWorkPage(orgId, useCallback((cursor, signal) => projectWorkApi.projects(orgId, cursor, signal), [orgId]), revision);
@@ -93,16 +93,25 @@ export function ProjectWorkPage({ orgId, role }: { orgId: string; role: Role }) 
       </WorkRows>
     </GlassPanel>
     {selected && <ProjectWorkspace key={selected.id} orgId={orgId} role={role} project={selected}
+      catalogEnabled={catalogEnabled}
       onUpdate={next => { setSelected(next); refresh(); }} />}
   </section>;
 }
 
-function ProjectWorkspace({ orgId, role, project, onUpdate }: {
-  orgId: string; role: Role; project: ProjectWork; onUpdate: (next: ProjectWork | null) => void;
+function ProjectWorkspace({ orgId, role, project, catalogEnabled, onUpdate }: {
+  orgId: string; role: Role; project: ProjectWork; catalogEnabled: boolean; onUpdate: (next: ProjectWork | null) => void;
 }) {
   const [revision, setRevision] = useState(0);
   const [lead, setLead] = useState<MembershipOption | null>(null);
-  const [resource, setResource] = useState<Resource | null>(null);
+  const [resource, setResource] = useState<ResourceOption | null>(null);
+  const resources = useCallback(async (cursor: string | null, search: string, signal: AbortSignal) => {
+    if (!catalogEnabled) return loadResources(cursor, search, signal);
+    const query = new URLSearchParams({ search });
+    if (cursor) query.set("cursor", cursor);
+    const { data } = await request<WorkspacePage<{ id: string; name: string }>>(
+      "/v2/orgs/" + encodeURIComponent(orgId) + "/catalog?" + query, "GET", undefined, { signal });
+    return { items: data.items.map(row => ({ ...row, publicId: row.id })), nextCursor: data.nextCursor };
+  }, [catalogEnabled, orgId]);
   const [quantity, setQuantity] = useState("1");
   const [requirement, setRequirement] = useState<ProjectRequirement | null>(null);
   const [borrower, setBorrower] = useState<MembershipOption | null>(null);
@@ -179,7 +188,7 @@ function ProjectWorkspace({ orgId, role, project, onUpdate }: {
         if (resource) void actions.run(() => projectWorkApi.createRequirement(orgId, id, resource.publicId, Number(quantity)), "Requirement saved.");
       }}>
         <RelatedSelect id="project-work-resource" label="Resource for Requirement" selection={resource} onChange={setResource}
-          load={loadResources} optionLabel={item => item.name} chooseFirst={false} />
+          load={resources} optionLabel={item => item.name} chooseFirst={false} />
         <label>Required quantity<input type="number" min={1} max={1000000} required value={quantity} onChange={event => setQuantity(event.target.value)} /></label>
         <Button disabled={blocked || !resource}>Add Project Requirement</Button>
       </form>

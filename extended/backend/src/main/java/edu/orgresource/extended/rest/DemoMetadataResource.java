@@ -5,6 +5,7 @@ import org.springframework.stereotype.Component;
 
 import edu.orgresource.extended.identity.C1HttpResponses;
 import edu.orgresource.extended.service.DemoProvenance;
+import edu.orgresource.extended.service.CpxCatalogPolicy;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -16,9 +17,16 @@ import jakarta.ws.rs.core.Response;
 @Component @Path("/v2/demo/metadata") @Produces(MediaType.APPLICATION_JSON)
 public class DemoMetadataResource {
     @Autowired DemoProvenance provenance;
+    @Autowired CpxCatalogPolicy catalogPolicy;
 
     @GET
     public Response get(@Context HttpServletRequest request) {
-        return C1HttpResponses.envelope(200, provenance.publicMetadata(), request, true);
+        var metadata = provenance.publicMetadata();
+        Object result = catalogPolicy.enabled()
+                ? new CandidateMetadata(metadata.synthetic(), metadata.notice(), metadata.datasetId(), metadata.demonstrationAsOf(), true)
+                : metadata;
+        return C1HttpResponses.envelope(200, result, request, true);
     }
+
+    public record CandidateMetadata(boolean synthetic, String notice, String datasetId, String demonstrationAsOf, boolean catalogEnabled) { }
 }

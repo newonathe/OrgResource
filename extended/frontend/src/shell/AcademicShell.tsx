@@ -6,10 +6,10 @@ import { useAuth } from "../auth/AuthContext";
 
 type Role = "OWNER" | "ADMIN" | "CUSTODIAN" | "LEAD" | "MEMBER";
 type LinkItem = { to: string; label: string; icon: string };
-function groupsFor(role: Role): { title: string; links: LinkItem[] }[] {
+function groupsFor(role: Role, catalogEnabled: boolean): { title: string; links: LinkItem[] }[] {
   const activity = role === "OWNER" || role === "ADMIN" || role === "CUSTODIAN";
   const governance = role === "OWNER" || role === "ADMIN";
-  return [
+  const groups = [
     { title: "Workspace", links: [{ to: "/", label: "Overview", icon: "⌂" }, ...(activity ? [{ to: "/allocations", label: "Allocations", icon: "⇄" }] : []), { to: "/resources", label: "Resource Library", icon: "◈" }, { to: "/projects", label: "Projects", icon: "▤" }] },
     { title: "Organization", links: [{ to: "/requirements", label: "Requirements", icon: "☷" }, { to: "/departments", label: "Departments", icon: "⌘" },
       ...(governance || role === "LEAD" ? [{ to: "/project-work", label: "Project work", icon: "▤" }] : []), ...(governance ? [
@@ -21,6 +21,14 @@ function groupsFor(role: Role): { title: string; links: LinkItem[] }[] {
       { to: "/borrowed", label: "My borrowed resources", icon: "⇄" },
       { to: "/account", label: "Account and security", icon: "◉" }, { to: "/about", label: "About", icon: "ⓘ" }] },
   ];
+  if (!catalogEnabled) return groups;
+  const hidden = ["/", "/resources", "/projects", "/requirements"];
+  if (!activity) {
+    for (const group of groups) group.links = group.links.filter(link => !hidden.includes(link.to));
+  }
+  groups[0].links.unshift({ to: "/catalog", label: "Resource catalog", icon: "◈" });
+  groups[0].links.push({ to: "/my-requests", label: "My requests", icon: "⇄" });
+  return groups;
 }
 
 function AcademicBackdrop() {
@@ -48,15 +56,17 @@ function Navigation({ groups, onNavigate }: { groups: { title: string; links: Li
   </nav>;
 }
 
-export function AcademicShell({ children, role, organizationName, sessionError }: { children: React.ReactNode; role: Role; organizationName: string; sessionError: string | null }) {
+export function AcademicShell({ children, role, organizationName, sessionError, catalogEnabled = false }: {
+  children: React.ReactNode; role: Role; organizationName: string; sessionError: string | null; catalogEnabled?: boolean;
+}) {
   const { theme, setTheme, motionEnabled, setMotionEnabled } = useSettings();
   const { organizations, switchOrganization, session, signOut } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const frame = useRef<number | null>(null);
   const location = useLocation();
-  const groups = groupsFor(role);
-  const mobileLinks = groups.flatMap(group => group.links).filter(link => ["/", "/allocations", "/resources", "/projects"].includes(link.to)).slice(0, 4);
+  const groups = groupsFor(role, catalogEnabled);
+  const mobileLinks = groups.flatMap(group => group.links).filter(link => ["/", "/allocations", "/catalog", "/resources", "/projects", ...(catalogEnabled ? ["/my-requests", "/project-work", "/borrowed"] : [])].includes(link.to)).slice(0, 4);
   const title = groups.flatMap((group) => group.links).find((link) => link.to === location.pathname)?.label ?? "Overview";
   const organizationSelector = (
     <label className="organization-switch-label">Organization<select aria-label="Switch organization" value={session?.activeOrgId ?? ""} onChange={event => { if (event.target.value) void switchOrganization(event.target.value).catch(() => undefined); }}>

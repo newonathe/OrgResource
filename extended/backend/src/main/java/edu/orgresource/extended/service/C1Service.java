@@ -41,6 +41,7 @@ public class C1Service {
     private final Clock philippineClock;
     private final InventoryService inventory;
     private final ContactCipher contactCipher;
+    private final CpxCatalogPolicy catalogPolicy;
 
     public C1Service(DepartmentRepository departments,
                      ProjectRepository projects,
@@ -50,7 +51,7 @@ public class C1Service {
                      C1OrganizationContext organizationContext,
                      @Qualifier("businessClock") Clock philippineClock,
                      InventoryService inventory,
-                     ContactCipher contactCipher) {
+                     ContactCipher contactCipher, CpxCatalogPolicy catalogPolicy) {
         this.departments = departments;
         this.projects = projects;
         this.resources = resources;
@@ -60,6 +61,7 @@ public class C1Service {
         this.philippineClock = philippineClock;
         this.inventory = inventory;
         this.contactCipher = contactCipher;
+        this.catalogPolicy = catalogPolicy;
     }
 
     @Transactional
@@ -173,6 +175,7 @@ public class C1Service {
     @Transactional(readOnly = true)
     public List<ApiDtos.ProjectView> listProjects(Long departmentId) {
         Long orgId = organizationContext.currentOrganizationId();
+        catalogPolicy.requireRichRead(orgId);
         if (departmentId == null) return projects.findByOrganizationIdOrderById(orgId)
                 .stream().map(ApiDtos.ProjectView::new).collect(Collectors.toList());
         if (departmentId <= 0) throw new C1ApiException(400, "VALIDATION_FAILED", "departmentId must be positive.");
@@ -196,6 +199,7 @@ public class C1Service {
     @Transactional(readOnly = true)
     public ApiDtos.ResourceAvailabilityView resourceAvailability(Long id) {
         Long orgId = organizationContext.currentOrganizationId();
+        catalogPolicy.requireRichRead(orgId);
         requirePositiveId(id, "Resource");
         Resource resource = resources.findByIdAndOrganizationId(id, orgId).orElseThrow(() -> notFound("Resource"));
         return new ApiDtos.ResourceAvailabilityView(id, inventory.availableQuantity(resource, LocalDateTime.now(philippineClock)));
@@ -218,6 +222,7 @@ public class C1Service {
     @Transactional(readOnly = true)
     public ResourceImageContent resourceImage(Long id) {
         Long orgId = organizationContext.currentOrganizationId();
+        catalogPolicy.requireRichRead(orgId);
         requirePositiveId(id, "Resource");
         Resource resource = resources.findByIdAndOrganizationId(id, orgId).orElseThrow(() -> notFound("Resource"));
         byte[] bytes = resource.getImageBytes();
@@ -228,6 +233,7 @@ public class C1Service {
     @Transactional(readOnly = true)
     public List<ApiDtos.ResourceView> listResources(ResourceType type) {
         Long orgId = organizationContext.currentOrganizationId();
+        catalogPolicy.requireRichRead(orgId);
         LocalDateTime now = LocalDateTime.now(philippineClock);
         List<Resource> rows = type == null ? resources.findByOrganizationIdOrderById(orgId)
                 : resources.findByOrganizationIdAndTypeOrderById(orgId, type);
@@ -239,7 +245,7 @@ public class C1Service {
                 .toList();
     }
 
-    private static int reconciledAvailability(int total, ResourceType type, Object[] balance) {
+    static int reconciledAvailability(int total, ResourceType type, Object[] balance) {
         if (balance == null) throw inventoryIntegrityFailure();
         long ledgerTotal = ((Number) balance[1]).longValue();
         long ledgerIssued = ((Number) balance[2]).longValue();
@@ -269,6 +275,10 @@ public class C1Service {
     }
 
     ResourceRequirement saveNewRequirement(Project project, Resource resource, int quantity) {
+        if (catalogPolicy.enabled()) {
+            resources.lockById(resource.id, project.organizationId).orElseThrow(() -> notFound("Resource"));
+            catalogPolicy.requireActiveResource(project.organizationId, resource.id);
+        }
         return requirements.saveAndFlush(new ResourceRequirement(project.organizationId, project, resource, quantity));
     }
 
@@ -290,6 +300,7 @@ public class C1Service {
     ResourceRequirement saveRequirementQuantity(Project project, ResourceRequirement requirement, Integer quantity, LocalDateTime now) {
         validateRequirementQuantity(quantity);
         long id = requirement.id, orgId = requirement.organizationId;
+        catalogPolicy.requireActiveResource(orgId, requirement.resourceId);
         if (!project.endAt.isAfter(now)) throw new C1ApiException(409, "PROJECT_ENDED", "Requirements cannot be changed after the Project ends.");
         Long coverageValue = requirements.sumCoveredQuantity(id, orgId, now);
         long coverage = coverageValue == null ? 0 : coverageValue;
@@ -329,6 +340,7 @@ public class C1Service {
     @Transactional(readOnly = true)
     public List<ApiDtos.RequirementView> listRequirements(Long projectId) {
         Long orgId = organizationContext.currentOrganizationId();
+        catalogPolicy.requireRichRead(orgId);
         if (projectId != null && projectId <= 0) throw new C1ApiException(400, "VALIDATION_FAILED", "projectId must be positive.");
         if (projectId != null && projects.findByIdAndOrganizationId(projectId, orgId).isEmpty()) throw notFound("Project");
         LocalDateTime now = LocalDateTime.now(philippineClock);
@@ -345,6 +357,10 @@ public class C1Service {
                 edu.orgresource.extended.identity.Membership.Role.ADMIN);
         ResourceRequirement requirement = requirements.findDetailedByIdAndOrganizationId(request.requirementId, orgId)
                 .orElseThrow(() -> notFound("Requirement"));
+        if (catalogPolicy.enabled()) {
+            resources.lockById(requirement.resourceId, orgId).orElseThrow(() -> notFound("Resource"));
+            catalogPolicy.requireActiveResource(orgId, requirement.resourceId);
+        }
         LocalDateTime now = LocalDateTime.now(philippineClock);
         if (!requirement.project.endAt.isAfter(now)) {
             throw new C1ApiException(409, "PROJECT_ENDED", "An ended Project cannot receive an Allocation.");
@@ -446,6 +462,7 @@ public class C1Service {
     @Transactional(readOnly = true)
     public ApiDtos.WorkspaceOverview workspaceOverview() {
         long org = organizationContext.currentOrganizationId();
+        catalogPolicy.requireRichRead(org);
         LocalDateTime now = LocalDateTime.now(philippineClock);
         var role = organizationContext.requireCurrentMembership(org).role;
         ApiDtos.OverviewAllocations allocationSummary = switch (role) {
@@ -482,6 +499,7 @@ public class C1Service {
     @Transactional(readOnly = true)
     public ApiDtos.WorkspacePage<ApiDtos.WorkspaceProjectView> projectPage(Long departmentId, String search, String period, int limit, String cursor) {
         long org = organizationContext.currentOrganizationId();
+        catalogPolicy.requireRichRead(org);
         if (departmentId != null) {
             if (departmentId <= 0) throw new C1ApiException(400, "VALIDATION_FAILED", "departmentId must be positive.");
             if (departments.findByIdAndOrganizationId(departmentId, org).isEmpty()) throw notFound("Department");
@@ -497,7 +515,9 @@ public class C1Service {
 
     @Transactional(readOnly = true)
     public ApiDtos.WorkspacePage<ApiDtos.ResourceView> resourcePage(ResourceType type, String search, int limit, String cursor) {
-        return resourcePage(organizationContext.currentOrganizationId(), type, search, limit, cursor, LocalDateTime.now(philippineClock));
+        long org = organizationContext.currentOrganizationId();
+        catalogPolicy.requireRichRead(org);
+        return resourcePage(org, type, search, limit, cursor, LocalDateTime.now(philippineClock));
     }
 
     private ApiDtos.WorkspacePage<ApiDtos.ResourceView> resourcePage(long org, ResourceType type, String search, int limit,
@@ -518,6 +538,7 @@ public class C1Service {
     @Transactional(readOnly = true)
     public ApiDtos.WorkspacePage<ApiDtos.WorkspaceRequirementView> requirementPage(Long projectId, String search, int limit, String cursor) {
         long org = organizationContext.currentOrganizationId();
+        catalogPolicy.requireRichRead(org);
         if (projectId != null) {
             if (projectId <= 0) throw new C1ApiException(400, "VALIDATION_FAILED", "projectId must be positive.");
             if (projects.findByIdAndOrganizationId(projectId, org).isEmpty()) throw notFound("Project");

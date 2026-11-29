@@ -5,6 +5,8 @@ import org.glassfish.jersey.media.multipart.MultiPartFeature;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.env.Environment;
+import org.springframework.core.env.Profiles;
 
 import edu.orgresource.extended.api.C1ApiExceptionMapper;
 import edu.orgresource.extended.api.C1BadRequestExceptionMapper;
@@ -19,6 +21,8 @@ import edu.orgresource.extended.rest.C1AuthResource;
 import edu.orgresource.extended.rest.C1GovernanceResource;
 import edu.orgresource.extended.rest.C1InvitationResource;
 import edu.orgresource.extended.rest.C1SessionResource;
+import edu.orgresource.extended.rest.CpxCatalogResource;
+import edu.orgresource.extended.rest.CpxRequestResource;
 import edu.orgresource.extended.rest.DepartmentResource;
 import edu.orgresource.extended.rest.DemoMetadataResource;
 import edu.orgresource.extended.rest.InventoryResource;
@@ -33,6 +37,15 @@ import edu.orgresource.extended.rest.WorkspacePageResource;
 @Configuration
 public class C1JerseyConfiguration {
     @Bean
+    ResourceConfig runtimeResourceConfig(Environment environment) {
+        ResourceConfig config = c1ResourceConfig();
+        if (environment.acceptsProfiles(Profiles.of("cpx-candidate"))) {
+            config.register(CpxCatalogResource.class);
+            config.register(CpxRequestResource.class);
+        }
+        return config;
+    }
+
     ResourceConfig c1ResourceConfig() {
         ResourceConfig config = new ResourceConfig();
         config.register(DepartmentResource.class);

@@ -18,6 +18,7 @@ import edu.orgresource.extended.demo.C8HostedDemoPostflight;
 import edu.orgresource.extended.demo.C8HostedOriginalBaseline;
 import edu.orgresource.extended.demo.C8HostedDemoImportCommand;
 import edu.orgresource.extended.demo.C8AdditiveProofCommand;
+import edu.orgresource.extended.config.CpxCandidateSchema;
 
 @SpringBootApplication
 public class C1Application {
@@ -45,7 +46,10 @@ public class C1Application {
 
     public static void main(String[] args) throws Exception {
         SpringApplication app = new SpringApplication(C1Application.class);
-        if (Arrays.asList(args).contains(C8HostedOriginalBaseline.ARGUMENT)) {
+        if (Arrays.asList(args).contains(CpxCandidateSchema.MIGRATE_ARGUMENT)) {
+            if (args.length != 1) throw new IllegalArgumentException("Run the candidate migration separately.");
+            CpxCandidateSchema.migrate(System.getenv());
+        } else if (Arrays.asList(args).contains(C8HostedOriginalBaseline.ARGUMENT)) {
             C8HostedOriginalBaseline.run(args, System.getenv());
         } else if (Arrays.asList(args).contains(C8HostedDemoPostflight.ARGUMENT)) {
             C8HostedDemoPostflight.run(args, System.getenv());

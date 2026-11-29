@@ -1,9 +1,10 @@
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
-import { useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { ApiError, request } from "./api/client";
 import { AuthProvider, useAuth } from "./auth/AuthContext";
 import { AccountPage, GovernancePage, InvitationPage, LoginPage, OrganizationPicker, RecoveryPage } from "./auth/AuthScreens";
 import { AboutPage } from "./pages/AboutPage";
+import { CatalogPage } from "./pages/CatalogPage";
 import { AllocationsPage } from "./pages/AllocationsPage";
 import { DepartmentsPage } from "./pages/DepartmentsPage";
 import { OverviewPage } from "./pages/OverviewPage";
@@ -12,30 +13,38 @@ import { BorrowedAllocationsPage, ProjectWorkPage } from "./pages/ProjectWorkPag
 import { RemindersPage } from "./pages/RemindersPage";
 import { RequirementsPage } from "./pages/RequirementsPage";
 import { ResourcesPage } from "./pages/ResourcesPage";
+import { ResourceRequestsPage } from "./pages/ResourceRequestsPage";
 import { ActivityPage, ExportsPage } from "./pages/ReportingPages";
 import { AcademicShell } from "./shell/AcademicShell";
 import { Button, SettingsProvider } from "./ui";
 
+const CatalogEnabled = createContext(false);
+
 function WorkspaceRoutes() {
   const { ready, session, organizations, error } = useAuth();
+  const catalogEnabled = useContext(CatalogEnabled);
   if (!ready) return <div className="boot-state" role="status">Restoring the secure server session…</div>;
   if (!session) return <Navigate replace to="/login" />;
   const organization = organizations.find(row => row.id === session.activeOrgId);
   if (!organization) return <OrganizationPicker />;
   const canViewActivity = ["OWNER", "ADMIN", "CUSTODIAN"].includes(organization.role);
   const canGovern = organization.role === "OWNER" || organization.role === "ADMIN";
-  return <AcademicShell role={organization.role} organizationName={organization.displayName} sessionError={error}>
+  const restricted = catalogEnabled && !canViewActivity;
+  const catalog = <CatalogPage orgId={organization.id} role={organization.role} />;
+  return <AcademicShell role={organization.role} organizationName={organization.displayName} sessionError={error} catalogEnabled={catalogEnabled}>
     <div key={organization.id} className="tenant-workspace">
       <Routes>
-        <Route path="/" element={<OverviewPage />} />
+        <Route path="/" element={restricted ? <Navigate replace to="/catalog" /> : <OverviewPage />} />
         <Route path="/allocations" element={canViewActivity ? <AllocationsPage /> : <ForbiddenPage />} />
-        <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/projects" element={restricted ? <Navigate replace to={organization.role === "LEAD" ? "/project-work" : "/catalog"} /> : <ProjectsPage />} />
         <Route path="/project-work" element={canGovern || organization.role === "LEAD"
-          ? <ProjectWorkPage orgId={organization.id} role={organization.role} /> : <ForbiddenPage />} />
+          ? <ProjectWorkPage orgId={organization.id} role={organization.role} catalogEnabled={catalogEnabled} /> : <ForbiddenPage />} />
         <Route path="/borrowed" element={<BorrowedAllocationsPage orgId={organization.id} />} />
-        <Route path="/requirements" element={<RequirementsPage />} />
+        <Route path="/requirements" element={restricted ? <Navigate replace to={organization.role === "LEAD" ? "/project-work" : "/catalog"} /> : <RequirementsPage />} />
         <Route path="/departments" element={<DepartmentsPage />} />
-        <Route path="/resources" element={<ResourcesPage />} />
+        <Route path="/resources" element={restricted ? <Navigate replace to="/catalog" /> : <ResourcesPage />} />
+        {catalogEnabled && <Route path="/catalog" element={catalog} />}
+        {catalogEnabled && <Route path="/my-requests" element={<ResourceRequestsPage orgId={organization.id} role={organization.role} />} />}
         <Route path="/reminders" element={canViewActivity ? <RemindersPage /> : <ForbiddenPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/account" element={<AccountPage />} />
@@ -70,7 +79,7 @@ export function App() {
 type Environment =
   | { status: "checking"; attempt: number }
   | { status: "unavailable" }
-  | { status: "ready"; notice: string | null };
+  | { status: "ready"; notice: string | null; catalogEnabled: boolean };
 
 // Shared-CPU hosting can return temporary 5xx while waking. Retry only the
 // public, idempotent metadata GET; unverified provenance must never open the app.
@@ -81,11 +90,11 @@ function classifyEnvironment(data: unknown): Environment {
   if (typeof data !== "object" || data === null || !("synthetic" in data)) return { status: "unavailable" };
   const payload = data as Record<string, unknown>;
   if (payload.synthetic === false && payload.notice === null && payload.datasetId === null && payload.demonstrationAsOf === null)
-    return { status: "ready", notice: null };
+    return { status: "ready", notice: null, catalogEnabled: payload.catalogEnabled === true };
   if (payload.synthetic === true && typeof payload.notice === "string" && payload.notice.startsWith("DEMO ENVIRONMENT")
       && typeof payload.datasetId === "string" && payload.datasetId.trim()
       && typeof payload.demonstrationAsOf === "string" && /^\d{4}-\d{2}-\d{2}$/.test(payload.demonstrationAsOf))
-    return { status: "ready", notice: payload.notice };
+    return { status: "ready", notice: payload.notice, catalogEnabled: payload.catalogEnabled === true };
   return { status: "unavailable" };
 }
 
@@ -162,5 +171,7 @@ function DemoDisclosure({ children }: { children: ReactNode }) {
 
   if (environment.status !== "ready") return <WorkspaceClassificationGate environment={environment}
     retry={() => { setEnvironment({ status: "checking", attempt: 1 }); setAttempt(value => value + 1); }} />;
-  return <>{environment.notice && <div className="demo-disclosure" role="status">{environment.notice}</div>}{children}</>;
+  return <CatalogEnabled.Provider value={environment.catalogEnabled}>
+    {environment.notice && <div className="demo-disclosure" role="status">{environment.notice}</div>}{children}
+  </CatalogEnabled.Provider>;
 }
