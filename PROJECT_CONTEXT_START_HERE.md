@@ -1,5 +1,9 @@
 # OrgResource — read first in every project chat
 
+## Current — Report213 single academic product and resume contract
+
+Owner reached Codex usage limit; resume actual local work, not another intake. One completed production-oriented academic software deliverable (no two-edition professor-facing split), one PDF guide and one editable DOCX script; course core prominently demonstrated, extensions integrated. Deadline Dec 4 23:59 PHT. Report212 implementation-first and protected/hosted/private gates retained; Report213 supersedes prior presentation layout. Actual modern source already implements explicit javax Validation with BVal; prove actual course compliance and do not assume instructor acceptance. [Report213](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/213_SINGLE_ACADEMIC_PRODUCT_RESUME_CONTRACT.md).
+
 ## Current — Report212 implementation-first deadline direction
 
 Owner reports Dec 4 2026 23:59 PHT final deadline and only owner/Codex reviewers. Prioritize isolated CPX implementation and deployable build immediately, broader validation afterward. Formal gates remain open; no hosted mutation/private import or independent acceptance inferred. See [Report212](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/212_IMPLEMENTATION_FIRST_DEADLINE_DIRECTION.md) and [issue50](https://github.com/newonathe/OrgResource/issues/50#issuecomment-7257599188). Earlier verification-first sequencing is historical for isolated development. Preserve frozen A and V1–V7.

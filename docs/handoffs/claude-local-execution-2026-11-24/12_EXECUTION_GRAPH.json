@@ -2,7 +2,7 @@
   "schema": "orgresource.pre_handoff.execution_graph.v2",
   "date": "2026-11-24 PHT",
   "ready_to_launch": false,
-  "decision": "Report212 owner direction: implementation-first isolated development; actual production/private/release gates remain unchanged.",
+  "decision": "Report213 one academic product delivery and Report212 implementation-first isolated development; actual production/private/release gates unchanged.",
   "verified_source": {
     "sha": "fbfe961f861478c1727efa1ebf5df209f81f2c5d",
     "tree": "180f9708b78a9479d50531edbd04e0dee48a57e7",
@@ -5080,5 +5080,21 @@
     "review": "OWNER_AND_CODEX_ONLY; independent acceptance remains open",
     "private_L06": "HOLD",
     "production": "BLOCKED"
+  },
+  "single_academic_product_resume_contract": {
+    "date": "2026-11-29 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/213_SINGLE_ACADEMIC_PRODUCT_RESUME_CONTRACT.md",
+    "blob": "12e522ce4d8055f10ceaaf544b986b9002f827a4",
+    "state": "CURRENT",
+    "deadline_owner_reported": "2026-12-04T23:59:00+08:00",
+    "layout": [
+      "OrgResource Software",
+      "OrgResource Project Guide.pdf",
+      "OrgResource Demonstration Script.docx"
+    ],
+    "next": "Resume actual local Codex work, implement integrated CPX candidate, safe deployed demonstration data, course crosswalk and final one-product package evidence for document finalization; exact formal acceptance gates unchanged",
+    "production": "BLOCKED",
+    "private_L06": "HOLD",
+    "local_unpublished_state": "UNKNOWN"
   }
 }
