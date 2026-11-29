@@ -97,8 +97,9 @@ try {
     $init = Start-Process -FilePath $mysqld -ArgumentList @('--no-defaults', ('--basedir="' + $mysqlHome + '"'),
         ('--datadir="' + $recoveryDir + '"'), '--initialize-insecure') -Wait -PassThru -WindowStyle Hidden
     if ($init.ExitCode -ne 0) { throw 'Restore MySQL initialization failed.' }
+    # Wait-C1DatabaseReady requires the launched process to own the listener.
     $target = Start-Process -FilePath $mysqld -ArgumentList @('--no-defaults', ('--basedir="' + $mysqlHome + '"'),
-        ('--datadir="' + $recoveryDir + '"'), "--port=$recoveryPort", '--bind-address=127.0.0.1', '--mysqlx=0',
+        ('--datadir="' + $recoveryDir + '"'), "--port=$recoveryPort", '--bind-address=127.0.0.1', '--mysqlx=0', '--no-monitor',
         ('--log-error="' + (Join-Path $recoveryDir 'mysql.err.log') + '"')) -PassThru -WindowStyle Hidden
     Wait-C1DatabaseReady -Process $target -Port $recoveryPort
     $databasePort = $recoveryPort

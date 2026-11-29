@@ -361,8 +361,9 @@ try {
         ('--datadir="' + $dataDirectory + '"'), '--initialize-insecure', '--console') -Wait -PassThru -NoNewWindow
     if ($initialize.ExitCode -ne 0) { throw 'Fresh isolated MySQL datadir initialization failed.' }
 
+    # Keep the started process and the listener owner identical on Windows.
     $dbProcess = Start-Process -FilePath $mysqld -ArgumentList @('--no-defaults', ('--basedir="' + $mysqlHome + '"'),
-        ('--datadir="' + $dataDirectory + '"'), "--port=$databasePort", '--bind-address=127.0.0.1', '--mysqlx=0',
+        ('--datadir="' + $dataDirectory + '"'), "--port=$databasePort", '--bind-address=127.0.0.1', '--mysqlx=0', '--no-monitor',
         ('--pid-file="' + (Join-Path $dataDirectory 'c1.pid') + '"'),
         ('--log-error="' + (Join-Path $dataDirectory 'mysql.err.log') + '"')) -WindowStyle Hidden -PassThru
     Wait-C1DatabaseReady -Process $dbProcess -Port $sourceDatabasePort
