@@ -53,7 +53,7 @@
           "kind": "file",
           "count": 1,
           "blob": "ab9fe3c53173468b7936aa929f7a4f13de86e118",
-          "ref": "96784f4ccbbed0663967563bb275c1173111f58d",
+          "ref": "a1c4760d5d3709717073f61f59d525723d013b6b",
           "review": "FULL owner sole-submission and exact scoped Eclipse/Postman audit; execution contract, no acceptance"
         }
       ],
@@ -216,12 +216,20 @@
           "kind": "file",
           "count": 1,
           "blob": "ab9fe3c53173468b7936aa929f7a4f13de86e118",
-          "ref": "96784f4ccbbed0663967563bb275c1173111f58d",
+          "ref": "a1c4760d5d3709717073f61f59d525723d013b6b",
           "review": "FULL owner sole-submission and exact scoped Eclipse/Postman audit; execution contract, no acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/215_FINAL_RESUME_PROMPT_AND_CONTINUITY_CHECKPOINT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "9158dba2c122ce6b142bc43b127e362483e2df49",
+          "ref": "cffcc826ba40daa2e3286c7ba707edf00a09d0ce",
+          "review": "FULL resume prompt, presentation decisions and continuity handback; no new execution"
         }
       ],
       "authority": "Parallel PR9 requirements research; course PDFs still primary.",
-      "next": "Resume actual local Codex state; sole Extended C implementation, course crosswalk, all-route Postman and real Eclipse export/re-import, build/authorized deployment/data, final academic evidence and docs. Existing acceptance gates unchanged.\nPrior navigation (historical where superseded): Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
+      "next": "Read Report215 resume prompt and authority map; execute controlling Report214 ACD214-01–11, recover actual interrupted local state, implement sole Extended C and finish export/Postman/authorized deployed data/academic evidence. No further general planning; acceptance gates unchanged.\nPrior navigation: Resume actual local Codex state; sole Extended C implementation, course crosswalk, all-route Postman and real Eclipse export/re-import, build/authorized deployment/data, final academic evidence and docs. Existing acceptance gates unchanged.\nPrior navigation (historical where superseded): Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/62_WINDOWS_HARNESS_SOURCE_REVIEW.md",
@@ -556,12 +564,20 @@
           "kind": "file",
           "count": 1,
           "blob": "ab9fe3c53173468b7936aa929f7a4f13de86e118",
-          "ref": "96784f4ccbbed0663967563bb275c1173111f58d",
+          "ref": "a1c4760d5d3709717073f61f59d525723d013b6b",
           "review": "FULL owner sole-submission and exact scoped Eclipse/Postman audit; execution contract, no acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/215_FINAL_RESUME_PROMPT_AND_CONTINUITY_CHECKPOINT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "9158dba2c122ce6b142bc43b127e362483e2df49",
+          "ref": "cffcc826ba40daa2e3286c7ba707edf00a09d0ce",
+          "review": "FULL resume prompt, presentation decisions and continuity handback; no new execution"
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
-      "next": "Resume actual local Codex state; sole Extended C implementation, course crosswalk, all-route Postman and real Eclipse export/re-import, build/authorized deployment/data, final academic evidence and docs. Existing acceptance gates unchanged.\nPrior navigation (historical where superseded): Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
+      "next": "Read Report215 resume prompt and authority map; execute controlling Report214 ACD214-01–11, recover actual interrupted local state, implement sole Extended C and finish export/Postman/authorized deployed data/academic evidence. No further general planning; acceptance gates unchanged.\nPrior navigation: Resume actual local Codex state; sole Extended C implementation, course crosswalk, all-route Postman and real Eclipse export/re-import, build/authorized deployment/data, final academic evidence and docs. Existing acceptance gates unchanged.\nPrior navigation (historical where superseded): Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/122_ACADEMIC_FIRST_EXTENDED_C_OBJECTIVE.md",
@@ -991,7 +1007,7 @@
           "kind": "file",
           "count": 1,
           "blob": "ab9fe3c53173468b7936aa929f7a4f13de86e118",
-          "ref": "96784f4ccbbed0663967563bb275c1173111f58d",
+          "ref": "a1c4760d5d3709717073f61f59d525723d013b6b",
           "review": "FULL owner sole-submission and exact scoped Eclipse/Postman audit; execution contract, no acceptance"
         }
       ],
@@ -1599,7 +1615,7 @@
           "kind": "file",
           "count": 1,
           "blob": "ab9fe3c53173468b7936aa929f7a4f13de86e118",
-          "ref": "96784f4ccbbed0663967563bb275c1173111f58d",
+          "ref": "a1c4760d5d3709717073f61f59d525723d013b6b",
           "review": "FULL owner sole-submission and exact scoped Eclipse/Postman audit; execution contract, no acceptance"
         }
       ],
@@ -2421,7 +2437,7 @@
           "kind": "file",
           "count": 1,
           "blob": "ab9fe3c53173468b7936aa929f7a4f13de86e118",
-          "ref": "96784f4ccbbed0663967563bb275c1173111f58d",
+          "ref": "a1c4760d5d3709717073f61f59d525723d013b6b",
           "review": "FULL owner sole-submission and exact scoped Eclipse/Postman audit; execution contract, no acceptance"
         }
       ],
@@ -2833,7 +2849,7 @@
           "kind": "file",
           "count": 1,
           "blob": "ab9fe3c53173468b7936aa929f7a4f13de86e118",
-          "ref": "96784f4ccbbed0663967563bb275c1173111f58d",
+          "ref": "a1c4760d5d3709717073f61f59d525723d013b6b",
           "review": "FULL owner sole-submission and exact scoped Eclipse/Postman audit; execution contract, no acceptance"
         }
       ],
@@ -2903,7 +2919,7 @@
           "kind": "file",
           "count": 1,
           "blob": "ab9fe3c53173468b7936aa929f7a4f13de86e118",
-          "ref": "96784f4ccbbed0663967563bb275c1173111f58d",
+          "ref": "a1c4760d5d3709717073f61f59d525723d013b6b",
           "review": "FULL owner sole-submission and exact scoped Eclipse/Postman audit; execution contract, no acceptance"
         }
       ],
@@ -2965,7 +2981,7 @@
           "kind": "file",
           "count": 1,
           "blob": "ab9fe3c53173468b7936aa929f7a4f13de86e118",
-          "ref": "96784f4ccbbed0663967563bb275c1173111f58d",
+          "ref": "a1c4760d5d3709717073f61f59d525723d013b6b",
           "review": "FULL owner sole-submission and exact scoped Eclipse/Postman audit; execution contract, no acceptance"
         }
       ],
@@ -3734,12 +3750,20 @@
           "kind": "file",
           "count": 1,
           "blob": "ab9fe3c53173468b7936aa929f7a4f13de86e118",
-          "ref": "96784f4ccbbed0663967563bb275c1173111f58d",
+          "ref": "a1c4760d5d3709717073f61f59d525723d013b6b",
           "review": "FULL owner sole-submission and exact scoped Eclipse/Postman audit; execution contract, no acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/215_FINAL_RESUME_PROMPT_AND_CONTINUITY_CHECKPOINT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "9158dba2c122ce6b142bc43b127e362483e2df49",
+          "ref": "cffcc826ba40daa2e3286c7ba707edf00a09d0ce",
+          "review": "FULL resume prompt, presentation decisions and continuity handback; no new execution"
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Resume actual local Codex state; sole Extended C implementation, course crosswalk, all-route Postman and real Eclipse export/re-import, build/authorized deployment/data, final academic evidence and docs. Existing acceptance gates unchanged.\nPrior navigation (historical where superseded): Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
+      "next": "Read Report215 resume prompt and authority map; execute controlling Report214 ACD214-01–11, recover actual interrupted local state, implement sole Extended C and finish export/Postman/authorized deployed data/academic evidence. No further general planning; acceptance gates unchanged.\nPrior navigation: Resume actual local Codex state; sole Extended C implementation, course crosswalk, all-route Postman and real Eclipse export/re-import, build/authorized deployment/data, final academic evidence and docs. Existing acceptance gates unchanged.\nPrior navigation (historical where superseded): Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -5133,7 +5157,7 @@
           "kind": "file",
           "count": 1,
           "blob": "ab9fe3c53173468b7936aa929f7a4f13de86e118",
-          "ref": "96784f4ccbbed0663967563bb275c1173111f58d",
+          "ref": "a1c4760d5d3709717073f61f59d525723d013b6b",
           "review": "FULL owner sole-submission and exact scoped Eclipse/Postman audit; execution contract, no acceptance"
         }
       ],

@@ -1,5 +1,9 @@
 # OrgResource — universal project context entry point
 
+## Current resume packet — Report215
+
+[Report215](https://github.com/newonathe/OrgResource/blob/cffcc826ba40daa2e3286c7ba707edf00a09d0ce/docs/handoffs/claude-local-execution-2026-11-24/215_FINAL_RESUME_PROMPT_AND_CONTINUITY_CHECKPOINT.md) preserves the exact compact Codex resume prompt, pinned authority map, final guide/video presentation decisions and continuation/handback contract. Report214 remains controlling, no new scope or acceptance. Planning ready; resume actual local execution after usage limit, not another general planning cycle. Deadline Dec4 23:59 PHT; Extended C sole academic submission. Local unpublished state unknown.
+
 ## Current — Report214 Extended C sole submission and Eclipse export
 
 Owner confirms completed Extended C successor is sole final academic software; no Course A module/submission. Canvas owner-reported Dec 4 23:59 PHT: whole exported Eclipse project, Guide, actual recorded walkthrough of initialization, relevant operations, outputs and DB changes. Three local items retained (Software, PDF, DOCX recording aid). New exact baseline gaps: Extended C lacks committed Eclipse metadata; two checked Postman collections map 35/93 routes (58 absent). Report214 controls course-first navigation, all-route definitions, actual Eclipse export/re-import and demo/guide acceptance. Report212 safety and protected source gates retained. [Report214](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/214_EXTENDED_C_SOLE_SUBMISSION_ECLIPSE_EXPORT_AND_DEMO_CONTRACT.md).

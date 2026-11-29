@@ -5120,5 +5120,19 @@
     "next": "Resume actual local Codex state; sole Extended C implementation, course crosswalk, all-route Postman and real Eclipse export/re-import, build/authorized deployment/data, final academic evidence and docs. Existing acceptance gates unchanged.",
     "production": "BLOCKED",
     "private_L06": "HOLD"
+  },
+  "final_resume_packet": {
+    "date": "2026-11-30 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/215_FINAL_RESUME_PROMPT_AND_CONTINUITY_CHECKPOINT.md",
+    "ref": "cffcc826ba40daa2e3286c7ba707edf00a09d0ce",
+    "blob": "9158dba2c122ce6b142bc43b127e362483e2df49",
+    "state": "CURRENT",
+    "controlling_report": "docs/handoffs/claude-local-execution-2026-11-24/214_EXTENDED_C_SOLE_SUBMISSION_ECLIPSE_EXPORT_AND_DEMO_CONTRACT.md",
+    "controlling_ref": "a1c4760d5d3709717073f61f59d525723d013b6b",
+    "planning": "READY_FOR_HANDOFF",
+    "local_unpublished_state": "UNKNOWN",
+    "next": "Read Report215 resume prompt and authority map; execute controlling Report214 ACD214-01–11, recover actual interrupted local state, implement sole Extended C and finish export/Postman/authorized deployed data/academic evidence. No further general planning; acceptance gates unchanged.",
+    "production": "BLOCKED",
+    "private_L06": "HOLD"
   }
 }
