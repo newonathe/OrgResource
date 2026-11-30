@@ -38,7 +38,7 @@ jobs:
             if [[ -n "$db" ]]; then docker rm -fv "$db" >/dev/null || status=1; fi
             return "$status"
           }
-          trap 'rc=$?; cleanup || rc=1; rm -rf -- "$work"; exit "$rc"' EXIT
+          trap 'rc=$?; if [[ "$rc" != 0 && -n "$app" ]]; then docker inspect "$app" --format "CAPACITY_FAILURE_STATE running={{.State.Running}} oom={{.State.OOMKilled}} exit={{.State.ExitCode}} restart={{.RestartCount}}" || true; docker exec "$app" sh -c "cat /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.events /sys/fs/cgroup/cpu.stat; grep -E \"^(anon|file|inactive_file) \" /sys/fs/cgroup/memory.stat" || true; fi; cleanup || rc=1; rm -rf -- "$work"; exit "$rc"' EXIT
           mkdir "$work/context"
           git archive "$product" -- extended/backend/pom.xml extended/backend/src \
             extended/frontend/package.json extended/frontend/package-lock.json \
@@ -229,8 +229,18 @@ jobs:
                   if (ready?.status === 200) {
                     if (await ready.text() !== "" || ready.headers.get("cache-control") !== "no-store")
                       throw new Error("Readiness returned unexpected content");
-                    const metadata = await get("/api/v2/demo/metadata");
-                    if (!metadata?.ok || (await metadata.json()).data.catalogEnabled !== true)
+                    const start=performance.now();
+                    let metadata;
+                    try {
+                      metadata=await fetch(origin+"/api/v2/demo/metadata",{signal:AbortSignal.timeout(4000)});
+                    } catch (e) {
+                      console.error("CAPACITY_METADATA_TRANSPORT="+e.name+" ELAPSED_MS="+Math.round(performance.now()-start));
+                      throw new Error("CPX candidate metadata is unavailable");
+                    }
+                    console.log("CAPACITY_METADATA_STATUS="+metadata.status+" ELAPSED_MS="+Math.round(performance.now()-start));
+                    if (!metadata.ok) throw new Error("CPX candidate metadata is unavailable");
+                    const data=await metadata.json();
+                    if (data?.data?.catalogEnabled !== true)
                       throw new Error("CPX candidate metadata is unavailable");
                     console.log("ORGRESOURCE_CPX_CONTAINER_READY");
                     return;
