@@ -713,3 +713,4 @@
 "docs/handoffs/claude-local-execution-2026-11-24/238_VERIFY_REAL_SOURCE_PROJECTION.py","1e0cb55891b874d6721a26669b350391feac5afd","5299","100644","c14c57e89a1e49ef802f5293e0e4e88eb001bf1b","FULL verification-only CI source and actual receipt"
 ".github/workflows/cpx-native-patch-parse.yml","abc2aa08e238488bfd21211fcb7caac196f71f13","1034","100644","ec58020eb181b5043dc24867da9e8bb9d46d1943","FULL verification-only CI source and actual receipt"
 "docs/handoffs/claude-local-execution-2026-11-24/238_VERIFY_NATIVE_PATCH_SYNTAX.py","319484220e25fc3e155853b5623f222006c0c0e5","3975","100644","ec58020eb181b5043dc24867da9e8bb9d46d1943","FULL verification-only CI source and actual receipt"
+"docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md","90daf3de7ca2188e06e49ad1c1a802db14b0fd02","6744","100644","b33777f730d87f7ffec4c7949163c444658338c3","FULL usage observation and proposed bounded execution guard"
