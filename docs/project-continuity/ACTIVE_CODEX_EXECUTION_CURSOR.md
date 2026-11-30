@@ -1,6 +1,8 @@
 # Active Codex execution cursor — read this first
 Current execution: [Report217](../handoffs/claude-local-execution-2026-11-24/217_CPX_BUILD_RUNTIME_AND_EXPORT_RECEIPT.md). Product successor d3b5aa746ef6052d63e075a52b80559ccff5386f verified on GitHub. CPX candidate runtime, full Postman definitions, Newman and isolated container passed as scoped. Continue final archive verification, QR decode, academic artifacts and authorized hosting prerequisites. Report214 remains the sole-product contract.
 
+Owner-approved complementary execution: [Report218](../handoffs/claude-local-execution-2026-11-24/218_CHATGPT_COMPLEMENTARY_EXECUTION_AND_CPX_RECOVERY_AUDIT.md). ChatGPT proceeds with critical software audit, academic traceability, guide, demonstration script, deployment source/readiness audit, then minimal local queue. Codex reserves capacity for native runtime, Eclipse, QR/browser, final artifact proof and separately approved host operations; student records/submits. Current CPX03/05 directed recovery residuals in Report218 are SOURCE_ONLY/NOT_RUN; CPX06 bounded source review. Do not restart CPX feature implementation or duplicate accepted runs. Next ChatGPT recovery/restore compatibility and course mapping. No change to formal gates.
+
 2026-11-30 PHT. Resume correction: owner reports GPT-6.2 Sol High exhausted usage in ~5 minutes after the earlier prompt. Exact local token accounting/activities unknown. Prior intake files at 128b68444ddda5370f2dd6e320b42c312d18ab3e total ~1.95M characters (root187273, 00 188671, graph257407, ledger261131, topic362652, events693087; character counts, not measured tokens). Full-file loading is a plausible risk, not a verified diagnosis. Scope unchanged; replace eager recovery, not evidence requirements.
 
 ## Run now
