@@ -2422,4 +2422,18 @@
     "script_blob": "058f4ebc92422ef981591d7fe7030c198def7c61",
     "scope": "SOURCE_ONLY; integrated guide/scene cross-check; no runtime/render acceptance"
   }
+,
+  "academic_render225": {
+    "observed_date": "2026-11-30 PHT",
+    "product_ref": "feat/orgresource-cpx-successor-20261129",
+    "product_sha": "d3b5aa746ef6052d63e075a52b80559ccff5386f",
+    "handoff_report_ref": "6f60e7fb37cfe775f56e8ee4e3f413488bd83c79",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/225_ACADEMIC_RENDER_PREFLIGHT_AND_SETUP_RECONCILIATION.md",
+    "report_blob": "ae40fdf1e050f1ec3f86b5ab0447f80514b5aaeb",
+    "guide_ref": "6dfacdbb9d59998fd7be60efa2ee52ad8e7415c5",
+    "guide_blob": "e8b6798f6841e9dd6f7dc2fe1ee635fdedea432e",
+    "helper_ref": "b86ceee1996febced3e058a96d89f3cf0bb29023",
+    "helper_blob": "abf155aaccea00c033dcc85ff3b573b51737ae75",
+    "scope": "PURE_JS_TRANSFORM_EXECUTED; native CLI/PDF/DOCX/visual QA NOT_RUN"
+  }
 }
