@@ -697,3 +697,7 @@ OWNER-RECONFIRMED OBJECTIVE (2026-11-29 PHT): Report124 controls: production-rea
 ## CURRENT — Sole Extended C local delivery
 
 Report214 controls the academic package. Report240 records the actual final native delivery at 2ea228ab2218d13c58db87e403297fc739f96437. Hosted convergence and production qualification retain separate gates. Student recording and submission remain owner actions.
+
+## Current — owner continuity reconfirmation (2026-11-30 PHT)
+
+Owner explicitly requires always recording material work and context on GitHub for maximum recoverability. [Report247](../handoffs/claude-local-execution-2026-11-24/247_OWNER_CONTINUITY_RECONFIRMATION_AND_ARTIFACT_RESUME.md) reconfirms existing public-safe exact-reference and private-custody boundary; no Google Drive, no permission expansion or absolute losslessness claim. Reports242/244–246 control pending artifact correction/render; no repeat audit, no new software acceptance. Host read-only intake blocked by missing overview; all gates unchanged.
