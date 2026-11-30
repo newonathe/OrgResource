@@ -175,7 +175,7 @@ def run():
 
         def client(file, statement, select_schema=False, timeout=30):
             owned()
-            args = [mysql, "--defaults-file=" + str(file), "--no-login-paths",
+            args = [mysql, "--defaults-file=" + str(file),
                     "--protocol=TCP", "--host=127.0.0.1", "--port=" + str(port),
                     "--ssl-mode=REQUIRED", "--connect-timeout=3", "--skip-reconnect",
                     "--batch", "--raw", "--skip-column-names", "--binary-mode",
@@ -224,8 +224,15 @@ def run():
         p = client(loader_file, b"SELECT CURRENT_USER();")
         require(p.returncode == 0 and p.stdout.decode().strip() ==
                 "recovery_loader@127.0.0.1", "RESTORE_ACCOUNT_MISMATCH")
+        p = client(loader_file, b"SELECT COUNT(*) FROM mysql.user;")
+        require(p.returncode != 0 and re.search(rb"ERROR (?:1044|1142)\b", p.stderr),
+                "RESTORE_ACCOUNT_GLOBAL_READ_NOT_REFUSED")
+        print("RESTORE_ACCOUNT_GLOBAL_READ_REFUSED=PASS", flush=True)
         stage = "RESTORE_PRIVATE_DUMP"
         p = client(loader_file, dump, select_schema=not create, timeout=120)
+        if p.returncode != 0:
+            code = re.search(rb"\bERROR ([0-9]{3,5})\b", p.stderr)
+            print("MYSQL_ERROR_CODE=" + (code.group(1).decode() if code else "UNKNOWN"))
         require(p.returncode == 0, "DUMP_IMPORT_FAILED")
         print("SQL_IMPORT=PASS", flush=True)
         stage = "SCHEMA_AND_FLYWAY"
