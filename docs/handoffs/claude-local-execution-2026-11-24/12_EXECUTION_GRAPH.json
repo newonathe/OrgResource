@@ -5163,5 +5163,26 @@
     "integrated_guide_ref": "6dfacdbb9d59998fd7be60efa2ee52ad8e7415c5",
     "render_preflight": "docs/handoffs/claude-local-execution-2026-11-24/225_ACADEMIC_RENDER_PREFLIGHT_AND_SETUP_RECONCILIATION.md",
     "render_preflight_ref": "6f60e7fb37cfe775f56e8ee4e3f413488bd83c79"
+  },
+  "final_native_qualification_queue": {
+    "date": "2026-11-30 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/226_MINIMAL_NATIVE_QUALIFICATION_QUEUE.md",
+    "ref": "0835ed71d33abee6764e7a56368da4827dd9805d",
+    "product_sha": "d3b5aa746ef6052d63e075a52b80559ccff5386f",
+    "status": "SOURCE_ONLY",
+    "tasks": [
+      "ACD214-01",
+      "ACD214-03",
+      "ACD214-05",
+      "ACD214-06",
+      "ACD214-07",
+      "ACD214-08",
+      "ACD214-09",
+      "ACD214-10",
+      "ACD214-11"
+    ],
+    "next": "Codex recover actual unpublished local state ACD214-01, then directed residuals, V11 isolated recovery, exact QR/Eclipse/runtime/debugger/protocol and final render/handback; host separate approval, student records/submits.",
+    "formal_gates_unchanged": true,
+    "local_state": "UNKNOWN"
   }
 }
