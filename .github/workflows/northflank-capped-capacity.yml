@@ -89,7 +89,7 @@ jobs:
           chmod 600 "$work/mysql.env"
           db=$(docker run -d --network none --env-file "$work/mysql.env" \
                --memory=512000000 --memory-swap=512000000 --cpus=0.2 "$mysql_image" \
-               --bind-address=127.0.0.1 --mysqlx=0 --skip-log-bin)
+               --bind-address=127.0.0.1 --mysqlx=0 --skip-log-bin --innodb-buffer-pool-size=64M)
           test "$(docker inspect "$db" --format '{{.HostConfig.Memory}} {{.HostConfig.MemorySwap}} {{.HostConfig.NanoCpus}}')" = "512000000 512000000 200000000"
           test "$(docker exec "$db" cat /sys/fs/cgroup/memory.max)" = 512000000
           test "$(docker exec "$db" cat /sys/fs/cgroup/memory.swap.max)" = 0
@@ -104,6 +104,8 @@ jobs:
             sleep 1
           done
           test "$(printf 'SELECT 1;\n' | sql)" = 1
+          test "$(printf 'SELECT @@GLOBAL.innodb_buffer_pool_size;\n' | sql)" = 67108864
+          echo CAPACITY_DB_BUFFER_POOL_BYTES=67108864
           sql <<SQL
           CREATE DATABASE orgresource_cpx_1a2b3c4d5e6f;
           CREATE USER 'image_migrator'@'127.0.0.1' IDENTIFIED BY '$migration_password';
