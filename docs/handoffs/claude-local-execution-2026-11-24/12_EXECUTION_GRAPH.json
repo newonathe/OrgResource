@@ -5138,14 +5138,16 @@
   "bounded_resume_cursor": {
     "date": "2026-11-30 PHT",
     "path": "docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md",
-    "ref": "777add08ed90f2f1bba9686f7946bc6d61dc10e3",
-    "blob": "3b1e5712d925b39c45dcd07dcd9c51a565265d1b",
+    "ref": "2f8cb7145aaabe4c6b6f30da910c24d0a617e48e",
+    "blob": "46f98e3b5eb065910607b807962c57efd013b3e7",
     "state": "CURRENT",
-    "user_report": "Sol High allowance exhausted in approximately five minutes; local metrics unknown",
-    "next": "Resume through the active execution cursor with risk-routed GOAT, applicable local Superpowers and resource-efficient inline execution; inspect actual local state and implement next eligible Report214 slice. No repeated broad planning or history loading; quality and safety gates unchanged.",
+    "user_report": "Codex allowance exhausted in under40 minutes, exact metering unknown",
+    "next": "ChatGPT recovery/restore compatibility and academic source traceability; Codex actual pending native work and targeted Report218 residuals, QR/export/artifact proof; student recording/submission.",
     "scope": "UNCHANGED_REPORT214",
     "production": "BLOCKED",
     "private_L06": "HOLD",
-    "method": "GOAT + adapted Superpowers + owner-authorized resource-efficient execution; targeted retrieval, risk-adaptive effort, actual verification; no measured efficacy"
+    "method": "GOAT + adapted Superpowers + owner-authorized resource-efficient execution; targeted retrieval, risk-adaptive effort, actual verification; no measured efficacy",
+    "complementary_report": "docs/handoffs/claude-local-execution-2026-11-24/218_CHATGPT_COMPLEMENTARY_EXECUTION_AND_CPX_RECOVERY_AUDIT.md",
+    "complementary_report_ref": "44a45cbfb0eb3263ba0bbb8979837e455eeffac6"
   }
 }
