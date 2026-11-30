@@ -186,15 +186,24 @@ with contextlib.ExitStack() as managed:
     print("CPX09_DISABLED_BY_DEFAULT", disabled, flush=True)
     app = managed.enter_context(launch(command, app_port, "app-enabled",
                                       app_env | {"C1_OPS_HEALTH_ENABLED": "true"}))
+    def session_snapshot():
+        return (
+            sql(db, f"SELECT * FROM {schema}.SPRING_SESSION ORDER BY PRIMARY_ID;"),
+            sql(db, f"SELECT SESSION_PRIMARY_ID,ATTRIBUTE_NAME,HEX(ATTRIBUTE_BYTES) "
+                    f"FROM {schema}.SPRING_SESSION_ATTRIBUTES ORDER BY SESSION_PRIMARY_ID,ATTRIBUTE_NAME;"),
+        )
+
+    before_probes = session_snapshot()
     expect_ready(app, 200)
     fake_session = secrets.token_hex(16)
     assert probe(app, "/internal/health/live", "HEAD", fake_session) == 200
     assert probe(app, "/internal/health/ready", "HEAD", fake_session) == 200
+    assert session_snapshot() == before_probes
     assert probe(app, "/internal/health/ready", "POST", fake_session) == 403
     adjacent = probe(app, "/internal/health/ready/details")
     assert adjacent in (401, 403, 404), adjacent
     assert probe(app, "/api/departments") == 401
-    assert sql(db, f"SELECT COUNT(*) FROM {schema}.SPRING_SESSION;") == "0"
+    after_ordinary_routes = session_snapshot()
     print("CPX09_EXACT_STATELESS_STATUS_ROUTES", flush=True)
     history = f"{schema}.flyway_schema_history"
     affected_version = "8" if options.candidate else "6"
@@ -219,7 +228,7 @@ with contextlib.ExitStack() as managed:
     db = db_stack.enter_context(launch(server, db_port, "mysql-restart", env))
     assert sql(db, "SELECT @@server_uuid;") == server_uuid
     expect_ready(app, 200)
-    assert sql(db, f"SELECT COUNT(*) FROM {schema}.SPRING_SESSION;") == "0"
+    assert session_snapshot() == after_ordinary_routes
 assert not listeners(db_port) and not listeners(app_port)
 log = (work / "app-enabled.log").read_text(encoding="utf-8", errors="replace")
 for state in ("READY", "SCHEMA_UNAVAILABLE", "PROVENANCE_UNAVAILABLE"):
