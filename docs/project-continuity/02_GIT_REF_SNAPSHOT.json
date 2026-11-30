@@ -2569,5 +2569,15 @@
     "report_ref": "253e1568f2fb28527b6f2a6b85696b006085625c",
     "report_blob": "37d980e4a8134c70576b835caac848a14c79ae60",
     "scope": "VERIFIED_BOUNDED_ISOLATED_APPLICATION_TLS_CAPPED_RUNTIME_DIGEST_BUDGET_PROVIDER_OPEN"
+  },
+  "pre_final_codex_remote_20261201_provider_capability": {
+    "observed_date": "2026-12-01 PHT",
+    "product_sha": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "main_sha": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+    "staging_sha": "32a4687bd745bfd37b547867e5a72ae1ea623794",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/259_PROVIDER_CAPABILITY_AND_HANDOFF_PASS_ESTIMATE.md",
+    "report_ref": "be685503285ad18cf4e81a60f9fec551b7dfd014",
+    "report_blob": "23319b4607bcfafc116019cccbf9320e08efc6cb",
+    "scope": "SOURCE_ONLY_PROVIDER_CAPABILITY_DIFFERENCES_NO_LIVE_ACCEPTANCE"
   }
 }

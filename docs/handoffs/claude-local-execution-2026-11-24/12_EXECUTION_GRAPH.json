@@ -5577,8 +5577,8 @@
   },
   "pre_final_codex_remote_completion_20261201": {
     "date": "2026-12-01 PHT",
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/258_APPLICATION_TLS_DIGEST_BUDGET_ACTUAL_ACCEPTANCE.md",
-    "blob": "37d980e4a8134c70576b835caac848a14c79ae60",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/259_PROVIDER_CAPABILITY_AND_HANDOFF_PASS_ESTIMATE.md",
+    "blob": "23319b4607bcfafc116019cccbf9320e08efc6cb",
     "product": "2ea228ab2218d13c58db87e403297fc739f96437",
     "state": "OPEN",
     "tasks": [
@@ -5588,13 +5588,17 @@
       "ACD214-10",
       "ACD214-11"
     ],
-    "next": "Combined exact application TLS/capacity/replay/restart and digest-budget fixture actual VERIFIED_BOUNDED. Stop repeated CI/tuning absent material invalidation. Next owner/provider read-only capability confirmation per Report256/258: persistent 32MiB buffer pool, max_connections20, digest slots2000; custom scoped grants, binary truststore identity/nonroot readability, quota/rollback and live migration authority. No hosted change, spending, merge, private L06 or Codex dispatch. Academic Report249 rendering/clean-export/student tasks independent; native ChatGPT runtime unavailable.",
+    "next": "Tentative 1–2 ChatGPT passes to conditional handoff; update estimate on every continuation. Next reconcile exact V8–V11 migration dependencies, fresh backup/rollback, distinct authorization and final Codex dispatch, combine if feasible. Provider support response and owner/local/student gates separate; do not repeat passed tests, mutate hosting or launch Codex yet.",
     "verified_run": 46531020119,
-    "report_ref": "253e1568f2fb28527b6f2a6b85696b006085625c",
+    "report_ref": "be685503285ad18cf4e81a60f9fec551b7dfd014",
     "verified_job": 142244633968,
     "tls_verified_run": 46533471558,
     "tls_verified_job": 142253183173,
     "app_tls_verified_run": 46539217663,
-    "app_tls_verified_job": 142273198014
+    "app_tls_verified_job": 142273198014,
+    "tentative_remaining_passes": [
+      1,
+      2
+    ]
   }
 }
