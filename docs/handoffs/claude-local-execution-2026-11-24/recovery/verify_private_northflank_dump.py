@@ -1,0 +1,342 @@
+"""Owner-operated isolated Windows MySQL 8.0.46 dump recovery.
+Public-safe harness only. No private inputs in Git. Native execution NOT_RUN.
+Never point this at an existing database. No application startup or migration.
+"""
+import argparse
+import csv
+import gzip
+import hashlib
+import io
+import os
+from pathlib import Path
+import re
+import secrets
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+
+Q = chr(96)
+IDENT = re.compile(r"[A-Za-z0-9_]{1,64}\Z")
+CORE = {"department", "project", "resource", "resource_requirement",
+        "allocation", "flyway_schema_history"}
+CAP = 32 * 1024 * 1024
+
+
+class Stop(Exception):
+    pass
+
+
+def require(ok, code):
+    if not ok:
+        raise Stop(code)
+
+
+def ident(s):
+    require(bool(IDENT.fullmatch(s)), "UNSUPPORTED_IDENTIFIER")
+    return Q + s + Q
+
+
+def run():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--backup", required=True, type=Path)
+    parser.add_argument("--sha256", required=True)
+    parser.add_argument("--bytes", required=True, type=int)
+    parser.add_argument("--confirm-private-isolated-restore", action="store_true")
+    a = parser.parse_args()
+    require(os.name == "nt", "WINDOWS_REQUIRED")
+    require(a.confirm_private_isolated_restore, "EXPLICIT_CONFIRMATION_REQUIRED")
+    require(0 < a.bytes <= CAP, "COMPRESSED_SIZE_LIMIT")
+    backup = a.backup.resolve(strict=True)
+    require(backup.is_file() and backup.stat().st_size == a.bytes, "BACKUP_SIZE")
+    raw = backup.read_bytes()
+    require(len(raw) == a.bytes and
+            hashlib.sha256(raw).hexdigest().lower() == a.sha256.lower(),
+            "BACKUP_FINGERPRINT")
+    with gzip.GzipFile(fileobj=io.BytesIO(raw)) as gz:
+        dump = gz.read(CAP + 1)
+    require(len(dump) <= CAP, "UNCOMPRESSED_SIZE_LIMIT")
+    sql = dump.decode("utf-8", errors="strict")
+    table_re = re.compile(
+        r"(?im)^\s*CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?"
+        r"(?:(?:\x60([A-Za-z0-9_]+)\x60)\.)?\x60([A-Za-z0-9_]+)\x60")
+    matches = table_re.findall(sql)
+    tables = {name for _, name in matches}
+    require(len(matches) == len(tables) == 18 and CORE <= tables, "DUMP_TABLE_MARKERS")
+    for name in tables:
+        ident(name)
+    # Parse only conventional mysqldump schema headers; never rewrite the SQL.
+    use = set(re.findall(r"(?im)^\s*USE\s+\x60([A-Za-z0-9_]+)\x60\s*;", sql))
+    create = set(re.findall(
+        r"(?im)^\s*CREATE\s+(?:DATABASE|SCHEMA)\s+"
+        r"(?:(?:IF\s+NOT\s+EXISTS|/\*![0-9]+\s+IF\s+NOT\s+EXISTS\s*\*/)\s+)?"
+        r"\x60([A-Za-z0-9_]+)\x60", sql))
+    scopes = use | create | {schema for schema, _ in matches if schema}
+    require(len(scopes) <= 1, "MULTIPLE_DUMP_SCHEMAS")
+    schema = next(iter(scopes), "recovery" + secrets.token_hex(8))
+    ident(schema)
+    require(schema.lower() not in {"mysql", "sys", "information_schema", "performance_schema"},
+            "SYSTEM_SCHEMA_REFUSED")
+    require(not create or create == use == {schema}, "UNSUPPORTED_CREATE_DATABASE_HEADER")
+    home = Path(r"C:\Program Files\MySQL\MySQL Server 8.0").resolve(strict=True)
+    mysqld, mysql = home / "bin/mysqld.exe", home / "bin/mysql.exe"
+    require(mysqld.is_file() and mysql.is_file(), "MYSQL_BINARIES")
+    sys32 = Path(os.environ["SystemRoot"]) / "System32"
+    netstat, icacls, whoami = [sys32 / x for x in ("netstat.exe", "icacls.exe", "whoami.exe")]
+    env = {k: v for k, v in os.environ.items() if not k.upper().startswith(
+        ("MYSQL", "EXT_", "CPX_", "SPRING_", "C1_"))}
+    flags = subprocess.CREATE_NO_WINDOW
+
+    def call(args, *, data=None, timeout=30):
+        return subprocess.run([str(x) for x in args], input=data,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                              env=env, timeout=timeout, creationflags=flags)
+
+    for exe in (mysqld, mysql):
+        p = call([exe, "--no-defaults", "--version"])
+        require(p.returncode == 0 and b"Ver 8.0.46 " in p.stdout, "MYSQL_VERSION_MISMATCH")
+    print("BACKUP_AND_VERSION_PRECHECK=PASS", flush=True)
+    sid_result = call([whoami, "/user", "/fo", "csv", "/nh"])
+    require(sid_result.returncode == 0, "OWNER_SID_LOOKUP")
+    sid = next(csv.reader(sid_result.stdout.decode(errors="replace").splitlines()))[1].strip()
+    require(re.fullmatch(r"S-1-[0-9-]+", sid) is not None, "OWNER_SID_FORMAT")
+    # No cloud folder, repo or existing data directory is selected by the script.
+    parent = Path(os.environ["LOCALAPPDATA"]).resolve(strict=True)
+    work = Path(tempfile.mkdtemp(prefix="OrgResourcePrivateRecovery-", dir=parent))
+    data_dir = work / "data"
+    server = None
+    log = None
+    port = None
+    control_file = None
+    loader_file = None
+    success = False
+    graceful = False
+    stage = "WORKSPACE_ACL"
+    try:
+        acl = call([icacls, work, "/inheritance:r", "/grant:r",
+                    "*" + sid + ":(OI)(CI)F", "*S-1-5-18:(OI)(CI)F"])
+        require(acl.returncode == 0, "WORKSPACE_ACL")
+        env["MYSQL_TEST_LOGIN_FILE"] = str(work / "no-login.cnf")
+        require(not (work / "no-login.cnf").exists(), "LOGIN_FILE_PRESENT")
+
+        def listeners():
+            p = call([netstat, "-ano"], timeout=10)
+            require(p.returncode == 0, "LISTENER_INSPECTION_FAILED")
+            return [(parts[1], int(parts[4])) for line in p.stdout.decode(errors="replace").splitlines()
+                    if len(parts := line.split()) == 5 and parts[0].upper() == "TCP"
+                    and parts[2] in ("0.0.0.0:0", "[::]:0") and parts[4].isdigit()]
+
+        def on_port(entries):
+            return [(addr, pid) for addr, pid in entries if addr.rsplit(":", 1)[-1] == str(port)]
+
+        def owned():
+            require(server is not None and server.poll() is None, "OWNED_PROCESS_NOT_RUNNING")
+            entries = listeners()
+            require(on_port(entries) == [("127.0.0.1:" + str(port), server.pid)],
+                    "PORT_PID_MISMATCH")
+            require([(addr, pid) for addr, pid in entries if pid == server.pid] ==
+                    [("127.0.0.1:" + str(port), server.pid)], "UNEXPECTED_SERVER_LISTENER")
+
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+            sock.bind(("127.0.0.1", 0))
+            port = sock.getsockname()[1]
+        require(not on_port(listeners()), "PORT_ALREADY_IN_USE")
+        stage = "INITIALIZE_NEW_DATADIR"
+        require(not data_dir.exists(), "DATADIR_EXISTS")
+        base = [mysqld, "--no-defaults", "--basedir=" + str(home),
+                "--datadir=" + str(data_dir), "--console"]
+        init = call(base + ["--initialize-insecure"], timeout=180)
+        require(init.returncode == 0 and (data_dir / "auto.cnf").is_file(), "INITIALIZATION_FAILED")
+        uuid_match = re.search(r"(?im)^server-uuid\s*=\s*([0-9a-f-]{36})\s*$",
+                               (data_dir / "auto.cnf").read_text(encoding="ascii"))
+        require(uuid_match is not None, "NEW_SERVER_UUID_MISSING")
+        server_uuid = uuid_match.group(1).lower()
+        stage = "PRIVATE_CREDENTIALS"
+        root_pw, control_pw, loader_pw = (secrets.token_hex(32) for _ in range(3))
+        init_file = work / "startup.sql"
+        statements = [
+            "ALTER USER 'root'@'localhost' IDENTIFIED BY '" + root_pw + "';",
+            "CREATE USER 'recovery_control'@'127.0.0.1' IDENTIFIED BY '" + control_pw + "';",
+            "CREATE USER 'recovery_loader'@'127.0.0.1' IDENTIFIED BY '" + loader_pw + "';",
+            "GRANT SHUTDOWN ON *.* TO 'recovery_control'@'127.0.0.1';",
+        ]
+        if not create:
+            statements.append("CREATE DATABASE " + ident(schema) + " CHARACTER SET utf8mb4;")
+        statements.append("GRANT ALL PRIVILEGES ON " + ident(schema) +
+                          ".* TO 'recovery_loader'@'127.0.0.1';")
+        init_file.write_text("\n".join(statements) + "\n", encoding="ascii")
+        control_file, loader_file = work / "control.cnf", work / "loader.cnf"
+        for file, username, pw in ((control_file, "recovery_control", control_pw),
+                                   (loader_file, "recovery_loader", loader_pw)):
+            file.write_text("[client]\nuser=" + username + "\npassword=" + pw + "\n",
+                            encoding="ascii")
+
+        def client(file, statement, select_schema=False, timeout=30):
+            owned()
+            args = [mysql, "--defaults-file=" + str(file), "--no-login-paths",
+                    "--protocol=TCP", "--host=127.0.0.1", "--port=" + str(port),
+                    "--ssl-mode=REQUIRED", "--connect-timeout=3", "--skip-reconnect",
+                    "--batch", "--raw", "--skip-column-names", "--binary-mode",
+                    "--local-infile=0", "--default-character-set=utf8mb4"]
+            if select_schema:
+                args.append("--database=" + schema)
+            return call(args, data=statement, timeout=timeout)
+
+        def query(statement):
+            p = client(loader_file, statement.encode("utf-8"), select_schema=True)
+            require(p.returncode == 0, "RECOVERY_QUERY_FAILED")
+            return p.stdout.decode("utf-8", errors="strict").splitlines()
+
+        stage = "START_OWNED_SERVER"
+        require(not on_port(listeners()), "PORT_ALREADY_IN_USE")
+        log = (work / "server.log").open("xb")
+        server = subprocess.Popen([str(x) for x in base + [
+            "--port=" + str(port), "--bind-address=127.0.0.1", "--mysqlx=OFF",
+            "--named-pipe=OFF", "--shared-memory=OFF", "--skip-name-resolve",
+            "--pid-file=" + str(work / "server.pid"),
+            "--init-file=" + str(init_file), "--skip-log-bin",
+            "--local-infile=OFF", "--secure-file-priv=NULL", "--event-scheduler=OFF",
+            "--partial-revokes=ON", "--max-connections=8", "--innodb-buffer-pool-size=64M"]],
+            cwd=work, env=env, stdin=subprocess.DEVNULL, stdout=log,
+            stderr=subprocess.STDOUT, creationflags=flags)
+        deadline = time.monotonic() + 120
+        while not on_port(listeners()):
+            require(server.poll() is None and time.monotonic() < deadline, "SERVER_START_FAILED")
+            time.sleep(0.3)
+        owned()
+        stage = "VERIFY_OWNED_SERVER_IDENTITY"
+        p = client(control_file, b"SELECT @@server_uuid, @@datadir, @@port, VERSION(), "
+                   b"@@bind_address, @@global.local_infile, @@global.event_scheduler, "
+                   b"@@global.partial_revokes;")
+        require(p.returncode == 0, "SERVER_AUTH_OR_IDENTITY_FAILED")
+        fields = p.stdout.decode("utf-8").strip().split("\t")
+        require(len(fields) == 8 and fields[0].lower() == server_uuid
+                and Path(fields[1]).resolve() == data_dir.resolve()
+                and fields[2] == str(port) and fields[3] == "8.0.46"
+                and fields[4] == "127.0.0.1" and fields[5] == "0"
+                and fields[6] == "OFF" and fields[7] == "1", "SERVER_IDENTITY_MISMATCH")
+        init_file.unlink()
+        print("OWNED_LOOPBACK_IDENTITY=PASS", flush=True)
+        stage = "VERIFY_RESTORE_ACCOUNT"
+        # A conventional dump that creates its database must initially connect without a schema.
+        p = client(loader_file, b"SELECT CURRENT_USER();")
+        require(p.returncode == 0 and p.stdout.decode().strip() ==
+                "recovery_loader@127.0.0.1", "RESTORE_ACCOUNT_MISMATCH")
+        stage = "RESTORE_PRIVATE_DUMP"
+        p = client(loader_file, dump, select_schema=not create, timeout=120)
+        require(p.returncode == 0, "DUMP_IMPORT_FAILED")
+        print("SQL_IMPORT=PASS", flush=True)
+        stage = "SCHEMA_AND_FLYWAY"
+        restored = set(query("SELECT table_name FROM information_schema.tables "
+                             "WHERE table_schema=DATABASE() AND table_type='BASE TABLE';"))
+        require(restored == tables, "RESTORED_TABLE_SET_MISMATCH")
+        require(query("SELECT COUNT(*) FROM information_schema.tables WHERE "
+                      "table_schema=DATABASE() AND table_type<>'BASE TABLE';") == ["0"],
+                "UNEXPECTED_NONBASE_OBJECT")
+        history = [row.split("\t") for row in query(
+            "SELECT version, success, checksum FROM flyway_schema_history ORDER BY installed_rank;")]
+        require(len(history) == 7 and all(len(row) == 3 for row in history)
+                and [row[0] for row in history] == list(map(str, range(1, 8)))
+                and all(row[1] == "1" and re.fullmatch(r"-?[0-9]+", row[2]) for row in history),
+                "FLYWAY_HISTORY_NOT_SUCCESSFUL_V1_TO_V7")
+        print("TABLE_SET_MATCH=PASS")
+        print("RESTORED_TABLE_COUNT=18")
+        print("FLYWAY_VERSIONS=1,2,3,4,5,6,7")
+        print("FLYWAY_SUCCESS_COUNT=7")
+        print("FLYWAY_CHECKSUMS=" + ",".join(row[2] for row in history))
+        stage = "TABLE_AND_ROW_CHECKS"
+        counts = {}
+        for name in sorted(tables):
+            count = query("SELECT COUNT(*) FROM " + ident(name) + ";")
+            require(len(count) == 1 and count[0].isdigit(), "ROW_COUNT_INVALID")
+            counts[name] = int(count[0])
+            result = [row.split("\t") for row in query("CHECK TABLE " + ident(name) + ";")]
+            require(bool(result) and all(len(row) == 4 for row in result)
+                    and all(row[2].lower() == "status" and row[3] == "OK" for row in result),
+                    "CHECK_TABLE_FAILED")
+        print("TABLE_CHECKS_PASSED=18")
+        print("TOTAL_RESTORED_ROWS=" + str(sum(counts.values())))
+        print("NONEMPTY_TABLE_COUNT=" + str(sum(n > 0 for n in counts.values())))
+        for name in sorted(CORE - {"flyway_schema_history"}):
+            print("CORE_ROW_COUNT_" + name.upper() + "=" + str(counts[name]))
+        stage = "FOREIGN_KEY_CONSISTENCY"
+        fk_rows = query("SELECT table_name, constraint_name, column_name, referenced_table_schema,"
+                        " referenced_table_name, referenced_column_name FROM information_schema.key_column_usage "
+                        "WHERE table_schema=DATABASE() AND referenced_table_name IS NOT NULL "
+                        "ORDER BY table_name, constraint_name, ordinal_position;")
+        groups = {}
+        for row in fk_rows:
+            values = row.split("\t")
+            require(len(values) == 6, "FK_METADATA_INVALID")
+            child, constraint, col, ref_schema, parent_name, ref_col = values
+            require(ref_schema == schema and child in tables and parent_name in tables,
+                    "EXTERNAL_FK_REFUSED")
+            groups.setdefault((child, constraint, parent_name), []).append((col, ref_col))
+        for (child, _, parent_name), pairs in groups.items():
+            nonnull = " AND ".join("c." + ident(col) + " IS NOT NULL" for col, _ in pairs)
+            equal = " AND ".join("p." + ident(ref_col) + " = c." + ident(col) for col, ref_col in pairs)
+            orphan = query("SELECT COUNT(*) FROM " + ident(child) + " c WHERE " + nonnull +
+                           " AND NOT EXISTS (SELECT 1 FROM " + ident(parent_name) + " p WHERE " +
+                           equal + ");")
+            require(orphan == ["0"], "FOREIGN_KEY_ORPHANS")
+        print("FOREIGN_KEYS_CHECKED=" + str(len(groups)))
+        print("FOREIGN_KEY_ORPHANS=0")
+        success = True
+    except Stop as exc:
+        print("STOP_STAGE=" + stage)
+        print("STOP_REASON=" + str(exc))
+    except Exception as exc:
+        # Do not print exception messages, SQL, credentials or paths.
+        print("STOP_STAGE=" + stage)
+        print("STOP_EXCEPTION_TYPE=" + type(exc).__name__)
+    finally:
+        if server is not None:
+            if server.poll() is None:
+                try:
+                    # No SQL on cleanup unless the owned listener still matches.
+                    p = client(control_file, b"SHUTDOWN;", timeout=20)
+                    if p.returncode == 0:
+                        server.wait(timeout=30)
+                        graceful = server.returncode == 0
+                except Exception:
+                    pass
+            if server.poll() is None:
+                # Popen retains the handle of this process; never kill by name or arbitrary PID.
+                server.terminate()
+                try:
+                    server.wait(timeout=20)
+                except subprocess.TimeoutExpired:
+                    server.kill()
+                    server.wait(timeout=20)
+            print("OWNED_SERVER_STOPPED=" + ("PASS" if server.poll() is not None else "FAIL"))
+            print("GRACEFUL_SHUTDOWN=" + ("PASS" if graceful else "NOT_PROVEN"))
+        if log is not None:
+            log.close()
+        try:
+            require(server is None or server.poll() is not None, "OWNED_PROCESS_STILL_RUNNING")
+            if port is not None:
+                require(not on_port(listeners()), "RECOVERY_PORT_NOT_CLEAR")
+            require(work.parent.resolve() == parent and
+                    work.name.startswith("OrgResourcePrivateRecovery-") and not work.is_symlink(),
+                    "CLEANUP_PATH_MISMATCH")
+            shutil.rmtree(work)
+            cleaned = not work.exists()
+        except Exception:
+            cleaned = False
+        print("WORKSPACE_REMOVED=" + ("PASS" if cleaned else "FAIL"))
+    passed = success and graceful and cleaned
+    print("RECOVERY_RESULT=" + ("PASS_BOUNDED" if passed else "NOT_ACCEPTED"))
+    return 0 if passed else 1
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(run())
+    except Stop as exc:
+        print("STOP_REASON=" + str(exc))
+        sys.exit(1)
+    except Exception as exc:
+        print("STOP_EXCEPTION_TYPE=" + type(exc).__name__)
+        sys.exit(1)
