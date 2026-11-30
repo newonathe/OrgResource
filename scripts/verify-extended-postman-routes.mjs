@@ -35,13 +35,22 @@ function* requests(item) {
   }
 }
 
-function coverage(inventoryFile, files) {
+function coverage(inventoryFile, additionsFile, files) {
   const inventory = json(inventoryFile);
   if (!Array.isArray(inventory.routes) || inventory.expected_route_count !== inventory.routes.length) {
     throw new Error('Route inventory count does not match its declared count');
   }
-  const expected = new Set(inventory.routes.map(row => signature(row.verb, row.path)));
-  if (expected.size !== inventory.routes.length) throw new Error('Route inventory contains duplicate normalized routes');
+  const routes = [...inventory.routes];
+  if (additionsFile) {
+    const additions = json(additionsFile);
+    if (!Array.isArray(additions.routes) || additions.baseline_route_count !== inventory.routes.length
+      || additions.expected_route_count !== inventory.routes.length + additions.routes.length) {
+      throw new Error('Route additions do not match their declared baseline and combined counts');
+    }
+    routes.push(...additions.routes);
+  }
+  const expected = new Set(routes.map(row => signature(row.verb, row.path)));
+  if (expected.size !== routes.length) throw new Error('Route inventory contains duplicate normalized routes');
 
   const defined = new Set();
   let requestCount = 0;
@@ -61,12 +70,22 @@ function coverage(inventoryFile, files) {
 }
 
 const args = process.argv.slice(2);
-if (args.length === 1 || args.includes('--help')) {
-  console.error('Run from the repository root. Usage: node scripts/verify-extended-postman-routes.mjs [inventory.json collection.json ...]');
+const positional = args.slice();
+let additions;
+const additionsIndex = positional.indexOf('--additions');
+if (additionsIndex !== -1) {
+  [, additions] = positional.splice(additionsIndex, 2);
+}
+const invalid = positional.some(arg => arg.startsWith('--')) || positional.length === 1 || (additionsIndex !== -1 && !additions);
+if (invalid || args.includes('--help')) {
+  console.error('Run from the repository root. Usage: node scripts/verify-extended-postman-routes.mjs [inventory.json] [--additions overlay.json] [collection.json ...]');
   process.exitCode = args.includes('--help') ? 0 : 1;
 } else {
   try {
-    coverage(args[0] ?? 'evidence/C8/C8_ROUTE_INVENTORY.json', args.length > 0 ? args.slice(1) : defaults);
+    const candidate = directory + 'OrgResource-Extended-CPX-Candidate.postman_collection.json';
+    const defaultFiles = additions ? [...defaults, candidate] : defaults;
+    coverage(positional[0] ?? 'evidence/C8/C8_ROUTE_INVENTORY.json', additions,
+      positional.length > 0 ? positional.slice(1) : defaultFiles);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
