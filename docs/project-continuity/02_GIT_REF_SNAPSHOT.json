@@ -2380,4 +2380,14 @@
     "report_blob": "bdcaba78104794dcd497e44589b4ae94d9c45f6b",
     "scope": "SOURCE_ONLY; deterministic 121-route/331-request reconciliation; no native or instructor acceptance"
   }
+,
+  "entity_repository_report221": {
+    "observed_date": "2026-11-30 PHT",
+    "product_ref": "feat/orgresource-cpx-successor-20261129",
+    "product_sha": "d3b5aa746ef6052d63e075a52b80559ccff5386f",
+    "handoff_report_ref": "398d525996766d330731bed14f3336c56a43701d",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/221_EXTENDED_C_ENTITY_TABLE_REPOSITORY_AND_LIFECYCLE_REFERENCE.md",
+    "report_blob": "3414d5b5b16c0164817a89c043c728355eca1ec9",
+    "scope": "SOURCE_ONLY; 20 expected tables; 13 mapped classes; 116 custom declarations; runtime parity NOT_RUN"
+  }
 }
