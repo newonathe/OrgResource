@@ -5574,5 +5574,22 @@
       "A241-04",
       "A241-05"
     ]
+  },
+  "pre_final_codex_remote_completion_20261201": {
+    "date": "2026-12-01 PHT",
+    "report": "docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md",
+    "blob": "ef25df341e8a77af3ece15f800436f2d7e3d93ac",
+    "product": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "state": "OPEN",
+    "tasks": [
+      "ACD214-05",
+      "ACD214-08",
+      "ACD214-09",
+      "ACD214-10",
+      "ACD214-11"
+    ],
+    "next": "Owner reports 40% weekly Codex allowance: hold dispatch, ChatGPT finish all eligible remote work or record genuine blockers; 32MiB capped auth/restart actual PASS, runtime-only candidate run46530365777 pending. Document generation separate lane; preserve local final package/rehearsal and student duties.",
+    "verified_run": 46529247580,
+    "pending_run": 46530365777
   }
 }
