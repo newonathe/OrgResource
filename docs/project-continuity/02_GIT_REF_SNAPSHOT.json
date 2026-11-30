@@ -2390,4 +2390,14 @@
     "report_blob": "3414d5b5b16c0164817a89c043c728355eca1ec9",
     "scope": "SOURCE_ONLY; 20 expected tables; 13 mapped classes; 116 custom declarations; runtime parity NOT_RUN"
   }
+,
+  "sole_product_guide222": {
+    "observed_date": "2026-11-30 PHT",
+    "product_ref": "feat/orgresource-cpx-successor-20261129",
+    "product_sha": "d3b5aa746ef6052d63e075a52b80559ccff5386f",
+    "handoff_report_ref": "08299c851d1fe59a7efc91c2ae86d6ecf1b703c9",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/222_EXTENDED_C_PROJECT_GUIDE_MANUSCRIPT.md",
+    "report_blob": "aecb14b07d91075fdef983ad8f45294ab6603ee5",
+    "scope": "SOURCE_ONLY; sole-product guide manuscript; 121 request rows; render and native acceptance pending"
+  }
 }
