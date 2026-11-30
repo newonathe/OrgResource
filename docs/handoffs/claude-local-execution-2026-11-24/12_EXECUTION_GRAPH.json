@@ -5445,5 +5445,26 @@
       "A241-04",
       "A241-05"
     ]
+  },
+  "evaluator_setup_and_recording_correction_contract": {
+    "date": "2026-11-30 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/242_EVALUATOR_SETUP_AND_RECORDING_CORRECTION_CONTRACT.md",
+    "blob": "75b6915080c668ba62715634a0aa366817aa8be2",
+    "product": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "state": "OPEN",
+    "tasks": [
+      "ACD214-05",
+      "ACD214-09",
+      "ACD214-10",
+      "ACD214-11"
+    ],
+    "next": "Local owner/Codex apply Report242 private document-only amendments, hash-check and render originals/revisions, verify 121 route rows/27 scenes, execute clean-export evaluator setup and rehearsal; retain external gates.",
+    "findings": [
+      "A241-01",
+      "A241-02",
+      "A241-03",
+      "A241-04",
+      "A241-05"
+    ]
   }
 }
