@@ -725,3 +725,7 @@ Report253 establishes isolated packaged-driver bounded acceptance; preserves bot
 ## Current — application TLS integration candidate (PC-20261201-324)
 
 Report254 preserves prior actual passes and adds a verification-only workflow for actual application TLS configuration and capped runtime. Offline fictional guard unchanged; no live migration/host changes. Inspect application TLS run46535830738/job142261404357 exact 86aaa6880681c837a15751b190eacabd4d6679cb; resolve only observed material failures and retain earlier receipts. Provider persistent tuning, managed scoped grants, live TLS, remote migration/rollback and independent gates open; no host change or Codex dispatch. Academic native/document/student gates remain separate.
+
+## Current — application TLS partial pass and capacity failure (PC-20261201-325)
+
+Report255 retains actual security evidence and failed combined margin; successor tests one connection-sizing hypothesis with unchanged oracles, no provider recommendation or mutation. Inspect exact application TLS connection-budget successor run46537656757/job142267763705 at d4dab95d6f4b76f66cca998e905407eb1373e183; preserve original failed 15% margin, bounded TLS startup/refusal evidence and earlier separate passes. If fails, inspect memory and connection diagnostics; stop speculative tuning. Provider persistent tuning, custom grants, live TLS, migration/rollback and independent gates open. No host change or Codex dispatch; academic native/document/student gates separate.

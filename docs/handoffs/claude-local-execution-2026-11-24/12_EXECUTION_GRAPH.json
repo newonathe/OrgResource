@@ -5577,8 +5577,8 @@
   },
   "pre_final_codex_remote_completion_20261201": {
     "date": "2026-12-01 PHT",
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/254_APPLICATION_TLS_INTEGRATION_CANDIDATE.md",
-    "blob": "795e81b994cc64e82ab52def7eb8b4bf05e1e094",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/255_APPLICATION_TLS_ACTUAL_FAILURE_AND_CONNECTION_BUDGET.md",
+    "blob": "512c55c55b2260971c4635c44dc562d84c5f5c18",
     "product": "2ea228ab2218d13c58db87e403297fc739f96437",
     "state": "OPEN",
     "tasks": [
@@ -5588,12 +5588,12 @@
       "ACD214-10",
       "ACD214-11"
     ],
-    "next": "Inspect application TLS run46535830738/job142261404357 exact 86aaa6880681c837a15751b190eacabd4d6679cb; resolve only observed material failures and retain earlier receipts. Provider persistent tuning, managed scoped grants, live TLS, remote migration/rollback and independent gates open; no host change or Codex dispatch. Academic native/document/student gates remain separate.",
+    "next": "Inspect exact application TLS connection-budget successor run46537656757/job142267763705 at d4dab95d6f4b76f66cca998e905407eb1373e183; preserve original failed 15% margin, bounded TLS startup/refusal evidence and earlier separate passes. If fails, inspect memory and connection diagnostics; stop speculative tuning. Provider persistent tuning, custom grants, live TLS, migration/rollback and independent gates open. No host change or Codex dispatch; academic native/document/student gates separate.",
     "verified_run": 46531020119,
-    "pending_run": 46535830738,
-    "report_ref": "144857b38d35bc8988faf56d4ed3087345f6b123",
+    "pending_run": 46537656757,
+    "report_ref": "df88221a17bdce384b838ae225d902164e1d86e0",
     "verified_job": 142244633968,
-    "pending_job": 142261404357,
+    "pending_job": 142267763705,
     "tls_verified_run": 46533471558,
     "tls_verified_job": 142253183173
   }
