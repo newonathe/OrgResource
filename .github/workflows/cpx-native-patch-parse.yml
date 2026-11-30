@@ -1,0 +1,27 @@
+name: CPX native patch application and syntax only
+on:
+  push:
+    branches: [verify/cpx-native-patch-parse-20261130]
+    paths:
+      - '.github/workflows/cpx-native-patch-parse.yml'
+      - 'docs/handoffs/claude-local-execution-2026-11-24/238_VERIFY_NATIVE_PATCH_SYNTAX.py'
+permissions:
+  contents: read
+jobs:
+  patch-syntax:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Fetch exact public product commit
+        run: git fetch --no-tags --depth=1 https://github.com/newonathe/OrgResource.git d3b5aa746ef6052d63e075a52b80559ccff5386f
+      - name: Apply exact patches to temporary source files and parse only
+        shell: pwsh
+        env:
+          PYTHONOPTIMIZE: ''
+        run: |
+          python 'docs/handoffs/claude-local-execution-2026-11-24/238_VERIFY_NATIVE_PATCH_SYNTAX.py'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
