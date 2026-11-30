@@ -2370,4 +2370,14 @@
     "report_blob": "c0e5f5296ec13eef7a0daa82e02fadfe192cb099",
     "scope": "SOURCE_ONLY; candidate recovery NOT_RUN; hosting BLOCKED; no source mutation"
   }
+,
+  "academic_traceability_report220": {
+    "observed_date": "2026-11-30 PHT",
+    "product_ref": "feat/orgresource-cpx-successor-20261129",
+    "product_sha": "d3b5aa746ef6052d63e075a52b80559ccff5386f",
+    "handoff_report_ref": "159799e69d86582668b94e9c251ac1a9c9cb08d6",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/220_EXTENDED_C_ACADEMIC_TRACEABILITY_AND_ROUTE_POSTMAN_MAP.md",
+    "report_blob": "bdcaba78104794dcd497e44589b4ae94d9c45f6b",
+    "scope": "SOURCE_ONLY; deterministic 121-route/331-request reconciliation; no native or instructor acceptance"
+  }
 }
