@@ -1,5 +1,9 @@
 # 04 — Decisions, contradictions and supersession register
 
+## Render preparation — Report225
+
+Guide224 corrected stock ledger/receipt effects, image limits and isolated setup. Optional layout helper preserves all counted data cells and removes explicit internal editorial references. Actual PDF/DOCX conversion and visual QA remain NOT_RUN due to unavailable runtime; reuse actual local renderer and manuscripts. [Report225](../handoffs/claude-local-execution-2026-11-24/225_ACADEMIC_RENDER_PREFLIGHT_AND_SETUP_RECONCILIATION.md). No new source or permission change.
+
 ## Current integrated project guide — Guide224
 
 [Guide224](../handoffs/claude-local-execution-2026-11-24/224_EXTENDED_C_INTEGRATED_PROJECT_GUIDE.md) supersedes Guide222 as manuscript, retaining its core operation/request content and incorporating Report221 database/repository appendix and 93 additional bounded source contracts. All 121 route/class/method rows match Script223; 27 scene IDs resolve. Source mapping does not prove every behavior/error; final rendering, actual package/runtime and human gates remain. No source edit or new authorization.
