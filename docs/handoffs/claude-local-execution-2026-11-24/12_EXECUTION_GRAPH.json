@@ -5200,5 +5200,21 @@
       "ACD214-10"
     ],
     "next": "Codex recover local state ACD214-01; if QR decode still unresolved use Report227 test-only patch, then exact independent decode and Report226 remaining gates. No new product writes or broad rerun."
+  },
+  "cpx_directed_recovery_candidate": {
+    "date": "2026-11-30 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/228_DIRECTED_RECOVERY_PROBE_CANDIDATE.md",
+    "patch": "docs/handoffs/claude-local-execution-2026-11-24/228_DIRECTED_RECOVERY_PROBE.patch",
+    "ref": "2447bdcb0ccd886ac3a5d47ba5615baeb52c564c",
+    "product_sha": "d3b5aa746ef6052d63e075a52b80559ccff5386f",
+    "status": "CANDIDATE",
+    "text_checks": "3/3 hunks, 3/3 drift refusal",
+    "native": "NOT_RUN",
+    "tasks": [
+      "ACD214-01",
+      "ACD214-05",
+      "ACD214-10"
+    ],
+    "next": "Recover actual local state ACD214-01; if unresolved apply Report228 optional test-only probe to owned candidate and inspect actual replay/refusal observations; then remaining Report226 checks. No broad reruns or production changes."
   }
 }

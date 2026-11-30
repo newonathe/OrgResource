@@ -675,3 +675,6 @@
 "docs/handoffs/claude-local-execution-2026-11-24/227_QR_NATIVE_CAPTURE_CANDIDATE.md","012a4b6c97761fbb8eea755a3cf51615cbc293c0","5099","100644","f1d3227babb53858ed86b8d20ff32659c2c684ab","FULL source audit and candidate"
 "docs/handoffs/claude-local-execution-2026-11-24/227_QR_NATIVE_CAPTURE.patch","93966c32d56326e2db16130b6a69357ea4cadefa","2571","100644","f1d3227babb53858ed86b8d20ff32659c2c684ab","PATCH deterministic text checks; native NOT_RUN"
 "docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md","dce8007ce4b746c79e10ec3800a9816d3976d0aa","14903","100644","f1d3227babb53858ed86b8d20ff32659c2c684ab","FULL active optional QR pointer"
+"docs/handoffs/claude-local-execution-2026-11-24/228_DIRECTED_RECOVERY_PROBE_CANDIDATE.md","d49f1a8ee3e780129bb1851152feb29a7d95eaaf","4963","100644","2447bdcb0ccd886ac3a5d47ba5615baeb52c564c","FULL source audit and candidate"
+"docs/handoffs/claude-local-execution-2026-11-24/228_DIRECTED_RECOVERY_PROBE.patch","3011f289e85129d23ea9fec2af7f658f2f507c98","9472","100644","2447bdcb0ccd886ac3a5d47ba5615baeb52c564c","PATCH deterministic text checks; native NOT_RUN"
+"docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md","6d8afde39b96bfef52fe23030d6e4be2db78e266","15526","100644","2447bdcb0ccd886ac3a5d47ba5615baeb52c564c","FULL active conditional recovery pointer"
