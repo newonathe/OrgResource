@@ -1,4 +1,4 @@
-name: Fictional capped candidate startup and read smoke
+name: Fictional dual-capped candidate startup and read smoke
 
 on:
   push:
@@ -38,7 +38,7 @@ jobs:
             if [[ -n "$db" ]]; then docker rm -fv "$db" >/dev/null || status=1; fi
             return "$status"
           }
-          trap 'rc=$?; if [[ "$rc" != 0 && -n "$app" ]]; then docker inspect "$app" --format "CAPACITY_FAILURE_STATE running={{.State.Running}} oom={{.State.OOMKilled}} exit={{.State.ExitCode}} restart={{.RestartCount}}" || true; docker exec "$app" sh -c "cat /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.events /sys/fs/cgroup/cpu.stat; grep -E \"^(anon|file|inactive_file) \" /sys/fs/cgroup/memory.stat" || true; fi; cleanup || rc=1; rm -rf -- "$work"; exit "$rc"' EXIT
+          trap 'rc=$?; if [[ "$rc" != 0 && -n "$db" ]]; then docker inspect "$db" --format "CAPACITY_DB_FAILURE_STATE running={{.State.Running}} oom={{.State.OOMKilled}} exit={{.State.ExitCode}} restart={{.RestartCount}}" || true; docker exec "$db" sh -c "cat /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.events /sys/fs/cgroup/cpu.stat" || true; fi; if [[ "$rc" != 0 && -n "$app" ]]; then docker inspect "$app" --format "CAPACITY_FAILURE_STATE running={{.State.Running}} oom={{.State.OOMKilled}} exit={{.State.ExitCode}} restart={{.RestartCount}}" || true; docker exec "$app" sh -c "cat /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.events /sys/fs/cgroup/cpu.stat; grep -E \"^(anon|file|inactive_file) \" /sys/fs/cgroup/memory.stat" || true; fi; cleanup || rc=1; rm -rf -- "$work"; exit "$rc"' EXIT
           mkdir "$work/context"
           git archive "$product" -- extended/backend/pom.xml extended/backend/src \
             extended/frontend/package.json extended/frontend/package-lock.json \
@@ -87,8 +87,14 @@ jobs:
           app_password=$(openssl rand -hex 24)
           printf '%s\n' "MYSQL_ROOT_PASSWORD=$root_password" > "$work/mysql.env"
           chmod 600 "$work/mysql.env"
-          db=$(docker run -d --network none --env-file "$work/mysql.env" "$mysql_image" \
+          db=$(docker run -d --network none --env-file "$work/mysql.env" \
+               --memory=512000000 --memory-swap=512000000 --cpus=0.2 "$mysql_image" \
                --bind-address=127.0.0.1 --mysqlx=0 --skip-log-bin)
+          test "$(docker inspect "$db" --format '{{.HostConfig.Memory}} {{.HostConfig.MemorySwap}} {{.HostConfig.NanoCpus}}')" = "512000000 512000000 200000000"
+          test "$(docker exec "$db" cat /sys/fs/cgroup/memory.max)" = 512000000
+          test "$(docker exec "$db" cat /sys/fs/cgroup/memory.swap.max)" = 0
+          docker exec "$db" cat /sys/fs/cgroup/cpu.max | awk 'NF==2 && $1*5==$2 {ok=1} END{exit !ok}'
+          echo CAPACITY_DB_LIMITS_CONFIRMED
           sql() {
             docker exec -i -e "MYSQL_PWD=$root_password" "$db" \
               mysql --protocol=tcp --host=127.0.0.1 --user=root --batch --skip-column-names --connect-timeout=2
@@ -288,6 +294,19 @@ jobs:
               run().catch(e=>{console.error(e.message);process.exitCode=1});
             '
             sample postread
+            docker exec "$db" sh -c 'cat /sys/fs/cgroup/memory.current; cat /sys/fs/cgroup/memory.stat; cat /sys/fs/cgroup/memory.events; cat /sys/fs/cgroup/cpu.stat' > "$work/db-sample.txt"
+            python3 - "$work/db-sample.txt" <<'PY'
+          import sys
+          lines=open(sys.argv[1]).read().splitlines()
+          current=int(lines[0])
+          fields=dict((k,int(v)) for k,v in (line.split() for line in lines[1:]))
+          print("CAPACITY_DB_POSTREAD", "current",current,"working_estimate",max(0,current-fields["inactive_file"]),
+                "anon",fields["anon"],"file",fields["file"],"max_events",fields["max"],
+                "oom",fields["oom"],"oom_kill",fields["oom_kill"],"nr_throttled",fields["nr_throttled"])
+          assert fields["oom"]==fields["oom_kill"]==0
+          assert max(0,current-fields["inactive_file"]) <= 435200000, "Proposed DB working-set headroom unmet"
+          PY
+            test "$(docker inspect "$db" --format '{{.State.Running}} {{.State.OOMKilled}} {{.RestartCount}}')" = 'true false 0'
             test "$(docker inspect "$app" --format '{{.State.Running}} {{.State.OOMKilled}} {{.RestartCount}}')" = 'true false 0'
             echo "ORGRESOURCE_CPX_CONTAINER_FLYWAY_OK:$actual"
             echo CAPACITY_CAPPED_READ_SMOKE_COMPLETE
