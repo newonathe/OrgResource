@@ -39,9 +39,9 @@ diff --git a/scripts/extended-c-backup.ps1 b/scripts/extended-c-backup.ps1
 +    if (-not $cpxWork.PSIsContainer -or -not $cpxData.PSIsContainer -or -not $cpxMysql.PSIsContainer -or
 +            $cpxWork.Name -cnotmatch '^cpx-(catalog|recovery)-[A-Za-z0-9_-]+$' -or
 +            $cpxWork.Parent.FullName -ine $cpxTarget -or
-+            $cpxData.Name -cnotin @('data','restore-data') -or
++            $cpxData.Name -cne $(if ($Mode -eq 'Backup') { 'data' } else { 'restore-data' }) -or
 +            $cpxData.Parent.FullName -ine $cpxWork.FullName -or
-+            (Split-Path -Parent $archivePath) -ine $cpxWork.FullName -or
++            (Split-Path -Parent $archivePath) -ine $cpxWork.FullName -or (Split-Path -Leaf $archivePath) -cnotmatch '^[A-Za-z0-9_-]+\.aesgcm$' -or
 +            $cpxWork.FullName.StartsWith('\\') -or $cpxData.FullName.StartsWith('\\') -or
 +            $cpxMysql.FullName.StartsWith('\\')) {
 +        throw 'CPX_BACKUP_PRIVATE_PATH_REQUIRED'
@@ -97,7 +97,7 @@ diff --git a/scripts/extended-c-backup.ps1 b/scripts/extended-c-backup.ps1
 +function Assert-CpxBackupIdentity {
 +    if (-not $CpxDisposableAcceptance) { return }
 +    Assert-CpxBackupListener
-+    $identity = (Read-BackupSqlScalar "SELECT CONCAT_WS(CHAR(9),DATABASE(),@@server_uuid,VERSION(),@@datadir)") -split '\t'
++    $identity = ([Text.Encoding]::UTF8.GetString((Invoke-BackupMysql 'mysql' @('--batch','--raw','--skip-column-names',"--database=$Schema","--execute=SELECT CONCAT_WS('|',DATABASE(),@@server_uuid,VERSION(),@@datadir)") $null 4096)).Trim()) -split '\|'
 +    if ($identity.Count -ne 4 -or $identity[0] -cne $Schema -or
 +            $identity[1] -cne $env:CPX_BACKUP_SERVER_UUID -or $identity[2] -cnotmatch '^8\.0\.[0-9]+$' -or
 +            [IO.Path]::GetFullPath($identity[3]).TrimEnd([char[]]@('\','/')) -ine $cpxData.FullName.TrimEnd([char[]]@('\','/'))) {
