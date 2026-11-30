@@ -195,6 +195,7 @@ jobs:
               --memory=512000000 --memory-swap=512000000 --cpus=0.2 \
               -e 'JAVA_TOOL_OPTIONS=-Xms64m -Xmx192m -XX:+UseSerialGC' \
               -e SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE=2 \
+              -e SPRING_JERSEY_SERVLET_LOAD_ON_STARTUP=1 \
               -e SPRING_PROFILES_ACTIVE=cpx-candidate -e C1_OPS_HEALTH_ENABLED=true "$image")
             test "$(docker inspect "$app" --format '{{.HostConfig.Memory}} {{.HostConfig.MemorySwap}} {{.HostConfig.NanoCpus}}')" = "512000000 512000000 200000000"
             test "$(docker inspect "$app" --format '{{.HostConfig.NetworkMode}}')" = "container:$db"
