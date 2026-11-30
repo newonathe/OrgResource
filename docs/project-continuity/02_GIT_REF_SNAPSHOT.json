@@ -2410,4 +2410,16 @@
     "report_blob": "2e86b8c48fb53d4e8e2e5258050cbc700af2b2c8",
     "scope": "SOURCE_ONLY; 27 planned scenes and 121 route mappings; actual rehearsal/render/native proof pending"
   }
+,
+  "integrated_guide224": {
+    "observed_date": "2026-11-30 PHT",
+    "product_ref": "feat/orgresource-cpx-successor-20261129",
+    "product_sha": "d3b5aa746ef6052d63e075a52b80559ccff5386f",
+    "handoff_report_ref": "eef73b90ec8e7de7d0d4e65d7d1305de695e7572",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/224_EXTENDED_C_INTEGRATED_PROJECT_GUIDE.md",
+    "report_blob": "f97a9ef07cca0e49292417e54514d1e251cde620",
+    "script_ref": "187da4dc2c79578a72dde5558321c5421c4e4845",
+    "script_blob": "058f4ebc92422ef981591d7fe7030c198def7c61",
+    "scope": "SOURCE_ONLY; integrated guide/scene cross-check; no runtime/render acceptance"
+  }
 }
