@@ -235,6 +235,19 @@ jobs:
                       metadata=await fetch(origin+"/api/v2/demo/metadata",{signal:AbortSignal.timeout(4000)});
                     } catch (e) {
                       console.error("CAPACITY_METADATA_TRANSPORT="+e.name+" ELAPSED_MS="+Math.round(performance.now()-start));
+                      if(e.name==="TimeoutError") {
+                        // Diagnostic only: cold failure stays fatal even if warm read passes.
+                        await new Promise(resolve=>setTimeout(resolve,30000));
+                        const warmStart=performance.now();
+                        try {
+                          const warm=await fetch(origin+"/api/v2/demo/metadata",{signal:AbortSignal.timeout(4000)});
+                          const status=warm.status;
+                          const valid=warm.ok && (await warm.json())?.data?.catalogEnabled===true;
+                          console.log("CAPACITY_WARM_DIAGNOSTIC status="+status+" valid="+valid+" elapsed_ms="+Math.round(performance.now()-warmStart));
+                        } catch(warmError) {
+                          console.log("CAPACITY_WARM_DIAGNOSTIC transport="+warmError.name+" elapsed_ms="+Math.round(performance.now()-warmStart));
+                        }
+                      }
                       throw new Error("CPX candidate metadata is unavailable");
                     }
                     console.log("CAPACITY_METADATA_STATUS="+metadata.status+" ELAPSED_MS="+Math.round(performance.now()-start));
