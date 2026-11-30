@@ -5466,5 +5466,19 @@
       "A241-04",
       "A241-05"
     ]
+  },
+  "simple_review_guide_and_northflank_setup": {
+    "date": "2026-11-30 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/243_SIMPLE_REVIEW_GUIDE_AND_NORTHFLANK_SETUP.md",
+    "blob": "b109ca01dfe04e940a577e04219b8371de5ccb45",
+    "product": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "state": "OPEN",
+    "tasks": [
+      "ACD214-05",
+      "ACD214-09",
+      "ACD214-10",
+      "ACD214-11"
+    ],
+    "next": "Owner supplies sanitized existing Northflank service Overview; ChatGPT reconciles exact target/config before any approved change. Locally render concise FreshStock-style guide manuscript with Report242 safe appendix; verify clean-export startup and layout. Retain long reference privately."
   }
 }
