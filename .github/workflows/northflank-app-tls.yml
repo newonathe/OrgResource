@@ -127,7 +127,7 @@ jobs:
           db=$(docker run -d --network none --env-file "$work/mysql.env" \
                --mount "type=bind,source=$work/server-tls,target=/fixture-tls,readonly" \
                --memory=512000000 --memory-swap=512000000 --cpus=0.2 "$mysql_image" \
-               --bind-address=127.0.0.1 --mysqlx=0 --skip-log-bin --innodb-buffer-pool-size=32M --max-connections=20 \
+               --bind-address=127.0.0.1 --mysqlx=0 --skip-log-bin --innodb-buffer-pool-size=32M --max-connections=20 --performance-schema-digests-size=2000 \
                --require-secure-transport=ON --ssl-ca=/fixture-tls/ca.pem --ssl-cert=/fixture-tls/server.pem --ssl-key=/fixture-tls/server.key)
           test "$(docker inspect "$db" --format '{{.HostConfig.Memory}} {{.HostConfig.MemorySwap}} {{.HostConfig.NanoCpus}}')" = "512000000 512000000 200000000"
           test "$(docker exec "$db" cat /sys/fs/cgroup/memory.max)" = 512000000
@@ -147,15 +147,17 @@ jobs:
           echo CAPACITY_DB_BUFFER_POOL_BYTES=33554432
           test "$(printf 'SELECT @@GLOBAL.max_connections;\n' | sql)" = 20
           echo APP_TLS_DB_MAX_CONNECTIONS=20
+          test "$(printf 'SELECT @@GLOBAL.performance_schema_digests_size;\n' | sql)" = 2000
+          echo APP_TLS_DB_DIGEST_SLOTS=2000
           db_diagnostics() {
             sql <<'SQL'
           SELECT 'DB_CONFIG', @@GLOBAL.max_connections, @@GLOBAL.thread_cache_size,
                  @@GLOBAL.table_open_cache, @@GLOBAL.table_definition_cache,
-                 @@GLOBAL.innodb_buffer_pool_size;
+                 @@GLOBAL.innodb_buffer_pool_size, @@GLOBAL.performance_schema_digests_size;
           SELECT 'DB_STATUS', VARIABLE_NAME, VARIABLE_VALUE
           FROM performance_schema.global_status
           WHERE VARIABLE_NAME IN ('Threads_connected','Threads_cached','Threads_running',
-                                  'Max_used_connections','Connection_errors_max_connections')
+                                  'Max_used_connections','Connection_errors_max_connections','Performance_schema_digest_lost')
           ORDER BY VARIABLE_NAME;
           SELECT 'DB_MEMORY', SUBSTRING_INDEX(EVENT_NAME,'/',2), SUM(CURRENT_NUMBER_OF_BYTES_USED)
           FROM performance_schema.memory_summary_global_by_event_name
@@ -661,6 +663,13 @@ jobs:
             [[ "$peak_connections" =~ ^[0-9]+$ ]]
             test "$peak_connections" -lt 20
             echo "APP_TLS_DB_CONNECTION_BUDGET_PASS peak=$peak_connections"
+            digest_lost=$(printf "SELECT VARIABLE_VALUE FROM performance_schema.global_status WHERE VARIABLE_NAME='Performance_schema_digest_lost';\n" | sql)
+            test "$digest_lost" = 0
+            digest_slots=$(printf "SELECT COUNT(*) FROM performance_schema.events_statements_summary_by_digest WHERE DIGEST IS NOT NULL;\n" | sql)
+            [[ "$digest_slots" =~ ^[0-9]+$ ]]
+            test "$digest_slots" -gt 0
+            test "$digest_slots" -lt 2000
+            echo "APP_TLS_DB_DIGEST_BUDGET_PASS used=$digest_slots lost=$digest_lost"
             echo APP_TLS_CAPPED_RUNTIME_COMPLETE
           fi
           cleanup
