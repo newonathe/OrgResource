@@ -692,6 +692,22 @@
           "count": 1,
           "blob": "53d45316b03000d31b1308ff843b68a02d287222",
           "review": "FULL actual source projection/build and Windows patch syntax receipt; runtime/restore/Eclipse export remain open"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/239_NATIVE_DIRECTED_RESTORE_ECLIPSE_AND_ACADEMIC_RECEIPTS.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "703996aa83532602244e734017ca628aa7d496aa",
+          "ref": "dc171c0ab88bb14ba92d936225cdb00cc4237f38",
+          "review": "FULL reported local native receipt; ChatGPT cross-check remote source and CI only"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/240_FINAL_EXTENDED_C_NATIVE_DELIVERY_AND_OPEN_GATES.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "4c7b4d22b3ed0b994caa82413d7bb9a2aaa9a21d",
+          "ref": "dc171c0ab88bb14ba92d936225cdb00cc4237f38",
+          "review": "FULL reported local native receipt; ChatGPT cross-check remote source and CI only"
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
@@ -5960,6 +5976,22 @@
           "blob": "3b1e5712d925b39c45dcd07dcd9c51a565265d1b",
           "ref": "777add08ed90f2f1bba9686f7946bc6d61dc10e3",
           "review": "FULL updated execution cursor; local skills and scoped upstream/private guidance reviewed; no actual trial"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/239_NATIVE_DIRECTED_RESTORE_ECLIPSE_AND_ACADEMIC_RECEIPTS.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "703996aa83532602244e734017ca628aa7d496aa",
+          "ref": "dc171c0ab88bb14ba92d936225cdb00cc4237f38",
+          "review": "FULL reported local native receipt; ChatGPT cross-check remote source and CI only"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/240_FINAL_EXTENDED_C_NATIVE_DELIVERY_AND_OPEN_GATES.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "4c7b4d22b3ed0b994caa82413d7bb9a2aaa9a21d",
+          "ref": "dc171c0ab88bb14ba92d936225cdb00cc4237f38",
+          "review": "FULL reported local native receipt; ChatGPT cross-check remote source and CI only"
         }
       ],
       "authority": "Read exact current policy, user's latest request; no merge/deploy/host/later-phase without consent.",

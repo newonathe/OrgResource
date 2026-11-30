@@ -2,7 +2,7 @@
 
 ## Current — bounded execution intake (read before historical context)
 
-[ACTIVE_CODEX_EXECUTION_CURSOR.md](docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md) is the small resume cursor, now integrating GOAT, local Superpowers and risk-scaled resource-efficient execution. Owner reports rapid Codex usage exhaustion; exact local cause unknown. Read this header and cursor, then only active task sections, not these accumulated entry files or complete graph/ledger/topic/events. Report217 controls the current execution checkpoint; Report214 controls scope and Report215 retains historical prompt context. CPX01–10 integrated; final qualification and academic delivery remain. Scope, evidence and permissions unchanged.
+[ACTIVE_CODEX_EXECUTION_CURSOR.md](docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md) is the small resume cursor, now integrating GOAT, local Superpowers and risk-scaled resource-efficient execution. Owner reports rapid Codex usage exhaustion; exact local cause unknown. Read this header and cursor, then only active task sections, not these accumulated entry files or complete graph/ledger/topic/events. Report240 controls the current local delivery handback; Report214 controls scope and Report215 retains historical prompt context. Local Extended C package and native qualification reported complete at 2ea228a; student review/recording/submission and external production gates remain. Scope, evidence and permissions unchanged.
 
 ## Current resume packet — Report215
 
