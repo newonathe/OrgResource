@@ -1,0 +1,292 @@
+name: Fictional packaged schema database grant boundaries
+
+on:
+  push:
+    branches: [verify/northflank-grant-boundaries-20261201]
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build exact product and exercise isolated V11 database account boundaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          product=2ea228ab2218d13c58db87e403297fc739f96437
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --no-tags --depth=1 origin "$product"
+          test "$(git rev-parse FETCH_HEAD)" = "$product"
+          test "$(git diff --name-only "$product" HEAD)" = .github/workflows/northflank-capped-capacity.yml
+          echo "CAPACITY_PRODUCT=$product"
+          work=$(mktemp -d "$RUNNER_TEMP/orgresource-image.XXXXXX")
+          chmod 700 "$work"
+          app=
+          db=
+          probe_image=node:24-bookworm-slim@sha256:e0e989b967dacc279681ed81774b2ce9eeebbb0efb8e0c427573235bebf1eda1
+          mysql_image=mysql:8.0.46@sha256:62fb722c78b24245ddff1796a0fcee4a49cc5b87e0aaaf20c92d1da9e0a2497b
+          image="orgresource-candidate:$product"
+          cleanup() {
+            local status=0
+            if [[ -n "$app" ]]; then docker rm -f "$app" >/dev/null || status=1; fi
+            if [[ -n "$db" ]]; then docker rm -fv "$db" >/dev/null || status=1; fi
+            return "$status"
+          }
+          trap 'rc=$?; if [[ "$rc" != 0 && -n "$db" ]]; then docker inspect "$db" --format "CAPACITY_DB_FAILURE_STATE running={{.State.Running}} oom={{.State.OOMKilled}} exit={{.State.ExitCode}} restart={{.RestartCount}}" || true; docker exec "$db" sh -c "cat /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.events /sys/fs/cgroup/cpu.stat" || true; fi; if [[ "$rc" != 0 && -n "$app" ]]; then docker inspect "$app" --format "CAPACITY_FAILURE_STATE running={{.State.Running}} oom={{.State.OOMKilled}} exit={{.State.ExitCode}} restart={{.RestartCount}}" || true; docker exec "$app" sh -c "cat /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.events /sys/fs/cgroup/cpu.stat; grep -E \"^(anon|file|inactive_file) \" /sys/fs/cgroup/memory.stat" || true; fi; cleanup || rc=1; rm -rf -- "$work"; exit "$rc"' EXIT
+          mkdir "$work/context"
+          git archive "$product" -- extended/backend/pom.xml extended/backend/src \
+            extended/frontend/package.json extended/frontend/package-lock.json \
+            extended/frontend/index.html extended/frontend/eslint.config.js extended/frontend/NOTICE-qrcode-generator.txt \
+            extended/frontend/playwright.config.ts extended/frontend/tsconfig.json \
+            extended/frontend/vite.config.ts extended/frontend/src extended/frontend/e2e \
+            | tar -xf - -C "$work/context"
+          test -z "$(find "$work/context" -type l -print -quit)"
+          docker build --platform linux/amd64 --build-arg "SOURCE_COMMIT=$product" \
+            --iidfile "$work/image.id" -f deployment/northflank/Dockerfile -t "$image" "$work/context"
+          test "$(docker image inspect "$image" --format '{{.Config.User}}')" = 10001:10001
+          test "$(docker image inspect "$image" --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}')" = "$product"
+          printf 'ORGRESOURCE_IMAGE_BUILT:%s\n' "$(cat "$work/image.id")"
+
+          app=$(docker create --network none "$image")
+          docker cp "$app:/app/app.jar" "$work/app.jar"
+          docker rm "$app" >/dev/null
+          app=
+          python3 - "$work/app.jar" "$work/context" <<'PY'
+          from pathlib import Path
+          import hashlib
+          import sys
+          import zipfile
+          jar = Path(sys.argv[1])
+          src = Path(sys.argv[2]) / "extended/backend/src/main/resources/db/migration"
+          with zipfile.ZipFile(jar) as archive:
+              prefix = "BOOT-INF/classes/db/migration/"
+              expected = {prefix + p.name: p for p in src.glob("V*.sql")}
+              actual = [name for name in archive.namelist() if name.startswith(prefix) and name.endswith(".sql")]
+              assert len(actual) == len(expected) == 7 and set(actual) == set(expected)
+              for name, path in expected.items():
+                  assert archive.read(name) == path.read_bytes()
+              candidate = src.parent / "cpx-migration"
+              prefix = "BOOT-INF/classes/db/cpx-migration/"
+              additive = {prefix + p.name: p for p in candidate.glob("V*.sql")}
+              packaged = {name for name in archive.namelist() if name.startswith(prefix) and name.endswith(".sql")}
+              assert packaged == set(additive)
+              for name, path in additive.items():
+                  assert archive.read(name) == path.read_bytes()
+              assert "BOOT-INF/classes/static/index.html" in archive.namelist()
+          print("ORGRESOURCE_IMAGE_JAR_SHA256:" + hashlib.sha256(jar.read_bytes()).hexdigest())
+          PY
+
+          root_password=$(openssl rand -hex 24)
+          migration_password=$(openssl rand -hex 24)
+          app_password=$(openssl rand -hex 24)
+          printf '%s\n' "MYSQL_ROOT_PASSWORD=$root_password" > "$work/mysql.env"
+          chmod 600 "$work/mysql.env"
+          db=$(docker run -d --network none --env-file "$work/mysql.env" \
+               --memory=512000000 --memory-swap=512000000 --cpus=0.2 "$mysql_image" \
+               --bind-address=127.0.0.1 --mysqlx=0 --skip-log-bin)
+          test "$(docker inspect "$db" --format '{{.HostConfig.Memory}} {{.HostConfig.MemorySwap}} {{.HostConfig.NanoCpus}}')" = "512000000 512000000 200000000"
+          test "$(docker exec "$db" cat /sys/fs/cgroup/memory.max)" = 512000000
+          test "$(docker exec "$db" cat /sys/fs/cgroup/memory.swap.max)" = 0
+          docker exec "$db" cat /sys/fs/cgroup/cpu.max | awk 'NF==2 && $1*5==$2 {ok=1} END{exit !ok}'
+          echo CAPACITY_DB_LIMITS_CONFIRMED
+          sql() {
+            docker exec -i -e "MYSQL_PWD=$root_password" "$db" \
+              mysql --protocol=tcp --host=127.0.0.1 --user=root --batch --skip-column-names --connect-timeout=2
+          }
+          for attempt in $(seq 1 60); do
+            if [[ "$(printf 'SELECT 1;\n' | sql 2>/dev/null)" == 1 ]]; then break; fi
+            sleep 1
+          done
+          test "$(printf 'SELECT 1;\n' | sql)" = 1
+          sql <<SQL
+          CREATE DATABASE orgresource_cpx_1a2b3c4d5e6f;
+          CREATE USER 'image_migrator'@'127.0.0.1' IDENTIFIED BY '$migration_password';
+          CREATE USER 'image_runtime'@'127.0.0.1' IDENTIFIED BY '$app_password';
+          SQL
+          sql <<'SQL'
+          GRANT ALL PRIVILEGES ON `orgresource\_cpx\_1a2b3c4d5e6f`.* TO 'image_migrator'@'127.0.0.1';
+          SQL
+          url='jdbc:mysql://127.0.0.1:3306/orgresource_cpx_1a2b3c4d5e6f'
+          cat > "$work/app.env" <<ENV
+          EXT_DB_URL=$url
+          EXT_DB_USER=image_runtime
+          EXT_DB_PASSWORD=$app_password
+          EXT_DB_MIGRATION_URL=$url
+          EXT_DB_MIGRATION_USER=image_migrator
+          EXT_DB_MIGRATION_PASSWORD=$migration_password
+          EXT_SMS_ENABLED=false
+          EXT_REMINDER_MODE=DISABLED
+          ENV
+          chmod 600 "$work/app.env"
+          umask 077
+          cat > "$work/bootstrap.env" <<ENV
+          EXT_BOOTSTRAP_SLUG=image-smoke-fixture
+          EXT_BOOTSTRAP_ORG_NAME=Fictional image smoke workspace
+          EXT_BOOTSTRAP_USERNAME=image-smoke-owner
+          EXT_BOOTSTRAP_DISPLAY_NAME=Fictional Owner
+          EXT_BOOTSTRAP_PASSWORD=$(openssl rand -hex 24)
+          EXT_DB_USER=image_migrator
+          EXT_DB_PASSWORD=$migration_password
+          ENV
+          app=$(docker create --network "container:$db" --env-file "$work/app.env" --env-file "$work/bootstrap.env" "$image" --bootstrap)
+          docker start -a "$app" > "$work/bootstrap.log" 2>&1
+          test "$(docker inspect "$app" --format '{{.State.ExitCode}}')" = 0
+          docker rm "$app" >/dev/null
+          app=
+          actual=$(printf 'SELECT version FROM orgresource_cpx_1a2b3c4d5e6f.flyway_schema_history WHERE success=1 AND version IS NOT NULL ORDER BY installed_rank;\n' | sql | paste -sd ,)
+          test "$actual" = 1,2,3,4,5,6,7
+          tables=$(printf 'SHOW TABLES IN orgresource_cpx_1a2b3c4d5e6f;\n' | sql)
+          test -n "$tables"
+          for table in $tables; do
+            [[ "$table" =~ ^[[:alnum:]_]+$ ]]
+            case "$table" in
+              flyway_schema_history) access='SELECT' ;;
+              stock_movement|audit_event) access='SELECT, INSERT' ;;
+              *) access='SELECT, INSERT, UPDATE, DELETE' ;;
+            esac
+            printf "GRANT %s ON orgresource_cpx_1a2b3c4d5e6f.%s TO 'image_runtime'@'127.0.0.1';\n" "$access" "$table" | sql
+          done
+          # The non-published isolated network namespace contains the app, database, and HTTP probe.
+          app=$(docker run -d --network "container:$db" --env-file "$work/app.env" "$image")
+          docker run --rm --network "container:$db" "$probe_image" node -e '
+          const base = "http://127.0.0.1:8085";
+          async function main() {
+            let response;
+            for (let i = 0; i < 60; i++) {
+              response = await fetch(base, { headers: { Accept: "text/html" }, signal: AbortSignal.timeout(2000) }).catch(() => undefined);
+              if (response?.ok) break;
+              await new Promise((resolve) => setTimeout(resolve, 1000));
+            }
+            if (!response?.ok) throw new Error("Packaged HTML unavailable");
+            const asset = (await response.text()).match(/\/assets\/index-[\w-]+\.js/);
+            if (!asset) throw new Error("Generated JavaScript entry missing");
+            const js = await fetch(base + asset[0]);
+            if (!js.ok || (await js.arrayBuffer()).byteLength < 1000) throw new Error("Generated JavaScript unavailable");
+            const denied = await fetch(base + "/api/departments", { headers: { Accept: "application/json" } });
+            if (denied.status !== 401) throw new Error("Anonymous department request was not refused");
+            console.log("ORGRESOURCE_IMAGE_PACKAGED_STARTUP_OK");
+          }
+          main().catch((error) => { console.error(error.message); process.exitCode = 1; });
+          '
+          echo "ORGRESOURCE_IMAGE_FLYWAY_OK:$actual"
+          test "$(docker inspect "$db" --format '{{.HostConfig.NetworkMode}}')" = none
+          test "$(docker inspect "$app" --format '{{.HostConfig.NetworkMode}}')" = "container:$db"
+          if [[ -d "$work/context/extended/backend/src/main/resources/db/cpx-migration" ]]; then
+            docker rm -f "$app" >/dev/null
+            app=
+            server_uuid=$(printf 'SELECT @@server_uuid;\n' | sql)
+            cat > "$work/cpx-migrate.env" <<ENV
+          CPX_MIGRATION_URL=$url
+          CPX_MIGRATION_USER=image_migrator
+          CPX_MIGRATION_PASSWORD=$migration_password
+          CPX_MIGRATION_SERVER_UUID=$server_uuid
+          CPX_MIGRATION_CONFIRM=MIGRATE FICTIONAL orgresource_cpx_1a2b3c4d5e6f
+          ENV
+            app=$(docker create --network "container:$db" --env-file "$work/cpx-migrate.env" "$image" --migrate-cpx-candidate)
+            docker start -a "$app" > "$work/cpx-migrate.log" 2>&1
+            test "$(docker inspect "$app" --format '{{.State.ExitCode}}')" = 0
+            docker rm "$app" >/dev/null
+            app=
+            actual=$(printf 'SELECT version FROM orgresource_cpx_1a2b3c4d5e6f.flyway_schema_history WHERE success=1 AND version IS NOT NULL ORDER BY installed_rank;\n' | sql | paste -sd ,)
+            test "$actual" = 1,2,3,4,5,6,7,8,9,10,11
+            sql <<'SQL'
+          GRANT SELECT, INSERT, DELETE ON orgresource_cpx_1a2b3c4d5e6f.project_request_member TO 'image_runtime'@'127.0.0.1';
+          GRANT SELECT, INSERT ON orgresource_cpx_1a2b3c4d5e6f.cpx_resource_import TO 'image_runtime'@'127.0.0.1';
+          SQL
+          fi
+          # All remaining SQL is against the owned, non-published container.
+          test "$actual" = 1,2,3,4,5,6,7,8,9,10,11
+          test "$(printf 'SELECT @@GLOBAL.partial_revokes;\n' | sql)" = 0
+          sql <<'SQL'
+          CREATE DATABASE orgresourceXcpxX1a2b3c4d5e6f;
+          CREATE TABLE orgresourceXcpxX1a2b3c4d5e6f.boundary_probe (id INT PRIMARY KEY);
+          INSERT INTO orgresourceXcpxX1a2b3c4d5e6f.boundary_probe VALUES (1);
+          SQL
+          account_sql() {
+            local user=$1 password=$2
+            docker exec -i -e "MYSQL_PWD=$password" "$db" \
+              mysql --protocol=tcp --host=127.0.0.1 --user="$user" --batch --skip-column-names --connect-timeout=5
+          }
+          runtime() { account_sql image_runtime "$app_password"; }
+          migrator() { account_sql image_migrator "$migration_password"; }
+          # Successful reads establish that connection and authentication work.
+          test "$(printf 'SELECT 1;\n' | runtime)" = 1
+          test "$(printf 'SELECT 1;\n' | migrator)" = 1
+          test "$(printf 'SELECT COUNT(*) FROM orgresource_cpx_1a2b3c4d5e6f.flyway_schema_history WHERE success=1 AND version IS NOT NULL;\n' | runtime)" = 11
+          test "$(printf 'SELECT COUNT(*) FROM orgresource_cpx_1a2b3c4d5e6f.flyway_schema_history WHERE success=1 AND version IS NOT NULL;\n' | migrator)" = 11
+          deny() {
+            local label=$1 client=$2 query=$3
+            if printf '%s\n' "$query" | "$client" > "$work/denial.out" 2>&1; then
+              echo "GRANT_DENIAL_UNEXPECTED_SUCCESS:$label"; return 1
+            fi
+            # Reject syntax, missing-table, login, connection or any non-access-denial error.
+            if ! grep -Eq '^ERROR (1044|1142) ' "$work/denial.out"; then
+              echo "GRANT_DENIAL_WRONG_ERROR:$label"; return 1
+            fi
+            echo "GRANT_DENIAL_CONFIRMED:$label"
+          }
+          schema=orgresource_cpx_1a2b3c4d5e6f
+          for table in stock_movement audit_event cpx_resource_import flyway_schema_history; do
+            printf 'SELECT COUNT(*) FROM %s.%s;\n' "$schema" "$table" | runtime >/dev/null
+            # The protected tables have id columns except Flyway history (installed_rank).
+            column=id
+            if [[ "$table" == flyway_schema_history ]]; then column=installed_rank; fi
+            deny "$table-update" runtime "UPDATE $schema.$table SET $column=$column WHERE 1=0;"
+            deny "$table-delete" runtime "DELETE FROM $schema.$table WHERE 1=0;"
+          done
+          deny runtime-history-insert runtime "INSERT INTO $schema.flyway_schema_history (installed_rank) SELECT installed_rank FROM $schema.flyway_schema_history WHERE 1=0;"
+          deny runtime-ddl runtime "CREATE TABLE $schema.forbidden_runtime_ddl (id INT PRIMARY KEY);"
+          deny runtime-decoy-read runtime "SELECT id FROM orgresourceXcpxX1a2b3c4d5e6f.boundary_probe;"
+          deny migrator-decoy-read migrator "SELECT id FROM orgresourceXcpxX1a2b3c4d5e6f.boundary_probe;"
+          # Positive DDL/CRUD is exercised only in the fictional intended schema.
+          printf 'CREATE TABLE %s.allowed_migrator_ddl (id INT PRIMARY KEY); INSERT INTO %s.allowed_migrator_ddl VALUES (1);\n' "$schema" "$schema" | migrator
+          test "$(printf 'SELECT id FROM %s.allowed_migrator_ddl;\n' "$schema" | migrator)" = 1
+          printf 'DROP TABLE %s.allowed_migrator_ddl;\n' "$schema" | migrator
+          test "$(printf "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA='%s' AND TABLE_NAME IN ('allowed_migrator_ddl','forbidden_runtime_ddl');\n" "$schema" | sql)" = 0
+          test "$(printf 'SELECT id FROM orgresourceXcpxX1a2b3c4d5e6f.boundary_probe;\n' | sql)" = 1
+          test "$(printf 'SELECT version FROM orgresource_cpx_1a2b3c4d5e6f.flyway_schema_history WHERE success=1 AND version IS NOT NULL ORDER BY installed_rank;\n' | sql | paste -sd ,)" = 1,2,3,4,5,6,7,8,9,10,11
+          # Assert exact effective grant inventory, not just successful denial examples.
+          sql <<'SQL' > "$work/grants.txt"
+          SELECT TABLE_NAME, PRIVILEGE_TYPE, IS_GRANTABLE FROM information_schema.TABLE_PRIVILEGES
+          WHERE GRANTEE=CONCAT(CHAR(39),'image_runtime',CHAR(39),'@',CHAR(39),'127.0.0.1',CHAR(39))
+            AND TABLE_SCHEMA='orgresource_cpx_1a2b3c4d5e6f' ORDER BY TABLE_NAME,PRIVILEGE_TYPE;
+          SQL
+          printf 'SHOW TABLES IN %s;\n' "$schema" | sql > "$work/tables.txt"
+          python3 - "$work/tables.txt" "$work/grants.txt" <<'PY'
+          import sys
+          tables=set(open(sys.argv[1]).read().splitlines())
+          expected={}
+          for t in tables:
+              if t=="flyway_schema_history": p={"SELECT"}
+              elif t in {"stock_movement","audit_event","cpx_resource_import"}: p={"SELECT","INSERT"}
+              elif t=="project_request_member": p={"SELECT","INSERT","DELETE"}
+              else: p={"SELECT","INSERT","UPDATE","DELETE"}
+              expected.update({(t,v):"NO" for v in p})
+          rows=[line.split("\t") for line in open(sys.argv[2]).read().splitlines()]
+          assert len(rows)==len({(t,v) for t,v,g in rows})
+          assert {(t,v):g for t,v,g in rows}==expected
+          print("GRANT_TABLE_MATRIX_CONFIRMED",len(tables),len(rows))
+          PY
+          sql <<'SQL' > "$work/broad.txt"
+          SELECT COUNT(*) FROM information_schema.SCHEMA_PRIVILEGES
+          WHERE GRANTEE=CONCAT(CHAR(39),'image_runtime',CHAR(39),'@',CHAR(39),'127.0.0.1',CHAR(39));
+          SELECT COUNT(*) FROM information_schema.USER_PRIVILEGES
+          WHERE GRANTEE=CONCAT(CHAR(39),'image_runtime',CHAR(39),'@',CHAR(39),'127.0.0.1',CHAR(39))
+            AND PRIVILEGE_TYPE<>'USAGE';
+          SELECT COUNT(*) FROM information_schema.TABLE_PRIVILEGES
+          WHERE GRANTEE=CONCAT(CHAR(39),'image_runtime',CHAR(39),'@',CHAR(39),'127.0.0.1',CHAR(39))
+            AND TABLE_SCHEMA<>'orgresource_cpx_1a2b3c4d5e6f';
+          SQL
+          test "$(cat "$work/broad.txt")" = "$(printf '0\n0\n0')"
+          echo GRANT_RUNTIME_NO_BROAD_PRIVILEGES
+          test "$(docker inspect "$db" --format '{{.State.Running}} {{.State.OOMKilled}} {{.RestartCount}}')" = 'true false 0'
+          cleanup
+          app=
+          db=
+          echo GRANT_BOUNDARY_FIXTURE_COMPLETE
