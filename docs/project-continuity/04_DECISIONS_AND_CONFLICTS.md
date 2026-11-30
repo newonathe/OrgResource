@@ -1,5 +1,9 @@
 # 04 — Decisions, contradictions and supersession register
 
+## Current recovery compatibility finding — Report219
+
+SOURCE_ONLY: candidate V11 has two additional tables beyond the existing exact 18-table C5/C9 recovery contract; C8 hosted proof remains V7-only. Preserve old guards and prior evidence; candidate recovery and actual host migration/rollback qualification remain blocked/unrun. See [Report219](../handoffs/claude-local-execution-2026-11-24/219_CPX_RECOVERY_COMPATIBILITY_AND_HOSTED_MIGRATION_BOUNDARY.md). No new permission or scope decision.
+
 ## Current — PC-D25 owner-approved complementary execution (Report218)
 
 ChatGPT advances critical source audit, academic traceability, guide/script, deployment readiness and minimum local queue during Codex usage interruption. Codex handles actual native/Windows/MySQL/Eclipse/QR/artifact proof and separately approved host operations. Student recording/submission and all formal gates remain. See [Report218](../handoffs/claude-local-execution-2026-11-24/218_CHATGPT_COMPLEMENTARY_EXECUTION_AND_CPX_RECOVERY_AUDIT.md). CPX03/05 residuals source-only; no new runtime acceptance.
