@@ -670,6 +670,14 @@
           "blob": "b493c6cece3c1e0d59f4a5a52dea464d18eda558",
           "ref": "8b78ecb6c0bc62b4457ea2c20a2806a21230ffae",
           "review": "FULL consolidated native queue; actual portable synthetic receipts, native product gates open"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/236_ECLIPSE_SYNTHETIC_WINDOWS_PATH_PORTABILITY.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "ea08444b49cbea776dbf1c25a39fcb377561f174",
+          "ref": "6cba03910195dd4b49359302b6226dc4ae7493b1",
+          "review": "FULL source-only Windows synthetic fixture correction; actual corrected native run NOT_RUN"
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
