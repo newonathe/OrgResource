@@ -222,8 +222,11 @@ def verify_jar(jar):
 
 
 def unpack_jar(jar, work):
-    # Revalidate exact bytes before using libraries; no arbitrary zip extraction.
-    verify_jar(jar)
+    # Copy only into the owned ACL-restricted workspace, then use the pinned copy.
+    pinned = work / "pinned-product.jar"
+    shutil.copyfile(jar, pinned)
+    verify_jar(pinned)
+    jar = pinned
     lib = work / "lib"
     lib.mkdir()
     root = work / "db"
@@ -282,6 +285,19 @@ def row_snapshot(query, columns):
     return result
 
 
+def preservation_self_test():
+    cols = {"fictional": ["a", "b"]}
+    left = row_snapshot(lambda _: ["V41:N", "N:V"], cols)
+    reordered = row_snapshot(lambda _: ["N:V", "V41:N"], cols)
+    changed = row_snapshot(lambda _: ["N:V", "V42:N"], cols)
+    null_changed = row_snapshot(lambda _: ["V:V", "V41:N"], cols)
+    duplicate = row_snapshot(lambda _: ["V41:N", "N:V", "N:V"], cols)
+    require(left == reordered and left != changed and left != null_changed and left != duplicate,
+            "PRESERVATION_SELF_TEST_FAILED")
+    require(git_blob(b"test\n") == "9daeafb9864cf43055ae93beb0afd6c7d144bfa4", "GIT_BLOB_SELF_TEST_FAILED")
+    print("PRESERVATION_SELF_TEST=PASS", flush=True)
+
+
 def foreign_keys(query, tables, schema):
     groups = {}
     for row in query("SELECT table_name,constraint_name,column_name,referenced_table_schema,"
@@ -325,10 +341,15 @@ def schema_v11_checks(query, original_columns, before_fk, schema):
         require(query("SELECT COUNT(*) FROM "+ident(t)+";")==["0"], "NEW_TABLE_NOT_EMPTY")
     fk = foreign_keys(query, tables, schema)
     require(all(fk.get(k)==v for k,v in before_fk.items()), "ORIGINAL_FK_CHANGED")
-    expected_new = {("membership","fk_membership_home_department","department"),("resource","fk_resource_steward_department","department"),
-                    ("project_request_member","fk_project_request_project","project"),("project_request_member","fk_project_request_membership","membership"),
-                    ("cpx_resource_import","fk_cpx_import_actor","membership")}
-    require(set(fk)-set(before_fk)==expected_new, "V11_NEW_FK_SET")
+    expected_new = {
+        ("membership","fk_membership_home_department","department"): [("primary_department_id","id"),("org_id","organization_id")],
+        ("resource","fk_resource_steward_department","department"): [("steward_department_id","id"),("organization_id","organization_id")],
+        ("project_request_member","fk_project_request_project","project"): [("project_id","id"),("org_id","organization_id")],
+        ("project_request_member","fk_project_request_membership","membership"): [("org_id","org_id"),("membership_id","id")],
+        ("cpx_resource_import","fk_cpx_import_actor","membership"): [("org_id","org_id"),("actor_user_id","user_id")],
+    }
+    require({k:v for k,v in fk.items() if k not in before_fk}==expected_new and len(fk)==35,
+            "V11_NEW_FK_SET")
     expected_index = {
         ("allocation","uk_self_request_operation"): (0,["organization_id","self_request_operation_id"]),
         ("stock_movement","uk_stock_movement_singleton_kind"): (0,["organization_id","allocation_id","singleton_kind"]),
@@ -385,6 +406,7 @@ def run():
     print("BACKUP_BYTES_VERIFIED=PASS", flush=True)
     marker_self_test()
     table_set_self_test()
+    preservation_self_test()
     tables, schema, create = dump_markers(dump)
     require(normalized_names(tables, 1) == V7_TABLES, "DUMP_V7_TABLE_INVENTORY_MISMATCH")
     print("DUMP_MARKER_PREFLIGHT=PASS", flush=True)
@@ -488,8 +510,10 @@ def run():
                           ".* TO 'recovery_migrator'@'127.0.0.1';")
         init_file.write_text("\n".join(statements) + "\n", encoding="ascii")
         control_file, loader_file = work / "control.cnf", work / "loader.cnf"
+        migration_file = work / "migration.cnf"
         for file, username, pw in ((control_file, "recovery_control", control_pw),
-                                   (loader_file, "recovery_loader", loader_pw)):
+                                   (loader_file, "recovery_loader", loader_pw),
+                                   (migration_file, "recovery_migrator", migration_pw)):
             file.write_text("[client]\nuser=" + username + "\npassword=" + pw + "\n",
                             encoding="ascii")
 
@@ -631,6 +655,15 @@ def run():
         before_fk = foreign_keys(query,V7_TABLES,schema)
         require(len(before_fk)==30, "V7_EXPECTED_FK_COUNT")
         grants = query("SHOW GRANTS FOR CURRENT_USER();")
+        def migrator_grants():
+            p = client(migration_file, b"SHOW GRANTS FOR CURRENT_USER();", select_schema=True)
+            require(p.returncode==0, "MIGRATOR_GRANT_QUERY_FAILED")
+            return p.stdout
+        migration_grants = migrator_grants()
+        p = client(migration_file, b"SELECT COUNT(*) FROM mysql.user;")
+        require(p.returncode != 0 and re.search(rb"ERROR (?:1044|1142)\b", p.stderr),
+                "MIGRATOR_GLOBAL_READ_NOT_REFUSED")
+        print("MIGRATOR_GLOBAL_READ_REFUSED=PASS", flush=True)
         print("V7_BASELINE_CAPTURED=PASS", flush=True)
         stage = "EXTRACT_EXACT_FLYWAY_RUNTIME"
         lib, root, source = unpack_jar(jar,work)
@@ -647,6 +680,16 @@ def run():
                 cwd=work, env=jenv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE, timeout=180, creationflags=flags)
             marker = ("PRIVATE_FLYWAY_"+action.upper()+"=PASS").encode("ascii")
+            if p.returncode!=0:
+                print("JAVA_EXIT_CODE="+str(p.returncode), flush=True)
+                # Only report recognized diagnostic classes, not exception text or SQL.
+                for kind in (b"FlywayValidateException",b"FlywayMigrateException",b"FlywayException",
+                             b"IllegalStateException",b"SQLException",b"SQLSyntaxErrorException",
+                             b"ClassNotFoundException",b"NoClassDefFoundError"):
+                    if kind in p.stderr or kind in p.stdout:
+                        print("JAVA_DIAGNOSTIC_CLASS="+kind.decode("ascii"), flush=True)
+                if b"compilation failed" in p.stderr:
+                    print("JAVA_SOURCE_COMPILATION_FAILED", flush=True)
             require(p.returncode==0 and marker in p.stdout.splitlines(), "PRIVATE_FLYWAY_"+action.upper()+"_FAILED")
             print(marker.decode("ascii"), flush=True)
         stage = "PRIVATE_CLONE_FLYWAY_MIGRATE"
@@ -656,7 +699,8 @@ def run():
         require(row_snapshot(query,original_columns)==before, "ORIGINAL_ROW_VALUES_CHANGED")
         require(query("SHOW GRANTS FOR CURRENT_USER();")==grants, "LOADER_GRANTS_CHANGED")
         print("ALL_18_ORIGINAL_TABLE_PROJECTIONS_PRESERVED=PASS", flush=True)
-        print("LOADER_GRANTS_PRESERVED=PASS", flush=True)
+        require(migrator_grants()==migration_grants, "MIGRATOR_GRANTS_CHANGED")
+        print("REHEARSAL_ACCOUNT_GRANTS_PRESERVED=PASS", flush=True)
         stage = "PRIVATE_CLONE_RESTART"
         p = client(control_file, b"SHUTDOWN;", timeout=20)
         require(p.returncode==0, "RESTART_SHUTDOWN_FAILED")
@@ -685,7 +729,8 @@ def run():
         flyway("validate")
         history_check(query,11)
         require(row_snapshot(query,original_columns)==before, "RESTART_ORIGINAL_ROW_VALUES_CHANGED")
-        require(query("SHOW GRANTS FOR CURRENT_USER();")==grants, "RESTART_GRANTS_CHANGED")
+        require(query("SHOW GRANTS FOR CURRENT_USER();")==grants and migrator_grants()==migration_grants,
+                "RESTART_GRANTS_CHANGED")
         print("V11_RESTART_AND_FLYWAY_VALIDATE=PASS", flush=True)
         require(backup.stat().st_size==a.bytes and hashlib.sha256(backup.read_bytes()).hexdigest().lower()==a.sha256.lower(), "ORIGINAL_BACKUP_CHANGED")
         print("ORIGINAL_BACKUP_UNCHANGED=PASS")
