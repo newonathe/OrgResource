@@ -135,6 +135,8 @@ jobs:
           INSERT INTO orgresource_tls_fixture.probe VALUES (1,42);
           CREATE USER 'fixture_tls'@'127.0.0.1' IDENTIFIED BY '$runtime_password' REQUIRE SSL;
           GRANT SELECT ON orgresource_tls_fixture.probe TO 'fixture_tls'@'127.0.0.1';
+          CREATE USER 'fixture_global_tls'@'127.0.0.1' IDENTIFIED BY '$runtime_password' REQUIRE NONE;
+          GRANT SELECT ON orgresource_tls_fixture.probe TO 'fixture_global_tls'@'127.0.0.1';
           SQL
           echo TLS_OWNED_SERVER_READY
           python3 - "$work/app.jar" "$work/probe" <<'PY'
@@ -158,9 +160,9 @@ jobs:
               private static final String USER = "fixture_tls";
               private static final String PASS = System.getenv("FIXTURE_RUNTIME_PASSWORD");
               private static final String TRUST = System.getenv("FIXTURE_TRUST_PASSWORD");
-              static Connection connect(String host, String mode, String store, String password) throws SQLException {
+              static Connection connect(String user, String host, String mode, String store, String password) throws SQLException {
                   Properties p = new Properties();
-                  p.setProperty("user", USER);
+                  p.setProperty("user", user);
                   p.setProperty("password", password);
                   p.setProperty("sslMode", mode);
                   p.setProperty("trustCertificateKeyStoreUrl", "file:/probe/" + store);
@@ -182,13 +184,13 @@ jobs:
                       return v;
                   }
               }
-              static void positive(String label) throws SQLException {
-                  try (Connection c = connect("localhost", "VERIFY_IDENTITY", "trust.p12", PASS);
+              static void positive(String label, String user) throws SQLException {
+                  try (Connection c = connect(user, "localhost", "VERIFY_IDENTITY", "trust.p12", PASS);
                        Statement s = c.createStatement();
                        ResultSet r = s.executeQuery("SELECT DATABASE(), CURRENT_USER(), VERSION(), value FROM probe WHERE id=1")) {
                       require(r.next(), "TLS_FIXTURE_ROW_MISSING");
                       require("orgresource_tls_fixture".equals(r.getString(1)), "TLS_SCHEMA_WRONG");
-                      require("fixture_tls@127.0.0.1".equals(r.getString(2)), "TLS_ACCOUNT_WRONG");
+                      require((user + "@127.0.0.1").equals(r.getString(2)), "TLS_ACCOUNT_WRONG");
                       require("8.0.46".equals(r.getString(3)) && r.getInt(4) == 42 && !r.next(), "TLS_FIXTURE_WRONG");
                       String cipher = status(c, "Ssl_cipher");
                       String version = status(c, "Ssl_version");
@@ -204,8 +206,8 @@ jobs:
                   }
                   return false;
               }
-              static void refuse(String label, String host, String mode, String store, String password, int errno) throws SQLException {
-                  try (Connection c = connect(host, mode, store, password)) {
+              static void refuse(String label, String user, String host, String mode, String store, String password, int errno) throws SQLException {
+                  try (Connection c = connect(user, host, mode, store, password)) {
                       throw new AssertionError(label + "_UNEXPECTED_CONNECTION");
                   } catch (SQLException ex) {
                       if (errno == 0) {
@@ -219,12 +221,15 @@ jobs:
               public static void main(String[] args) throws Exception {
                   require(PASS != null && TRUST != null, "TLS_FIXTURE_SECRET_MISSING");
                   Class.forName("com.mysql.cj.jdbc.Driver");
-                  positive("TLS_TRUSTED_HOST");
-                  refuse("TLS_WRONG_HOST_REFUSED", "127.0.0.1", "VERIFY_IDENTITY", "trust.p12", PASS, 0);
-                  refuse("TLS_UNTRUSTED_CA_REFUSED", "localhost", "VERIFY_IDENTITY", "unrelated.p12", PASS, 0);
-                  refuse("TLS_PLAINTEXT_REFUSED", "localhost", "DISABLED", "trust.p12", PASS, 3159);
-                  refuse("TLS_BAD_PASSWORD_REFUSED", "localhost", "VERIFY_IDENTITY", "trust.p12", PASS + "wrong", 1045);
-                  positive("TLS_TRUSTED_HOST_AFTER_REFUSALS");
+                  positive("TLS_TRUSTED_HOST", USER);
+                  positive("TLS_GLOBAL_CONTROL_TRUSTED_HOST", "fixture_global_tls");
+                  refuse("TLS_WRONG_HOST_REFUSED", USER, "127.0.0.1", "VERIFY_IDENTITY", "trust.p12", PASS, 0);
+                  refuse("TLS_UNTRUSTED_CA_REFUSED", USER, "localhost", "VERIFY_IDENTITY", "unrelated.p12", PASS, 0);
+                  refuse("TLS_ACCOUNT_PLAINTEXT_REFUSED", USER, "localhost", "DISABLED", "trust.p12", PASS, 1045);
+                  refuse("TLS_GLOBAL_PLAINTEXT_REFUSED", "fixture_global_tls", "localhost", "DISABLED", "trust.p12", PASS, 3159);
+                  refuse("TLS_BAD_PASSWORD_REFUSED", USER, "localhost", "VERIFY_IDENTITY", "trust.p12", PASS + "wrong", 1045);
+                  positive("TLS_TRUSTED_HOST_AFTER_REFUSALS", USER);
+                  positive("TLS_GLOBAL_CONTROL_AFTER_REFUSALS", "fixture_global_tls");
                   System.out.println("TLS_DRIVER_FIXTURE_COMPLETE");
               }
           }
