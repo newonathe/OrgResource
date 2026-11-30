@@ -2528,5 +2528,17 @@
     "report_ref": "df88221a17bdce384b838ae225d902164e1d86e0",
     "report_blob": "512c55c55b2260971c4635c44dc562d84c5f5c18",
     "scope": "TLS_PARTIAL_PASS_COMBINED_MEMORY_FAILED; SUCCESSOR_PENDING"
+  },
+  "pre_final_codex_remote_20261201_provider_quota_truststore": {
+    "observed_date": "2026-12-01 PHT",
+    "product_sha": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "main_sha": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+    "staging_sha": "32a4687bd745bfd37b547867e5a72ae1ea623794",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/256_PROVIDER_QUOTA_TRUSTSTORE_AND_ROLLBACK_DECISION.md",
+    "report_ref": "00abe6ef5c776e49e195faffd49186eebad93f8a",
+    "report_blob": "c4128f79bfec94acd2d9b48ddd571a76133e4fac",
+    "pending_run": 46537656757,
+    "pending_job": 142267763705,
+    "scope": "SOURCE_ONLY_PROVIDER_CONSTRAINTS_ACCOUNT_AND_LIVE_UNVERIFIED"
   }
 }
