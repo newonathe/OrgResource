@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory(prefix='orgresource-233-synthetic-') as tmp:
  a=archive('good.zip',files); mig,receipt=v.verify_export(a,manifest); assert receipt['files']==218 and receipt['postmanRequests']==331
  b=archive('prefix.zip',files,'OrgResource Software'); assert v.verify_export(b,manifest,'OrgResource Software')[1]['files']==218
  dist=p/'dist';(dist/'assets').mkdir(parents=True);(dist/'index.html').write_bytes(b'<html>synthetic</html>');(dist/'assets/index.js').write_bytes(b'// synthetic')
- jarfiles={'BOOT-INF/classes/'+k:val for k,val in mig.items()};jarfiles.update({'BOOT-INF/classes/static/'+str(x.relative_to(dist)):x.read_bytes() for x in dist.rglob('*') if x.is_file()});jarfiles['BOOT-INF/classes/Fixture.class']=b'\xca\xfe\xba\xbe\0\0\0A'
+ jarfiles={'BOOT-INF/classes/'+k:val for k,val in mig.items()};jarfiles.update({'BOOT-INF/classes/static/'+x.relative_to(dist).as_posix():x.read_bytes() for x in dist.rglob('*') if x.is_file()});jarfiles['BOOT-INF/classes/Fixture.class']=b'\xca\xfe\xba\xbe\0\0\0A'
  jar=archive('good.jar',jarfiles); assert v.verify_jar(jar,mig,dist)['java21ApplicationClasses']==1
  tests=[]
  def refusal(label,call,code):

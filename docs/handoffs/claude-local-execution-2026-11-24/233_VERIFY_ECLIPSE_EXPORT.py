@@ -194,7 +194,10 @@ def self_test():
         memory = io.BytesIO()
         with zipfile.ZipFile(memory, "w") as z:
             for name, data in items:
-                z.writestr(name, data)
+                member = zipfile.ZipInfo(name)
+                # Fixture only: keep deliberately invalid separators in both ZIP headers.
+                member.filename = name
+                z.writestr(member, data)
         memory.seek(0)
         return memory
     with zipfile.ZipFile(make([("backend/", b""), ("backend/pom.xml", b"x")])) as z:
@@ -204,8 +207,12 @@ def self_test():
     bad = [("../x",), ("C:/x",), ("backend\\pom.xml",), ("CON.txt",), ("a. ",),
            ("x", "X"), ("a/x", "A/y"), ("a", "a/x")]
     for names in bad:
+        fixture = make([(n, b"x") for n in names])
+        if "\\" in names[0]:
+            require(fixture.getvalue().count(names[0].encode("ascii")) == 2,
+                    "SELF_TEST_MALFORMED_FIXTURE")
         try:
-            with zipfile.ZipFile(make([(n, b"x") for n in names])) as z:
+            with zipfile.ZipFile(fixture) as z:
                 inventory(z)
         except ValueError:
             continue
