@@ -127,7 +127,7 @@ jobs:
           db=$(docker run -d --network none --env-file "$work/mysql.env" \
                --mount "type=bind,source=$work/server-tls,target=/fixture-tls,readonly" \
                --memory=512000000 --memory-swap=512000000 --cpus=0.2 "$mysql_image" \
-               --bind-address=127.0.0.1 --mysqlx=0 --skip-log-bin --innodb-buffer-pool-size=32M \
+               --bind-address=127.0.0.1 --mysqlx=0 --skip-log-bin --innodb-buffer-pool-size=32M --max-connections=20 \
                --require-secure-transport=ON --ssl-ca=/fixture-tls/ca.pem --ssl-cert=/fixture-tls/server.pem --ssl-key=/fixture-tls/server.key)
           test "$(docker inspect "$db" --format '{{.HostConfig.Memory}} {{.HostConfig.MemorySwap}} {{.HostConfig.NanoCpus}}')" = "512000000 512000000 200000000"
           test "$(docker exec "$db" cat /sys/fs/cgroup/memory.max)" = 512000000
@@ -145,6 +145,28 @@ jobs:
           test "$(printf 'SELECT 1;\n' | sql)" = 1
           test "$(printf 'SELECT @@GLOBAL.innodb_buffer_pool_size;\n' | sql)" = 33554432
           echo CAPACITY_DB_BUFFER_POOL_BYTES=33554432
+          test "$(printf 'SELECT @@GLOBAL.max_connections;\n' | sql)" = 20
+          echo APP_TLS_DB_MAX_CONNECTIONS=20
+          db_diagnostics() {
+            sql <<'SQL'
+          SELECT 'DB_CONFIG', @@GLOBAL.max_connections, @@GLOBAL.thread_cache_size,
+                 @@GLOBAL.table_open_cache, @@GLOBAL.table_definition_cache,
+                 @@GLOBAL.innodb_buffer_pool_size;
+          SELECT 'DB_STATUS', VARIABLE_NAME, VARIABLE_VALUE
+          FROM performance_schema.global_status
+          WHERE VARIABLE_NAME IN ('Threads_connected','Threads_cached','Threads_running',
+                                  'Max_used_connections','Connection_errors_max_connections')
+          ORDER BY VARIABLE_NAME;
+          SELECT 'DB_MEMORY', SUBSTRING_INDEX(EVENT_NAME,'/',2), SUM(CURRENT_NUMBER_OF_BYTES_USED)
+          FROM performance_schema.memory_summary_global_by_event_name
+          GROUP BY SUBSTRING_INDEX(EVENT_NAME,'/',2)
+          ORDER BY SUM(CURRENT_NUMBER_OF_BYTES_USED) DESC;
+          SELECT 'DB_MEMORY_TOP', EVENT_NAME, CURRENT_NUMBER_OF_BYTES_USED
+          FROM performance_schema.memory_summary_global_by_event_name
+          WHERE CURRENT_NUMBER_OF_BYTES_USED > 0
+          ORDER BY CURRENT_NUMBER_OF_BYTES_USED DESC LIMIT 12;
+          SQL
+          }
           test "$(printf 'SELECT @@GLOBAL.require_secure_transport;\n' | sql)" = 1
           test "$(printf 'SELECT @@GLOBAL.ssl_cert;\n' | sql)" = /fixture-tls/server.pem
           test "$(printf 'SELECT @@GLOBAL.performance_schema;\n' | sql)" = 1
@@ -427,7 +449,8 @@ jobs:
             sample postread
             sample_db() {
             docker exec "$db" sh -c 'cat /sys/fs/cgroup/memory.current; cat /sys/fs/cgroup/memory.stat; cat /sys/fs/cgroup/memory.events; cat /sys/fs/cgroup/cpu.stat' > "$work/db-sample.txt"
-            python3 - "$work/db-sample.txt" "$1" <<'PY'
+            local sample_rc=0
+            python3 - "$work/db-sample.txt" "$1" <<'PY' || sample_rc=$?
           import sys
           lines=open(sys.argv[1]).read().splitlines()
           current=int(lines[0])
@@ -438,6 +461,10 @@ jobs:
           assert fields["oom"]==fields["oom_kill"]==0
           assert max(0,current-fields["inactive_file"]) <= 435200000, "Proposed DB working-set headroom unmet"
           PY
+            if [[ "$sample_rc" != 0 ]]; then
+              db_diagnostics || true
+              return "$sample_rc"
+            fi
             }
             sample_db postread
             test "$(docker inspect "$db" --format '{{.State.Running}} {{.State.OOMKilled}} {{.RestartCount}}')" = 'true false 0'
@@ -628,6 +655,12 @@ jobs:
             assert_runtime_sessions
             echo CAPACITY_AUTHENTICATED_REPLAY_RESTART_COMPLETE
             echo COMBINED_CAPPED_RUNTIME_ONLY_COMPLETE
+            db_diagnostics
+            test "$(printf "SELECT VARIABLE_VALUE FROM performance_schema.global_status WHERE VARIABLE_NAME='Connection_errors_max_connections';\n" | sql)" = 0
+            peak_connections=$(printf "SELECT VARIABLE_VALUE FROM performance_schema.global_status WHERE VARIABLE_NAME='Max_used_connections';\n" | sql)
+            [[ "$peak_connections" =~ ^[0-9]+$ ]]
+            test "$peak_connections" -lt 20
+            echo "APP_TLS_DB_CONNECTION_BUDGET_PASS peak=$peak_connections"
             echo APP_TLS_CAPPED_RUNTIME_COMPLETE
           fi
           cleanup
