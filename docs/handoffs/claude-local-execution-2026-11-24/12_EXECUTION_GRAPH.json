@@ -5284,5 +5284,24 @@
       "ACD214-08"
     ],
     "next": "Recover local ACD214-01 actual state. If unresolved review and parse 231/232 and exact Report230 oracle, execute optional owned V11 independent-server recovery, then remaining Report226 gates. No production mutation."
+  },
+  "cpx_eclipse_export_integrity_candidate": {
+    "date": "2026-11-30 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/233_ECLIPSE_EXPORT_INTEGRITY_CANDIDATE.md",
+    "tool": "docs/handoffs/claude-local-execution-2026-11-24/233_VERIFY_ECLIPSE_EXPORT.py",
+    "manifest": "docs/handoffs/claude-local-execution-2026-11-24/233_ECLIPSE_EXPORT_PINNED_MANIFEST.json",
+    "ref": "aa9a4e68cfdd3bdc264ac525eb50ea35ade42939",
+    "product_sha": "d3b5aa746ef6052d63e075a52b80559ccff5386f",
+    "status": "CANDIDATE",
+    "checks": "217 exact tracked paths, 11 migrations, 331 parsed requests; actual ZIP/JAR and Python not run",
+    "native": "NOT_RUN",
+    "tasks": [
+      "ACD214-01",
+      "ACD214-05",
+      "ACD214-06",
+      "ACD214-07",
+      "ACD214-10"
+    ],
+    "next": "Recover local ACD214-01 actual state; after fixes freeze exact final product, reconcile actual Eclipse export against Report233 pinned candidate, native read-only ZIP/JAR verifier, clean reimport/build/runtime/debugger. Report226 remaining gates and student delivery; no production mutation."
   }
 }

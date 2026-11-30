@@ -690,3 +690,7 @@
 "docs/handoffs/claude-local-execution-2026-11-24/232_V11_INDEPENDENT_RESTORE_HARNESS_CANDIDATE.md","1c0a7e6b23aeb9da45c5737af5c894496c68cc9e","5566","100644","9131f31e84adc0acb49212094b42ae797c0d45da","FULL V11 harness candidate"
 "docs/handoffs/claude-local-execution-2026-11-24/232_V11_INDEPENDENT_RESTORE_HARNESS.patch","b9a50313e94e71944841286b577be6d163a4660c","18486","100644","9131f31e84adc0acb49212094b42ae797c0d45da","PATCH text checks only; native NOT_RUN"
 "docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md","f40660af3cfbd5158b8bba638c25b8b50066f9d4","17809","100644","9131f31e84adc0acb49212094b42ae797c0d45da","FULL active conditional runner pointer"
+"docs/handoffs/claude-local-execution-2026-11-24/233_ECLIPSE_EXPORT_INTEGRITY_CANDIDATE.md","99a0c7cdd6afcd45888225f2c4728305bf29909d","6565","100644","aa9a4e68cfdd3bdc264ac525eb50ea35ade42939","FULL Eclipse source projection candidate"
+"docs/handoffs/claude-local-execution-2026-11-24/233_VERIFY_ECLIPSE_EXPORT.py","21f67aad0d49f03bc020f369fb56b2438f77feef","11722","100644","aa9a4e68cfdd3bdc264ac525eb50ea35ade42939","FULL staged read-only verifier; native NOT_RUN"
+"docs/handoffs/claude-local-execution-2026-11-24/233_ECLIPSE_EXPORT_PINNED_MANIFEST.json","914898f95c5fb855fcf7c0849863ce5500444354","59498","100644","aa9a4e68cfdd3bdc264ac525eb50ea35ade42939","Exact tree metadata 217 files"
+"docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md","2b45e23211556a12b6639b1e522fe92ba4d9c3ae","18376","100644","aa9a4e68cfdd3bdc264ac525eb50ea35ade42939","FULL active conditional export pointer"

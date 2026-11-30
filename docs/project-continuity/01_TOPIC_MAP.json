@@ -646,10 +646,18 @@
           "blob": "1c0a7e6b23aeb9da45c5737af5c894496c68cc9e",
           "ref": "9131f31e84adc0acb49212094b42ae797c0d45da",
           "review": "FULL V11 independent restore harness candidate; native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/233_ECLIPSE_EXPORT_INTEGRITY_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "99a0c7cdd6afcd45888225f2c4728305bf29909d",
+          "ref": "aa9a4e68cfdd3bdc264ac525eb50ea35ade42939",
+          "review": "FULL Eclipse projection and verifier candidate, native NOT_RUN"
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
-      "next": "Recover local ACD214-01 actual state. If unresolved review and parse 231/232 and exact Report230 oracle, execute optional owned V11 independent-server recovery, then remaining Report226 gates. No production mutation.",
+      "next": "Recover local ACD214-01 actual state; after fixes freeze exact final product, reconcile actual Eclipse export against Report233 pinned candidate, native read-only ZIP/JAR verifier, clean reimport/build/runtime/debugger. Report226 remaining gates and student delivery; no production mutation.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/122_ACADEMIC_FIRST_EXTENDED_C_OBJECTIVE.md",
@@ -1128,6 +1136,14 @@
           "blob": "1c0a7e6b23aeb9da45c5737af5c894496c68cc9e",
           "ref": "9131f31e84adc0acb49212094b42ae797c0d45da",
           "review": "FULL V11 independent restore harness candidate; native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/233_ECLIPSE_EXPORT_INTEGRITY_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "99a0c7cdd6afcd45888225f2c4728305bf29909d",
+          "ref": "aa9a4e68cfdd3bdc264ac525eb50ea35ade42939",
+          "review": "FULL Eclipse projection and verifier candidate, native NOT_RUN"
         }
       ]
     },
@@ -4208,10 +4224,18 @@
           "blob": "1c0a7e6b23aeb9da45c5737af5c894496c68cc9e",
           "ref": "9131f31e84adc0acb49212094b42ae797c0d45da",
           "review": "FULL V11 independent restore harness candidate; native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/233_ECLIPSE_EXPORT_INTEGRITY_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "99a0c7cdd6afcd45888225f2c4728305bf29909d",
+          "ref": "aa9a4e68cfdd3bdc264ac525eb50ea35ade42939",
+          "review": "FULL Eclipse projection and verifier candidate, native NOT_RUN"
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Recover local ACD214-01 actual state. If unresolved review and parse 231/232 and exact Report230 oracle, execute optional owned V11 independent-server recovery, then remaining Report226 gates. No production mutation.",
+      "next": "Recover local ACD214-01 actual state; after fixes freeze exact final product, reconcile actual Eclipse export against Report233 pinned candidate, native read-only ZIP/JAR verifier, clean reimport/build/runtime/debugger. Report226 remaining gates and student delivery; no production mutation.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -5612,6 +5636,14 @@
           "blob": "1c0a7e6b23aeb9da45c5737af5c894496c68cc9e",
           "ref": "9131f31e84adc0acb49212094b42ae797c0d45da",
           "review": "FULL V11 independent restore harness candidate; native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/233_ECLIPSE_EXPORT_INTEGRITY_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "99a0c7cdd6afcd45888225f2c4728305bf29909d",
+          "ref": "aa9a4e68cfdd3bdc264ac525eb50ea35ade42939",
+          "review": "FULL Eclipse projection and verifier candidate, native NOT_RUN"
         }
       ]
     },
