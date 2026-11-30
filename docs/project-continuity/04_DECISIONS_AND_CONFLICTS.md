@@ -1,5 +1,9 @@
 # 04 — Decisions, contradictions and supersession register
 
+## Current sole-product guide manuscript — Guide222
+
+Report214 scope already approved; Guide222 supersedes two-edition Report200 delivery guide, retains applicable Extended C material and exact candidate setup/28 core contracts/121 representative requests. Final local drafts, noncore complete outputs/errors and appendix integration, exact extracted artifact proof and rendering remain open. [Guide222](../handoffs/claude-local-execution-2026-11-24/222_EXTENDED_C_PROJECT_GUIDE_MANUSCRIPT.md). No new source edit, scope or permission.
+
 ## Current entity/lifecycle source audit — Report221
 
 Physical schema and JPA distinction: expected 20 tables, 13 mapped entities, 116 custom repository declarations, 11 migration sources. Protected records require legitimate lifecycle rather than unsafe generic CRUD; instructor acceptance remains open. Legacy numeric requirement creation lacks explicit ended-project guard found in UUID path; actual parity test NOT_RUN. See [Report221](../handoffs/claude-local-execution-2026-11-24/221_EXTENDED_C_ENTITY_TABLE_REPOSITORY_AND_LIFECYCLE_REFERENCE.md). No source edit or scope/permission change.
