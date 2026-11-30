@@ -53,7 +53,7 @@ function WorkspaceRoutes() {
         <Route path="/reminders" element={canViewActivity ? <RemindersPage /> : <ForbiddenPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/account" element={<AccountPage />} />
-        <Route path="/governance" element={canGovern ? <GovernancePage orgId={organization.id} role={organization.role} /> : <ForbiddenPage />} />
+        <Route path="/governance" element={canGovern ? <GovernancePage key={organization.id + "/" + organization.role} orgId={organization.id} role={organization.role} /> : <ForbiddenPage />} />
         <Route path="/activity" element={canGovern ? <ActivityPage orgId={organization.id} /> : <ForbiddenPage />} />
         <Route path="/exports" element={canGovern ? <ExportsPage orgId={organization.id} catalogEnabled={catalogEnabled} /> : <ForbiddenPage />} />
         <Route path="/invite" element={<InvitationPage />} />
