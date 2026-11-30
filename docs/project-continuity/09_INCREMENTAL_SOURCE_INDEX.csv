@@ -704,3 +704,6 @@
 "docs/handoffs/claude-local-execution-2026-11-24/235_TEST_ECLIPSE_VERIFIER_SYNTHETIC.py","b11ecf7a77b0fde141f5f849952e8bc9680bf3f7","4383","100644","6cba03910195dd4b49359302b6226dc4ae7493b1","FULL path portability correction; actual corrected execution NOT_RUN"
 "docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md","dcce81186385415559b15c7fcdfbb77ae22a52e9","4763","100644","6cba03910195dd4b49359302b6226dc4ae7493b1","FULL current correction pointer"
 "docs/handoffs/claude-local-execution-2026-11-24/236_ECLIPSE_SYNTHETIC_WINDOWS_PATH_PORTABILITY.md","ea08444b49cbea776dbf1c25a39fcb377561f174","3414","100644","6cba03910195dd4b49359302b6226dc4ae7493b1","FULL source-only receipt; no new native acceptance"
+"docs/handoffs/claude-local-execution-2026-11-24/237_ECLIPSE_SYNTHETIC_WINDOWS_ACTUAL_RECEIPT.md","47bb1d407b8e416c04ed51dc13d7f19b9a75c4fa","3367","100644","380958092300e8d7a20b6c6dc57bfadfbc48786f","FULL new exact Windows receipt, no actual product verification"
+"docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md","3d4cd5034e0403e20dc57840fd7037d9c4158f51","4774","100644","380958092300e8d7a20b6c6dc57bfadfbc48786f","FULL actual receipt pointer"
+".github/workflows/academic-eclipse-portability.yml","a6e0f24f68b3ee1dbf91ab0a103f8d1d395b2664","2600","100644","76824d0f3748ea51668b177b66856a7a1a534c36","FULL one exact Windows synthetic-only workflow"

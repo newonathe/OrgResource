@@ -5341,5 +5341,23 @@
       "ACD214-11"
     ],
     "next": "Local Codex recover actual ACD214-01 worktree, artifacts and receipts; use Report235 compact queue, Report226 proof locators, Report214 scope. Reuse verified portable checks; execute only missing native gates. No further general planning absent new evidence."
+  },
+  "cpx_eclipse_synthetic_windows_actual": {
+    "date": "2026-11-30 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/237_ECLIPSE_SYNTHETIC_WINDOWS_ACTUAL_RECEIPT.md",
+    "blob": "47bb1d407b8e416c04ed51dc13d7f19b9a75c4fa",
+    "ref": "76824d0f3748ea51668b177b66856a7a1a534c36",
+    "product_sha": "d3b5aa746ef6052d63e075a52b80559ccff5386f",
+    "status": "VERIFIED_BOUNDED",
+    "checks": "Actual 27/27 corrected Windows synthetic controls, two compile checks, both exact blobs, cleanup true",
+    "native": "VERIFIED_BOUNDED_SYNTHETIC_ONLY",
+    "run": 46401087861,
+    "job": 141787439618,
+    "tasks": [
+      "ACD214-05",
+      "ACD214-06",
+      "ACD214-07"
+    ],
+    "next": "Recover actual local ACD214-01; reuse synthetic receipt, actual ZIP/JAR clean Eclipse reimport/build/runtime/debugger remain NOT_RUN; Report235/226/214 controls."
   }
 }

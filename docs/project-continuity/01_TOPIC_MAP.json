@@ -678,6 +678,13 @@
           "blob": "ea08444b49cbea776dbf1c25a39fcb377561f174",
           "ref": "6cba03910195dd4b49359302b6226dc4ae7493b1",
           "review": "FULL source-only Windows synthetic fixture correction; actual corrected native run NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/237_ECLIPSE_SYNTHETIC_WINDOWS_ACTUAL_RECEIPT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "47bb1d407b8e416c04ed51dc13d7f19b9a75c4fa",
+          "review": "FULL actual exact Windows synthetic receipts only; actual product export remains NOT_RUN"
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
