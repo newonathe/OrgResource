@@ -685,6 +685,13 @@
           "count": 1,
           "blob": "47bb1d407b8e416c04ed51dc13d7f19b9a75c4fa",
           "review": "FULL actual exact Windows synthetic receipts only; actual product export remains NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/238_REAL_SOURCE_PROJECTION_BUILD_AND_NATIVE_PATCH_RECEIPTS.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "53d45316b03000d31b1308ff843b68a02d287222",
+          "review": "FULL actual source projection/build and Windows patch syntax receipt; runtime/restore/Eclipse export remain open"
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
@@ -3613,6 +3620,13 @@
           "blob": "123f7868eec2feea3a32b0173c596ac6dd579a2d",
           "ref": "2ec162ac99de53153701ac740de08ce193851b4c",
           "review": "FULL owner direction and bounded sequencing amendment; no new acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/238_REAL_SOURCE_PROJECTION_BUILD_AND_NATIVE_PATCH_RECEIPTS.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "53d45316b03000d31b1308ff843b68a02d287222",
+          "review": "FULL actual source projection/build and Windows patch syntax receipt; runtime/restore/Eclipse export remain open"
         }
       ],
       "authority": "Bounded actual C5 recovery receipts and staged R06B candidate; no local/full/independent conflation.",

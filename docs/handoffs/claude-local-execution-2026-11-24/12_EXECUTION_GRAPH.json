@@ -5359,5 +5359,35 @@
       "ACD214-07"
     ],
     "next": "Recover actual local ACD214-01; reuse synthetic receipt, actual ZIP/JAR clean Eclipse reimport/build/runtime/debugger remain NOT_RUN; Report235/226/214 controls."
+  },
+  "cpx_real_source_projection_and_native_patch_actual": {
+    "date": "2026-11-30 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/238_REAL_SOURCE_PROJECTION_BUILD_AND_NATIVE_PATCH_RECEIPTS.md",
+    "blob": "53d45316b03000d31b1308ff843b68a02d287222",
+    "product_sha": "d3b5aa746ef6052d63e075a52b80559ccff5386f",
+    "status": "VERIFIED_BOUNDED",
+    "checks": "Actual real source 218-member projection and clean extracted build, 320 Java21 classes/11 migrations/3 static files; Windows four distinct patches/six applications, two Python and two PowerShell syntax checks",
+    "native": "VERIFIED_BOUNDED_BUILD_AND_SYNTAX_ONLY",
+    "runs": [
+      {
+        "ref": "c14c57e89a1e49ef802f5293e0e4e88eb001bf1b",
+        "run": 46406171759,
+        "job": 141804956623
+      },
+      {
+        "ref": "ec58020eb181b5043dc24867da9e8bb9d46d1943",
+        "run": 46406441446,
+        "job": 141805911840
+      }
+    ],
+    "tasks": [
+      "ACD214-03",
+      "ACD214-05",
+      "ACD214-06",
+      "ACD214-07",
+      "ACD214-08",
+      "ACD214-10"
+    ],
+    "next": "Recover actual local ACD214-01; reuse exact Report237/238 receipts; run missing directed real MySQL, guarded V11 restore, actual Eclipse/reimport/runtime/debugger and final documents under Reports235/226/214."
   }
 }
