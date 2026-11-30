@@ -2,7 +2,7 @@ name: Inspect container candidate
 
 on:
   push:
-    branches: [verify/northflank-container-20261129]
+    branches: [verify/northflank-container-20261129, feat/orgresource-cpx-successor-20261129]
 
 permissions:
   contents: read
@@ -35,7 +35,7 @@ jobs:
           mkdir "$work/context"
           git archive "$GITHUB_SHA" -- extended/backend/pom.xml extended/backend/src \
             extended/frontend/package.json extended/frontend/package-lock.json \
-            extended/frontend/index.html extended/frontend/eslint.config.js \
+            extended/frontend/index.html extended/frontend/eslint.config.js extended/frontend/NOTICE-qrcode-generator.txt \
             extended/frontend/playwright.config.ts extended/frontend/tsconfig.json \
             extended/frontend/vite.config.ts extended/frontend/src extended/frontend/e2e \
             | tar -xf - -C "$work/context"
@@ -64,6 +64,13 @@ jobs:
               assert len(actual) == len(expected) == 7 and set(actual) == set(expected)
               for name, path in expected.items():
                   assert archive.read(name) == path.read_bytes()
+              candidate = src.parent / "cpx-migration"
+              prefix = "BOOT-INF/classes/db/cpx-migration/"
+              additive = {prefix + p.name: p for p in candidate.glob("V*.sql")}
+              packaged = {name for name in archive.namelist() if name.startswith(prefix) and name.endswith(".sql")}
+              assert packaged == set(additive)
+              for name, path in additive.items():
+                  assert archive.read(name) == path.read_bytes()
               assert "BOOT-INF/classes/static/index.html" in archive.namelist()
           print("ORGRESOURCE_IMAGE_JAR_SHA256:" + hashlib.sha256(jar.read_bytes()).hexdigest())
           PY
@@ -85,12 +92,12 @@ jobs:
           done
           test "$(printf 'SELECT 1;\n' | sql)" = 1
           sql <<SQL
-          CREATE DATABASE orgresource_c1_image;
+          CREATE DATABASE orgresource_cpx_1a2b3c4d5e6f;
           CREATE USER 'image_migrator'@'127.0.0.1' IDENTIFIED BY '$migration_password';
           CREATE USER 'image_runtime'@'127.0.0.1' IDENTIFIED BY '$app_password';
-          GRANT ALL PRIVILEGES ON orgresource_c1_image.* TO 'image_migrator'@'127.0.0.1';
+          GRANT ALL PRIVILEGES ON orgresource_cpx_1a2b3c4d5e6f.* TO 'image_migrator'@'127.0.0.1';
           SQL
-          url='jdbc:mysql://127.0.0.1:3306/orgresource_c1_image?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC'
+          url='jdbc:mysql://127.0.0.1:3306/orgresource_cpx_1a2b3c4d5e6f'
           cat > "$work/app.env" <<ENV
           EXT_DB_URL=$url
           EXT_DB_USER=image_runtime
@@ -117,9 +124,9 @@ jobs:
           test "$(docker inspect "$app" --format '{{.State.ExitCode}}')" = 0
           docker rm "$app" >/dev/null
           app=
-          actual=$(printf 'SELECT version FROM orgresource_c1_image.flyway_schema_history WHERE success=1 AND version IS NOT NULL ORDER BY installed_rank;\n' | sql | paste -sd ,)
+          actual=$(printf 'SELECT version FROM orgresource_cpx_1a2b3c4d5e6f.flyway_schema_history WHERE success=1 AND version IS NOT NULL ORDER BY installed_rank;\n' | sql | paste -sd ,)
           test "$actual" = 1,2,3,4,5,6,7
-          tables=$(printf 'SHOW TABLES IN orgresource_c1_image;\n' | sql)
+          tables=$(printf 'SHOW TABLES IN orgresource_cpx_1a2b3c4d5e6f;\n' | sql)
           test -n "$tables"
           for table in $tables; do
             [[ "$table" =~ ^[[:alnum:]_]+$ ]]
@@ -128,7 +135,7 @@ jobs:
               stock_movement|audit_event) access='SELECT, INSERT' ;;
               *) access='SELECT, INSERT, UPDATE, DELETE' ;;
             esac
-            printf "GRANT %s ON orgresource_c1_image.%s TO 'image_runtime'@'127.0.0.1';\n" "$access" "$table" | sql
+            printf "GRANT %s ON orgresource_cpx_1a2b3c4d5e6f.%s TO 'image_runtime'@'127.0.0.1';\n" "$access" "$table" | sql
           done
           # The non-published isolated network namespace contains the app, database, and HTTP probe.
           app=$(docker run -d --network "container:$db" --env-file "$work/app.env" "$image")
@@ -155,6 +162,53 @@ jobs:
           echo "ORGRESOURCE_IMAGE_FLYWAY_OK:$actual"
           test "$(docker inspect "$db" --format '{{.HostConfig.NetworkMode}}')" = none
           test "$(docker inspect "$app" --format '{{.HostConfig.NetworkMode}}')" = "container:$db"
+          if [[ -d "$work/context/extended/backend/src/main/resources/db/cpx-migration" ]]; then
+            docker rm -f "$app" >/dev/null
+            app=
+            server_uuid=$(printf 'SELECT @@server_uuid;\n' | sql)
+            cat > "$work/cpx-migrate.env" <<ENV
+          CPX_MIGRATION_URL=$url
+          CPX_MIGRATION_USER=image_migrator
+          CPX_MIGRATION_PASSWORD=$migration_password
+          CPX_MIGRATION_SERVER_UUID=$server_uuid
+          CPX_MIGRATION_CONFIRM=MIGRATE FICTIONAL orgresource_cpx_1a2b3c4d5e6f
+          ENV
+            app=$(docker create --network "container:$db" --env-file "$work/cpx-migrate.env" "$image" --migrate-cpx-candidate)
+            docker start -a "$app" > "$work/cpx-migrate.log" 2>&1
+            test "$(docker inspect "$app" --format '{{.State.ExitCode}}')" = 0
+            docker rm "$app" >/dev/null
+            app=
+            actual=$(printf 'SELECT version FROM orgresource_cpx_1a2b3c4d5e6f.flyway_schema_history WHERE success=1 AND version IS NOT NULL ORDER BY installed_rank;\n' | sql | paste -sd ,)
+            test "$actual" = 1,2,3,4,5,6,7,8,9,10,11
+            sql <<'SQL'
+          GRANT SELECT, INSERT, DELETE ON orgresource_cpx_1a2b3c4d5e6f.project_request_member TO 'image_runtime'@'127.0.0.1';
+          GRANT SELECT, INSERT ON orgresource_cpx_1a2b3c4d5e6f.cpx_resource_import TO 'image_runtime'@'127.0.0.1';
+          SQL
+            app=$(docker run -d --network "container:$db" --env-file "$work/app.env" \
+              -e SPRING_PROFILES_ACTIVE=cpx-candidate -e C1_OPS_HEALTH_ENABLED=true "$image")
+            docker run --rm --network "container:$db" "$probe_image" node -e '
+              const origin = "http://127.0.0.1:8085";
+              async function get(path) { return fetch(origin + path, {signal: AbortSignal.timeout(4000)}).catch(() => undefined); }
+              async function verify() {
+                for (let attempt = 0; attempt < 60; attempt++) {
+                  const ready = await get("/internal/health/ready");
+                  if (ready?.status === 200) {
+                    if (await ready.text() !== "" || ready.headers.get("cache-control") !== "no-store")
+                      throw new Error("Readiness returned unexpected content");
+                    const metadata = await get("/api/v2/demo/metadata");
+                    if (!metadata?.ok || (await metadata.json()).data.catalogEnabled !== true)
+                      throw new Error("CPX candidate metadata is unavailable");
+                    console.log("ORGRESOURCE_CPX_CONTAINER_READY");
+                    return;
+                  }
+                  await new Promise(resolve => setTimeout(resolve, 1000));
+                }
+                throw new Error("CPX container did not become ready");
+              }
+              verify().catch(error => { console.error(error.message); process.exitCode = 1; });
+            '
+            echo "ORGRESOURCE_CPX_CONTAINER_FLYWAY_OK:$actual"
+          fi
           cleanup
           app=
           db=
