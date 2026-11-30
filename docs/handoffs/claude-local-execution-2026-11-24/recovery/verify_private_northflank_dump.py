@@ -39,6 +39,65 @@ def ident(s):
     return Q + s + Q
 
 
+def dump_markers(dump):
+    """Inspect ASCII mysqldump markers without decoding binary payload bytes."""
+    table_re = re.compile(
+        rb"(?im)^\s*CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?"
+        rb"(?:(?:\x60([A-Za-z0-9_]+)\x60)\.)?\x60([A-Za-z0-9_]+)\x60")
+    matches = [(schema.decode("ascii"), name.decode("ascii"))
+               for schema, name in table_re.findall(dump)]
+    tables = {name for _, name in matches}
+    require(len(matches) == len(tables) == 18 and CORE <= tables, "DUMP_TABLE_MARKERS")
+    for name in tables:
+        ident(name)
+    # Conventional dump headers only; never rewrite or decode the full SQL.
+    use = {s.decode("ascii") for s in re.findall(
+        rb"(?im)^\s*USE\s+\x60([A-Za-z0-9_]+)\x60\s*;", dump)}
+    create = {s.decode("ascii") for s in re.findall(
+        rb"(?im)^\s*CREATE\s+(?:DATABASE|SCHEMA)\s+"
+        rb"(?:(?:IF\s+NOT\s+EXISTS|/\*![0-9]+\s+IF\s+NOT\s+EXISTS\s*\*/)\s+)?"
+        rb"\x60([A-Za-z0-9_]+)\x60", dump)}
+    scopes = use | create | {schema for schema, _ in matches if schema}
+    require(len(scopes) <= 1, "MULTIPLE_DUMP_SCHEMAS")
+    schema = next(iter(scopes), "recovery" + secrets.token_hex(8))
+    ident(schema)
+    require(schema.lower() not in {"mysql", "sys", "information_schema", "performance_schema"},
+            "SYSTEM_SCHEMA_REFUSED")
+    require(not create or create == use == {schema}, "UNSUPPORTED_CREATE_DATABASE_HEADER")
+    return tables, schema, create
+
+
+def marker_self_test():
+    """Pure fictional regression: non-UTF8 bytes, exact markers, negative cases."""
+    names = CORE | {"fixture_" + str(i) for i in range(12)}
+    header = b"USE \x60fixture_db\x60;\n"
+    ddl = b"".join(b"CREATE TABLE \x60" + n.encode("ascii") +
+                   b"\x60 (id INT);\n" for n in sorted(names))
+    fixture = header + ddl + b"INSERT INTO \x60fixture_0\x60 VALUES ('\xff\x80');\n"
+    before = hashlib.sha256(fixture).digest()
+    try:
+        fixture.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    else:
+        raise Stop("SELF_TEST_OLD_FAILURE_NOT_REPRODUCED")
+    actual, schema, creates = dump_markers(fixture)
+    require(actual == names and schema == "fixture_db" and not creates
+            and hashlib.sha256(fixture).digest() == before, "SELF_TEST_BINARY_MARKERS")
+    for bad, expected in (
+        (fixture + b"CREATE TABLE \x60fixture_0\x60 (id INT);\n", "DUMP_TABLE_MARKERS"),
+        (fixture + b"USE \x60other_db\x60;\n", "MULTIPLE_DUMP_SCHEMAS"),
+        (fixture.replace(header, b"USE \x60mysql\x60;\n", 1), "SYSTEM_SCHEMA_REFUSED"),
+    ):
+        try:
+            dump_markers(bad)
+        except Stop as exc:
+            require(str(exc) == expected, "SELF_TEST_WRONG_REFUSAL")
+        else:
+            raise Stop("SELF_TEST_REFUSAL_MISSING")
+    print("BINARY_MARKER_SELF_TEST=PASS", flush=True)
+
+
 def run():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backup", required=True, type=Path)
@@ -58,28 +117,10 @@ def run():
     with gzip.GzipFile(fileobj=io.BytesIO(raw)) as gz:
         dump = gz.read(CAP + 1)
     require(len(dump) <= CAP, "UNCOMPRESSED_SIZE_LIMIT")
-    sql = dump.decode("utf-8", errors="strict")
-    table_re = re.compile(
-        r"(?im)^\s*CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?"
-        r"(?:(?:\x60([A-Za-z0-9_]+)\x60)\.)?\x60([A-Za-z0-9_]+)\x60")
-    matches = table_re.findall(sql)
-    tables = {name for _, name in matches}
-    require(len(matches) == len(tables) == 18 and CORE <= tables, "DUMP_TABLE_MARKERS")
-    for name in tables:
-        ident(name)
-    # Parse only conventional mysqldump schema headers; never rewrite the SQL.
-    use = set(re.findall(r"(?im)^\s*USE\s+\x60([A-Za-z0-9_]+)\x60\s*;", sql))
-    create = set(re.findall(
-        r"(?im)^\s*CREATE\s+(?:DATABASE|SCHEMA)\s+"
-        r"(?:(?:IF\s+NOT\s+EXISTS|/\*![0-9]+\s+IF\s+NOT\s+EXISTS\s*\*/)\s+)?"
-        r"\x60([A-Za-z0-9_]+)\x60", sql))
-    scopes = use | create | {schema for schema, _ in matches if schema}
-    require(len(scopes) <= 1, "MULTIPLE_DUMP_SCHEMAS")
-    schema = next(iter(scopes), "recovery" + secrets.token_hex(8))
-    ident(schema)
-    require(schema.lower() not in {"mysql", "sys", "information_schema", "performance_schema"},
-            "SYSTEM_SCHEMA_REFUSED")
-    require(not create or create == use == {schema}, "UNSUPPORTED_CREATE_DATABASE_HEADER")
+    print("BACKUP_BYTES_VERIFIED=PASS", flush=True)
+    marker_self_test()
+    tables, schema, create = dump_markers(dump)
+    print("DUMP_MARKER_PREFLIGHT=PASS", flush=True)
     home = Path(r"C:\Program Files\MySQL\MySQL Server 8.0").resolve(strict=True)
     mysqld, mysql = home / "bin/mysqld.exe", home / "bin/mysql.exe"
     require(mysqld.is_file() and mysql.is_file(), "MYSQL_BINARIES")
