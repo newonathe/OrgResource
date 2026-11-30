@@ -1,0 +1,272 @@
+name: Fictional capped candidate startup and read smoke
+
+on:
+  push:
+    branches: [verify/northflank-capped-capacity-20261201]
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build exact product and exercise capped fictional V11 startup/read smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          product=2ea228ab2218d13c58db87e403297fc739f96437
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git diff --name-only "$product" HEAD)" = .github/workflows/northflank-capped-capacity.yml
+          echo "CAPACITY_PRODUCT=$product"
+          work=$(mktemp -d "$RUNNER_TEMP/orgresource-image.XXXXXX")
+          chmod 700 "$work"
+          app=
+          db=
+          probe_image=node:24-bookworm-slim@sha256:e0e989b967dacc279681ed81774b2ce9eeebbb0efb8e0c427573235bebf1eda1
+          mysql_image=mysql:8.0.46@sha256:62fb722c78b24245ddff1796a0fcee4a49cc5b87e0aaaf20c92d1da9e0a2497b
+          image="orgresource-candidate:$product"
+          cleanup() {
+            local status=0
+            if [[ -n "$app" ]]; then docker rm -f "$app" >/dev/null || status=1; fi
+            if [[ -n "$db" ]]; then docker rm -fv "$db" >/dev/null || status=1; fi
+            return "$status"
+          }
+          trap 'rc=$?; cleanup || rc=1; rm -rf -- "$work"; exit "$rc"' EXIT
+          mkdir "$work/context"
+          git archive "$product" -- extended/backend/pom.xml extended/backend/src \
+            extended/frontend/package.json extended/frontend/package-lock.json \
+            extended/frontend/index.html extended/frontend/eslint.config.js extended/frontend/NOTICE-qrcode-generator.txt \
+            extended/frontend/playwright.config.ts extended/frontend/tsconfig.json \
+            extended/frontend/vite.config.ts extended/frontend/src extended/frontend/e2e \
+            | tar -xf - -C "$work/context"
+          test -z "$(find "$work/context" -type l -print -quit)"
+          docker build --platform linux/amd64 --build-arg "SOURCE_COMMIT=$product" \
+            --iidfile "$work/image.id" -f deployment/northflank/Dockerfile -t "$image" "$work/context"
+          test "$(docker image inspect "$image" --format '{{.Config.User}}')" = 10001:10001
+          test "$(docker image inspect "$image" --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}')" = "$product"
+          printf 'ORGRESOURCE_IMAGE_BUILT:%s\n' "$(cat "$work/image.id")"
+
+          app=$(docker create --network none "$image")
+          docker cp "$app:/app/app.jar" "$work/app.jar"
+          docker rm "$app" >/dev/null
+          app=
+          python3 - "$work/app.jar" "$work/context" <<'PY'
+          from pathlib import Path
+          import hashlib
+          import sys
+          import zipfile
+          jar = Path(sys.argv[1])
+          src = Path(sys.argv[2]) / "extended/backend/src/main/resources/db/migration"
+          with zipfile.ZipFile(jar) as archive:
+              prefix = "BOOT-INF/classes/db/migration/"
+              expected = {prefix + p.name: p for p in src.glob("V*.sql")}
+              actual = [name for name in archive.namelist() if name.startswith(prefix) and name.endswith(".sql")]
+              assert len(actual) == len(expected) == 7 and set(actual) == set(expected)
+              for name, path in expected.items():
+                  assert archive.read(name) == path.read_bytes()
+              candidate = src.parent / "cpx-migration"
+              prefix = "BOOT-INF/classes/db/cpx-migration/"
+              additive = {prefix + p.name: p for p in candidate.glob("V*.sql")}
+              packaged = {name for name in archive.namelist() if name.startswith(prefix) and name.endswith(".sql")}
+              assert packaged == set(additive)
+              for name, path in additive.items():
+                  assert archive.read(name) == path.read_bytes()
+              assert "BOOT-INF/classes/static/index.html" in archive.namelist()
+          print("ORGRESOURCE_IMAGE_JAR_SHA256:" + hashlib.sha256(jar.read_bytes()).hexdigest())
+          PY
+
+          root_password=$(openssl rand -hex 24)
+          migration_password=$(openssl rand -hex 24)
+          app_password=$(openssl rand -hex 24)
+          printf '%s\n' "MYSQL_ROOT_PASSWORD=$root_password" > "$work/mysql.env"
+          chmod 600 "$work/mysql.env"
+          db=$(docker run -d --network none --env-file "$work/mysql.env" "$mysql_image" \
+               --bind-address=127.0.0.1 --mysqlx=0 --skip-log-bin)
+          sql() {
+            docker exec -i -e "MYSQL_PWD=$root_password" "$db" \
+              mysql --protocol=tcp --host=127.0.0.1 --user=root --batch --skip-column-names --connect-timeout=2
+          }
+          for attempt in $(seq 1 60); do
+            if [[ "$(printf 'SELECT 1;\n' | sql 2>/dev/null)" == 1 ]]; then break; fi
+            sleep 1
+          done
+          test "$(printf 'SELECT 1;\n' | sql)" = 1
+          sql <<SQL
+          CREATE DATABASE orgresource_cpx_1a2b3c4d5e6f;
+          CREATE USER 'image_migrator'@'127.0.0.1' IDENTIFIED BY '$migration_password';
+          CREATE USER 'image_runtime'@'127.0.0.1' IDENTIFIED BY '$app_password';
+          GRANT ALL PRIVILEGES ON orgresource_cpx_1a2b3c4d5e6f.* TO 'image_migrator'@'127.0.0.1';
+          SQL
+          url='jdbc:mysql://127.0.0.1:3306/orgresource_cpx_1a2b3c4d5e6f'
+          cat > "$work/app.env" <<ENV
+          EXT_DB_URL=$url
+          EXT_DB_USER=image_runtime
+          EXT_DB_PASSWORD=$app_password
+          EXT_DB_MIGRATION_URL=$url
+          EXT_DB_MIGRATION_USER=image_migrator
+          EXT_DB_MIGRATION_PASSWORD=$migration_password
+          EXT_SMS_ENABLED=false
+          EXT_REMINDER_MODE=DISABLED
+          ENV
+          chmod 600 "$work/app.env"
+          umask 077
+          cat > "$work/bootstrap.env" <<ENV
+          EXT_BOOTSTRAP_SLUG=image-smoke-fixture
+          EXT_BOOTSTRAP_ORG_NAME=Fictional image smoke workspace
+          EXT_BOOTSTRAP_USERNAME=image-smoke-owner
+          EXT_BOOTSTRAP_DISPLAY_NAME=Fictional Owner
+          EXT_BOOTSTRAP_PASSWORD=$(openssl rand -hex 24)
+          EXT_DB_USER=image_migrator
+          EXT_DB_PASSWORD=$migration_password
+          ENV
+          app=$(docker create --network "container:$db" --env-file "$work/app.env" --env-file "$work/bootstrap.env" "$image" --bootstrap)
+          docker start -a "$app" > "$work/bootstrap.log" 2>&1
+          test "$(docker inspect "$app" --format '{{.State.ExitCode}}')" = 0
+          docker rm "$app" >/dev/null
+          app=
+          actual=$(printf 'SELECT version FROM orgresource_cpx_1a2b3c4d5e6f.flyway_schema_history WHERE success=1 AND version IS NOT NULL ORDER BY installed_rank;\n' | sql | paste -sd ,)
+          test "$actual" = 1,2,3,4,5,6,7
+          tables=$(printf 'SHOW TABLES IN orgresource_cpx_1a2b3c4d5e6f;\n' | sql)
+          test -n "$tables"
+          for table in $tables; do
+            [[ "$table" =~ ^[[:alnum:]_]+$ ]]
+            case "$table" in
+              flyway_schema_history) access='SELECT' ;;
+              stock_movement|audit_event) access='SELECT, INSERT' ;;
+              *) access='SELECT, INSERT, UPDATE, DELETE' ;;
+            esac
+            printf "GRANT %s ON orgresource_cpx_1a2b3c4d5e6f.%s TO 'image_runtime'@'127.0.0.1';\n" "$access" "$table" | sql
+          done
+          # The non-published isolated network namespace contains the app, database, and HTTP probe.
+          app=$(docker run -d --network "container:$db" --env-file "$work/app.env" "$image")
+          docker run --rm --network "container:$db" "$probe_image" node -e '
+          const base = "http://127.0.0.1:8085";
+          async function main() {
+            let response;
+            for (let i = 0; i < 60; i++) {
+              response = await fetch(base, { headers: { Accept: "text/html" }, signal: AbortSignal.timeout(2000) }).catch(() => undefined);
+              if (response?.ok) break;
+              await new Promise((resolve) => setTimeout(resolve, 1000));
+            }
+            if (!response?.ok) throw new Error("Packaged HTML unavailable");
+            const asset = (await response.text()).match(/\/assets\/index-[\w-]+\.js/);
+            if (!asset) throw new Error("Generated JavaScript entry missing");
+            const js = await fetch(base + asset[0]);
+            if (!js.ok || (await js.arrayBuffer()).byteLength < 1000) throw new Error("Generated JavaScript unavailable");
+            const denied = await fetch(base + "/api/departments", { headers: { Accept: "application/json" } });
+            if (denied.status !== 401) throw new Error("Anonymous department request was not refused");
+            console.log("ORGRESOURCE_IMAGE_PACKAGED_STARTUP_OK");
+          }
+          main().catch((error) => { console.error(error.message); process.exitCode = 1; });
+          '
+          echo "ORGRESOURCE_IMAGE_FLYWAY_OK:$actual"
+          test "$(docker inspect "$db" --format '{{.HostConfig.NetworkMode}}')" = none
+          test "$(docker inspect "$app" --format '{{.HostConfig.NetworkMode}}')" = "container:$db"
+          if [[ -d "$work/context/extended/backend/src/main/resources/db/cpx-migration" ]]; then
+            docker rm -f "$app" >/dev/null
+            app=
+            server_uuid=$(printf 'SELECT @@server_uuid;\n' | sql)
+            cat > "$work/cpx-migrate.env" <<ENV
+          CPX_MIGRATION_URL=$url
+          CPX_MIGRATION_USER=image_migrator
+          CPX_MIGRATION_PASSWORD=$migration_password
+          CPX_MIGRATION_SERVER_UUID=$server_uuid
+          CPX_MIGRATION_CONFIRM=MIGRATE FICTIONAL orgresource_cpx_1a2b3c4d5e6f
+          ENV
+            app=$(docker create --network "container:$db" --env-file "$work/cpx-migrate.env" "$image" --migrate-cpx-candidate)
+            docker start -a "$app" > "$work/cpx-migrate.log" 2>&1
+            test "$(docker inspect "$app" --format '{{.State.ExitCode}}')" = 0
+            docker rm "$app" >/dev/null
+            app=
+            actual=$(printf 'SELECT version FROM orgresource_cpx_1a2b3c4d5e6f.flyway_schema_history WHERE success=1 AND version IS NOT NULL ORDER BY installed_rank;\n' | sql | paste -sd ,)
+            test "$actual" = 1,2,3,4,5,6,7,8,9,10,11
+            sql <<'SQL'
+          GRANT SELECT, INSERT, DELETE ON orgresource_cpx_1a2b3c4d5e6f.project_request_member TO 'image_runtime'@'127.0.0.1';
+          GRANT SELECT, INSERT ON orgresource_cpx_1a2b3c4d5e6f.cpx_resource_import TO 'image_runtime'@'127.0.0.1';
+          SQL
+            app=$(docker run -d --network "container:$db" --env-file "$work/app.env" \
+              --memory=512000000 --memory-swap=512000000 --cpus=0.2 \
+              -e 'JAVA_TOOL_OPTIONS=-Xms64m -Xmx192m -XX:+UseSerialGC' \
+              -e SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE=2 \
+              -e SPRING_PROFILES_ACTIVE=cpx-candidate -e C1_OPS_HEALTH_ENABLED=true "$image")
+            test "$(docker inspect "$app" --format '{{.HostConfig.Memory}} {{.HostConfig.MemorySwap}} {{.HostConfig.NanoCpus}}')" = "512000000 512000000 200000000"
+            test "$(docker inspect "$app" --format '{{.HostConfig.NetworkMode}}')" = "container:$db"
+            test "$(docker exec "$app" cat /sys/fs/cgroup/memory.max)" = 512000000
+            test "$(docker exec "$app" cat /sys/fs/cgroup/memory.swap.max)" = 0
+            docker exec "$app" cat /sys/fs/cgroup/cpu.max | awk 'NF==2 && $1*5==$2 {ok=1} END{exit !ok}'
+            test "$(docker exec "$app" id -u)" = 10001
+            echo CAPACITY_LIMITS_CONFIRMED
+            sample() {
+              docker exec "$app" sh -c 'cat /sys/fs/cgroup/memory.current; cat /sys/fs/cgroup/memory.stat; cat /sys/fs/cgroup/memory.events; cat /sys/fs/cgroup/cpu.stat' > "$work/sample.txt"
+              python3 - "$work/sample.txt" "$1" <<'PY'
+          import sys
+          lines=open(sys.argv[1]).read().splitlines()
+          current=int(lines[0])
+          fields=dict((k,int(v)) for k,v in (line.split() for line in lines[1:]))
+          working=max(0,current-fields["inactive_file"])
+          print("CAPACITY_SAMPLE",sys.argv[2],"current",current,"working_estimate",working,
+                "anon",fields["anon"],"file",fields["file"],"max_events",fields["max"],
+                "oom",fields["oom"],"oom_kill",fields["oom_kill"],
+                "nr_throttled",fields["nr_throttled"],"throttled_usec",fields["throttled_usec"])
+          assert fields["oom"]==fields["oom_kill"]==0
+          if sys.argv[2] != "startup":
+              assert working <= 435200000, "Proposed 15 percent working-set headroom unmet"
+          PY
+            }
+            docker run --rm --network "container:$db" "$probe_image" node -e '
+              const origin = "http://127.0.0.1:8085";
+              async function get(path) { return fetch(origin + path, {signal: AbortSignal.timeout(4000)}).catch(() => undefined); }
+              async function verify() {
+                for (let attempt = 0; attempt < 180; attempt++) {
+                  const ready = await get("/internal/health/ready");
+                  if (ready?.status === 200) {
+                    if (await ready.text() !== "" || ready.headers.get("cache-control") !== "no-store")
+                      throw new Error("Readiness returned unexpected content");
+                    const metadata = await get("/api/v2/demo/metadata");
+                    if (!metadata?.ok || (await metadata.json()).data.catalogEnabled !== true)
+                      throw new Error("CPX candidate metadata is unavailable");
+                    console.log("ORGRESOURCE_CPX_CONTAINER_READY");
+                    return;
+                  }
+                  await new Promise(resolve => setTimeout(resolve, 1000));
+                }
+                throw new Error("CPX container did not become ready");
+              }
+              verify().catch(error => { console.error(error.message); process.exitCode = 1; });
+            '
+            sample startup
+            sleep 10
+            sample idle
+            docker run --rm --network "container:$db" "$probe_image" node -e '
+              const base="http://127.0.0.1:8085";
+              async function run() {
+                const times=[];
+                async function check(path,status) {
+                  const t=performance.now();
+                  const r=await fetch(base+path,{signal:AbortSignal.timeout(15000)});
+                  if(r.status!==status) throw Error("Unexpected status "+r.status);
+                  await r.arrayBuffer();
+                  times.push(performance.now()-t);
+                }
+                for(let i=0;i<10;i++) {
+                  await Promise.all([check("/api/v2/demo/metadata",200),check("/api/departments",401)]);
+                }
+                times.sort((a,b)=>a-b);
+                console.log("CAPACITY_READ_SMOKE_COUNT="+times.length+" P95_MS="+Math.round(times[Math.ceil(times.length*.95)-1]));
+              }
+              run().catch(e=>{console.error(e.message);process.exitCode=1});
+            '
+            sample postread
+            test "$(docker inspect "$app" --format '{{.State.Running}} {{.State.OOMKilled}} {{.RestartCount}}')" = 'true false 0'
+            echo "ORGRESOURCE_CPX_CONTAINER_FLYWAY_OK:$actual"
+            echo CAPACITY_CAPPED_READ_SMOKE_COMPLETE
+          fi
+          cleanup
+          app=
+          db=
+          echo ORGRESOURCE_IMAGE_OWNED_CONTAINERS_REMOVED
