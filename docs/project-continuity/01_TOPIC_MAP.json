@@ -614,10 +614,18 @@
           "blob": "d49f1a8ee3e780129bb1851152feb29a7d95eaaf",
           "ref": "2447bdcb0ccd886ac3a5d47ba5615baeb52c564c",
           "review": "FULL bounded recovery observation candidate; native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/229_REQUIREMENT_FORECAST_PROBE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "9f7e46a2c03a483684b515e238a07dd1e1946f77",
+          "ref": "8f47567d9181a64ca539af84cc2a0fc753d3dd4c",
+          "review": "FULL bounded requirement/forecast candidate; native NOT_RUN"
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
-      "next": "Recover actual local state ACD214-01; if unresolved apply Report228 optional test-only probe to owned candidate and inspect actual replay/refusal observations; then remaining Report226 checks. No broad reruns or production changes.",
+      "next": "Recover actual local state ACD214-01; if unresolved apply Report228 then Report229 to guarded candidate, inspect real ended-project and forecast observations; remaining Report226 V11 restoration, QR and artifact gates. No broad reruns or production changes.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/122_ACADEMIC_FIRST_EXTENDED_C_OBJECTIVE.md",
@@ -2575,10 +2583,18 @@
           "blob": "d49f1a8ee3e780129bb1851152feb29a7d95eaaf",
           "ref": "2447bdcb0ccd886ac3a5d47ba5615baeb52c564c",
           "review": "FULL bounded recovery observation candidate; native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/229_REQUIREMENT_FORECAST_PROBE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "9f7e46a2c03a483684b515e238a07dd1e1946f77",
+          "ref": "8f47567d9181a64ca539af84cc2a0fc753d3dd4c",
+          "review": "FULL bounded requirement/forecast candidate; native NOT_RUN"
         }
       ],
       "authority": "93 route candidate mapping, independent issue34 blocked; current code and actual test evidence.",
-      "next": "Recover actual local state ACD214-01; if unresolved apply Report228 optional test-only probe to owned candidate and inspect actual replay/refusal observations; then remaining Report226 checks. No broad reruns or production changes.",
+      "next": "Recover actual local state ACD214-01; if unresolved apply Report228 then Report229 to guarded candidate, inspect real ended-project and forecast observations; remaining Report226 V11 restoration, QR and artifact gates. No broad reruns or production changes.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/74_STRUCTURED_PRIVACY_AND_RECOVERED_ROUTE_RECEIPTS.md",
@@ -4016,10 +4032,18 @@
           "blob": "d49f1a8ee3e780129bb1851152feb29a7d95eaaf",
           "ref": "2447bdcb0ccd886ac3a5d47ba5615baeb52c564c",
           "review": "FULL bounded recovery observation candidate; native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/229_REQUIREMENT_FORECAST_PROBE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "9f7e46a2c03a483684b515e238a07dd1e1946f77",
+          "ref": "8f47567d9181a64ca539af84cc2a0fc753d3dd4c",
+          "review": "FULL bounded requirement/forecast candidate; native NOT_RUN"
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Recover actual local state ACD214-01; if unresolved apply Report228 optional test-only probe to owned candidate and inspect actual replay/refusal observations; then remaining Report226 checks. No broad reruns or production changes.",
+      "next": "Recover actual local state ACD214-01; if unresolved apply Report228 then Report229 to guarded candidate, inspect real ended-project and forecast observations; remaining Report226 V11 restoration, QR and artifact gates. No broad reruns or production changes.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",

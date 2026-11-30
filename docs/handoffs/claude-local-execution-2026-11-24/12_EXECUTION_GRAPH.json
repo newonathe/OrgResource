@@ -5216,5 +5216,22 @@
       "ACD214-10"
     ],
     "next": "Recover actual local state ACD214-01; if unresolved apply Report228 optional test-only probe to owned candidate and inspect actual replay/refusal observations; then remaining Report226 checks. No broad reruns or production changes."
+  },
+  "cpx_requirement_forecast_candidate": {
+    "date": "2026-11-30 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/229_REQUIREMENT_FORECAST_PROBE_CANDIDATE.md",
+    "patch": "docs/handoffs/claude-local-execution-2026-11-24/229_REQUIREMENT_FORECAST_PROBE.patch",
+    "ref": "8f47567d9181a64ca539af84cc2a0fc753d3dd4c",
+    "product_sha": "d3b5aa746ef6052d63e075a52b80559ccff5386f",
+    "depends_on": "Report228 patch",
+    "status": "CANDIDATE",
+    "text_checks": "prior 3/3 and new 1/1 hunks, 1/1 drift refusal",
+    "native": "NOT_RUN",
+    "tasks": [
+      "ACD214-01",
+      "ACD214-05",
+      "ACD214-10"
+    ],
+    "next": "Recover actual local state ACD214-01; if unresolved apply Report228 then Report229 to guarded candidate, inspect real ended-project and forecast observations; remaining Report226 V11 restoration, QR and artifact gates. No broad reruns or production changes."
   }
 }
