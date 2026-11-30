@@ -1,5 +1,9 @@
 # 04 — Decisions, contradictions and supersession register
 
+## Current integrated project guide — Guide224
+
+[Guide224](../handoffs/claude-local-execution-2026-11-24/224_EXTENDED_C_INTEGRATED_PROJECT_GUIDE.md) supersedes Guide222 as manuscript, retaining its core operation/request content and incorporating Report221 database/repository appendix and 93 additional bounded source contracts. All 121 route/class/method rows match Script223; 27 scene IDs resolve. Source mapping does not prove every behavior/error; final rendering, actual package/runtime and human gates remain. No source edit or new authorization.
+
 ## Current sole-product demonstration manuscript — Script223
 
 Report214 scope already approved. [Script223](../handoffs/claude-local-execution-2026-11-24/223_EXTENDED_C_DEMONSTRATION_SCRIPT_MANUSCRIPT.md) supersedes Report200 dual-edition delivery script, with 27 planned scenes, 121-route mapping and protected reference operations. Scene grouping/timing is editorial, not instructor mandate; no recording, render or runtime proof claimed. Exact local draft reconciliation and remaining guide contracts pending. No source edit or new permission.
