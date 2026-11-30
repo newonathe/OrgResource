@@ -452,19 +452,6 @@
           ]
         },
         {
-          "name": "025 Refuse the older exact inventory route to a member",
-          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/workspace/resources?limit=50"},
-          "event": [
-            {"listen":"test","script":{"type":"text/javascript","exec":[
-              "pm.test('HTTP 403 and expected result', function () {",
-              "  pm.expect(pm.response.code).to.eql(403);",
-              "  const data = pm.response.json();",
-              "  pm.expect(data.code).to.eql('FORBIDDEN');",
-              "});"
-            ]}}
-          ]
-        },
-        {
           "name": "026 Refuse the invitation directory to a member",
           "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/orgs/{{postmanOrg}}/invitations?status=INVITED&limit=20"},
           "event": [
@@ -894,6 +881,19 @@
               "  pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store');",
               "  pm.expect(pm.response.headers.get('X-Content-Type-Options')).to.eql('nosniff');",
               "  pm.expect(pm.response.stream.toString('base64')).to.eql('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAeSURBVChTY9BN6Pt//8WH/7hoBmyCyDQDNsEhZwIAvdm6AWlMPqUAAAAASUVORK5CYII=');",
+              "});"
+            ]}}
+          ]
+        },
+        {
+          "name": "049c Refuse the older exact inventory route to a member after workspace selection",
+          "request": {"method":"GET","header":[],"url":"http://127.0.0.1:{{postmanLoopbackPort}}/api/v2/workspace/resources?limit=50"},
+          "event": [
+            {"listen":"test","script":{"type":"text/javascript","exec":[
+              "pm.test('HTTP 403 and expected result', function () {",
+              "  pm.expect(pm.response.code).to.eql(403);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.code).to.eql('FORBIDDEN');",
               "});"
             ]}}
           ]
