@@ -593,7 +593,7 @@
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
-      "next": "Resume through the active execution cursor with risk-routed GOAT, applicable local Superpowers and resource-efficient inline execution; inspect actual local state and implement next eligible Report214 slice. No repeated broad planning or history loading; quality and safety gates unchanged.\nPrior navigation: Resume from ACTIVE_CODEX_EXECUTION_CURSOR.md using bounded active-task retrieval; execute Report214 scope without reloading historical context. Recover actual local state first.\nPrior navigation: Read Report215 resume prompt and authority map; execute controlling Report214 ACD214-01–11, recover actual interrupted local state, implement sole Extended C and finish export/Postman/authorized deployed data/academic evidence. No further general planning; acceptance gates unchanged.\nPrior navigation: Resume actual local Codex state; sole Extended C implementation, course crosswalk, all-route Postman and real Eclipse export/re-import, build/authorized deployment/data, final academic evidence and docs. Existing acceptance gates unchanged.\nPrior navigation (historical where superseded): Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
+      "next": "Report218: ChatGPT continues targeted recovery/restore and academic traceability, then guide/script and deployment source review; Codex resumes actual local pending work, directed CPX03/05, QR, final export and artifact proof. No repeat CPX implementation or scope/acceptance change.\nPrior navigation: Resume through the active execution cursor with risk-routed GOAT, applicable local Superpowers and resource-efficient inline execution; inspect actual local state and implement next eligible Report214 slice. No repeated broad planning or history loading; quality and safety gates unchanged.\nPrior navigation: Resume from ACTIVE_CODEX_EXECUTION_CURSOR.md using bounded active-task retrieval; execute Report214 scope without reloading historical context. Recover actual local state first.\nPrior navigation: Read Report215 resume prompt and authority map; execute controlling Report214 ACD214-01–11, recover actual interrupted local state, implement sole Extended C and finish export/Postman/authorized deployed data/academic evidence. No further general planning; acceptance gates unchanged.\nPrior navigation: Resume actual local Codex state; sole Extended C implementation, course crosswalk, all-route Postman and real Eclipse export/re-import, build/authorized deployment/data, final academic evidence and docs. Existing acceptance gates unchanged.\nPrior navigation (historical where superseded): Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/122_ACADEMIC_FIRST_EXTENDED_C_OBJECTIVE.md",
@@ -960,6 +960,14 @@
           "blob": "6b68cb2f15e7ad108ea3a89556e449f560af615d",
           "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL task selection/permission map, source-only"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/218_CHATGPT_COMPLEMENTARY_EXECUTION_AND_CPX_RECOVERY_AUDIT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "20ae1c57b990cc0236ac2c550f6bb39a37080bea",
+          "ref": "44a45cbfb0eb3263ba0bbb8979837e455eeffac6",
+          "review": "FULL owner-approved execution division and bounded CPX recovery source audit; residual runtime NOT_RUN"
         }
       ]
     },
@@ -1920,10 +1928,18 @@
           "blob": "f074626c4041a7e82f0e74a7ff3ee23ca7c31d8a",
           "ref": "1b843b70a4147cdc2ca3fd409b1911d65d5ee0bd",
           "review": "FULL integrated owner instruction register, actual Git comparison and conditional timebox; no new acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/218_CHATGPT_COMPLEMENTARY_EXECUTION_AND_CPX_RECOVERY_AUDIT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "20ae1c57b990cc0236ac2c550f6bb39a37080bea",
+          "ref": "44a45cbfb0eb3263ba0bbb8979837e455eeffac6",
+          "review": "FULL owner-approved execution division and bounded CPX recovery source audit; residual runtime NOT_RUN"
         }
       ],
       "authority": "Parallel PR23 exact GOAT/Superpowers/C6–C11 research; active root AGENTS controls current execution.",
-      "next": "Deterministic tools and inline; do not invent models, install plugins or bypass review."
+      "next": "Report218: ChatGPT continues targeted recovery/restore and academic traceability, then guide/script and deployment source review; Codex resumes actual local pending work, directed CPX03/05, QR, final export and artifact proof. No repeat CPX implementation or scope/acceptance change.\nPrior navigation: Deterministic tools and inline; do not invent models, install plugins or bypass review."
     },
     {
       "id": "T10_ORIGINAL_SOURCE_AND_PUBLICATION_AUDIT",
@@ -2458,7 +2474,7 @@
         }
       ],
       "authority": "93 route candidate mapping, independent issue34 blocked; current code and actual test evidence.",
-      "next": "Resume actual local Codex state; sole Extended C implementation, course crosswalk, all-route Postman and real Eclipse export/re-import, build/authorized deployment/data, final academic evidence and docs. Existing acceptance gates unchanged.\nPrior navigation (historical where superseded): Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report183: advisory I01–I06 and A01/A06 VERIFIED_BOUNDED; PR61 combined candidate 677e98f01e6d067350c1198790210925b2bb1e6f, Verify46176848139 in progress at observation. Consume actual exact-head focused and application job logs for I07/I08, repair observed defects for I09, pin I10. In parallel A02 original course source/lab/transcript mapping, then A03/A05/A04/A07 and eligible S/G/D/L/H tasks. New owner requirement: final Software folder must preserve course-required exported/importable Eclipse Java project format and actual specifications; no invented final ZIP rule. Course-compatible A first, C separate, all28 A Postman routes, Java8 vs21 and no source freeze breach; actual Canvas format and student obligations separate. Report181 three items unchanged. No merge/deploy/release, no L06 private launch/WSL, V1-V7/P0/independent93/privacy13/rights gates unchanged.",
+      "next": "Report218: ChatGPT continues targeted recovery/restore and academic traceability, then guide/script and deployment source review; Codex resumes actual local pending work, directed CPX03/05, QR, final export and artifact proof. No repeat CPX implementation or scope/acceptance change.\nPrior navigation: Resume actual local Codex state; sole Extended C implementation, course crosswalk, all-route Postman and real Eclipse export/re-import, build/authorized deployment/data, final academic evidence and docs. Existing acceptance gates unchanged.\nPrior navigation (historical where superseded): Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report183: advisory I01–I06 and A01/A06 VERIFIED_BOUNDED; PR61 combined candidate 677e98f01e6d067350c1198790210925b2bb1e6f, Verify46176848139 in progress at observation. Consume actual exact-head focused and application job logs for I07/I08, repair observed defects for I09, pin I10. In parallel A02 original course source/lab/transcript mapping, then A03/A05/A04/A07 and eligible S/G/D/L/H tasks. New owner requirement: final Software folder must preserve course-required exported/importable Eclipse Java project format and actual specifications; no invented final ZIP rule. Course-compatible A first, C separate, all28 A Postman routes, Java8 vs21 and no source freeze breach; actual Canvas format and student obligations separate. Report181 three items unchanged. No merge/deploy/release, no L06 private launch/WSL, V1-V7/P0/independent93/privacy13/rights gates unchanged.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/74_STRUCTURED_PRIVACY_AND_RECOVERED_ROUTE_RECEIPTS.md",
@@ -2823,6 +2839,14 @@
           "blob": "617ddcc07ba81061f6b2f4976401e8666e42ba3a",
           "ref": "docs/claude-local-execution-handoff-2026-11-24",
           "review": "SOURCE_ONLY REST contracts and Postman workflow; prior actual CI receipts rechecked; independent acceptance pending"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/218_CHATGPT_COMPLEMENTARY_EXECUTION_AND_CPX_RECOVERY_AUDIT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "20ae1c57b990cc0236ac2c550f6bb39a37080bea",
+          "ref": "44a45cbfb0eb3263ba0bbb8979837e455eeffac6",
+          "review": "FULL owner-approved execution division and bounded CPX recovery source audit; residual runtime NOT_RUN"
         }
       ]
     },
@@ -3795,7 +3819,7 @@
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Resume through the active execution cursor with risk-routed GOAT, applicable local Superpowers and resource-efficient inline execution; inspect actual local state and implement next eligible Report214 slice. No repeated broad planning or history loading; quality and safety gates unchanged.\nPrior navigation: Resume from ACTIVE_CODEX_EXECUTION_CURSOR.md using bounded active-task retrieval; execute Report214 scope without reloading historical context. Recover actual local state first.\nPrior navigation: Read Report215 resume prompt and authority map; execute controlling Report214 ACD214-01–11, recover actual interrupted local state, implement sole Extended C and finish export/Postman/authorized deployed data/academic evidence. No further general planning; acceptance gates unchanged.\nPrior navigation: Resume actual local Codex state; sole Extended C implementation, course crosswalk, all-route Postman and real Eclipse export/re-import, build/authorized deployment/data, final academic evidence and docs. Existing acceptance gates unchanged.\nPrior navigation (historical where superseded): Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
+      "next": "Report218: ChatGPT continues targeted recovery/restore and academic traceability, then guide/script and deployment source review; Codex resumes actual local pending work, directed CPX03/05, QR, final export and artifact proof. No repeat CPX implementation or scope/acceptance change.\nPrior navigation: Resume through the active execution cursor with risk-routed GOAT, applicable local Superpowers and resource-efficient inline execution; inspect actual local state and implement next eligible Report214 slice. No repeated broad planning or history loading; quality and safety gates unchanged.\nPrior navigation: Resume from ACTIVE_CODEX_EXECUTION_CURSOR.md using bounded active-task retrieval; execute Report214 scope without reloading historical context. Recover actual local state first.\nPrior navigation: Read Report215 resume prompt and authority map; execute controlling Report214 ACD214-01–11, recover actual interrupted local state, implement sole Extended C and finish export/Postman/authorized deployed data/academic evidence. No further general planning; acceptance gates unchanged.\nPrior navigation: Resume actual local Codex state; sole Extended C implementation, course crosswalk, all-route Postman and real Eclipse export/re-import, build/authorized deployment/data, final academic evidence and docs. Existing acceptance gates unchanged.\nPrior navigation (historical where superseded): Report213: resume actual Codex local state after usage limit. One completed production-oriented academic product, no two-edition professor-facing split; implement and deploy authorized demo with actual data, course core, then synchronize three-item package and docs. Report212 safety gates retained.\nPrior navigation (historical where superseded): Report212: owner reports Dec 4 23:59 PHT deadline; prioritize isolated CPX candidate implementation and deployable build, then comprehensive validation. Existing formal acceptance, private, hosted and protected-source gates retained; owner/Codex review not independent. See Report211 for existing bounded evidence.\nPrior navigation (historical where superseded): Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -5140,6 +5164,14 @@
           "blob": "6b68cb2f15e7ad108ea3a89556e449f560af615d",
           "ref": "c15660f47c77f38e057154c2d749804a9c8fefe2",
           "review": "FULL task selection/permission map, source-only"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/218_CHATGPT_COMPLEMENTARY_EXECUTION_AND_CPX_RECOVERY_AUDIT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "20ae1c57b990cc0236ac2c550f6bb39a37080bea",
+          "ref": "44a45cbfb0eb3263ba0bbb8979837e455eeffac6",
+          "review": "FULL owner-approved execution division and bounded CPX recovery source audit; residual runtime NOT_RUN"
         }
       ]
     },
