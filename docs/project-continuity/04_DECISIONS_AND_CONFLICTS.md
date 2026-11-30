@@ -721,3 +721,7 @@ Report252 preserves actual partial passes and whole-job failure. Separate accoun
 ## Current — actual packaged JDBC TLS acceptance (PC-20261201-323)
 
 Report253 establishes isolated packaged-driver bounded acceptance; preserves both failed predecessor receipts. Combined dual-capped runtime-only and exact packaged JDBC TLS actual PASS retained. Determine focused application-level TLS configuration/integration evidence and provider capability from authoritative read-only sources. Provider tuning, custom managed accounts, live TLS, preflight/migration/rollback and independent gates open; no duplicate driver/capacity rerun without invalidation, no host change or Codex dispatch. Report249 academic native/document/student gates retained.
+
+## Current — application TLS integration candidate (PC-20261201-324)
+
+Report254 preserves prior actual passes and adds a verification-only workflow for actual application TLS configuration and capped runtime. Offline fictional guard unchanged; no live migration/host changes. Inspect application TLS run46535830738/job142261404357 exact 86aaa6880681c837a15751b190eacabd4d6679cb; resolve only observed material failures and retain earlier receipts. Provider persistent tuning, managed scoped grants, live TLS, remote migration/rollback and independent gates open; no host change or Codex dispatch. Academic native/document/student gates remain separate.
