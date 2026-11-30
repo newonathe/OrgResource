@@ -1,0 +1,136 @@
+diff --git a/scripts/verify-cpx-candidate-windows.py b/scripts/verify-cpx-candidate-windows.py
+--- a/scripts/verify-cpx-candidate-windows.py
++++ b/scripts/verify-cpx-candidate-windows.py
+@@ -529,5 +529,132 @@
+                     lambda: settlement_request(custodian, op_a, one, second_issued["version"]))
+                 assert status == 409 and body.get("code") == "OPERATION_ID_REUSED"
+                 assert client.send(route)["outstandingQuantity"] == 0
++                # Report229: new isolated fictional resources; do not alter the
++                # existing import/settlement observations or use a real clock override.
++                clock_base = datetime.fromisoformat(verified_sql(db,
++                    "SELECT DATE_FORMAT(UTC_TIMESTAMP()+INTERVAL 8 HOUR,'%Y-%m-%dT%H:%i:%s')"))
++                start = clock_base + timedelta(days=2)
++                touch = start + timedelta(hours=2)
++                end = touch + timedelta(hours=2)
++
++                def local(value):
++                    return value.isoformat(timespec="seconds")
++
++                def project_for(label, begin, finish):
++                    return client.send("/api/projects", {"departmentId": home, "name": label,
++                        "startAt": local(begin), "endAt": local(finish)}, 201)
++
++                def public_project(row):
++                    return verified_sql(db, f"SELECT BIN_TO_UUID(public_id) FROM {schema}.project "
++                                            f"WHERE id={int(row['id'])}")
++
++                def approved_for(project_row, resource_row, quantity):
++                    req = client.send("/api/requirements", {"projectId": project_row["id"],
++                        "resourceId": resource_row["id"], "quantity": quantity}, 201)
++                    allocation = client.send("/api/allocations", {"requirementId": req["id"],
++                        "quantity": quantity, "borrowerName": "Fictional forecast borrower"}, 201)
++                    uri = path + "/allocations/" + allocation["publicId"]
++                    ready = client.send(uri)
++                    return uri, client.mutation(uri + "/approve", {}, ready["version"])
++
++                reusable = client.send("/api/resources", {"name": "Fictional forecast reusable",
++                    "type": "REUSABLE", "totalQuantity": 10}, 201)
++                first = project_for("Fictional forecast interval A", start, touch)
++                second_project = project_for("Fictional forecast interval B", touch, end)
++                past = project_for("Fictional forecast overdue", start, end)
++                approved_for(first, reusable, 3)
++                approved_for(second_project, reusable, 4)
++                overdue_uri, overdue_approved = approved_for(past, reusable, 2)
++                # Fixture-only clock positioning, within the owned DB; real API issues stock.
++                verified_sql(db, f"UPDATE {schema}.project SET "
++                    "start_at=UTC_TIMESTAMP()+INTERVAL 8 HOUR-INTERVAL 2 HOUR,"
++                    "end_at=UTC_TIMESTAMP()+INTERVAL 8 HOUR+INTERVAL 2 HOUR "
++                    f"WHERE id={int(past['id'])}")
++                overdue_issued = client.mutation(overdue_uri + "/issue", {}, overdue_approved["version"])
++                assert overdue_issued["status"] == "ISSUED"
++                verified_sql(db, f"UPDATE {schema}.project SET "
++                    "end_at=UTC_TIMESTAMP()+INTERVAL 8 HOUR-INTERVAL 1 HOUR "
++                    f"WHERE id={int(past['id'])}")
++
++                def check_forecast(label, resource_row, begin, finish, expected):
++                    uri = path + "/resources/" + resource_row["publicId"] + "/reservation-forecast"
++                    query = uri + "?startAt=" + local(begin) + "&endAt=" + local(finish)
++                    status, body, _ = observe(label, lambda: client.send(query, status=None))
++                    assert status == 200 and body["guaranteed"] is False
++                    observed = tuple(body[k] for k in ("totalQuantity", "currentAvailableQuantity",
++                        "plannedPeakCommitment", "conservativeAvailableQuantity", "overdueOutstandingQuantity"))
++                    assert observed == expected, f"{label}: expected {expected}, observed {observed}"
++                    print(json.dumps({"probe": label, "forecast_values": observed}), flush=True)
++                    return uri
++
++                forecast_uri = check_forecast("CPX06_TOUCHING_INTERVALS", reusable, start, end,
++                                              (10, 1, 4, 1, 2))
++                check_forecast("CPX06_EXCLUSIVE_END_A", reusable, start, touch, (10, 1, 3, 1, 2))
++                check_forecast("CPX06_EXCLUSIVE_START_B", reusable, touch, end, (10, 1, 4, 1, 2))
++                check_forecast("CPX06_NO_OVERLAP_OVERDUE_CUSTODY", reusable, end,
++                               end + timedelta(hours=1), (10, 1, 0, 1, 2))
++                for label, begin, finish in (
++                    ("PAST", clock_base - timedelta(days=1), start),
++                    ("ZERO", start, start), ("REVERSED", end, start),
++                    ("OVER_90_DAYS", start, clock_base + timedelta(days=91))):
++                    query = forecast_uri + "?startAt=" + local(begin) + "&endAt=" + local(finish)
++                    status, body, _ = observe("CPX06_RANGE_" + label,
++                        lambda: client.send(query, status=None))
++                    assert status == 400 and body.get("code") == "INVALID_FORECAST_RANGE"
++                status, body, _ = observe("CPX06_MALFORMED_RANGE",
++                    lambda: client.send(forecast_uri + "?startAt=invalid&endAt=" + local(end), status=None))
++                assert status == 400 and body.get("code") == "INVALID_FORECAST_RANGE"
++                status, _, _ = observe("CPX06_MEMBER_DENIED",
++                    lambda: outsider.send(forecast_uri + "?startAt=" + local(start) + "&endAt=" + local(end),
++                                          status=None))
++                assert status == 403
++
++                consumable = client.send("/api/resources", {"name": "Fictional forecast consumable",
++                    "type": "CONSUMABLE", "totalQuantity": 6}, 201)
++                approved_for(first, consumable, 2)
++                check_forecast("CPX06_CONSUMABLE", consumable, start, end, (6, 4, 2, 4, 0))
++
++                # Compare both route families on exactly the same unused
++                # project/resource pair. Modern refusal is the positive control.
++                modern_path = path + "/requirements"
++                ended_numeric = {"projectId": past["id"], "resourceId": consumable["id"], "quantity": 1}
++                ended_uuid = {"projectId": public_project(past), "resourceId": consumable["publicId"],
++                              "quantity": 1}
++                status, body, _ = observe("REQ_ENDED_UUID",
++                    lambda: client.send(modern_path, ended_uuid, status=None))
++                assert status == 409 and body.get("code") == "PROJECT_ENDED"
++                before = facts()
++                status, body, _ = client.send("/api/requirements", ended_numeric, status=None)
++                after = facts()
++                if status == 409:
++                    assert body.get("code") == "PROJECT_ENDED" and after == before
++                else:
++                    assert status == 201
++                    assert all(after[k] == before[k] for k in before if k != "resource_requirement")
++                    old_rows = before["resource_requirement"]
++                    new_rows = after["resource_requirement"]
++                    assert len(new_rows) == len(old_rows) + 1
++                    for row in old_rows:
++                        new_rows.remove(row)
++                    assert len(new_rows) == 1
++                    assert verified_sql(db, f"SELECT COUNT(*) FROM {schema}.resource_requirement "
++                        f"WHERE project_id={int(past['id'])} AND resource_id={int(consumable['id'])} "
++                        "AND quantity=1") == "1"
++                print(json.dumps({"probe": "REQ_ENDED_NUMERIC", "status": status, "code": body.get("code"),
++                                  "exact_no_change": after == before,
++                                  "verdict": "REFUSED" if status == 409 else "UNEXPECTED_CREATE"}), flush=True)
++
++                # Modern success and both duplicate paths on a new future pair.
++                future_uuid = {"projectId": public_project(second_project),
++                               "resourceId": consumable["publicId"], "quantity": 1}
++                future_numeric = {"projectId": second_project["id"], "resourceId": consumable["id"], "quantity": 1}
++                created = client.send(modern_path, future_uuid, 201)
++                assert created["quantity"] == 1
++                for label, uri, payload, code in (
++                    ("REQ_DUPLICATE_UUID", modern_path, future_uuid, "DATA_CONFLICT"),
++                    ("REQ_DUPLICATE_NUMERIC", "/api/requirements", future_numeric, "DEPENDENCY_OR_DUPLICATE")):
++                    status, body, _ = observe(label, lambda: client.send(uri, payload, status=None))
++                    assert status == 409 and body.get("code") == code
++                print("CPX06_REQUIREMENT_OBSERVATIONS_COMPLETE: inspect numeric-ended verdict separately", flush=True)
+                 print("CPX_DIRECTED_OBSERVATIONS_COMPLETE: interpret replay comparisons and bound-key status separately",
+                       flush=True)
