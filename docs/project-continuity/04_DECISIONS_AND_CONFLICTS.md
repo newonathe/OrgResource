@@ -1,5 +1,9 @@
 # 04 — Decisions, contradictions and supersession register
 
+## Current — PC-D25 owner-approved complementary execution (Report218)
+
+ChatGPT advances critical source audit, academic traceability, guide/script, deployment readiness and minimum local queue during Codex usage interruption. Codex handles actual native/Windows/MySQL/Eclipse/QR/artifact proof and separately approved host operations. Student recording/submission and all formal gates remain. See [Report218](../handoffs/claude-local-execution-2026-11-24/218_CHATGPT_COMPLEMENTARY_EXECUTION_AND_CPX_RECOVERY_AUDIT.md). CPX03/05 residuals source-only; no new runtime acceptance.
+
 ## Current — Report214 Extended C sole submission and Eclipse export
 
 Owner confirms completed Extended C successor is sole final academic software; no Course A module/submission. Canvas owner-reported Dec 4 23:59 PHT: whole exported Eclipse project, Guide, actual recorded walkthrough of initialization, relevant operations, outputs and DB changes. Three local items retained (Software, PDF, DOCX recording aid). New exact baseline gaps: Extended C lacks committed Eclipse metadata; two checked Postman collections map 35/93 routes (58 absent). Report214 controls course-first navigation, all-route definitions, actual Eclipse export/re-import and demo/guide acceptance. Report212 safety and protected source gates retained. [Report214](https://github.com/newonathe/OrgResource/blob/docs/claude-local-execution-handoff-2026-11-24/docs/handoffs/claude-local-execution-2026-11-24/214_EXTENDED_C_SOLE_SUBMISSION_ECLIPSE_EXPORT_AND_DEMO_CONTRACT.md).
