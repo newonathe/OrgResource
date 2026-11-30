@@ -7182,4 +7182,24 @@
       "T18_QUALITY_AND_GOVERNANCE"
     ]
   }
+,
+  "course_postman_scheduler_exact_source_check": {
+    "date": "2026-11-30 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/245_COURSE_POSTMAN_AND_SCHEDULER_EXACT_SOURCE_CHECK.md",
+    "blob": "d059d3c1b3329ee050ca7ffe09960eef88096b45",
+    "product": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "state": "OPEN",
+    "tasks": [
+      "ACD214-05",
+      "ACD214-09",
+      "ACD214-10",
+      "ACD214-11"
+    ],
+    "next": "Integrate Report245 exact source corrections into Report244 private manuscripts; render and verify local PDF/DOCX and clean-export rehearsal when runtime works. No Google Drive. Owner supplies sanitized Northflank service/addon Overview; no hosted change until exact identity, safe migration/rollback and target authority.",
+    "topic_ids": [
+      "T05_ACADEMIC_EXECUTION_AND_AGENT_PLAN",
+      "T12_HOSTING_AND_SYNTHETIC_DATA",
+      "T18_QUALITY_AND_GOVERNANCE"
+    ]
+  }
 }
