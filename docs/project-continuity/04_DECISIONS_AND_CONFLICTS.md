@@ -1,5 +1,9 @@
 # 04 — Decisions, contradictions and supersession register
 
+## Current entity/lifecycle source audit — Report221
+
+Physical schema and JPA distinction: expected 20 tables, 13 mapped entities, 116 custom repository declarations, 11 migration sources. Protected records require legitimate lifecycle rather than unsafe generic CRUD; instructor acceptance remains open. Legacy numeric requirement creation lacks explicit ended-project guard found in UUID path; actual parity test NOT_RUN. See [Report221](../handoffs/claude-local-execution-2026-11-24/221_EXTENDED_C_ENTITY_TABLE_REPOSITORY_AND_LIFECYCLE_REFERENCE.md). No source edit or scope/permission change.
+
 ## Current academic source audit — Report220
 
 Original assignment, syllabus and proposal text reopened; five business entities and 25 original route signatures retained, 28 core routes and 121 total mapped to 331 Postman requests. Course compliance is not inferred solely from counts. Actual Retrofit/Gson Twilio transport is loopback-only; instructor acceptance of substitute remains unconfirmed. All-entity lifecycle mapping, final IDE proof, student authorship and recording remain open. [Report220](../handoffs/claude-local-execution-2026-11-24/220_EXTENDED_C_ACADEMIC_TRACEABILITY_AND_ROUTE_POSTMAN_MAP.md). No new permission or scope decision.
