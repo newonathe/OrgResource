@@ -1055,6 +1055,21 @@ public class InventoryService {
                 organizationId, operationId.toString());
     }
 
+    OperationResponse replaySettlement(Actor actor, String route, String key, MovementFact movement, String requestId) {
+        if (Boolean.TRUE.equals(jdbc.queryForObject("""
+                SELECT EXISTS(SELECT 1 FROM idempotency_key
+                  WHERE organization_id=? AND actor_user_id=? AND route_fingerprint=? AND key_hash=?
+                    AND operation_public_id<>UUID_TO_BIN(?,0))
+                """, Boolean.class, actor.organization.id, actor.userId, route, fingerprint(key),
+                movement.operationId.toString()))) {
+            throw new C1ApiException(409, "IDEMPOTENCY_KEY_REUSED", "This Idempotency-Key is already bound to a different request.");
+        }
+        return findReceiptByOperation(actor.organization.id, movement.operationId)
+                .filter(receipt -> !receipt.expiresAt.isBefore(utcNow()))
+                .map(Receipt::response)
+                .orElseGet(() -> durableMovementResponse(movement, requestId));
+    }
+
     OperationResponse durableMovementResponse(MovementFact fact, String requestId) {
         InventoryDtos.MovementReceipt view = new InventoryDtos.MovementReceipt(fact.operationId,
                 fact.resourceId, fact.allocationId, fact.kind, fact.quantity, fact.deltaTotal,

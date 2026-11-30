@@ -73,7 +73,7 @@ public class CpxSettlementService {
             var movement = previous.get();
             if (movement.actorUserId() != actor.userId() || !Arrays.equals(movement.requestFingerprint(), hash))
                 throw new C1ApiException(409, "OPERATION_ID_REUSED", "The operation identity is already committed.");
-            return inventory.durableMovementResponse(movement, requestId);
+            return inventory.replaySettlement(actor, ROUTE, key, movement, requestId);
         }
         var claim = inventory.accessClaim(actor, ROUTE, key, hash, operation);
         if (claim.replay() != null) return claim.replay();

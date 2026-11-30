@@ -266,12 +266,15 @@ public class C1Service {
         Long orgId = organizationContext.requireMutationOrganizationId();
         organizationContext.requireCurrentRole(orgId, edu.orgresource.extended.identity.Membership.Role.OWNER,
                 edu.orgresource.extended.identity.Membership.Role.ADMIN);
-        Project project = projects.findByIdAndOrganizationId(request.projectId, orgId)
+        Project project = projects.lockById(request.projectId, orgId)
                 .orElseThrow(() -> notFound("Project"));
+        LocalDateTime now = LocalDateTime.now(philippineClock);
+        if (!project.endAt.isAfter(now))
+            throw new C1ApiException(409, "PROJECT_ENDED", "Requirements cannot be created after the Project ends.");
         Resource resource = resources.findByIdAndOrganizationId(request.resourceId, orgId)
                 .orElseThrow(() -> notFound("Resource"));
         ResourceRequirement saved = saveNewRequirement(project, resource, request.quantity);
-        return requirementView(saved, LocalDateTime.now(philippineClock));
+        return requirementView(saved, now);
     }
 
     ResourceRequirement saveNewRequirement(Project project, Resource resource, int quantity) {

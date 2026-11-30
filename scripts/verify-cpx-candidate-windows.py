@@ -22,6 +22,7 @@ def main():
     parser.add_argument("--mysql-home", required=True, type=Path)
     parser.add_argument("--confirm-fictional", required=True, action="store_true")
     parser.add_argument("--browser", action="store_true")
+    parser.add_argument("--directed-residuals", action="store_true")
     options = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
     target = repo / "extended/backend/target"
@@ -125,6 +126,10 @@ def main():
                 response = error
             with response:
                 payload = response.read()
+                if status is None:
+                    decoded = json.loads(payload)
+                    assert isinstance(decoded, dict), "Expected JSON response envelope"
+                    return response.status, decoded.get("data", decoded), response.headers.get("ETag")
                 assert response.status == status, f"{path}: expected {status}, observed {response.status}"
                 if raw:
                     return payload
@@ -412,6 +417,225 @@ def main():
                 run(["node", str(frontend / "node_modules/@playwright/test/cli.js"), "test",
                      "--config", str(frontend / "playwright.config.ts"), "e2e/cpx-candidate.spec.ts"], browser, "browser")
                 print("CPX_PACKAGED_BROWSER_OK", flush=True)
+            if options.directed_residuals:
+                # Separate opt-in probes after all original candidate assertions.
+                # The owned database is wholly fictional; do not print raw rows.
+                tables = ("department", "project", "resource", "resource_requirement",
+                          "allocation", "stock_movement", "audit_event",
+                          "idempotency_key", "cpx_resource_import")
+                columns = {}
+                for table in tables:
+                    names = verified_sql(db, f"SELECT COLUMN_NAME FROM information_schema.COLUMNS "
+                                         f"WHERE TABLE_SCHEMA='{schema}' AND TABLE_NAME='{table}' "
+                                         "ORDER BY ORDINAL_POSITION").splitlines()
+                    assert names and all(n.isascii() and n.replace("_", "").isalnum() for n in names)
+                    columns[table] = names
+
+                def facts():
+                    # Every field, including NULL and binary values; sort the
+                    # entire row multiset, retaining duplicate rows.
+                    out = {}
+                    for table, names in columns.items():
+                        encoded = ",".join(f"HEX(CAST(`{name}` AS BINARY))" for name in names)
+                        rows = verified_sql(db, f"SELECT JSON_ARRAY({encoded}) FROM {schema}.{table}")
+                        out[table] = sorted(rows.splitlines())
+                    return out
+
+                def observe(label, call):
+                    before = facts()
+                    status, data, etag = call()
+                    changed = [name for name, rows in facts().items() if rows != before[name]]
+                    assert not changed, f"{label}: unexpected writes in {changed}"
+                    assert isinstance(data, dict), f"{label}: unexpected response shape"
+                    print(json.dumps({"probe": label, "status": status,
+                                      "code": data.get("code"), "etag": etag,
+                                      "exact_nine_table_equality": True}), flush=True)
+                    return status, data, etag
+
+                # Different actor with the same stock role; do not mistake a
+                # MEMBER role denial for the original-actor binding check.
+                grant = client.send(path + "/invitations", {"role": "CUSTODIAN"}, 201)["bearerToken"]
+                custodian_password = secrets.token_hex(20)
+                redeem = Session(server)
+                redeem.csrf = redeem.send("/api/v2/auth/csrf")["csrfToken"]
+                redeem.send("/api/v2/invitations/redeem",
+                            {"bearerToken": grant, "username": "residual-custodian",
+                             "displayName": "Fictional Residual Custodian",
+                             "password": custodian_password}, 201)
+                custodian = Session(server)
+                assert custodian.login("residual-custodian", custodian_password) == path
+
+                # CPX03: reuse the actual committed import, whose short-term
+                # receipt was pruned by the original fixture.
+                renamed = client.send(f"/api/departments/{home}/update",
+                                      {"name": "Fixture Equipment Renamed"})
+                assert renamed["name"] == "Fixture Equipment Renamed"
+                status, body, _ = observe("CPX03_RENAMED_DEPARTMENT_POST",
+                                          lambda: client.csv(uploads, content, None, fields, key))
+                if status == 201:
+                    assert body == imported
+                else:
+                    assert status == 409 and body.get("code") == "CSV_PREVIEW_CHANGED"
+                status, body, _ = observe("CPX03_RENAMED_DEPARTMENT_GET",
+                                          lambda: client.send(uploads + "/" + fields["operationId"], status=None))
+                assert status == 200 and body == imported
+                client.send(f"/api/departments/{home}/update", {"name": "Fixture Equipment"})
+                status, body, _ = observe("CPX03_CHANGED_CONTENT",
+                                          lambda: client.csv(uploads, content.replace(b"REUSABLE,3", b"REUSABLE,4"),
+                                                             None, fields, key))
+                assert status == 409 and body.get("code") == "CSV_PREVIEW_CHANGED"
+                status, body, _ = observe("CPX03_OTHER_STOCK_ACTOR_GET",
+                                          lambda: custodian.send(uploads + "/" + fields["operationId"], status=None))
+                assert status == 404
+                status, body, _ = observe("CPX03_OTHER_STOCK_ACTOR_POST",
+                                          lambda: custodian.csv(uploads, content, None, fields, key))
+                assert status == 409 and body.get("code") == "OPERATION_ID_REUSED"
+
+                # CPX05: use the second original APPROVED allocation (2 units).
+                # Keep both new operation receipts live; never reuse pruned keys.
+                second, second_ready = members[1]
+                second_issued = client.mutation(second + "/issue", {}, second_ready["version"])
+                route = second + "/settlements"
+                one = {"kind": "RETURN_USABLE", "quantity": 1}
+                op_a = (str(uuid4()), secrets.token_hex(16))
+                op_b = (str(uuid4()), secrets.token_hex(16))
+
+                def settlement_request(actor, token, body, version):
+                    return actor.send(route, dict(body, operationId=token[0]), None,
+                                      {"If-Match": f'"v{version}"', "Idempotency-Key": token[1]})
+
+                status, first_fact, first_etag = settlement_request(client, op_a, one, second_issued["version"])
+                assert status == 200 and first_fact["operationId"] == op_a[0] and first_etag
+                status, replay_fact, replay_etag = observe("CPX05_IMMEDIATE_REPLAY",
+                    lambda: settlement_request(client, op_a, one, second_issued["version"]))
+                assert status == 200 and replay_fact["operationId"] == op_a[0]
+                assert replay_fact == first_fact and replay_etag == first_etag, "Live settlement replay changed"
+                state = client.send(route)
+                assert state["outstandingQuantity"] == 1
+                status, second_fact, second_etag = settlement_request(client, op_b, one, state["version"])
+                assert status == 200 and second_fact["operationId"] == op_b[0] and second_etag
+                status, body, _ = observe("CPX05_OTHER_BOUND_KEY",
+                    lambda: settlement_request(client, (op_a[0], op_b[1]), one, second_issued["version"]))
+                assert status == 409 and body.get("code") == "IDEMPOTENCY_KEY_REUSED"
+                status, body, _ = observe("CPX05_CHANGED_BODY",
+                    lambda: settlement_request(client, op_a, dict(one, quantity=2), second_issued["version"]))
+                assert status == 409 and body.get("code") == "OPERATION_ID_REUSED"
+                status, body, _ = observe("CPX05_OTHER_STOCK_ACTOR",
+                    lambda: settlement_request(custodian, op_a, one, second_issued["version"]))
+                assert status == 409 and body.get("code") == "OPERATION_ID_REUSED"
+                assert client.send(route)["outstandingQuantity"] == 0
+                # Report229: new isolated fictional resources; do not alter the
+                # existing import/settlement observations or use a real clock override.
+                clock_base = datetime.fromisoformat(verified_sql(db,
+                    "SELECT DATE_FORMAT(UTC_TIMESTAMP()+INTERVAL 8 HOUR,'%Y-%m-%dT%H:%i:%s')"))
+                start = clock_base + timedelta(days=2)
+                touch = start + timedelta(hours=2)
+                end = touch + timedelta(hours=2)
+
+                def local(value):
+                    return value.isoformat(timespec="seconds")
+
+                def project_for(label, begin, finish):
+                    return client.send("/api/projects", {"departmentId": home, "name": label,
+                        "startAt": local(begin), "endAt": local(finish)}, 201)
+
+                def public_project(row):
+                    return verified_sql(db, f"SELECT BIN_TO_UUID(public_id) FROM {schema}.project "
+                                            f"WHERE id={int(row['id'])}")
+
+                def approved_for(project_row, resource_row, quantity):
+                    req = client.send("/api/requirements", {"projectId": project_row["id"],
+                        "resourceId": resource_row["id"], "quantity": quantity}, 201)
+                    allocation = client.send("/api/allocations", {"requirementId": req["id"],
+                        "quantity": quantity, "borrowerName": "Fictional forecast borrower"}, 201)
+                    uri = path + "/allocations/" + allocation["publicId"]
+                    ready = client.send(uri)
+                    return uri, client.mutation(uri + "/approve", {}, ready["version"])
+
+                reusable = client.send("/api/resources", {"name": "Fictional forecast reusable",
+                    "type": "REUSABLE", "totalQuantity": 10}, 201)
+                first = project_for("Fictional forecast interval A", start, touch)
+                second_project = project_for("Fictional forecast interval B", touch, end)
+                past = project_for("Fictional forecast overdue", start, end)
+                approved_for(first, reusable, 3)
+                approved_for(second_project, reusable, 4)
+                overdue_uri, overdue_approved = approved_for(past, reusable, 2)
+                # Fixture-only clock positioning, within the owned DB; real API issues stock.
+                verified_sql(db, f"UPDATE {schema}.project SET "
+                    "start_at=UTC_TIMESTAMP()+INTERVAL 8 HOUR-INTERVAL 2 HOUR,"
+                    "end_at=UTC_TIMESTAMP()+INTERVAL 8 HOUR+INTERVAL 2 HOUR "
+                    f"WHERE id={int(past['id'])}")
+                client.mutation(overdue_uri + "/issue", {}, overdue_approved["version"])
+                assert client.send(overdue_uri + "/settlements")["status"] == "ISSUED"
+                verified_sql(db, f"UPDATE {schema}.project SET "
+                    "end_at=UTC_TIMESTAMP()+INTERVAL 8 HOUR-INTERVAL 1 HOUR "
+                    f"WHERE id={int(past['id'])}")
+
+                def check_forecast(label, resource_row, begin, finish, expected):
+                    uri = path + "/resources/" + resource_row["publicId"] + "/reservation-forecast"
+                    query = uri + "?startAt=" + local(begin) + "&endAt=" + local(finish)
+                    status, body, _ = observe(label, lambda: client.send(query, status=None))
+                    assert status == 200 and body["guaranteed"] is False
+                    observed = tuple(body[k] for k in ("totalQuantity", "currentAvailableQuantity",
+                        "plannedPeakCommitment", "conservativeAvailableQuantity", "overdueOutstandingQuantity"))
+                    assert observed == expected, f"{label}: expected {expected}, observed {observed}"
+                    print(json.dumps({"probe": label, "forecast_values": observed}), flush=True)
+                    return uri
+
+                forecast_uri = check_forecast("CPX06_TOUCHING_INTERVALS", reusable, start, end,
+                                              (10, 1, 4, 1, 2))
+                check_forecast("CPX06_EXCLUSIVE_END_A", reusable, start, touch, (10, 1, 3, 1, 2))
+                check_forecast("CPX06_EXCLUSIVE_START_B", reusable, touch, end, (10, 1, 4, 1, 2))
+                check_forecast("CPX06_NO_OVERLAP_OVERDUE_CUSTODY", reusable, end,
+                               end + timedelta(hours=1), (10, 1, 0, 1, 2))
+                for label, begin, finish in (
+                    ("PAST", clock_base - timedelta(days=1), start),
+                    ("ZERO", start, start), ("REVERSED", end, start),
+                    ("OVER_90_DAYS", start, start + timedelta(days=91))):
+                    query = forecast_uri + "?startAt=" + local(begin) + "&endAt=" + local(finish)
+                    status, body, _ = observe("CPX06_RANGE_" + label,
+                        lambda: client.send(query, status=None))
+                    assert status == 400 and body.get("code") == "INVALID_FORECAST_RANGE"
+                status, body, _ = observe("CPX06_MALFORMED_RANGE",
+                    lambda: client.send(forecast_uri + "?startAt=invalid&endAt=" + local(end), status=None))
+                assert status == 400 and body.get("code") == "INVALID_FORECAST_RANGE"
+                status, _, _ = observe("CPX06_MEMBER_DENIED",
+                    lambda: outsider.send(forecast_uri + "?startAt=" + local(start) + "&endAt=" + local(end),
+                                          status=None))
+                assert status == 403
+
+                consumable = client.send("/api/resources", {"name": "Fictional forecast consumable",
+                    "type": "CONSUMABLE", "totalQuantity": 6}, 201)
+                approved_for(first, consumable, 2)
+                check_forecast("CPX06_CONSUMABLE", consumable, start, end, (6, 4, 2, 4, 0))
+
+                # Compare both route families on exactly the same unused
+                # project/resource pair. Modern refusal is the positive control.
+                modern_path = path + "/requirements"
+                ended_numeric = {"projectId": past["id"], "resourceId": consumable["id"], "quantity": 1}
+                ended_uuid = {"projectId": public_project(past), "resourceId": consumable["publicId"],
+                              "quantity": 1}
+                status, body, _ = observe("REQ_ENDED_UUID",
+                    lambda: client.send(modern_path, ended_uuid, status=None))
+                assert status == 409 and body.get("code") == "PROJECT_ENDED"
+                status, body, _ = observe("REQ_ENDED_NUMERIC",
+                    lambda: client.send("/api/requirements", ended_numeric, status=None))
+                assert status == 409 and body.get("code") == "PROJECT_ENDED"
+
+                # Modern success and both duplicate paths on a new future pair.
+                future_uuid = {"projectId": public_project(second_project),
+                               "resourceId": consumable["publicId"], "quantity": 1}
+                future_numeric = {"projectId": second_project["id"], "resourceId": consumable["id"], "quantity": 1}
+                created = client.send(modern_path, future_uuid, 201)
+                assert created["quantity"] == 1
+                for label, uri, payload, code in (
+                    ("REQ_DUPLICATE_UUID", modern_path, future_uuid, "DATA_CONFLICT"),
+                    ("REQ_DUPLICATE_NUMERIC", "/api/requirements", future_numeric, "DEPENDENCY_OR_DUPLICATE")):
+                    status, body, _ = observe(label, lambda: client.send(uri, payload, status=None))
+                    assert status == 409 and body.get("code") == code
+                print("CPX06_REQUIREMENT_OBSERVATIONS_COMPLETE", flush=True)
+                print("CPX_DIRECTED_OBSERVATIONS_COMPLETE",
+                      flush=True)
         with service(command, candidate, "restart", app_port) as server:
             client = Session(server)
             client.login(owner, owner_password)
