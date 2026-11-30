@@ -5138,16 +5138,18 @@
   "bounded_resume_cursor": {
     "date": "2026-11-30 PHT",
     "path": "docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md",
-    "ref": "2f8cb7145aaabe4c6b6f30da910c24d0a617e48e",
-    "blob": "46f98e3b5eb065910607b807962c57efd013b3e7",
+    "ref": "ea16dc49e8cf5c2e289400ebb80385246bd51099",
+    "blob": "4921222a9ed906889253c03b5401a2f57e3f5734",
     "state": "CURRENT",
     "user_report": "Codex allowance exhausted in under40 minutes, exact metering unknown",
-    "next": "ChatGPT recovery/restore compatibility and academic source traceability; Codex actual pending native work and targeted Report218 residuals, QR/export/artifact proof; student recording/submission.",
+    "next": "ChatGPT course requirement/source mapping and guide/script reconciliation; Codex pending native work, Report218 residuals, Report219 guarded V11 recovery qualification and separate authorized hosting gates, QR/export/artifact proof. Student recording/submission.",
     "scope": "UNCHANGED_REPORT214",
     "production": "BLOCKED",
     "private_L06": "HOLD",
     "method": "GOAT + adapted Superpowers + owner-authorized resource-efficient execution; targeted retrieval, risk-adaptive effort, actual verification; no measured efficacy",
     "complementary_report": "docs/handoffs/claude-local-execution-2026-11-24/218_CHATGPT_COMPLEMENTARY_EXECUTION_AND_CPX_RECOVERY_AUDIT.md",
-    "complementary_report_ref": "44a45cbfb0eb3263ba0bbb8979837e455eeffac6"
+    "complementary_report_ref": "44a45cbfb0eb3263ba0bbb8979837e455eeffac6",
+    "recovery_report": "docs/handoffs/claude-local-execution-2026-11-24/219_CPX_RECOVERY_COMPATIBILITY_AND_HOSTED_MIGRATION_BOUNDARY.md",
+    "recovery_report_ref": "752600bb98a860b2e8fa525f715620a829505529"
   }
 }
