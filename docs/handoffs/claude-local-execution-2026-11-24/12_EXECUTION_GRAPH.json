@@ -5525,4 +5525,19 @@
     ],
     "next": "Apply Report245/246 exact corrections to private Report244 manuscripts, render and verify local PDF/DOCX and clean-export rehearsal when runtime works; no Google Drive. Owner supplies sanitized Northflank service/addon overview before target reconciliation; no host mutation."
   }
+,
+  "owner_continuity_reconfirmation_artifact_resume": {
+    "date": "2026-11-30 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/247_OWNER_CONTINUITY_RECONFIRMATION_AND_ARTIFACT_RESUME.md",
+    "blob": "bc4fa2f86d70af60514ffac14ba0a8171e5c963f",
+    "product": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "state": "OPEN",
+    "tasks": [
+      "ACD214-05",
+      "ACD214-09",
+      "ACD214-10",
+      "ACD214-11"
+    ],
+    "next": "Recover Report244 private manuscripts; apply Reports242/245/246, render and verify local DOCX/PDF and clean-export isolated startup when runtime works. No Google Drive. Owner supplies sanitized Northflank overview; no host mutation. Avoid duplicate audits without new evidence."
+  }
 }
