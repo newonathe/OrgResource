@@ -2,7 +2,7 @@
 
 ## Current — bounded execution intake (read before historical context)
 
-[ACTIVE_CODEX_EXECUTION_CURSOR.md](https://github.com/newonathe/OrgResource/blob/777add08ed90f2f1bba9686f7946bc6d61dc10e3/docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md) is the small resume cursor, now integrating GOAT, local Superpowers and risk-scaled resource-efficient execution. Owner reports rapid Codex usage exhaustion; exact local cause unknown. Read this header and cursor, then only active task sections, not these accumulated entry files or complete graph/ledger/topic/events. Report214 remains controlling; Report215 retains history and full prompt. Scope, evidence and permissions unchanged.
+[ACTIVE_CODEX_EXECUTION_CURSOR.md](ACTIVE_CODEX_EXECUTION_CURSOR.md) is the small resume cursor, now integrating GOAT, local Superpowers and risk-scaled resource-efficient execution. Owner reports rapid Codex usage exhaustion; exact local cause unknown. Read this header and cursor, then only active task sections, not these accumulated entry files or complete graph/ledger/topic/events. Report217 controls the current execution checkpoint; Report214 controls scope and Report215 retains historical prompt context. CPX01–10 integrated; final qualification and academic delivery remain. Scope, evidence and permissions unchanged.
 
 ## Current resume packet — Report215
 
