@@ -2360,4 +2360,14 @@
     "report_blob": "20ae1c57b990cc0236ac2c550f6bb39a37080bea",
     "scope": "SOURCE_ONLY audit and owner-approved execution division; runtime and hosted gates unchanged"
   }
+,
+  "recovery_compatibility_report219": {
+    "observed_date": "2026-11-30 PHT",
+    "product_ref": "feat/orgresource-cpx-successor-20261129",
+    "product_sha": "d3b5aa746ef6052d63e075a52b80559ccff5386f",
+    "handoff_report_ref": "752600bb98a860b2e8fa525f715620a829505529",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/219_CPX_RECOVERY_COMPATIBILITY_AND_HOSTED_MIGRATION_BOUNDARY.md",
+    "report_blob": "c0e5f5296ec13eef7a0daa82e02fadfe192cb099",
+    "scope": "SOURCE_ONLY; candidate recovery NOT_RUN; hosting BLOCKED; no source mutation"
+  }
 }
