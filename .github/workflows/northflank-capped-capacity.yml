@@ -21,6 +21,8 @@ jobs:
           set -euo pipefail
           product=2ea228ab2218d13c58db87e403297fc739f96437
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --no-tags --depth=1 origin "$product"
+          test "$(git rev-parse FETCH_HEAD)" = "$product"
           test "$(git diff --name-only "$product" HEAD)" = .github/workflows/northflank-capped-capacity.yml
           echo "CAPACITY_PRODUCT=$product"
           work=$(mktemp -d "$RUNNER_TEMP/orgresource-image.XXXXXX")
