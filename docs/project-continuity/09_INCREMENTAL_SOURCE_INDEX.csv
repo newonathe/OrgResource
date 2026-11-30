@@ -681,3 +681,6 @@
 "docs/handoffs/claude-local-execution-2026-11-24/229_REQUIREMENT_FORECAST_PROBE_CANDIDATE.md","9f7e46a2c03a483684b515e238a07dd1e1946f77","4256","100644","8f47567d9181a64ca539af84cc2a0fc753d3dd4c","FULL source audit and candidate"
 "docs/handoffs/claude-local-execution-2026-11-24/229_REQUIREMENT_FORECAST_PROBE.patch","7d3096f9387b0d61cf48b77419a1218d31128cf8","9570","100644","8f47567d9181a64ca539af84cc2a0fc753d3dd4c","PATCH deterministic text checks; native NOT_RUN"
 "docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md","386418a1b604126f9bfdc87750d0a6b2f1e6abe6","16136","100644","8f47567d9181a64ca539af84cc2a0fc753d3dd4c","FULL active dependent probe pointer"
+"docs/handoffs/claude-local-execution-2026-11-24/230_V11_RESTORE_ORACLE_CANDIDATE.md","64a03b24a35c021c1b7213e51f57a155877aaf9d","8576","100644","1b1be33ec5872b1fb09c5f3ad75c488d24756278","FULL source audit and oracle candidate"
+"docs/handoffs/claude-local-execution-2026-11-24/230_VERIFY_V11_RESTORE.mjs","f06d301d1049d1a0b6e591bfdcc0cc8b4df5ca49","8995","100644","1b1be33ec5872b1fb09c5f3ad75c488d24756278","FULL pure JS synthetic controls; native restore NOT_RUN"
+"docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md","d072cec890622dae1922bf5b3d14303a2b93fb62","16700","100644","1b1be33ec5872b1fb09c5f3ad75c488d24756278","FULL active conditional V11 oracle pointer"

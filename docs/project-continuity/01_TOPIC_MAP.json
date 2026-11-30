@@ -622,10 +622,18 @@
           "blob": "9f7e46a2c03a483684b515e238a07dd1e1946f77",
           "ref": "8f47567d9181a64ca539af84cc2a0fc753d3dd4c",
           "review": "FULL bounded requirement/forecast candidate; native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/230_V11_RESTORE_ORACLE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "64a03b24a35c021c1b7213e51f57a155877aaf9d",
+          "ref": "1b1be33ec5872b1fb09c5f3ad75c488d24756278",
+          "review": "FULL source-pinned V11 manifest oracle, synthetic verification only"
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
-      "next": "Recover actual local state ACD214-01; if unresolved apply Report228 then Report229 to guarded candidate, inspect real ended-project and forecast observations; remaining Report226 V11 restoration, QR and artifact gates. No broad reruns or production changes.",
+      "next": "Recover actual local state ACD214-01; if unresolved implement explicitly guarded V11 backup/restore mode without weakening V7, acquire actual private manifests and native restoration receipts using Report230 oracle. Report226 controls remaining gates.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/122_ACADEMIC_FIRST_EXTENDED_C_OBJECTIVE.md",
@@ -2591,10 +2599,18 @@
           "blob": "9f7e46a2c03a483684b515e238a07dd1e1946f77",
           "ref": "8f47567d9181a64ca539af84cc2a0fc753d3dd4c",
           "review": "FULL bounded requirement/forecast candidate; native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/230_V11_RESTORE_ORACLE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "64a03b24a35c021c1b7213e51f57a155877aaf9d",
+          "ref": "1b1be33ec5872b1fb09c5f3ad75c488d24756278",
+          "review": "FULL source-pinned V11 manifest oracle, synthetic verification only"
         }
       ],
       "authority": "93 route candidate mapping, independent issue34 blocked; current code and actual test evidence.",
-      "next": "Recover actual local state ACD214-01; if unresolved apply Report228 then Report229 to guarded candidate, inspect real ended-project and forecast observations; remaining Report226 V11 restoration, QR and artifact gates. No broad reruns or production changes.",
+      "next": "Recover actual local state ACD214-01; if unresolved implement explicitly guarded V11 backup/restore mode without weakening V7, acquire actual private manifests and native restoration receipts using Report230 oracle. Report226 controls remaining gates.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/74_STRUCTURED_PRIVACY_AND_RECOVERED_ROUTE_RECEIPTS.md",
@@ -4040,10 +4056,18 @@
           "blob": "9f7e46a2c03a483684b515e238a07dd1e1946f77",
           "ref": "8f47567d9181a64ca539af84cc2a0fc753d3dd4c",
           "review": "FULL bounded requirement/forecast candidate; native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/230_V11_RESTORE_ORACLE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "64a03b24a35c021c1b7213e51f57a155877aaf9d",
+          "ref": "1b1be33ec5872b1fb09c5f3ad75c488d24756278",
+          "review": "FULL source-pinned V11 manifest oracle, synthetic verification only"
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Recover actual local state ACD214-01; if unresolved apply Report228 then Report229 to guarded candidate, inspect real ended-project and forecast observations; remaining Report226 V11 restoration, QR and artifact gates. No broad reruns or production changes.",
+      "next": "Recover actual local state ACD214-01; if unresolved implement explicitly guarded V11 backup/restore mode without weakening V7, acquire actual private manifests and native restoration receipts using Report230 oracle. Report226 controls remaining gates.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",

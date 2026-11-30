@@ -5233,5 +5233,22 @@
       "ACD214-10"
     ],
     "next": "Recover actual local state ACD214-01; if unresolved apply Report228 then Report229 to guarded candidate, inspect real ended-project and forecast observations; remaining Report226 V11 restoration, QR and artifact gates. No broad reruns or production changes."
+  },
+  "cpx_v11_restore_oracle_candidate": {
+    "date": "2026-11-30 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/230_V11_RESTORE_ORACLE_CANDIDATE.md",
+    "module": "docs/handoffs/claude-local-execution-2026-11-24/230_VERIFY_V11_RESTORE.mjs",
+    "ref": "1b1be33ec5872b1fb09c5f3ad75c488d24756278",
+    "product_sha": "d3b5aa746ef6052d63e075a52b80559ccff5386f",
+    "status": "CANDIDATE",
+    "checks": "CRC32 standard vector, 2/2 positive and 24/24 negative synthetic manifest controls",
+    "native": "NOT_RUN",
+    "tasks": [
+      "ACD214-01",
+      "ACD214-03",
+      "ACD214-07",
+      "ACD214-08"
+    ],
+    "next": "Recover actual local state ACD214-01; if unresolved implement explicitly guarded V11 backup/restore mode without weakening V7, acquire actual private manifests and native restoration receipts using Report230 oracle. Report226 controls remaining gates."
   }
 }
