@@ -1,8 +1,8 @@
-name: Fictional dual-capped candidate authenticated replay and restart
+name: Fictional dual-capped runtime-only authenticated replay and restart
 
 on:
   push:
-    branches: [verify/northflank-capped-capacity-20261201]
+    branches: [verify/northflank-capped-runtime-only-20261201]
 
 permissions:
   contents: read
@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Build exact product and exercise capped fictional V11 startup/read/auth/replay/restart
+      - name: Build exact product and verify combined dual-capped runtime-only V11
         shell: bash
         run: |
           set -euo pipefail
@@ -110,7 +110,9 @@ jobs:
           CREATE DATABASE orgresource_cpx_1a2b3c4d5e6f;
           CREATE USER 'image_migrator'@'127.0.0.1' IDENTIFIED BY '$migration_password';
           CREATE USER 'image_runtime'@'127.0.0.1' IDENTIFIED BY '$app_password';
-          GRANT ALL PRIVILEGES ON orgresource_cpx_1a2b3c4d5e6f.* TO 'image_migrator'@'127.0.0.1';
+          SQL
+          sql <<'SQL'
+          GRANT ALL PRIVILEGES ON `orgresource\_cpx\_1a2b3c4d5e6f`.* TO 'image_migrator'@'127.0.0.1';
           SQL
           url='jdbc:mysql://127.0.0.1:3306/orgresource_cpx_1a2b3c4d5e6f'
           cat > "$work/app.env" <<ENV
@@ -124,6 +126,27 @@ jobs:
           EXT_REMINDER_MODE=DISABLED
           ENV
           chmod 600 "$work/app.env"
+          grep -v '^EXT_DB_MIGRATION_' "$work/app.env" > "$work/runtime.env"
+          chmod 600 "$work/runtime.env"
+          test "$(cut -d= -f1 "$work/runtime.env" | sort)" = "$(printf '%s\n' EXT_DB_URL EXT_DB_USER EXT_DB_PASSWORD EXT_SMS_ENABLED EXT_REMINDER_MODE | sort)"
+          assert_runtime_env() {
+            docker inspect "$app" --format '{{range .Config.Env}}{{println .}}{{end}}' | cut -d= -f1 > "$work/container-keys.txt"
+            if grep -Eq '^(EXT_DB_MIGRATION_|CPX_MIGRATION_|EXT_BOOTSTRAP_|MYSQL_ROOT_PASSWORD|SPRING_FLYWAY_(USER|PASSWORD|URL)|.*ADMIN.*)' "$work/container-keys.txt"; then
+              echo RUNTIME_PRIVILEGED_ENV_PRESENT; return 1
+            fi
+            test "$(grep -c '^EXT_DB_USER$' "$work/container-keys.txt")" = 1
+            echo RUNTIME_PRIVILEGED_ENV_ABSENT
+          }
+          assert_runtime_sessions() {
+            sessions=$(sql <<'SQL'
+          SELECT COUNT(*) FROM information_schema.PROCESSLIST WHERE USER='image_runtime' AND DB='orgresource_cpx_1a2b3c4d5e6f';
+          SELECT COUNT(*) FROM information_schema.PROCESSLIST WHERE USER='image_migrator';
+          SQL
+            )
+            test "$(printf '%s\n' "$sessions" | tail -n 1)" = 0
+            test "$(printf '%s\n' "$sessions" | head -n 1)" -ge 1
+            echo RUNTIME_SQL_SESSIONS_CONFIRMED
+          }
           umask 077
           cat > "$work/bootstrap.env" <<ENV
           EXT_BOOTSTRAP_SLUG=image-smoke-fixture
@@ -199,7 +222,7 @@ jobs:
           GRANT SELECT, INSERT, DELETE ON orgresource_cpx_1a2b3c4d5e6f.project_request_member TO 'image_runtime'@'127.0.0.1';
           GRANT SELECT, INSERT ON orgresource_cpx_1a2b3c4d5e6f.cpx_resource_import TO 'image_runtime'@'127.0.0.1';
           SQL
-            app=$(docker run -d --network "container:$db" --env-file "$work/app.env" \
+            app=$(docker run -d --network "container:$db" --env-file "$work/runtime.env" \
               --memory=512000000 --memory-swap=512000000 --cpus=0.2 \
               -e 'JAVA_TOOL_OPTIONS=-Xms64m -Xmx192m -XX:+UseSerialGC' \
               -e SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE=2 \
@@ -212,6 +235,7 @@ jobs:
             docker exec "$app" cat /sys/fs/cgroup/cpu.max | awk 'NF==2 && $1*5==$2 {ok=1} END{exit !ok}'
             test "$(docker exec "$app" id -u)" = 10001
             echo CAPACITY_LIMITS_CONFIRMED
+            assert_runtime_env
             sample() {
               docker exec "$app" sh -c 'cat /sys/fs/cgroup/memory.current; cat /sys/fs/cgroup/memory.stat; cat /sys/fs/cgroup/memory.events; cat /sys/fs/cgroup/cpu.stat' > "$work/sample.txt"
               python3 - "$work/sample.txt" "$1" <<'PY'
@@ -276,6 +300,7 @@ jobs:
             '
             }
             probe_ready
+            assert_runtime_sessions
             sample startup
             sleep 10
             sample idle
@@ -487,6 +512,8 @@ jobs:
             test "$(docker inspect "$app" --format '{{.State.Running}} {{.State.OOMKilled}}')" = 'false false'
             docker start "$app" >/dev/null
             probe_ready
+            assert_runtime_env
+            assert_runtime_sessions
             sample restart
             sample_db restart
             probe_auth after
@@ -496,7 +523,10 @@ jobs:
             test "$(docker inspect "$app" --format '{{.State.Running}} {{.State.OOMKilled}} {{.RestartCount}}')" = 'true false 0'
             test "$(docker inspect "$db" --format '{{.State.Running}} {{.State.OOMKilled}} {{.RestartCount}}')" = 'true false 0'
             test "$(printf 'SELECT version FROM orgresource_cpx_1a2b3c4d5e6f.flyway_schema_history WHERE success=1 AND version IS NOT NULL ORDER BY installed_rank;\n' | sql | paste -sd ,)" = 1,2,3,4,5,6,7,8,9,10,11
+            assert_runtime_env
+            assert_runtime_sessions
             echo CAPACITY_AUTHENTICATED_REPLAY_RESTART_COMPLETE
+            echo COMBINED_CAPPED_RUNTIME_ONLY_COMPLETE
           fi
           cleanup
           app=
