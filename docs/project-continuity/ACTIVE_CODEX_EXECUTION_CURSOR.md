@@ -1,11 +1,11 @@
 # Active Codex execution cursor — read this first
 
-**Current dispatch:** [Report235](../handoffs/claude-local-execution-2026-11-24/235_CONSOLIDATED_NATIVE_EXECUTION_AND_PORTABLE_RECEIPTS.md). Read its bounded queue and the relevant report only. Prior complete cursor preserved at [exact historical commit](https://github.com/newonathe/OrgResource/blob/3d2e05992b3128a418d9db883cd4c201b5608584/docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md) (blob 84e3cbffe7d6e7c3739d9a62730172a919d69481); no historical requirements removed.
+**Current dispatch:** [Report240](../handoffs/claude-local-execution-2026-11-24/240_FINAL_EXTENDED_C_NATIVE_DELIVERY_AND_OPEN_GATES.md) is the final local delivery receipt and handback. Product 2ea228ab2218d13c58db87e403297fc739f96437. Use Report239 for the underlying behavioral and artifact history. External gates remain open.
 
 ## Authority and current state
 Sole submitted product Extended C; [Report214](../handoffs/claude-local-execution-2026-11-24/214_EXTENDED_C_SOLE_SUBMISSION_ECLIPSE_EXPORT_AND_DEMO_CONTRACT.md) controls. Owner-reported Canvas Dec4 2026 23:59 PHT, printed Dec5; actual Canvas not accessed. Frozen Course A internal unchanged at 7f8c0746da18fd54b47f430ac1435ac36e605d67, V1–V7 immutable. CPX01–10 integrated. Product branch feat/orgresource-cpx-successor-20261129 last verified d3b5aa746ef6052d63e075a52b80559ccff5386f; local unpublished state UNKNOWN. [Report217](../handoffs/claude-local-execution-2026-11-24/217_CPX_BUILD_RUNTIME_AND_EXPORT_RECEIPT.md) scoped prior native results (REPORTED_ONLY here unless actual logs inspected); actual prior CI46329049383 job141554397330 on 04f4f256, no new exact-product-head run returned. Source map 121 routes, 331 saved requests. Production BLOCKED, L06 HOLD/no WSL, no real SMS, no host/private/merge/release/paid resource mutation without separate gates.
 
-## Actual Windows checkpoint
+## Prior Windows checkpoint
 
 [Report239](../handoffs/claude-local-execution-2026-11-24/239_NATIVE_DIRECTED_RESTORE_ECLIPSE_AND_ACADEMIC_RECEIPTS.md) supersedes the pending dispatch for completed work. Product 51d3187ad515c447c326f299e0f016c6cd8bd34c was pushed and checked. Reuse actual directed tests, two-server fictional V11 restore, Eclipse export/reimport and local three-item delivery. Complete focused CPX04 ownership-role refresh regression and repin export/docs if it passes. Reconcile exact-extracted V11 restore retry and V7 backup compatibility, then remaining external gates.
 

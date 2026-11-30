@@ -2435,5 +2435,16 @@
     "helper_ref": "b86ceee1996febced3e058a96d89f3cf0bb29023",
     "helper_blob": "abf155aaccea00c033dcc85ff3b573b51737ae75",
     "scope": "PURE_JS_TRANSFORM_EXECUTED; native CLI/PDF/DOCX/visual QA NOT_RUN"
+  },
+  "final_extended_c_native_delivery_checkpoint": {
+    "observed_date": "2026-11-30 PHT",
+    "product_ref": "feat/orgresource-cpx-successor-20261129",
+    "product_sha": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "main_sha": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+    "handoff_ref": "docs/claude-local-execution-handoff-2026-11-24",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/240_FINAL_EXTENDED_C_NATIVE_DELIVERY_AND_OPEN_GATES.md",
+    "report_blob": "4c7b4d22b3ed0b994caa82413d7bb9a2aaa9a21d",
+    "container_run": 46415244531,
+    "scope": "NATIVE_LOCAL_DELIVERY_VERIFIED; NORTHFLANK_NOT_CONVERGED"
   }
 }

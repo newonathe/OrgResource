@@ -5406,5 +5406,23 @@
       "ACD214-10"
     ],
     "next": "Complete focused CPX04 ownership-role refresh regression and repin export/docs if it passes. Reconcile exact-extracted V11 restore retry and V7 backup compatibility, then remaining external gates."
+  },
+  "final_extended_c_native_delivery_checkpoint": {
+    "date": "2026-11-30 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/240_FINAL_EXTENDED_C_NATIVE_DELIVERY_AND_OPEN_GATES.md",
+    "blob": "4c7b4d22b3ed0b994caa82413d7bb9a2aaa9a21d",
+    "product": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "state": "VERIFIED_BOUNDED_ACTUAL",
+    "tasks": [
+      "ACD214-03",
+      "ACD214-05",
+      "ACD214-06",
+      "ACD214-07",
+      "ACD214-08",
+      "ACD214-09",
+      "ACD214-10",
+      "ACD214-11"
+    ],
+    "next": "Use the exact local package for student rehearsal. Obtain scoped Northflank control-plane inventory and explicit target approval, and proceed with remaining named qualification gates only when prerequisites become real."
   }
 }
