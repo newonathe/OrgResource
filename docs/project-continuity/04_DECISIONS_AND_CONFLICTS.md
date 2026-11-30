@@ -1,5 +1,9 @@
 # 04 — Decisions, contradictions and supersession register
 
+## Current academic source audit — Report220
+
+Original assignment, syllabus and proposal text reopened; five business entities and 25 original route signatures retained, 28 core routes and 121 total mapped to 331 Postman requests. Course compliance is not inferred solely from counts. Actual Retrofit/Gson Twilio transport is loopback-only; instructor acceptance of substitute remains unconfirmed. All-entity lifecycle mapping, final IDE proof, student authorship and recording remain open. [Report220](../handoffs/claude-local-execution-2026-11-24/220_EXTENDED_C_ACADEMIC_TRACEABILITY_AND_ROUTE_POSTMAN_MAP.md). No new permission or scope decision.
+
 ## Current recovery compatibility finding — Report219
 
 SOURCE_ONLY: candidate V11 has two additional tables beyond the existing exact 18-table C5/C9 recovery contract; C8 hosted proof remains V7-only. Preserve old guards and prior evidence; candidate recovery and actual host migration/rollback qualification remain blocked/unrun. See [Report219](../handoffs/claude-local-execution-2026-11-24/219_CPX_RECOVERY_COMPATIBILITY_AND_HOSTED_MIGRATION_BOUNDARY.md). No new permission or scope decision.
