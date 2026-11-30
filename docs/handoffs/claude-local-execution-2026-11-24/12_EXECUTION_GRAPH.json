@@ -5138,11 +5138,11 @@
   "bounded_resume_cursor": {
     "date": "2026-11-30 PHT",
     "path": "docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md",
-    "ref": "f96c6ba87bda79ec5b3cd24d22079189a7226e9b",
-    "blob": "0731cc7919e02f73b43eb0aa8073c2a759593d2e",
+    "ref": "93de50f2f53ea8af22adb7c3de74e07c53b7f913",
+    "blob": "18ecc136012c2ef2cfb7a0b57ae1ac91c7147321",
     "state": "CURRENT",
     "user_report": "Codex allowance exhausted in under40 minutes, exact metering unknown",
-    "next": "ChatGPT complete actual entity/table/repository lifecycle map and final guide/script reconciliation; use Report220 exact route/Postman mapping without rerunning absent drift. Codex pending native export/QR/runtime/debugger, directed recovery checks and authorized hosting. Student records/submits and truthfully acknowledges assistance.",
+    "next": "ChatGPT reconcile actual guide and recording script manuscripts with Report220/221 and complete operation I/O/error/SQL effects and component steps. Codex directed legacy requirement parity, earlier residuals, final QR/export/runtime/debugger and recovery; separately authorized hosting; student records/submits.",
     "scope": "UNCHANGED_REPORT214",
     "production": "BLOCKED",
     "private_L06": "HOLD",
@@ -5152,6 +5152,8 @@
     "recovery_report": "docs/handoffs/claude-local-execution-2026-11-24/219_CPX_RECOVERY_COMPATIBILITY_AND_HOSTED_MIGRATION_BOUNDARY.md",
     "recovery_report_ref": "752600bb98a860b2e8fa525f715620a829505529",
     "academic_report": "docs/handoffs/claude-local-execution-2026-11-24/220_EXTENDED_C_ACADEMIC_TRACEABILITY_AND_ROUTE_POSTMAN_MAP.md",
-    "academic_report_ref": "159799e69d86582668b94e9c251ac1a9c9cb08d6"
+    "academic_report_ref": "159799e69d86582668b94e9c251ac1a9c9cb08d6",
+    "entity_repository_report": "docs/handoffs/claude-local-execution-2026-11-24/221_EXTENDED_C_ENTITY_TABLE_REPOSITORY_AND_LIFECYCLE_REFERENCE.md",
+    "entity_repository_report_ref": "398d525996766d330731bed14f3336c56a43701d"
   }
 }
