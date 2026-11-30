@@ -2487,5 +2487,18 @@
     "report_ref": "dbda7160e3a233d827fb47b9a514668402b9f480",
     "report_blob": "ccad82cbbc80a61f59ea30349d6e42557f5d6f75",
     "scope": "THREE_TLS_CHECKS_PASS; WHOLE_JOB_FAILED; SUCCESSOR_PENDING"
+  },
+  "pre_final_codex_remote_20261201_tls_actual": {
+    "observed_date": "2026-12-01 PHT",
+    "product_sha": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "tls_sha": "5c34215fbed65ef6d0ff8b18d055521c73a87aae",
+    "tls_blob": "e0122f679ec53e81a67e48933b8a3d40c2524b19",
+    "tls_run": 46533471558,
+    "tls_job": 142253183173,
+    "tls_status": "VERIFIED_BOUNDED",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/253_PACKAGED_JDBC_TLS_ACTUAL_ACCEPTANCE.md",
+    "report_ref": "d4cd90408afebb5f61c25dbab2552afc6b15ed8d",
+    "report_blob": "b8f26d5b5e0849063335d577f204381f78ce2e3d",
+    "scope": "DIRECT_PACKAGED_DRIVER_ONLY; APPLICATION_AND_LIVE_TLS_OPEN"
   }
 }

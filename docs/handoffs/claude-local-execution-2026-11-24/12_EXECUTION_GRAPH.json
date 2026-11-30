@@ -5577,8 +5577,8 @@
   },
   "pre_final_codex_remote_completion_20261201": {
     "date": "2026-12-01 PHT",
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/252_TLS_ACCOUNT_AND_GLOBAL_TRANSPORT_ORACLES.md",
-    "blob": "ccad82cbbc80a61f59ea30349d6e42557f5d6f75",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/253_PACKAGED_JDBC_TLS_ACTUAL_ACCEPTANCE.md",
+    "blob": "b8f26d5b5e0849063335d577f204381f78ce2e3d",
     "product": "2ea228ab2218d13c58db87e403297fc739f96437",
     "state": "OPEN",
     "tasks": [
@@ -5588,11 +5588,13 @@
       "ACD214-10",
       "ACD214-11"
     ],
-    "next": "Inspect exact successor TLS run46533471558/job142253183173; observed trusted TLS, wrong-host and CA refusals retained; second run failed on expected3159 vs actual1045 plaintext rejection. Separate account/global controls added. Combined dual-capped runtime-only PASS retained. Provider tuning, custom grants, live TLS/migration/rollback and independent gates open; no host change or Codex dispatch.",
+    "next": "Combined dual-capped runtime-only and exact packaged JDBC TLS actual PASS retained. Determine focused application-level TLS configuration/integration evidence and provider capability from authoritative read-only sources. Provider tuning, custom managed accounts, live TLS, preflight/migration/rollback and independent gates open; no duplicate driver/capacity rerun without invalidation, no host change or Codex dispatch. Report249 academic native/document/student gates retained.",
     "verified_run": 46531020119,
-    "pending_run": 46533471558,
-    "report_ref": "dbda7160e3a233d827fb47b9a514668402b9f480",
+    "pending_run": null,
+    "report_ref": "d4cd90408afebb5f61c25dbab2552afc6b15ed8d",
     "verified_job": 142244633968,
-    "pending_job": 142253183173
+    "pending_job": null,
+    "tls_verified_run": 46533471558,
+    "tls_verified_job": 142253183173
   }
 }

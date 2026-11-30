@@ -717,3 +717,7 @@ Report251 retains actual harness failure before JDBC and the focused runner UID:
 ## Current — separate TLS refusal oracles (PC-20261201-322)
 
 Report252 preserves actual partial passes and whole-job failure. Separate account SSL requirement and global secure transport controls; no broad error acceptance. Inspect exact successor TLS run46533471558/job142253183173; observed trusted TLS, wrong-host and CA refusals retained; second run failed on expected3159 vs actual1045 plaintext rejection. Separate account/global controls added. Combined dual-capped runtime-only PASS retained. Provider tuning, custom grants, live TLS/migration/rollback and independent gates open; no host change or Codex dispatch.
+
+## Current — actual packaged JDBC TLS acceptance (PC-20261201-323)
+
+Report253 establishes isolated packaged-driver bounded acceptance; preserves both failed predecessor receipts. Combined dual-capped runtime-only and exact packaged JDBC TLS actual PASS retained. Determine focused application-level TLS configuration/integration evidence and provider capability from authoritative read-only sources. Provider tuning, custom managed accounts, live TLS, preflight/migration/rollback and independent gates open; no duplicate driver/capacity rerun without invalidation, no host change or Codex dispatch. Report249 academic native/document/student gates retained.
