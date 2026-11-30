@@ -1,5 +1,9 @@
 # 04 — Decisions, contradictions and supersession register
 
+## Current sole-product demonstration manuscript — Script223
+
+Report214 scope already approved. [Script223](../handoffs/claude-local-execution-2026-11-24/223_EXTENDED_C_DEMONSTRATION_SCRIPT_MANUSCRIPT.md) supersedes Report200 dual-edition delivery script, with 27 planned scenes, 121-route mapping and protected reference operations. Scene grouping/timing is editorial, not instructor mandate; no recording, render or runtime proof claimed. Exact local draft reconciliation and remaining guide contracts pending. No source edit or new permission.
+
 ## Current sole-product guide manuscript — Guide222
 
 Report214 scope already approved; Guide222 supersedes two-edition Report200 delivery guide, retains applicable Extended C material and exact candidate setup/28 core contracts/121 representative requests. Final local drafts, noncore complete outputs/errors and appendix integration, exact extracted artifact proof and rendering remain open. [Guide222](../handoffs/claude-local-execution-2026-11-24/222_EXTENDED_C_PROJECT_GUIDE_MANUSCRIPT.md). No new source edit, scope or permission.
