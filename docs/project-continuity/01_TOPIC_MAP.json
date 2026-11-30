@@ -638,10 +638,18 @@
           "blob": "25f7eaf1ff3248b3c5516b22b929de6bd83fa1e1",
           "ref": "4d1e99bd43f25996a300235c013c4b580412ffa1",
           "review": "FULL V11 encrypted mode candidate, native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/232_V11_INDEPENDENT_RESTORE_HARNESS_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "1c0a7e6b23aeb9da45c5737af5c894496c68cc9e",
+          "ref": "9131f31e84adc0acb49212094b42ae797c0d45da",
+          "review": "FULL V11 independent restore harness candidate; native NOT_RUN"
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
-      "next": "Recover local ACD214-01 actual state. If unresolved review and parse Report231 candidate in actual PowerShell 7.4+, create guarded independent fictional two-server runner and execute Report230/231 native negative/positive restoration proof. Report226 remaining gates; no production changes.",
+      "next": "Recover local ACD214-01 actual state. If unresolved review and parse 231/232 and exact Report230 oracle, execute optional owned V11 independent-server recovery, then remaining Report226 gates. No production mutation.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/122_ACADEMIC_FIRST_EXTENDED_C_OBJECTIVE.md",
@@ -1072,6 +1080,54 @@
           "blob": "ae40fdf1e050f1ec3f86b5ab0447f80514b5aaeb",
           "ref": "6f60e7fb37cfe775f56e8ee4e3f413488bd83c79",
           "review": "FULL actual source transformation counts; native rendering and visual QA NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/227_QR_NATIVE_CAPTURE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "012a4b6c97761fbb8eea755a3cf51615cbc293c0",
+          "ref": "f1d3227babb53858ed86b8d20ff32659c2c684ab",
+          "review": "FULL bounded QR capture candidate; native decode NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/228_DIRECTED_RECOVERY_PROBE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "d49f1a8ee3e780129bb1851152feb29a7d95eaaf",
+          "ref": "2447bdcb0ccd886ac3a5d47ba5615baeb52c564c",
+          "review": "FULL bounded recovery observation candidate; native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/229_REQUIREMENT_FORECAST_PROBE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "9f7e46a2c03a483684b515e238a07dd1e1946f77",
+          "ref": "8f47567d9181a64ca539af84cc2a0fc753d3dd4c",
+          "review": "FULL bounded requirement/forecast candidate; native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/230_V11_RESTORE_ORACLE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "64a03b24a35c021c1b7213e51f57a155877aaf9d",
+          "ref": "1b1be33ec5872b1fb09c5f3ad75c488d24756278",
+          "review": "FULL source-pinned V11 manifest oracle, synthetic verification only"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/231_V11_ENCRYPTED_BACKUP_MODE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "25f7eaf1ff3248b3c5516b22b929de6bd83fa1e1",
+          "ref": "4d1e99bd43f25996a300235c013c4b580412ffa1",
+          "review": "FULL V11 encrypted mode candidate, native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/232_V11_INDEPENDENT_RESTORE_HARNESS_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "1c0a7e6b23aeb9da45c5737af5c894496c68cc9e",
+          "ref": "9131f31e84adc0acb49212094b42ae797c0d45da",
+          "review": "FULL V11 independent restore harness candidate; native NOT_RUN"
         }
       ]
     },
@@ -2623,10 +2679,18 @@
           "blob": "25f7eaf1ff3248b3c5516b22b929de6bd83fa1e1",
           "ref": "4d1e99bd43f25996a300235c013c4b580412ffa1",
           "review": "FULL V11 encrypted mode candidate, native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/232_V11_INDEPENDENT_RESTORE_HARNESS_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "1c0a7e6b23aeb9da45c5737af5c894496c68cc9e",
+          "ref": "9131f31e84adc0acb49212094b42ae797c0d45da",
+          "review": "FULL V11 independent restore harness candidate; native NOT_RUN"
         }
       ],
       "authority": "93 route candidate mapping, independent issue34 blocked; current code and actual test evidence.",
-      "next": "Recover local ACD214-01 actual state. If unresolved review and parse Report231 candidate in actual PowerShell 7.4+, create guarded independent fictional two-server runner and execute Report230/231 native negative/positive restoration proof. Report226 remaining gates; no production changes.",
+      "next": "Recover local ACD214-01 actual state. If unresolved review and parse 231/232 and exact Report230 oracle, execute optional owned V11 independent-server recovery, then remaining Report226 gates. No production mutation.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/74_STRUCTURED_PRIVACY_AND_RECOVERED_ROUTE_RECEIPTS.md",
@@ -3055,6 +3119,54 @@
           "blob": "ae40fdf1e050f1ec3f86b5ab0447f80514b5aaeb",
           "ref": "6f60e7fb37cfe775f56e8ee4e3f413488bd83c79",
           "review": "FULL actual source transformation counts; native rendering and visual QA NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/227_QR_NATIVE_CAPTURE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "012a4b6c97761fbb8eea755a3cf51615cbc293c0",
+          "ref": "f1d3227babb53858ed86b8d20ff32659c2c684ab",
+          "review": "FULL bounded QR capture candidate; native decode NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/228_DIRECTED_RECOVERY_PROBE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "d49f1a8ee3e780129bb1851152feb29a7d95eaaf",
+          "ref": "2447bdcb0ccd886ac3a5d47ba5615baeb52c564c",
+          "review": "FULL bounded recovery observation candidate; native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/229_REQUIREMENT_FORECAST_PROBE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "9f7e46a2c03a483684b515e238a07dd1e1946f77",
+          "ref": "8f47567d9181a64ca539af84cc2a0fc753d3dd4c",
+          "review": "FULL bounded requirement/forecast candidate; native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/230_V11_RESTORE_ORACLE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "64a03b24a35c021c1b7213e51f57a155877aaf9d",
+          "ref": "1b1be33ec5872b1fb09c5f3ad75c488d24756278",
+          "review": "FULL source-pinned V11 manifest oracle, synthetic verification only"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/231_V11_ENCRYPTED_BACKUP_MODE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "25f7eaf1ff3248b3c5516b22b929de6bd83fa1e1",
+          "ref": "4d1e99bd43f25996a300235c013c4b580412ffa1",
+          "review": "FULL V11 encrypted mode candidate, native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/232_V11_INDEPENDENT_RESTORE_HARNESS_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "1c0a7e6b23aeb9da45c5737af5c894496c68cc9e",
+          "ref": "9131f31e84adc0acb49212094b42ae797c0d45da",
+          "review": "FULL V11 independent restore harness candidate; native NOT_RUN"
         }
       ]
     },
@@ -4088,10 +4200,18 @@
           "blob": "25f7eaf1ff3248b3c5516b22b929de6bd83fa1e1",
           "ref": "4d1e99bd43f25996a300235c013c4b580412ffa1",
           "review": "FULL V11 encrypted mode candidate, native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/232_V11_INDEPENDENT_RESTORE_HARNESS_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "1c0a7e6b23aeb9da45c5737af5c894496c68cc9e",
+          "ref": "9131f31e84adc0acb49212094b42ae797c0d45da",
+          "review": "FULL V11 independent restore harness candidate; native NOT_RUN"
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Recover local ACD214-01 actual state. If unresolved review and parse Report231 candidate in actual PowerShell 7.4+, create guarded independent fictional two-server runner and execute Report230/231 native negative/positive restoration proof. Report226 remaining gates; no production changes.",
+      "next": "Recover local ACD214-01 actual state. If unresolved review and parse 231/232 and exact Report230 oracle, execute optional owned V11 independent-server recovery, then remaining Report226 gates. No production mutation.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -5444,6 +5564,54 @@
           "blob": "20ae1c57b990cc0236ac2c550f6bb39a37080bea",
           "ref": "44a45cbfb0eb3263ba0bbb8979837e455eeffac6",
           "review": "FULL owner-approved execution division and bounded CPX recovery source audit; residual runtime NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/227_QR_NATIVE_CAPTURE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "012a4b6c97761fbb8eea755a3cf51615cbc293c0",
+          "ref": "f1d3227babb53858ed86b8d20ff32659c2c684ab",
+          "review": "FULL bounded QR capture candidate; native decode NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/228_DIRECTED_RECOVERY_PROBE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "d49f1a8ee3e780129bb1851152feb29a7d95eaaf",
+          "ref": "2447bdcb0ccd886ac3a5d47ba5615baeb52c564c",
+          "review": "FULL bounded recovery observation candidate; native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/229_REQUIREMENT_FORECAST_PROBE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "9f7e46a2c03a483684b515e238a07dd1e1946f77",
+          "ref": "8f47567d9181a64ca539af84cc2a0fc753d3dd4c",
+          "review": "FULL bounded requirement/forecast candidate; native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/230_V11_RESTORE_ORACLE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "64a03b24a35c021c1b7213e51f57a155877aaf9d",
+          "ref": "1b1be33ec5872b1fb09c5f3ad75c488d24756278",
+          "review": "FULL source-pinned V11 manifest oracle, synthetic verification only"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/231_V11_ENCRYPTED_BACKUP_MODE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "25f7eaf1ff3248b3c5516b22b929de6bd83fa1e1",
+          "ref": "4d1e99bd43f25996a300235c013c4b580412ffa1",
+          "review": "FULL V11 encrypted mode candidate, native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/232_V11_INDEPENDENT_RESTORE_HARNESS_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "1c0a7e6b23aeb9da45c5737af5c894496c68cc9e",
+          "ref": "9131f31e84adc0acb49212094b42ae797c0d45da",
+          "review": "FULL V11 independent restore harness candidate; native NOT_RUN"
         }
       ]
     },

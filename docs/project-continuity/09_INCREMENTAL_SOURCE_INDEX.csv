@@ -687,3 +687,6 @@
 "docs/handoffs/claude-local-execution-2026-11-24/231_V11_ENCRYPTED_BACKUP_MODE_CANDIDATE.md","25f7eaf1ff3248b3c5516b22b929de6bd83fa1e1","5826","100644","4d1e99bd43f25996a300235c013c4b580412ffa1","FULL source and candidate proof boundaries"
 "docs/handoffs/claude-local-execution-2026-11-24/231_V11_ENCRYPTED_BACKUP_MODE.patch","efb6be1aa84b37089c02545ecf42d361aff50644","9198","100644","4d1e99bd43f25996a300235c013c4b580412ffa1","PATCH deterministic text checks; native NOT_RUN"
 "docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md","4960e01e17366df2eb7b0c5e8710b952c7705016","17273","100644","4d1e99bd43f25996a300235c013c4b580412ffa1","FULL active conditional backup-mode pointer"
+"docs/handoffs/claude-local-execution-2026-11-24/232_V11_INDEPENDENT_RESTORE_HARNESS_CANDIDATE.md","1c0a7e6b23aeb9da45c5737af5c894496c68cc9e","5566","100644","9131f31e84adc0acb49212094b42ae797c0d45da","FULL V11 harness candidate"
+"docs/handoffs/claude-local-execution-2026-11-24/232_V11_INDEPENDENT_RESTORE_HARNESS.patch","b9a50313e94e71944841286b577be6d163a4660c","18486","100644","9131f31e84adc0acb49212094b42ae797c0d45da","PATCH text checks only; native NOT_RUN"
+"docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md","f40660af3cfbd5158b8bba638c25b8b50066f9d4","17809","100644","9131f31e84adc0acb49212094b42ae797c0d45da","FULL active conditional runner pointer"

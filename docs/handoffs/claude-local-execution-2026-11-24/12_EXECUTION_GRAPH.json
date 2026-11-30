@@ -5267,5 +5267,22 @@
       "ACD214-08"
     ],
     "next": "Recover local ACD214-01 actual state. If unresolved review and parse Report231 candidate in actual PowerShell 7.4+, create guarded independent fictional two-server runner and execute Report230/231 native negative/positive restoration proof. Report226 remaining gates; no production changes."
+  },
+  "cpx_v11_independent_restore_harness_candidate": {
+    "date": "2026-11-30 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/232_V11_INDEPENDENT_RESTORE_HARNESS_CANDIDATE.md",
+    "patch": "docs/handoffs/claude-local-execution-2026-11-24/232_V11_INDEPENDENT_RESTORE_HARNESS.patch",
+    "ref": "9131f31e84adc0acb49212094b42ae797c0d45da",
+    "product_sha": "d3b5aa746ef6052d63e075a52b80559ccff5386f",
+    "status": "CANDIDATE",
+    "checks": "4/4 original, 4/4 drift, 4/4 relocated after 228/229",
+    "native": "NOT_RUN",
+    "tasks": [
+      "ACD214-01",
+      "ACD214-03",
+      "ACD214-07",
+      "ACD214-08"
+    ],
+    "next": "Recover local ACD214-01 actual state. If unresolved review and parse 231/232 and exact Report230 oracle, execute optional owned V11 independent-server recovery, then remaining Report226 gates. No production mutation."
   }
 }
