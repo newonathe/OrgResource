@@ -5303,5 +5303,21 @@
       "ACD214-10"
     ],
     "next": "Recover local ACD214-01 actual state; after fixes freeze exact final product, reconcile actual Eclipse export against Report233 pinned candidate, native read-only ZIP/JAR verifier, clean reimport/build/runtime/debugger. Report226 remaining gates and student delivery; no production mutation."
+  },
+  "cpx_academic_native_render_sample": {
+    "date": "2026-11-30 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/234_ACADEMIC_NATIVE_RENDER_SAMPLE_RECEIPT.md",
+    "tool": "docs/handoffs/claude-local-execution-2026-11-24/234_RENDER_ACADEMIC_DOCS.py",
+    "ref": "1608015c8dd179426a6b100863f71277f0a34325",
+    "product_sha": "d3b5aa746ef6052d63e075a52b80559ccff5386f",
+    "status": "CANDIDATE",
+    "checks": "Actual Python compilation and 2-page A4 representative render and visual review; complete documents NOT_RUN",
+    "native": "VERIFIED_BOUNDED_SAMPLE_ONLY",
+    "tasks": [
+      "ACD214-01",
+      "ACD214-09",
+      "ACD214-10"
+    ],
+    "next": "Recover local ACD214-01 actual state; consolidate minimal native execution queue and reconcile final product/export/manuscripts. Use Report234 renderer only if needed with exact Report225 staging, all-page QA and full content comparison; actual sample verified, complete documents NOT_RUN."
   }
 }

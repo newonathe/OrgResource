@@ -654,10 +654,18 @@
           "blob": "99a0c7cdd6afcd45888225f2c4728305bf29909d",
           "ref": "aa9a4e68cfdd3bdc264ac525eb50ea35ade42939",
           "review": "FULL Eclipse projection and verifier candidate, native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/234_ACADEMIC_NATIVE_RENDER_SAMPLE_RECEIPT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "78649c106e6015575bff98cdcb2f4c72f42621f4",
+          "ref": "1608015c8dd179426a6b100863f71277f0a34325",
+          "review": "FULL actual representative render receipt; full manuscript NOT_RUN"
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
-      "next": "Recover local ACD214-01 actual state; after fixes freeze exact final product, reconcile actual Eclipse export against Report233 pinned candidate, native read-only ZIP/JAR verifier, clean reimport/build/runtime/debugger. Report226 remaining gates and student delivery; no production mutation.",
+      "next": "Recover local ACD214-01 actual state; consolidate minimal native execution queue and reconcile final product/export/manuscripts. Use Report234 renderer only if needed with exact Report225 staging, all-page QA and full content comparison; actual sample verified, complete documents NOT_RUN.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/122_ACADEMIC_FIRST_EXTENDED_C_OBJECTIVE.md",
@@ -1144,6 +1152,14 @@
           "blob": "99a0c7cdd6afcd45888225f2c4728305bf29909d",
           "ref": "aa9a4e68cfdd3bdc264ac525eb50ea35ade42939",
           "review": "FULL Eclipse projection and verifier candidate, native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/234_ACADEMIC_NATIVE_RENDER_SAMPLE_RECEIPT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "78649c106e6015575bff98cdcb2f4c72f42621f4",
+          "ref": "1608015c8dd179426a6b100863f71277f0a34325",
+          "review": "FULL actual representative render receipt; full manuscript NOT_RUN"
         }
       ]
     },
@@ -4232,10 +4248,18 @@
           "blob": "99a0c7cdd6afcd45888225f2c4728305bf29909d",
           "ref": "aa9a4e68cfdd3bdc264ac525eb50ea35ade42939",
           "review": "FULL Eclipse projection and verifier candidate, native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/234_ACADEMIC_NATIVE_RENDER_SAMPLE_RECEIPT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "78649c106e6015575bff98cdcb2f4c72f42621f4",
+          "ref": "1608015c8dd179426a6b100863f71277f0a34325",
+          "review": "FULL actual representative render receipt; full manuscript NOT_RUN"
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Recover local ACD214-01 actual state; after fixes freeze exact final product, reconcile actual Eclipse export against Report233 pinned candidate, native read-only ZIP/JAR verifier, clean reimport/build/runtime/debugger. Report226 remaining gates and student delivery; no production mutation.",
+      "next": "Recover local ACD214-01 actual state; consolidate minimal native execution queue and reconcile final product/export/manuscripts. Use Report234 renderer only if needed with exact Report225 staging, all-page QA and full content comparison; actual sample verified, complete documents NOT_RUN.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",
@@ -5644,6 +5668,14 @@
           "blob": "99a0c7cdd6afcd45888225f2c4728305bf29909d",
           "ref": "aa9a4e68cfdd3bdc264ac525eb50ea35ade42939",
           "review": "FULL Eclipse projection and verifier candidate, native NOT_RUN"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/234_ACADEMIC_NATIVE_RENDER_SAMPLE_RECEIPT.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "78649c106e6015575bff98cdcb2f4c72f42621f4",
+          "ref": "1608015c8dd179426a6b100863f71277f0a34325",
+          "review": "FULL actual representative render receipt; full manuscript NOT_RUN"
         }
       ]
     },

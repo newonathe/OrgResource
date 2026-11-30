@@ -694,3 +694,6 @@
 "docs/handoffs/claude-local-execution-2026-11-24/233_VERIFY_ECLIPSE_EXPORT.py","21f67aad0d49f03bc020f369fb56b2438f77feef","11722","100644","aa9a4e68cfdd3bdc264ac525eb50ea35ade42939","FULL staged read-only verifier; native NOT_RUN"
 "docs/handoffs/claude-local-execution-2026-11-24/233_ECLIPSE_EXPORT_PINNED_MANIFEST.json","914898f95c5fb855fcf7c0849863ce5500444354","59498","100644","aa9a4e68cfdd3bdc264ac525eb50ea35ade42939","Exact tree metadata 217 files"
 "docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md","2b45e23211556a12b6639b1e522fe92ba4d9c3ae","18376","100644","aa9a4e68cfdd3bdc264ac525eb50ea35ade42939","FULL active conditional export pointer"
+"docs/handoffs/claude-local-execution-2026-11-24/234_ACADEMIC_NATIVE_RENDER_SAMPLE_RECEIPT.md","78649c106e6015575bff98cdcb2f4c72f42621f4","4774","100644","1608015c8dd179426a6b100863f71277f0a34325","FULL actual representative render receipt"
+"docs/handoffs/claude-local-execution-2026-11-24/234_RENDER_ACADEMIC_DOCS.py","37f072202cd13f01fff45fdd12fca5c31145d60a","5280","100644","1608015c8dd179426a6b100863f71277f0a34325","Exact native-tested reference and conversion functions; full main NOT_RUN"
+"docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md","84e3cbffe7d6e7c3739d9a62730172a919d69481","18871","100644","1608015c8dd179426a6b100863f71277f0a34325","FULL active render pointer"
