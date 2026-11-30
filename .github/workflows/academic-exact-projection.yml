@@ -1,0 +1,31 @@
+name: Academic exact source projection and extracted build
+on:
+  push:
+    branches: [verify/academic-exact-projection-20261130]
+    paths:
+      - '.github/workflows/academic-exact-projection.yml'
+      - 'docs/handoffs/claude-local-execution-2026-11-24/238_VERIFY_REAL_SOURCE_PROJECTION.py'
+permissions:
+  contents: read
+jobs:
+  exact-projection-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Fetch exact public product commit without checking out product
+        run: git fetch --no-tags --depth=1 https://github.com/newonathe/OrgResource.git d3b5aa746ef6052d63e075a52b80559ccff5386f
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Construct verify and rebuild real source projection (no database or deployment)
+        env:
+          PYTHONOPTIMIZE: ''
+        run: python3 'docs/handoffs/claude-local-execution-2026-11-24/238_VERIFY_REAL_SOURCE_PROJECTION.py'
