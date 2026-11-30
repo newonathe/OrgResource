@@ -5577,8 +5577,8 @@
   },
   "pre_final_codex_remote_completion_20261201": {
     "date": "2026-12-01 PHT",
-    "report": "docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md",
-    "blob": "ef25df341e8a77af3ece15f800436f2d7e3d93ac",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/250_COMBINED_CAPACITY_RUNTIME_AND_TLS_CANDIDATE.md",
+    "blob": "09295dcb4221c14ba6e3e7fca0f69a37e1301f52",
     "product": "2ea228ab2218d13c58db87e403297fc739f96437",
     "state": "OPEN",
     "tasks": [
@@ -5588,8 +5588,11 @@
       "ACD214-10",
       "ACD214-11"
     ],
-    "next": "Owner reports 40% weekly Codex allowance: hold dispatch, ChatGPT finish all eligible remote work or record genuine blockers; 32MiB capped auth/restart actual PASS, runtime-only candidate run46530365777 pending. Document generation separate lane; preserve local final package/rehearsal and student duties.",
-    "verified_run": 46529247580,
-    "pending_run": 46530365777
+    "next": "Combined dual-capped runtime-only actual PASS; inspect exact packaged JDBC TLS run46532348564/job142249296157 (pending); preserve earlier receipts. Provider buffer-pool control, custom grants, remote TLS/migration/rollback and independent acceptance remain gated; no host changes or Codex dispatch. Academic native/document/student gates retained.",
+    "verified_run": 46531020119,
+    "pending_run": 46532348564,
+    "report_ref": "c2020fe168f5f8ff7040339678a7229f80155085",
+    "verified_job": 142244633968,
+    "pending_job": 142249296157
   }
 }

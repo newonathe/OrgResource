@@ -705,3 +705,7 @@ Owner explicitly requires always recording material work and context on GitHub f
 ## Current — standing manual instruction (2026-11-30 PHT)
 
 Owner explicitly requires step-by-step teaching for all manual actions. Active cursor records required navigation/commands, prerequisites, expected results, errors/stop conditions, sanitized handback evidence and distinction between mandatory and optional steps. Continue independent eligible work; no new operational permission or acceptance. Current read-only Northflank intake and local Word fallback explained in conversation. Report248 technical state unchanged.
+
+## Current — combined capacity and provider configuration boundary (PC-20261201-319/320)
+
+Report250 records actual combined dual-capped runtime-only verification, bounded PASS. The Northflank documented MySQL typeSpecificSettings do not establish a supported persistent 32MiB buffer-pool override; provider confirmation required, do not infer host equivalence or use SET GLOBAL/PERSIST. New independent packaged-driver TLS fixture pending, no product/host changes. Prior failures, credential cutover, backup/rollback, P0, independent/off-host, academic and owner gates preserved. Combined dual-capped runtime-only actual PASS; inspect exact packaged JDBC TLS run46532348564/job142249296157 (pending); preserve earlier receipts. Provider buffer-pool control, custom grants, remote TLS/migration/rollback and independent acceptance remain gated; no host changes or Codex dispatch. Academic native/document/student gates retained.

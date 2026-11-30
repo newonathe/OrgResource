@@ -2349,8 +2349,7 @@
     "actual_host": "NOT_VERIFIED",
     "production": "BLOCKED",
     "next": "Report209 integrated owner direction OR209-01–12; three focused sessions, production-ready Extended C academic/demo target reflected in existing Northflank deployment plus frozen A. Start M0 then concurrent eligible M1/M2/M3 and hosted convergence candidate; staging32a4687b diverges from PR61 677e98f0, actual running revision UNKNOWN. Respect exact M4–M10 gates and grouped owner decisions; no automatic host mutation/release, no scope downgrade or fake acceptance. G16/D11/H05 OPEN; 66/69 advisory, L06 HOLD; owner has not started Codex."
-  }
-,
+  },
   "complementary_execution_report218": {
     "observed_date": "2026-11-30 PHT",
     "product_ref": "feat/orgresource-cpx-successor-20261129",
@@ -2359,8 +2358,7 @@
     "report_path": "docs/handoffs/claude-local-execution-2026-11-24/218_CHATGPT_COMPLEMENTARY_EXECUTION_AND_CPX_RECOVERY_AUDIT.md",
     "report_blob": "20ae1c57b990cc0236ac2c550f6bb39a37080bea",
     "scope": "SOURCE_ONLY audit and owner-approved execution division; runtime and hosted gates unchanged"
-  }
-,
+  },
   "recovery_compatibility_report219": {
     "observed_date": "2026-11-30 PHT",
     "product_ref": "feat/orgresource-cpx-successor-20261129",
@@ -2369,8 +2367,7 @@
     "report_path": "docs/handoffs/claude-local-execution-2026-11-24/219_CPX_RECOVERY_COMPATIBILITY_AND_HOSTED_MIGRATION_BOUNDARY.md",
     "report_blob": "c0e5f5296ec13eef7a0daa82e02fadfe192cb099",
     "scope": "SOURCE_ONLY; candidate recovery NOT_RUN; hosting BLOCKED; no source mutation"
-  }
-,
+  },
   "academic_traceability_report220": {
     "observed_date": "2026-11-30 PHT",
     "product_ref": "feat/orgresource-cpx-successor-20261129",
@@ -2379,8 +2376,7 @@
     "report_path": "docs/handoffs/claude-local-execution-2026-11-24/220_EXTENDED_C_ACADEMIC_TRACEABILITY_AND_ROUTE_POSTMAN_MAP.md",
     "report_blob": "bdcaba78104794dcd497e44589b4ae94d9c45f6b",
     "scope": "SOURCE_ONLY; deterministic 121-route/331-request reconciliation; no native or instructor acceptance"
-  }
-,
+  },
   "entity_repository_report221": {
     "observed_date": "2026-11-30 PHT",
     "product_ref": "feat/orgresource-cpx-successor-20261129",
@@ -2389,8 +2385,7 @@
     "report_path": "docs/handoffs/claude-local-execution-2026-11-24/221_EXTENDED_C_ENTITY_TABLE_REPOSITORY_AND_LIFECYCLE_REFERENCE.md",
     "report_blob": "3414d5b5b16c0164817a89c043c728355eca1ec9",
     "scope": "SOURCE_ONLY; 20 expected tables; 13 mapped classes; 116 custom declarations; runtime parity NOT_RUN"
-  }
-,
+  },
   "sole_product_guide222": {
     "observed_date": "2026-11-30 PHT",
     "product_ref": "feat/orgresource-cpx-successor-20261129",
@@ -2399,8 +2394,7 @@
     "report_path": "docs/handoffs/claude-local-execution-2026-11-24/222_EXTENDED_C_PROJECT_GUIDE_MANUSCRIPT.md",
     "report_blob": "aecb14b07d91075fdef983ad8f45294ab6603ee5",
     "scope": "SOURCE_ONLY; sole-product guide manuscript; 121 request rows; render and native acceptance pending"
-  }
-,
+  },
   "sole_product_script223": {
     "observed_date": "2026-11-30 PHT",
     "product_ref": "feat/orgresource-cpx-successor-20261129",
@@ -2409,8 +2403,7 @@
     "report_path": "docs/handoffs/claude-local-execution-2026-11-24/223_EXTENDED_C_DEMONSTRATION_SCRIPT_MANUSCRIPT.md",
     "report_blob": "2e86b8c48fb53d4e8e2e5258050cbc700af2b2c8",
     "scope": "SOURCE_ONLY; 27 planned scenes and 121 route mappings; actual rehearsal/render/native proof pending"
-  }
-,
+  },
   "integrated_guide224": {
     "observed_date": "2026-11-30 PHT",
     "product_ref": "feat/orgresource-cpx-successor-20261129",
@@ -2421,8 +2414,7 @@
     "script_ref": "187da4dc2c79578a72dde5558321c5421c4e4845",
     "script_blob": "058f4ebc92422ef981591d7fe7030c198def7c61",
     "scope": "SOURCE_ONLY; integrated guide/scene cross-check; no runtime/render acceptance"
-  }
-,
+  },
   "academic_render225": {
     "observed_date": "2026-11-30 PHT",
     "product_ref": "feat/orgresource-cpx-successor-20261129",
@@ -2446,5 +2438,24 @@
     "report_blob": "4c7b4d22b3ed0b994caa82413d7bb9a2aaa9a21d",
     "container_run": 46415244531,
     "scope": "NATIVE_LOCAL_DELIVERY_VERIFIED; NORTHFLANK_NOT_CONVERGED"
+  },
+  "pre_final_codex_remote_20261201_combined_tls": {
+    "observed_date": "2026-12-01 PHT",
+    "product_sha": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "main_sha": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+    "staging_sha": "32a4687bd745bfd37b547867e5a72ae1ea623794",
+    "combined_ref": "verify/northflank-capped-runtime-only-20261201",
+    "combined_sha": "56bdec0484870ffc647fea3fbee4a5ad7a0fbdb6",
+    "combined_run": 46531020119,
+    "combined_job": 142244633968,
+    "combined_status": "VERIFIED_BOUNDED",
+    "tls_ref": "verify/northflank-jdbc-tls-20261201",
+    "tls_sha": "8d9400379e803c32ffa02695edbe6f3fa8ed4e9d",
+    "tls_run": 46532348564,
+    "tls_job": 142249296157,
+    "tls_status": "NOT_RUN",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/250_COMBINED_CAPACITY_RUNTIME_AND_TLS_CANDIDATE.md",
+    "report_ref": "c2020fe168f5f8ff7040339678a7229f80155085",
+    "report_blob": "09295dcb4221c14ba6e3e7fca0f69a37e1301f52"
   }
 }
