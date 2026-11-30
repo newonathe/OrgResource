@@ -5138,11 +5138,11 @@
   "bounded_resume_cursor": {
     "date": "2026-11-30 PHT",
     "path": "docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md",
-    "ref": "93de50f2f53ea8af22adb7c3de74e07c53b7f913",
-    "blob": "18ecc136012c2ef2cfb7a0b57ae1ac91c7147321",
+    "ref": "1bccd80270617ea1a93385ff57ea014c91fda646",
+    "blob": "d044c447e28abbe93532a5e171b2d839acf1791d",
     "state": "CURRENT",
     "user_report": "Codex allowance exhausted in under40 minutes, exact metering unknown",
-    "next": "ChatGPT reconcile actual guide and recording script manuscripts with Report220/221 and complete operation I/O/error/SQL effects and component steps. Codex directed legacy requirement parity, earlier residuals, final QR/export/runtime/debugger and recovery; separately authorized hosting; student records/submits.",
+    "next": "ChatGPT reconcile sole-product demonstration manuscript, finish noncore output/error/SQL and actual guide integration. Codex exact native archive/runtime/debugger/QR, directed residuals, rendered final artifacts and guarded recovery; separately authorized hosting. Student recording and submission.",
     "scope": "UNCHANGED_REPORT214",
     "production": "BLOCKED",
     "private_L06": "HOLD",
@@ -5154,6 +5154,8 @@
     "academic_report": "docs/handoffs/claude-local-execution-2026-11-24/220_EXTENDED_C_ACADEMIC_TRACEABILITY_AND_ROUTE_POSTMAN_MAP.md",
     "academic_report_ref": "159799e69d86582668b94e9c251ac1a9c9cb08d6",
     "entity_repository_report": "docs/handoffs/claude-local-execution-2026-11-24/221_EXTENDED_C_ENTITY_TABLE_REPOSITORY_AND_LIFECYCLE_REFERENCE.md",
-    "entity_repository_report_ref": "398d525996766d330731bed14f3336c56a43701d"
+    "entity_repository_report_ref": "398d525996766d330731bed14f3336c56a43701d",
+    "guide_manuscript": "docs/handoffs/claude-local-execution-2026-11-24/222_EXTENDED_C_PROJECT_GUIDE_MANUSCRIPT.md",
+    "guide_manuscript_ref": "08299c851d1fe59a7efc91c2ae86d6ecf1b703c9"
   }
 }
