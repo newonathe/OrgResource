@@ -713,3 +713,7 @@ Report250 records actual combined dual-capped runtime-only verification, bounded
 ## Current — TLS fixture ownership correction (PC-20261201-321)
 
 Report251 retains actual harness failure before JDBC and the focused runner UID:GID correction. No oracle weakened. Inspect exact successor TLS run46533134880/job142252012010; prior harness chmod failure before JDBC assertions retained. Combined dual-capped runtime-only PASS retained. Provider tuning, custom grants, remote TLS/migration/rollback and independent gates remain open; no host change or Codex dispatch.
+
+## Current — separate TLS refusal oracles (PC-20261201-322)
+
+Report252 preserves actual partial passes and whole-job failure. Separate account SSL requirement and global secure transport controls; no broad error acceptance. Inspect exact successor TLS run46533471558/job142253183173; observed trusted TLS, wrong-host and CA refusals retained; second run failed on expected3159 vs actual1045 plaintext rejection. Separate account/global controls added. Combined dual-capped runtime-only PASS retained. Provider tuning, custom grants, live TLS/migration/rollback and independent gates open; no host change or Codex dispatch.
