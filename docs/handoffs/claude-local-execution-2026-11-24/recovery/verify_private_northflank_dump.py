@@ -145,6 +145,8 @@ def run():
     require(re.fullmatch(r"S-1-[0-9-]+", sid) is not None, "OWNER_SID_FORMAT")
     # No cloud folder, repo or existing data directory is selected by the script.
     parent = Path(os.environ["LOCALAPPDATA"]).resolve(strict=True)
+    # A failed earlier run may have a live child or private files. Never bypass this.
+    require(not any(parent.glob("OrgResourcePrivateRecovery-*")), "PRIOR_RECOVERY_WORKSPACE_PRESENT")
     work = Path(tempfile.mkdtemp(prefix="OrgResourcePrivateRecovery-", dir=parent))
     data_dir = work / "data"
     server = None
@@ -175,8 +177,13 @@ def run():
         def owned():
             require(server is not None and server.poll() is None, "OWNED_PROCESS_NOT_RUNNING")
             entries = listeners()
-            require(on_port(entries) == [("127.0.0.1:" + str(port), server.pid)],
-                    "PORT_PID_MISMATCH")
+            expected = [("127.0.0.1:" + str(port), server.pid)]
+            actual = on_port(entries)
+            if actual != expected:
+                print("RECOVERY_EXPECTED_PID=" + str(server.pid), flush=True)
+                print("RECOVERY_PORT=" + str(port), flush=True)
+                print("RECOVERY_LISTENER_PIDS=" + ",".join(str(pid) for _, pid in actual), flush=True)
+            require(actual == expected, "PORT_PID_MISMATCH")
             require([(addr, pid) for addr, pid in entries if pid == server.pid] ==
                     [("127.0.0.1:" + str(port), server.pid)], "UNEXPECTED_SERVER_LISTENER")
 
@@ -234,7 +241,7 @@ def run():
         require(not on_port(listeners()), "PORT_ALREADY_IN_USE")
         log = (work / "server.log").open("xb")
         server = subprocess.Popen([str(x) for x in base + [
-            "--port=" + str(port), "--bind-address=127.0.0.1", "--mysqlx=OFF",
+            "--no-monitor", "--port=" + str(port), "--bind-address=127.0.0.1", "--mysqlx=OFF",
             "--named-pipe=OFF", "--shared-memory=OFF", "--skip-name-resolve",
             "--pid-file=" + str(work / "server.pid"),
             "--init-file=" + str(init_file), "--skip-log-bin",
@@ -358,6 +365,7 @@ def run():
                 except subprocess.TimeoutExpired:
                     server.kill()
                     server.wait(timeout=20)
+            # This is the direct Popen process only; port and workspace checks follow.
             print("OWNED_SERVER_STOPPED=" + ("PASS" if server.poll() is not None else "FAIL"))
             print("GRACEFUL_SHUTDOWN=" + ("PASS" if graceful else "NOT_PROVEN"))
         if log is not None:
@@ -367,12 +375,19 @@ def run():
             if port is not None:
                 require(not on_port(listeners()), "RECOVERY_PORT_NOT_CLEAR")
             require(work.parent.resolve() == parent and
-                    work.name.startswith("OrgResourcePrivateRecovery-") and not work.is_symlink(),
+                    work.name.startswith("OrgResourcePrivateRecovery-") and not work.is_symlink()
+                    and not work.is_junction(),
                     "CLEANUP_PATH_MISMATCH")
             shutil.rmtree(work)
             cleaned = not work.exists()
-        except Exception:
+        except Stop as exc:
             cleaned = False
+            print("CLEANUP_STOP_REASON=" + str(exc))
+        except Exception as exc:
+            cleaned = False
+            print("CLEANUP_EXCEPTION_TYPE=" + type(exc).__name__)
+        if not cleaned:
+            print("RETAINED_WORKSPACE_NAME=" + work.name)
         print("WORKSPACE_REMOVED=" + ("PASS" if cleaned else "FAIL"))
     passed = success and graceful and cleaned
     print("RECOVERY_RESULT=" + ("PASS_BOUNDED" if passed else "NOT_ACCEPTED"))
