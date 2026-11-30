@@ -2457,5 +2457,20 @@
     "report_path": "docs/handoffs/claude-local-execution-2026-11-24/250_COMBINED_CAPACITY_RUNTIME_AND_TLS_CANDIDATE.md",
     "report_ref": "c2020fe168f5f8ff7040339678a7229f80155085",
     "report_blob": "09295dcb4221c14ba6e3e7fca0f69a37e1301f52"
+  },
+  "pre_final_codex_remote_20261201_tls_ownership_correction": {
+    "observed_date": "2026-12-01 PHT",
+    "product_sha": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "failed_sha": "8d9400379e803c32ffa02695edbe6f3fa8ed4e9d",
+    "failed_run": 46532348564,
+    "failed_job": 142249296157,
+    "successor_sha": "6ecd7d8e757542cb98e506ea987d5de88c89c05d",
+    "successor_blob": "c8934e85a4d995da080f57fe9a9293b163cc6d57",
+    "pending_run": 46533134880,
+    "pending_job": 142252012010,
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/251_TLS_FIXTURE_OWNERSHIP_FAILURE_AND_CORRECTION.md",
+    "report_ref": "67873fe15154a46f9c5d9f16e25a1198961b8b89",
+    "report_blob": "8974d2ad7c06f6e025ee0c7bb1f9042dab1b659f",
+    "scope": "FAILED_BEFORE_JDBC; SUCCESSOR_PENDING"
   }
 }

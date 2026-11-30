@@ -709,3 +709,7 @@ Owner explicitly requires step-by-step teaching for all manual actions. Active c
 ## Current — combined capacity and provider configuration boundary (PC-20261201-319/320)
 
 Report250 records actual combined dual-capped runtime-only verification, bounded PASS. The Northflank documented MySQL typeSpecificSettings do not establish a supported persistent 32MiB buffer-pool override; provider confirmation required, do not infer host equivalence or use SET GLOBAL/PERSIST. New independent packaged-driver TLS fixture pending, no product/host changes. Prior failures, credential cutover, backup/rollback, P0, independent/off-host, academic and owner gates preserved. Combined dual-capped runtime-only actual PASS; inspect exact packaged JDBC TLS run46532348564/job142249296157 (pending); preserve earlier receipts. Provider buffer-pool control, custom grants, remote TLS/migration/rollback and independent acceptance remain gated; no host changes or Codex dispatch. Academic native/document/student gates retained.
+
+## Current — TLS fixture ownership correction (PC-20261201-321)
+
+Report251 retains actual harness failure before JDBC and the focused runner UID:GID correction. No oracle weakened. Inspect exact successor TLS run46533134880/job142252012010; prior harness chmod failure before JDBC assertions retained. Combined dual-capped runtime-only PASS retained. Provider tuning, custom grants, remote TLS/migration/rollback and independent gates remain open; no host change or Codex dispatch.
