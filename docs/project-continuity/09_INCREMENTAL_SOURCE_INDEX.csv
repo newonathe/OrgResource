@@ -684,3 +684,6 @@
 "docs/handoffs/claude-local-execution-2026-11-24/230_V11_RESTORE_ORACLE_CANDIDATE.md","64a03b24a35c021c1b7213e51f57a155877aaf9d","8576","100644","1b1be33ec5872b1fb09c5f3ad75c488d24756278","FULL source audit and oracle candidate"
 "docs/handoffs/claude-local-execution-2026-11-24/230_VERIFY_V11_RESTORE.mjs","f06d301d1049d1a0b6e591bfdcc0cc8b4df5ca49","8995","100644","1b1be33ec5872b1fb09c5f3ad75c488d24756278","FULL pure JS synthetic controls; native restore NOT_RUN"
 "docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md","d072cec890622dae1922bf5b3d14303a2b93fb62","16700","100644","1b1be33ec5872b1fb09c5f3ad75c488d24756278","FULL active conditional V11 oracle pointer"
+"docs/handoffs/claude-local-execution-2026-11-24/231_V11_ENCRYPTED_BACKUP_MODE_CANDIDATE.md","25f7eaf1ff3248b3c5516b22b929de6bd83fa1e1","5826","100644","4d1e99bd43f25996a300235c013c4b580412ffa1","FULL source and candidate proof boundaries"
+"docs/handoffs/claude-local-execution-2026-11-24/231_V11_ENCRYPTED_BACKUP_MODE.patch","efb6be1aa84b37089c02545ecf42d361aff50644","9198","100644","4d1e99bd43f25996a300235c013c4b580412ffa1","PATCH deterministic text checks; native NOT_RUN"
+"docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md","4960e01e17366df2eb7b0c5e8710b952c7705016","17273","100644","4d1e99bd43f25996a300235c013c4b580412ffa1","FULL active conditional backup-mode pointer"

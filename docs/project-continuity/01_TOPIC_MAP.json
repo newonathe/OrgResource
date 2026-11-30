@@ -630,10 +630,18 @@
           "blob": "64a03b24a35c021c1b7213e51f57a155877aaf9d",
           "ref": "1b1be33ec5872b1fb09c5f3ad75c488d24756278",
           "review": "FULL source-pinned V11 manifest oracle, synthetic verification only"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/231_V11_ENCRYPTED_BACKUP_MODE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "25f7eaf1ff3248b3c5516b22b929de6bd83fa1e1",
+          "ref": "4d1e99bd43f25996a300235c013c4b580412ffa1",
+          "review": "FULL V11 encrypted mode candidate, native NOT_RUN"
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
-      "next": "Recover actual local state ACD214-01; if unresolved implement explicitly guarded V11 backup/restore mode without weakening V7, acquire actual private manifests and native restoration receipts using Report230 oracle. Report226 controls remaining gates.",
+      "next": "Recover local ACD214-01 actual state. If unresolved review and parse Report231 candidate in actual PowerShell 7.4+, create guarded independent fictional two-server runner and execute Report230/231 native negative/positive restoration proof. Report226 remaining gates; no production changes.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/122_ACADEMIC_FIRST_EXTENDED_C_OBJECTIVE.md",
@@ -2607,10 +2615,18 @@
           "blob": "64a03b24a35c021c1b7213e51f57a155877aaf9d",
           "ref": "1b1be33ec5872b1fb09c5f3ad75c488d24756278",
           "review": "FULL source-pinned V11 manifest oracle, synthetic verification only"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/231_V11_ENCRYPTED_BACKUP_MODE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "25f7eaf1ff3248b3c5516b22b929de6bd83fa1e1",
+          "ref": "4d1e99bd43f25996a300235c013c4b580412ffa1",
+          "review": "FULL V11 encrypted mode candidate, native NOT_RUN"
         }
       ],
       "authority": "93 route candidate mapping, independent issue34 blocked; current code and actual test evidence.",
-      "next": "Recover actual local state ACD214-01; if unresolved implement explicitly guarded V11 backup/restore mode without weakening V7, acquire actual private manifests and native restoration receipts using Report230 oracle. Report226 controls remaining gates.",
+      "next": "Recover local ACD214-01 actual state. If unresolved review and parse Report231 candidate in actual PowerShell 7.4+, create guarded independent fictional two-server runner and execute Report230/231 native negative/positive restoration proof. Report226 remaining gates; no production changes.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/74_STRUCTURED_PRIVACY_AND_RECOVERED_ROUTE_RECEIPTS.md",
@@ -4064,10 +4080,18 @@
           "blob": "64a03b24a35c021c1b7213e51f57a155877aaf9d",
           "ref": "1b1be33ec5872b1fb09c5f3ad75c488d24756278",
           "review": "FULL source-pinned V11 manifest oracle, synthetic verification only"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/231_V11_ENCRYPTED_BACKUP_MODE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "25f7eaf1ff3248b3c5516b22b929de6bd83fa1e1",
+          "ref": "4d1e99bd43f25996a300235c013c4b580412ffa1",
+          "review": "FULL V11 encrypted mode candidate, native NOT_RUN"
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Recover actual local state ACD214-01; if unresolved implement explicitly guarded V11 backup/restore mode without weakening V7, acquire actual private manifests and native restoration receipts using Report230 oracle. Report226 controls remaining gates.",
+      "next": "Recover local ACD214-01 actual state. If unresolved review and parse Report231 candidate in actual PowerShell 7.4+, create guarded independent fictional two-server runner and execute Report230/231 native negative/positive restoration proof. Report226 remaining gates; no production changes.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",

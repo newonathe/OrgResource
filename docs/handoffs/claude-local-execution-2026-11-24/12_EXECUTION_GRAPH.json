@@ -5250,5 +5250,22 @@
       "ACD214-08"
     ],
     "next": "Recover actual local state ACD214-01; if unresolved implement explicitly guarded V11 backup/restore mode without weakening V7, acquire actual private manifests and native restoration receipts using Report230 oracle. Report226 controls remaining gates."
+  },
+  "cpx_v11_encrypted_backup_candidate": {
+    "date": "2026-11-30 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/231_V11_ENCRYPTED_BACKUP_MODE_CANDIDATE.md",
+    "patch": "docs/handoffs/claude-local-execution-2026-11-24/231_V11_ENCRYPTED_BACKUP_MODE.patch",
+    "ref": "4d1e99bd43f25996a300235c013c4b580412ffa1",
+    "product_sha": "d3b5aa746ef6052d63e075a52b80559ccff5386f",
+    "status": "CANDIDATE",
+    "checks": "8/8 exact final hunks; initial 8/8 drift refusals; three-line self-review correction",
+    "native": "NOT_RUN",
+    "tasks": [
+      "ACD214-01",
+      "ACD214-03",
+      "ACD214-07",
+      "ACD214-08"
+    ],
+    "next": "Recover local ACD214-01 actual state. If unresolved review and parse Report231 candidate in actual PowerShell 7.4+, create guarded independent fictional two-server runner and execute Report230/231 native negative/positive restoration proof. Report226 remaining gates; no production changes."
   }
 }
