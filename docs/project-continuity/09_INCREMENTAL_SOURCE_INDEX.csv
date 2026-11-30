@@ -672,3 +672,6 @@
 "docs/handoffs/claude-local-execution-2026-11-24/225_PREPARE_ACADEMIC_RENDER.mjs","abf155aaccea00c033dcc85ff3b573b51737ae75","8504","100644","b86ceee1996febced3e058a96d89f3cf0bb29023","Pure transform executed; native Node CLI and visual QA NOT_RUN"
 "docs/handoffs/claude-local-execution-2026-11-24/226_MINIMAL_NATIVE_QUALIFICATION_QUEUE.md","09aec73de31849b97e440cce6f6b034d17a6c0b6","10405","100644","0835ed71d33abee6764e7a56368da4827dd9805d","FULL source-derived qualification queue; no native execution"
 "docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md","2621fe647003d9f2f6ee61326499d5a171a5c3ad","14357","100644","0835ed71d33abee6764e7a56368da4827dd9805d","FULL active dispatch pointer; no new acceptance"
+"docs/handoffs/claude-local-execution-2026-11-24/227_QR_NATIVE_CAPTURE_CANDIDATE.md","012a4b6c97761fbb8eea755a3cf51615cbc293c0","5099","100644","f1d3227babb53858ed86b8d20ff32659c2c684ab","FULL source audit and candidate"
+"docs/handoffs/claude-local-execution-2026-11-24/227_QR_NATIVE_CAPTURE.patch","93966c32d56326e2db16130b6a69357ea4cadefa","2571","100644","f1d3227babb53858ed86b8d20ff32659c2c684ab","PATCH deterministic text checks; native NOT_RUN"
+"docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md","dce8007ce4b746c79e10ec3800a9816d3976d0aa","14903","100644","f1d3227babb53858ed86b8d20ff32659c2c684ab","FULL active optional QR pointer"

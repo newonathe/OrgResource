@@ -598,10 +598,18 @@
           "blob": "09aec73de31849b97e440cce6f6b034d17a6c0b6",
           "ref": "0835ed71d33abee6764e7a56368da4827dd9805d",
           "review": "FULL source-derived native queue; no new native acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/227_QR_NATIVE_CAPTURE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "012a4b6c97761fbb8eea755a3cf51615cbc293c0",
+          "ref": "f1d3227babb53858ed86b8d20ff32659c2c684ab",
+          "review": "FULL bounded QR capture candidate; native decode NOT_RUN"
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
-      "next": "Codex recover actual unpublished local state ACD214-01, then directed residuals, V11 isolated recovery, exact QR/Eclipse/runtime/debugger/protocol and final render/handback; host separate approval, student records/submits.",
+      "next": "Codex recover local state ACD214-01; if QR decode still unresolved use Report227 test-only patch, then exact independent decode and Report226 remaining gates. No new product writes or broad rerun.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/122_ACADEMIC_FIRST_EXTENDED_C_OBJECTIVE.md",
@@ -2543,10 +2551,18 @@
           "blob": "09aec73de31849b97e440cce6f6b034d17a6c0b6",
           "ref": "0835ed71d33abee6764e7a56368da4827dd9805d",
           "review": "FULL source-derived native queue; no new native acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/227_QR_NATIVE_CAPTURE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "012a4b6c97761fbb8eea755a3cf51615cbc293c0",
+          "ref": "f1d3227babb53858ed86b8d20ff32659c2c684ab",
+          "review": "FULL bounded QR capture candidate; native decode NOT_RUN"
         }
       ],
       "authority": "93 route candidate mapping, independent issue34 blocked; current code and actual test evidence.",
-      "next": "Codex recover actual unpublished local state ACD214-01, then directed residuals, V11 isolated recovery, exact QR/Eclipse/runtime/debugger/protocol and final render/handback; host separate approval, student records/submits.",
+      "next": "Codex recover local state ACD214-01; if QR decode still unresolved use Report227 test-only patch, then exact independent decode and Report226 remaining gates. No new product writes or broad rerun.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/74_STRUCTURED_PRIVACY_AND_RECOVERED_ROUTE_RECEIPTS.md",
@@ -3968,10 +3984,18 @@
           "blob": "09aec73de31849b97e440cce6f6b034d17a6c0b6",
           "ref": "0835ed71d33abee6764e7a56368da4827dd9805d",
           "review": "FULL source-derived native queue; no new native acceptance"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/227_QR_NATIVE_CAPTURE_CANDIDATE.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "012a4b6c97761fbb8eea755a3cf51615cbc293c0",
+          "ref": "f1d3227babb53858ed86b8d20ff32659c2c684ab",
+          "review": "FULL bounded QR capture candidate; native decode NOT_RUN"
         }
       ],
       "authority": "Live issue50 and handoff branch graph12/lock45/context04 HOLD; historical PR47/56 technical evidence only.",
-      "next": "Codex recover actual unpublished local state ACD214-01, then directed residuals, V11 isolated recovery, exact QR/Eclipse/runtime/debugger/protocol and final render/handback; host separate approval, student records/submits.",
+      "next": "Codex recover local state ACD214-01; if QR decode still unresolved use Report227 test-only patch, then exact independent decode and Report226 remaining gates. No new product writes or broad rerun.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/58_PRODUCT_COMPLETION_PROGRAM.md",

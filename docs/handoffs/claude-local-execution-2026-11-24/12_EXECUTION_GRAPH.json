@@ -5184,5 +5184,21 @@
     "next": "Codex recover actual unpublished local state ACD214-01, then directed residuals, V11 isolated recovery, exact QR/Eclipse/runtime/debugger/protocol and final render/handback; host separate approval, student records/submits.",
     "formal_gates_unchanged": true,
     "local_state": "UNKNOWN"
+  },
+  "qr_native_capture_candidate": {
+    "date": "2026-11-30 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/227_QR_NATIVE_CAPTURE_CANDIDATE.md",
+    "patch": "docs/handoffs/claude-local-execution-2026-11-24/227_QR_NATIVE_CAPTURE.patch",
+    "ref": "f1d3227babb53858ed86b8d20ff32659c2c684ab",
+    "product_sha": "d3b5aa746ef6052d63e075a52b80559ccff5386f",
+    "status": "CANDIDATE",
+    "text_checks": "2/2 hunks, 2/2 drift refusal",
+    "native": "NOT_RUN",
+    "tasks": [
+      "ACD214-01",
+      "ACD214-05",
+      "ACD214-10"
+    ],
+    "next": "Codex recover local state ACD214-01; if QR decode still unresolved use Report227 test-only patch, then exact independent decode and Report226 remaining gates. No new product writes or broad rerun."
   }
 }
