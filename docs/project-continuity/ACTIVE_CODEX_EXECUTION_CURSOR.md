@@ -1,4 +1,6 @@
 # Active Codex execution cursor — read this first
+Current execution: [Report216](../handoffs/claude-local-execution-2026-11-24/216_LOCAL_CPX_EXECUTION_CHECKPOINT.md). Product successor 06b52c3e24cc43fee05b52fdbca9379b2026e0ce verified on GitHub. Recover pending native fixture and continue CPX03 now. Report214 remains the sole-product contract.
+
 2026-11-30 PHT. Resume correction: owner reports GPT-6.2 Sol High exhausted usage in ~5 minutes after the earlier prompt. Exact local token accounting/activities unknown. Prior intake files at 128b68444ddda5370f2dd6e320b42c312d18ab3e total ~1.95M characters (root187273, 00 188671, graph257407, ledger261131, topic362652, events693087; character counts, not measured tokens). Full-file loading is a plausible risk, not a verified diagnosis. Scope unchanged; replace eager recovery, not evidence requirements.
 
 ## Run now

@@ -659,3 +659,4 @@
 "docs/handoffs/claude-local-execution-2026-11-24/215_FINAL_RESUME_PROMPT_AND_CONTINUITY_CHECKPOINT.md","9158dba2c122ce6b142bc43b127e362483e2df49","15593","100644","cffcc826ba40daa2e3286c7ba707edf00a09d0ce","FULL; exact resume prompt, authority map, presentation and final handback; no new acceptance"
 "docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md","645be808964ab43d90561613d3bf8df8fe4b15fd","4189","100644","495c87d375c9d6f2a43c789cd15c6adc08a49a77","FULL; bounded execution intake correction; no new acceptance"
 "docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md","3b1e5712d925b39c45dcd07dcd9c51a565265d1b","6618","100644","777add08ed90f2f1bba9686f7946bc6d61dc10e3","FULL; risk-routed resource-efficient cursor; no new acceptance"
+"docs/handoffs/claude-local-execution-2026-11-24/216_LOCAL_CPX_EXECUTION_CHECKPOINT.md","f62c12411730ad6b1961326631121db04af7bf65","3060","100644","live-codex-checkpoint","FULL; bounded implementation and test results"
