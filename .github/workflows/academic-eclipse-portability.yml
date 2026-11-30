@@ -1,0 +1,51 @@
+name: Academic Eclipse synthetic portability
+on:
+  push:
+    branches: [verify/academic-eclipse-portability-20261130]
+    paths:
+      - '.github/workflows/academic-eclipse-portability.yml'
+permissions:
+  contents: read
+jobs:
+  windows-synthetic:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Execute exact corrected synthetic fixtures only
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PYTHONOPTIMIZE = ''
+          @'
+          import hashlib, os, pathlib, subprocess, sys, tempfile
+          assert os.name == "nt" and sys.version_info >= (3, 11) and __debug__
+          head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          assert head == os.environ["GITHUB_SHA"]
+          print("WINDOWS_SYNTHETIC_HEAD", head, sys.version, flush=True)
+          directory = "docs/handoffs/claude-local-execution-2026-11-24/"
+          pins = {
+              "233_VERIFY_ECLIPSE_EXPORT.py": "eb5d0524b9d6adf3483a9143f75eeafd87505994",
+              "235_TEST_ECLIPSE_VERIFIER_SYNTHETIC.py": "b11ecf7a77b0fde141f5f849952e8bc9680bf3f7",
+          }
+          with tempfile.TemporaryDirectory(prefix="orgresource-academic-synthetic-") as tmp:
+              root = pathlib.Path(tmp)
+              for name, expected in pins.items():
+                  path = directory + name
+                  observed = subprocess.check_output(["git", "rev-parse", "HEAD:" + path], text=True).strip()
+                  assert observed == expected
+                  data = subprocess.check_output(["git", "cat-file", "blob", observed])
+                  assert hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest() == expected
+                  (root / name).write_bytes(data)
+                  print("EXACT_BLOB", name, expected, flush=True)
+                  subprocess.run([sys.executable, "-m", "py_compile", str(root / name)], check=True)
+              subprocess.run([sys.executable, str(root / "233_VERIFY_ECLIPSE_EXPORT.py"), "--self-test"], check=True)
+              subprocess.run([sys.executable, str(root / "235_TEST_ECLIPSE_VERIFIER_SYNTHETIC.py")], check=True)
+          print("WINDOWS_SYNTHETIC_TEMP_CLEANUP", not root.exists(), flush=True)
+          assert not root.exists()
+          print("WINDOWS_SYNTHETIC_ONLY_COMPLETE", flush=True)
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
