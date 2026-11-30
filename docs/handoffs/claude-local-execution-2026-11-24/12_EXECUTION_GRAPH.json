@@ -5138,11 +5138,11 @@
   "bounded_resume_cursor": {
     "date": "2026-11-30 PHT",
     "path": "docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md",
-    "ref": "8bd308332e30a9647ec0165e2ef847fc55906541",
-    "blob": "2e43c4dec387b910495a166d8fcfd7bffb0d2fba",
+    "ref": "5ab96ebf17fcd5e12623d8a512b517d621b02ed7",
+    "blob": "ce5340480994afb10ee9b97de442de73008b133c",
     "state": "CURRENT",
     "user_report": "Codex allowance exhausted in under40 minutes, exact metering unknown",
-    "next": "ChatGPT complete noncore output/error/SQL contracts, integrate Report221 appendices and cross-check Guide222/Script223. Codex actual final archive/runtime/debugger/QR, controlled protocol fixture, directed residuals/recovery and final PDF/DOCX rendering; separately authorized hosting. Student records/submits.",
+    "next": "ChatGPT final render/layout QA and bounded setup/verification audit, then minimal Codex queue. Codex reconcile actual local draft/archive and complete native debugger, QR, controlled protocol, directed residuals/recovery, rendered final artifacts; separately authorized hosting. Student records/submits.",
     "scope": "UNCHANGED_REPORT214",
     "production": "BLOCKED",
     "private_L06": "HOLD",
@@ -5158,6 +5158,8 @@
     "guide_manuscript": "docs/handoffs/claude-local-execution-2026-11-24/222_EXTENDED_C_PROJECT_GUIDE_MANUSCRIPT.md",
     "guide_manuscript_ref": "08299c851d1fe59a7efc91c2ae86d6ecf1b703c9",
     "demonstration_manuscript": "docs/handoffs/claude-local-execution-2026-11-24/223_EXTENDED_C_DEMONSTRATION_SCRIPT_MANUSCRIPT.md",
-    "demonstration_manuscript_ref": "71681e9923590aa4237a8a833f869518596395db"
+    "demonstration_manuscript_ref": "187da4dc2c79578a72dde5558321c5421c4e4845",
+    "integrated_guide": "docs/handoffs/claude-local-execution-2026-11-24/224_EXTENDED_C_INTEGRATED_PROJECT_GUIDE.md",
+    "integrated_guide_ref": "eef73b90ec8e7de7d0d4e65d7d1305de695e7572"
   }
 }
