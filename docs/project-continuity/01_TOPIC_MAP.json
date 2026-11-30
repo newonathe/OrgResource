@@ -708,6 +708,13 @@
           "blob": "4c7b4d22b3ed0b994caa82413d7bb9a2aaa9a21d",
           "ref": "dc171c0ab88bb14ba92d936225cdb00cc4237f38",
           "review": "FULL reported local native receipt; ChatGPT cross-check remote source and CI only"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/241_FINAL_ACADEMIC_ARTIFACT_AUDIT_BATCH_1.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "a9f2a9ac8deb898ccc37c95f953050536cbfe66a",
+          "review": "FULL actual uploaded text review bounded; archive and visual inspection blocked"
         }
       ],
       "authority": "Parallel PR10 exact execution specs; not active source or completed tests.",
@@ -5992,6 +5999,13 @@
           "blob": "4c7b4d22b3ed0b994caa82413d7bb9a2aaa9a21d",
           "ref": "dc171c0ab88bb14ba92d936225cdb00cc4237f38",
           "review": "FULL reported local native receipt; ChatGPT cross-check remote source and CI only"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/241_FINAL_ACADEMIC_ARTIFACT_AUDIT_BATCH_1.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "a9f2a9ac8deb898ccc37c95f953050536cbfe66a",
+          "review": "FULL actual uploaded text review bounded; archive and visual inspection blocked"
         }
       ],
       "authority": "Read exact current policy, user's latest request; no merge/deploy/host/later-phase without consent.",
