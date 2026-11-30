@@ -251,8 +251,8 @@ def unpack_jar(jar, work):
 
 def history_check(query, n):
     history = [row.split("\t") for row in query(
-        "SELECT version,success,checksum FROM flyway_schema_history ORDER BY installed_rank;")]
-    require(history == [[str(i+1), "1", str(MIGRATIONS[i][2])] for i in range(n)],
+        "SELECT installed_rank,version,success,checksum FROM flyway_schema_history ORDER BY installed_rank;")]
+    require(history == [[str(i+1), str(i+1), "1", str(MIGRATIONS[i][2])] for i in range(n)],
             "FLYWAY_EXACT_HISTORY_MISMATCH")
 
 
