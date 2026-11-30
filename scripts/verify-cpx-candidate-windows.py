@@ -21,6 +21,7 @@ def main():
     parser = ArgumentParser(__doc__)
     parser.add_argument("--mysql-home", required=True, type=Path)
     parser.add_argument("--confirm-fictional", required=True, action="store_true")
+    parser.add_argument("--browser", action="store_true")
     options = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
     target = repo / "extended/backend/target"
@@ -113,8 +114,9 @@ def main():
             used = dict(headers or {})
             data = None
             if body is not None:
-                data = json.dumps(body).encode("utf-8")
-                used.update({"Origin": origin, "Content-Type": "application/json"})
+                data = body if isinstance(body, bytes) else json.dumps(body).encode("utf-8")
+                used["Origin"] = origin
+                used.setdefault("Content-Type", "application/json")
                 if self.csrf:
                     used["X-CSRF-TOKEN"] = self.csrf
             try:
@@ -142,6 +144,22 @@ def main():
             operation, key = token or (str(uuid4()), secrets.token_hex(16))
             return self.send(path, dict(changes, operationId=operation), status,
                              {"If-Match": f'"v{version}"', "Idempotency-Key": key})
+
+        def csv(self, path, content, status=200, fields=None, key=None):
+            return self.multipart(path, content, "text/csv", "fictional.csv", status, fields,
+                                  {"Idempotency-Key": key} if key else None)
+
+        def multipart(self, path, content, content_type, filename, status=200, fields=None, extra=None):
+            boundary = "fixture-" + secrets.token_hex(16)
+            marker = ("--" + boundary + "\r\n").encode("ascii")
+            data = marker + f'Content-Disposition: form-data; name="file"; filename="{filename}"\r\n'.encode("ascii")
+            data += f"Content-Type: {content_type}\r\n\r\n".encode("ascii") + content + b"\r\n"
+            for name, value in (fields or {}).items():
+                data += marker + f'Content-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode("ascii")
+            closing = ("--" + boundary + "--\r\n").encode("ascii")
+            headers = {"Content-Type": "multipart/form-data; boundary=" + boundary}
+            headers.update(extra or {})
+            return self.send(path, data + closing, status, headers)
 
     with zipfile.ZipFile(jar) as archive:
         names = zipfile.Path(archive, "BOOT-INF/classes/db/migration/").iterdir()
@@ -202,6 +220,8 @@ def main():
         run(command + ["--migrate-cpx-candidate"], migrate, "upgrade-v8")
         assert verified_sql(db, versions).startswith(prior + "\n8\t")
         assert verified_sql(db, snapshot) == before
+        verified_sql(db, f"GRANT SELECT,INSERT,DELETE ON {schema}.project_request_member TO 'fixture_app'@'127.0.0.1';"
+                     f"GRANT SELECT,INSERT ON {schema}.cpx_resource_import TO 'fixture_app'@'127.0.0.1';")
         verified_sql(db, f"USE {schema}; SET @foreign=UUID_TO_BIN(UUID()); "
                      "INSERT INTO organization(public_id,slug,display_name,status,version,created_at,updated_at) "
                      "VALUES(@foreign,'catalog-foreign','Foreign Fiction','ACTIVE',0,NOW(),NOW()); "
@@ -294,12 +314,110 @@ def main():
             assert outsider.send(path + "/my-requests")["items"][0]["status"] == "CANCELLED"
             assert verified_sql(db, f"SELECT total_quantity FROM {schema}.resource WHERE id={int(resource['id'])}") == "5"
             assert verified_sql(db, f"SELECT COUNT(*) FROM {schema}.stock_movement") == "2"
+            uploads = path + "/resource-imports"
+            header = b"name,type,quantity,department,unit,category,location,description\n"
+            content = header + b"Fixture bins,REUSABLE,3,Fixture Equipment,piece,Storage,,\nFixture labels zero,CONSUMABLE,0,,,,,\n"
+            outsider.csv(uploads + "/preview", content, 403)
+            client.csv(uploads + "/preview", b"\xc3(", 400)
+            preview = client.csv(uploads + "/preview", content)
+            assert preview["valid"] and preview["rowCount"] == 2
+            duplicate = client.csv(uploads + "/preview", content + b"fixture bins,REUSABLE,1,,,,,\n")
+            assert not duplicate["valid"] and duplicate["errors"][0]["code"] == "DUPLICATE_IN_FILE"
+            operation, key = str(uuid4()), secrets.token_hex(16)
+            fields = {"operationId": operation, "previewDigest": preview["normalizedDigest"]}
+            client.csv(uploads, content.replace(b"REUSABLE,3", b"REUSABLE,4"), 409, fields, key)
+            assert verified_sql(db, f"SELECT COUNT(*) FROM {schema}.resource") == "2"
+            imported = client.csv(uploads, content, 201, fields, key)
+            assert imported["createdCount"] == 2 and len(set(imported["resourceIds"])) == 2
+            assert verified_sql(db, f"SELECT COUNT(*) FROM {schema}.stock_movement") == "3"
+            assert verified_sql(db, f"SELECT COUNT(*) FROM {schema}.cpx_resource_import") == "1"
+            verified_sql(db, f"DELETE FROM {schema}.idempotency_key WHERE operation_public_id=UUID_TO_BIN('{operation}',0)")
+            assert client.csv(uploads, content, 201, fields, key) == imported
+            assert client.send(uploads + "/" + operation) == imported
+            outsider.send(uploads + "/" + operation, status=403)
+            assert verified_sql(db, f"SELECT COUNT(*) FROM {schema}.resource") == "4"
+            reports = path + "/reports/export"
+            for dataset in ("PROJECT_REQUIREMENTS", "ALLOCATION_CUSTODY", "STOCK_RECONCILIATION"):
+                body = {"dataset": dataset, "format": "TENANT_JSON", "schemaVersion": 1, "limit": 1, "projectId": project_id}
+                outsider.send(reports, body, 403)
+                output = client.send(reports, body)
+                assert output["manifest"]["consistency"] == "SINGLE_REQUEST_SNAPSHOT"
+                assert output["manifest"]["rowCount"] == 1 and output["rows"]
+                assert "borrowerName" not in output["columns"]
+                client.send(reports, dict(body, extra="unexpected"), 400)
+                client.send(reports, dict(body, format="CSV"), headers={"Accept": "text/csv"}, raw=True)
+            settled_resource = client.send("/api/resources", {"name": "Fictional cameras", "type": "REUSABLE", "totalQuantity": 10}, 201)
+            settled_requirement = client.send("/api/requirements",
+                {"projectId": project["id"], "resourceId": settled_resource["id"], "quantity": 7}, 201)
+            verified_sql(db, f"UPDATE {schema}.project SET start_at=DATE_SUB(UTC_TIMESTAMP()+INTERVAL 8 HOUR, INTERVAL 1 HOUR) "
+                         f"WHERE id={int(project['id'])}")
+            members = []
+            for count in (5, 2):
+                row = client.send("/api/allocations", {"requirementId": settled_requirement["id"],
+                    "quantity": count, "borrowerName": "Fictional borrow " + str(count)}, 201)
+                access_path = path + "/allocations/" + row["publicId"]
+                base_state = client.send(access_path)
+                approved = client.mutation(access_path + "/approve", {}, base_state["version"])
+                members.append((access_path, approved))
+            active, ready = members[0]
+            issued = client.mutation(active + "/issue", {}, ready["version"])
+            stock = path + "/resources/" + settled_resource["publicId"]
+            assert client.send(stock)["availableQuantity"] == 3
+            forecast = stock + "/reservation-forecast?startAt=" + (now + timedelta(hours=2)).isoformat(timespec="seconds") \
+                + "&endAt=" + (now + timedelta(hours=4)).isoformat(timespec="seconds")
+            assert client.send(forecast)["conservativeAvailableQuantity"] == 3
+            outsider.send(forecast, status=403)
+            settlement = active + "/settlements"
+            assert client.send(settlement)["outstandingQuantity"] == 5
+            event = (str(uuid4()), secrets.token_hex(16))
+            usable = {"kind": "RETURN_USABLE", "quantity": 2}
+            client.mutation(settlement, usable, issued["version"], token=event)
+            assert client.send(stock)["availableQuantity"] == 5
+            partial = client.send(settlement)
+            assert partial["outstandingQuantity"] == 3
+            client.mutation(active + "/return", {}, partial["version"], 409)
+            client.mutation(settlement, {"kind": "WRITE_OFF_DAMAGED", "quantity": 1}, partial["version"])
+            damaged = client.send(settlement)
+            assert damaged["outstandingQuantity"] == 2 and damaged["damagedWrittenOffQuantity"] == 1
+            current_stock = client.send(stock)
+            assert current_stock["totalQuantity"] == 9 and current_stock["availableQuantity"] == 5
+            client.mutation(settlement, usable, damaged["version"])
+            closed = client.send(settlement)
+            assert closed["outstandingQuantity"] == 0 and closed["status"] == "SETTLED_WITH_LOSS"
+            assert client.send(stock)["availableQuantity"] == 7
+            assert client.send(forecast)["conservativeAvailableQuantity"] == 7
+            verified_sql(db, f"DELETE FROM {schema}.idempotency_key WHERE operation_public_id=UUID_TO_BIN('{event[0]}',0)")
+            replay = client.mutation(settlement, usable, issued["version"], token=event)
+            assert replay["operationId"] == event[0] and client.send(stock)["availableQuantity"] == 7
+            details = path + "/catalog/" + target_id
+            jpg = (repo / "postman/fixtures/academic-demo-image.png").read_bytes()
+            prior_image = client.send(details)
+            assert not prior_image["imageAvailable"]
+            version = client.send(metadata)["version"]
+            image_headers = {"If-Match": f'"v{version}"'}
+            picture = path + "/resources/" + target_id + "/image"
+            outsider.multipart(picture, jpg, "image/png", "fixture.png", 403, extra=image_headers)
+            uploaded = client.multipart(picture, jpg, "image/png", "fixture.png", extra=image_headers)
+            assert uploaded["size"] == len(jpg) and uploaded["version"] == version + 1
+            client.multipart(picture, jpg, "image/png", "fixture.png", 412, extra=image_headers)
+            assert outsider.send(details + "/image", raw=True) == jpg
+            assert outsider.send(details)["imageAvailable"]
+            assert outsider.send(path + "/inbox")["pendingApprovals"] is None
+            assert client.send(path + "/inbox")["pendingApprovals"] >= 0
+            if options.browser:
+                frontend = repo / "extended/frontend"
+                browser = dict(env, EXT_E2E_BASE_URL=origin, CPX_E2E_USERNAME=owner, CPX_E2E_PASSWORD=owner_password,
+                               CPX_E2E_ORG=path.rsplit("/", 1)[-1], CPX_E2E_RESOURCE=target_id,
+                               CPX_E2E_QR_OUT=str(work / "fictional-qr.png"))
+                run(["node", str(frontend / "node_modules/@playwright/test/cli.js"), "test",
+                     "--config", str(frontend / "playwright.config.ts"), "e2e/cpx-candidate.spec.ts"], browser, "browser")
+                print("CPX_PACKAGED_BROWSER_OK", flush=True)
         with service(command, candidate, "restart", app_port) as server:
             client = Session(server)
             client.login(owner, owner_password)
-            assert client.send(metadata)["version"] == restored["version"]
+            assert client.send(metadata)["version"] == uploaded["version"]
     assert not listeners(db_port) and not listeners(app_port)
-    print("CPX_CATALOG_WINDOWS_OK populated_upgrade=true v7_preserved=true roles=true replay=true archive=true self_requests=true restart=true")
+    print("CPX_CATALOG_WINDOWS_OK populated_upgrade=true v7_preserved=true roles=true replay=true archive=true self_requests=true csv_import=true reports=true settlement=true forecast=true restart=true")
 
 
 if __name__ == "__main__":

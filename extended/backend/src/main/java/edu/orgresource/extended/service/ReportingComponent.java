@@ -145,7 +145,7 @@ public class ReportingComponent {
         if (bytes > MAX_EXPORT_BYTES) throw exportTooLarge();
     }
 
-    private long requireScope(UUID pathOrganization) {
+    long requireScope(UUID pathOrganization) {
         Membership membership = organization.requirePathOrganization(pathOrganization, false);
         if (!organization.currentOrganizationId().equals(membership.organizationId))
             throw new C1ApiException(404, "NOT_FOUND", "The requested organization was not found.");
@@ -245,7 +245,7 @@ public class ReportingComponent {
         return text.toString().getBytes(StandardCharsets.UTF_8);
     }
 
-    private static void cell(StringBuilder csv, Object value) {
+    static void cell(StringBuilder csv, Object value) {
         csv.append(',');
         if (value == null) return;
         if (value instanceof Number number) {
@@ -274,7 +274,7 @@ public class ReportingComponent {
     private static C1ApiException invalidCursor() {
         return new C1ApiException(400, "INVALID_CURSOR", "The event cursor is invalid for this feed.");
     }
-    private static C1ApiException exportTooLarge() {
+    static C1ApiException exportTooLarge() {
         return new C1ApiException(413, "EXPORT_TOO_LARGE", "The export exceeds 1,000 rows or 4 MiB. No file was generated.");
     }
     private static C1ApiException invalidExport() {

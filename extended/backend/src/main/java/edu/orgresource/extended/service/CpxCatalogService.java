@@ -117,6 +117,49 @@ public class CpxCatalogService {
         return metadata(actor.organization().id, id, false);
     }
 
+    public ResourceDetail detail(UUID orgId, UUID id) {
+        Actor actor = actor(orgId, false);
+        Resource resource = visibleResource(actor, id);
+        ResourceMetadata data = metadata(actor.organization().id, id, false);
+        String department = data.departmentId() == null ? null : departments.findByIdAndOrganizationId(
+                data.departmentId(), actor.organization().id).orElseThrow(CpxCatalogService::notFound).name;
+        boolean available = inventory.availableQuantity(resource, LocalDateTime.now(businessClock)) > 0;
+        return new ResourceDetail(id, resource.name, resource.type, department, data.category(), data.unit(),
+                available ? "AVAILABLE" : "UNAVAILABLE", resource.imageContentType != null);
+    }
+
+    public C1Service.ResourceImageContent image(UUID orgId, UUID id) {
+        Resource resource = visibleResource(actor(orgId, false), id);
+        byte[] bytes = resource.getImageBytes();
+        if (resource.imageContentType == null || bytes == null) throw notFound();
+        return new C1Service.ResourceImageContent(bytes.clone(), resource.imageContentType);
+    }
+
+    public ImageStatus uploadImage(UUID orgId, UUID id, byte[] bytes, String type, String expectedVersion) {
+        Actor actor = actor(orgId, true);
+        InventoryService.requireStockRole(actor.membership());
+        long org = actor.organization().id;
+        Resource resource = resources.lockByPublicIdAndOrganizationId(id, org).orElseThrow(CpxCatalogService::notFound);
+        policy.requireActiveResource(org, resource.id);
+        InventoryService.requireVersion(expectedVersion, resource.version);
+        String verified = ResourceImageSupport.validate(bytes, type);
+        resource.setImageBytes(bytes.clone());
+        resource.imageContentType = verified;
+        resources.saveAndFlush(resource);
+        return new ImageStatus(verified, bytes.length, ResourceImageSupport.sha256(bytes), resource.version);
+    }
+
+    private Resource visibleResource(Actor actor, UUID id) {
+        long org = actor.organization().id;
+        policy.requireSelected(org);
+        Resource resource = resources.findByPublicIdAndOrganizationId(id, org).orElseThrow(CpxCatalogService::notFound);
+        ResourceMetadata data = metadata(org, id, false);
+        Role role = actor.membership().role;
+        if (data.archived() || (data.departmentId() != null && (role == Role.LEAD || role == Role.MEMBER)
+                && affiliation(org, actor.membership()).departmentId() == null)) throw notFound();
+        return resource;
+    }
+
     public OperationResponse updateDepartment(UUID orgId, UUID memberId, DepartmentChange body,
             String key, String version, String requestId) {
         Actor actor = actor(orgId, true);
@@ -202,7 +245,7 @@ public class CpxCatalogService {
                      WHERE q.organization_id=? AND q.resource_id=? AND p.end_at>?
                        AND q.quantity>COALESCE((
                           SELECT SUM(a.quantity) FROM allocation a WHERE a.organization_id=q.organization_id
-                             AND a.requirement_id=q.id AND a.status IN ('APPROVED','ISSUED','RETURNED','CONSUMED')),0)
+                             AND a.requirement_id=q.id AND a.status IN ('APPROVED','ISSUED','RETURNED','CONSUMED','SETTLED_WITH_LOSS')),0)
                 )
                 """, Boolean.class, org, id, now, org, id, now));
     }
@@ -283,4 +326,7 @@ public class CpxCatalogService {
                                    String description, boolean archived, long version) { }
     public record MetadataChange(UUID operationId, Long departmentId, String unit, String category, String location, String description) { }
     public record LifecycleChange(UUID operationId) { }
+    public record ResourceDetail(UUID id, String name, ResourceType type, String departmentName, String category,
+                                 String unit, String availability, boolean imageAvailable) { }
+    public record ImageStatus(String contentType, int size, String sha256, long version) { }
 }

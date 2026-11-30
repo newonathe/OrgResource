@@ -22,7 +22,11 @@ import edu.orgresource.extended.rest.C1GovernanceResource;
 import edu.orgresource.extended.rest.C1InvitationResource;
 import edu.orgresource.extended.rest.C1SessionResource;
 import edu.orgresource.extended.rest.CpxCatalogResource;
+import edu.orgresource.extended.rest.CpxForecastResource;
 import edu.orgresource.extended.rest.CpxRequestResource;
+import edu.orgresource.extended.rest.CpxReportsResource;
+import edu.orgresource.extended.rest.CpxResourceImportResource;
+import edu.orgresource.extended.rest.CpxSettlementResource;
 import edu.orgresource.extended.rest.DepartmentResource;
 import edu.orgresource.extended.rest.DemoMetadataResource;
 import edu.orgresource.extended.rest.InventoryResource;
@@ -41,7 +45,11 @@ public class C1JerseyConfiguration {
         ResourceConfig config = c1ResourceConfig();
         if (environment.acceptsProfiles(Profiles.of("cpx-candidate"))) {
             config.register(CpxCatalogResource.class);
+            config.register(CpxForecastResource.class);
             config.register(CpxRequestResource.class);
+            config.register(CpxReportsResource.class);
+            config.register(CpxResourceImportResource.class);
+            config.register(CpxSettlementResource.class);
         }
         return config;
     }

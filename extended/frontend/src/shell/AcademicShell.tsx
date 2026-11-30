@@ -28,6 +28,7 @@ function groupsFor(role: Role, catalogEnabled: boolean): { title: string; links:
   }
   groups[0].links.unshift({ to: "/catalog", label: "Resource catalog", icon: "◈" });
   groups[0].links.push({ to: "/my-requests", label: "My requests", icon: "⇄" });
+  groups[0].links.push({ to: "/inbox", label: "Inbox", icon: "▤" });
   return groups;
 }
 

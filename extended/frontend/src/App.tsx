@@ -1,4 +1,4 @@
-import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
+import { HashRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { ApiError, request } from "./api/client";
 import { AuthProvider, useAuth } from "./auth/AuthContext";
@@ -7,6 +7,7 @@ import { AboutPage } from "./pages/AboutPage";
 import { CatalogPage } from "./pages/CatalogPage";
 import { AllocationsPage } from "./pages/AllocationsPage";
 import { DepartmentsPage } from "./pages/DepartmentsPage";
+import { InboxPage } from "./pages/InboxPage";
 import { OverviewPage } from "./pages/OverviewPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
 import { BorrowedAllocationsPage, ProjectWorkPage } from "./pages/ProjectWorkPages";
@@ -14,6 +15,7 @@ import { RemindersPage } from "./pages/RemindersPage";
 import { RequirementsPage } from "./pages/RequirementsPage";
 import { ResourcesPage } from "./pages/ResourcesPage";
 import { ResourceRequestsPage } from "./pages/ResourceRequestsPage";
+import { ResourceLinkPage, isResourceLink } from "./pages/ResourceLinkPage";
 import { ActivityPage, ExportsPage } from "./pages/ReportingPages";
 import { AcademicShell } from "./shell/AcademicShell";
 import { Button, SettingsProvider } from "./ui";
@@ -23,8 +25,9 @@ const CatalogEnabled = createContext(false);
 function WorkspaceRoutes() {
   const { ready, session, organizations, error } = useAuth();
   const catalogEnabled = useContext(CatalogEnabled);
+  const location = useLocation();
   if (!ready) return <div className="boot-state" role="status">Restoring the secure server session…</div>;
-  if (!session) return <Navigate replace to="/login" />;
+  if (!session) return catalogEnabled && isResourceLink(location.pathname) ? <LoginPage /> : <Navigate replace to="/login" />;
   const organization = organizations.find(row => row.id === session.activeOrgId);
   if (!organization) return <OrganizationPicker />;
   const canViewActivity = ["OWNER", "ADMIN", "CUSTODIAN"].includes(organization.role);
@@ -35,7 +38,7 @@ function WorkspaceRoutes() {
     <div key={organization.id} className="tenant-workspace">
       <Routes>
         <Route path="/" element={restricted ? <Navigate replace to="/catalog" /> : <OverviewPage />} />
-        <Route path="/allocations" element={canViewActivity ? <AllocationsPage /> : <ForbiddenPage />} />
+        <Route path="/allocations" element={canViewActivity ? <AllocationsPage catalogEnabled={catalogEnabled} /> : <ForbiddenPage />} />
         <Route path="/projects" element={restricted ? <Navigate replace to={organization.role === "LEAD" ? "/project-work" : "/catalog"} /> : <ProjectsPage />} />
         <Route path="/project-work" element={canGovern || organization.role === "LEAD"
           ? <ProjectWorkPage orgId={organization.id} role={organization.role} catalogEnabled={catalogEnabled} /> : <ForbiddenPage />} />
@@ -44,13 +47,15 @@ function WorkspaceRoutes() {
         <Route path="/departments" element={<DepartmentsPage />} />
         <Route path="/resources" element={restricted ? <Navigate replace to="/catalog" /> : <ResourcesPage />} />
         {catalogEnabled && <Route path="/catalog" element={catalog} />}
+        {catalogEnabled && <Route path="/resource/:organizationId/:resourceId" element={<ResourceLinkPage activeOrg={organization.id} />} />}
         {catalogEnabled && <Route path="/my-requests" element={<ResourceRequestsPage orgId={organization.id} role={organization.role} />} />}
+        {catalogEnabled && <Route path="/inbox" element={<InboxPage orgId={organization.id} role={organization.role} />} />}
         <Route path="/reminders" element={canViewActivity ? <RemindersPage /> : <ForbiddenPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/account" element={<AccountPage />} />
         <Route path="/governance" element={canGovern ? <GovernancePage orgId={organization.id} role={organization.role} /> : <ForbiddenPage />} />
         <Route path="/activity" element={canGovern ? <ActivityPage orgId={organization.id} /> : <ForbiddenPage />} />
-        <Route path="/exports" element={canGovern ? <ExportsPage orgId={organization.id} /> : <ForbiddenPage />} />
+        <Route path="/exports" element={canGovern ? <ExportsPage orgId={organization.id} catalogEnabled={catalogEnabled} /> : <ForbiddenPage />} />
         <Route path="/invite" element={<InvitationPage />} />
         <Route path="*" element={<Navigate replace to="/" />} />
       </Routes>

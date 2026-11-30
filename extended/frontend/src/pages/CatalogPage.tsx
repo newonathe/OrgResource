@@ -1,9 +1,13 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { api, request, type WorkspacePage } from "../api/client";
 import { identityApi, newOperationIdentity, type GovernanceMember, type Role } from "../api/extended";
 import type { Department, ResourceType } from "../api/types";
 import { explainError } from "../domain";
 import { Button, GlassPanel, Notice, PageHeader, PageNavigation, usePageCursors } from "../ui";
+import { ResourceImportPanel } from "./ResourceImportPanel";
+import { ForecastPanel } from "./StockOperationsPanels";
+import { resourceLink } from "./ResourceLinkPage";
 
 interface Affiliation { membershipId: string; departmentId: number | null; departmentName: string | null; version: number }
 interface CatalogItem {
@@ -95,7 +99,7 @@ export function CatalogPage({ orgId, role }: { orgId: string; role: Role }) {
       {busy ? <p role="status">Loading resources…</p> : error ? <Notice tone="danger" role="alert">{error} <Button onClick={refresh}>Retry</Button></Notice>
         : result.items.length === 0 ? <p>No resources match these filters.</p> : <ul aria-label="Catalog resources">
           {result.items.map(row => <li key={row.id}>
-            <strong>{row.name}</strong> · {row.departmentName ?? "Shared"} · {row.type === "REUSABLE" ? "Reusable" : "Consumable"}
+            <strong>{row.archived ? row.name : <Link to={resourceLink(orgId, row.id)}>{row.name}</Link>}</strong> · {row.departmentName ?? "Shared"} · {row.type === "REUSABLE" ? "Reusable" : "Consumable"}
             {row.category && " · " + row.category}{row.unit && " · " + row.unit} · {row.archived ? "Archived" : row.availability === "AVAILABLE" ? "Currently available" : "Currently unavailable"}
             {manageStock && <Button onClick={() => setSelected(row.id)} aria-label={"Manage " + row.name}>Manage</Button>}
           </li>)}
@@ -107,6 +111,7 @@ export function CatalogPage({ orgId, role }: { orgId: string; role: Role }) {
     {selected && manageStock && <MetadataPanel key={selected} path={orgPath(orgId) + "/resources/" + encodeURIComponent(selected)}
       departments={departments} onClose={() => setSelected(null)} onChange={refresh} />}
     {govern && <AffiliationPanel orgId={orgId} role={role} departments={departments} onChange={refresh} />}
+    {manageStock && <ResourceImportPanel orgId={orgId} onComplete={refresh} />}
   </section>;
 }
 
@@ -117,6 +122,7 @@ function MetadataPanel({ path, departments, onClose, onChange }: {
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
+  const [image, setImage] = useState<File | null>(null);
   const [reload, setReload] = useState(0);
   useEffect(() => {
     const controller = new AbortController();
@@ -141,6 +147,22 @@ function MetadataPanel({ path, departments, onClose, onChange }: {
     } finally { setBusy(false); }
   }
 
+  async function uploadImage() {
+    if (!data || !image || busy) return;
+    setBusy(true); setError(""); setStatus("");
+    const form = new FormData();
+    form.append("file", image);
+    try {
+      const result = await request<{ version: number }>(path + "/image", "POST", form, {
+        multipart: true, headers: { "If-Match": '"v' + data.version + '"' },
+      });
+      setData({ ...data, version: result.data.version });
+      setImage(null);
+      setStatus("Resource image saved.");
+    } catch (reason) { setError(explainError(reason)); }
+    finally { setBusy(false); }
+  }
+
   return <GlassPanel className="list-panel" tilt={false}>
     <h2>{data ? "Manage " + data.name : "Manage resource"}</h2>
     {error && <Notice tone="danger" role="alert">{error} <Button onClick={() => { setData(null); setError(""); setReload(value => value + 1); }}>Reload resource</Button></Notice>}
@@ -159,6 +181,11 @@ function MetadataPanel({ path, departments, onClose, onChange }: {
         <Button type="button" onClick={() => void save(data.archived ? "unarchive" : "archive")}>{data.archived ? "Restore resource" : "Archive resource"}</Button>
       </fieldset>
     </form>}
+    {data && !data.archived && <><form className="form-grid" onSubmit={event => { event.preventDefault(); void uploadImage(); }}>
+      <label>Resource image<input type="file" accept="image/png,image/jpeg" disabled={busy || Boolean(error)}
+        onChange={event => setImage(event.target.files?.[0] ?? null)} /></label>
+      <Button disabled={!image || busy || Boolean(error)}>Save image</Button>
+    </form><ForecastPanel path={path} /></>}
     <Button onClick={onClose}>Close</Button>
   </GlassPanel>;
 }

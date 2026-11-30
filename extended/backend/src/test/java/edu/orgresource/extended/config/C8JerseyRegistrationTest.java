@@ -46,9 +46,13 @@ class C8JerseyRegistrationTest {
         var environment = new MockEnvironment();
         environment.setActiveProfiles("cpx-candidate");
         var expected = new java.util.HashMap<>(EXPECTED);
-        expected.put(CpxCatalogResource.class, 8);
-        expected.put(CpxRequestResource.class, 7);
-        assertRoutes(new C1JerseyConfiguration().runtimeResourceConfig(environment), expected, 110);
+        expected.put(CpxCatalogResource.class, 11);
+        expected.put(CpxRequestResource.class, 8);
+        expected.put(CpxResourceImportResource.class, 3);
+        expected.put(CpxReportsResource.class, 1);
+        expected.put(CpxForecastResource.class, 1);
+        expected.put(CpxSettlementResource.class, 2);
+        assertRoutes(new C1JerseyConfiguration().runtimeResourceConfig(environment), expected, 121);
     }
 
     private static void assertRoutes(ResourceConfig config, Map<Class<?>, Integer> expectedClasses, int expectedRoutes) {
@@ -85,7 +89,7 @@ class C8JerseyRegistrationTest {
                 Path suffix = method.getAnnotation(Path.class);
                 String fullPath = "/api" + root.value() + (suffix == null ? "" : suffix.value());
                 Set<String> mediaTypes = Set.of(produces.value());
-                if ("GET /api/resources/{id}/image".equals(verb + " " + fullPath)) {
+                if ("GET".equals(verb) && fullPath.endsWith("/image")) {
                     assertEquals(Set.of("image/png", "image/jpeg"), mediaTypes, "Image endpoint must return image bytes");
                 } else {
                     assertTrue(mediaTypes.contains(MediaType.APPLICATION_JSON),

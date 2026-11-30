@@ -99,7 +99,8 @@ public interface ResourceRequirementRepository extends JpaRepository<ResourceReq
 
     String COVERAGE_TOTAL = "sum(case when a.status in "
             + "(edu.orgresource.extended.domain.AllocationStatus.ISSUED, edu.orgresource.extended.domain.AllocationStatus.RETURNED, "
-            + "edu.orgresource.extended.domain.AllocationStatus.CONSUMED) then a.quantity "
+            + "edu.orgresource.extended.domain.AllocationStatus.CONSUMED, "
+            + "edu.orgresource.extended.domain.AllocationStatus.SETTLED_WITH_LOSS) then a.quantity "
             + "when a.status = edu.orgresource.extended.domain.AllocationStatus.APPROVED and p.endAt > :sampledNow "
             + "then a.quantity else 0 end)";
 

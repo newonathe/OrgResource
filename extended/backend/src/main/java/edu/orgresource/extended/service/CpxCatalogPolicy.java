@@ -31,6 +31,11 @@ public class CpxCatalogPolicy {
         if (enabled) context.requireCurrentReadRole(org, Role.OWNER, Role.ADMIN, Role.CUSTODIAN);
     }
 
+    void requireSelected(long org) {
+        if (context.currentOrganizationId() != org)
+            throw new C1ApiException(404, "NOT_FOUND", "The requested record was not found in this workspace.");
+    }
+
     void requireActiveResource(long org, long id) {
         if (enabled && archived(org, id))
             throw new C1ApiException(409, "RESOURCE_ARCHIVED", "Restore this resource before using it for new work.");

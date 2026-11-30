@@ -35,7 +35,7 @@ if (snapshot.schema_version !== 1 || snapshot.expected_route_count !== 93 || sna
     || routes.length !== additions.expected_route_count) {
   throw new Error("Baseline plus CPX route count mismatch, found " + routes.length);
 }
-if (new Set(routes.map(r => r.verb + " " + r.path)).size !== routes.length) {
+if (new Set(routes.map(r => r.verb + " " + r.path.replaceAll(/\{[^}]+\}/g, "{}"))).size !== routes.length) {
   throw new Error("Duplicate C8 HTTP method/path");
 }
 const expected = [...snapshot.routes, ...additions.routes].sort(ordered);

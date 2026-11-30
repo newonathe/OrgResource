@@ -6,6 +6,7 @@ import { useAuth } from "../auth/AuthContext";
 import { RelatedSelect } from "../RelatedSelect";
 import type { Allocation, AllocationStatus, WorkspaceAllocation, WorkspaceRequirement } from "../api/types";
 import { allocationActions, explainError, formatManila, isFictionalTestPhone, isUncertain, reminderLabel, type AllocationAction } from "../domain";
+import { SettlementPanel } from "./StockOperationsPanels";
 import { Button, DetailSheet, GlassPanel, LoadState, Modal, MutationReviewNotice, Notice, PageHeader, PageNavigation, PanelHeading, usePageCursors, StatusBadge } from "../ui";
 
 type ActionName = AllocationAction;
@@ -35,7 +36,7 @@ function actionDescription(action: ActionName, allocation: Allocation, resourceN
 const loadRequirements = (cursor: string | null, search: string, signal: AbortSignal) =>
   workspaceApi.requirements(cursor, { search }, signal);
 
-export function AllocationsPage() {
+export function AllocationsPage({ catalogEnabled = false }: { catalogEnabled?: boolean }) {
   const { session, organizations } = useAuth();
   const activeOrgId = session?.activeOrgId ?? "";
   const activeRole = organizations.find(org => org.id === activeOrgId)?.role;
@@ -216,7 +217,8 @@ export function AllocationsPage() {
             {allocations.length === 0 ? <div className="state-block state-empty"><span className="empty-symbol" aria-hidden="true">⇄</span><h3>No Allocation batches</h3><p>Requests will appear here after the server confirms them.</p></div>
               : <div className="allocation-list">{allocations.map((allocation) => {
                 const requirement = allocation.requirement;
-                const allowed = canOperateStock ? allocationActions(allocation, requirement.resourceType) : [];
+                const allowed = canOperateStock ? allocationActions(allocation, requirement.resourceType)
+                  .filter(action => !(catalogEnabled && action === "return")) : [];
                 return <article className="allocation-card" key={allocation.id}>
                   {allocation.expiredPendingCleanup && <div className="expired-banner">Project ended · expiry cleanup is pending</div>}
                   <div className="allocation-card-heading"><div className="allocation-card-mark" aria-hidden="true">⇄</div><div className="allocation-card-title"><p className="section-kicker">{requirement.projectName}</p><h3>{allocation.borrowerName}</h3><span>{requirement.resourceName} · {allocation.quantity.toLocaleString()} units</span></div><StatusBadge tone={allocation.status === "PENDING" ? "warning" : allocation.status === "APPROVED" || allocation.status === "ISSUED" ? "blue" : allocation.status === "RETURNED" || allocation.status === "CONSUMED" ? "success" : "neutral"}>{allocation.status.toLowerCase()}</StatusBadge></div>
@@ -246,6 +248,8 @@ export function AllocationsPage() {
         <section className="sheet-section"><h3>Lifecycle history</h3><dl className="timeline-list">{[["Created", selected.createdAt], ["Approved", selected.approvedAt], ["Issued", selected.issuedAt], ["Returned", selected.returnedAt], ["Consumed", selected.consumedAt], ["Cancelled", selected.cancelledAt]].map(([label, time]) => <div key={label}><dt>{label}</dt><dd>{formatManila(time)}</dd></div>)}</dl>
           {selected.cancellationReason && <p className="quiet-note">Cancellation reason: {selected.cancellationReason}</p>}
         </section>
+        {catalogEnabled && canOperateStock && activeOrgId && selected.requirement.resourceType === "REUSABLE"
+          && <SettlementPanel key={selected.publicId} orgId={activeOrgId} allocationId={selected.publicId} onChange={refresh} />}
         <p className="quiet-note">The read API never returns the raw phone number. No reminder status shown here means “Delivered” to a handset.</p>
       </DetailSheet>}
     </section>

@@ -1,17 +1,23 @@
 package edu.orgresource.extended.rest;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.UUID;
 
+import org.glassfish.jersey.media.multipart.FormDataBodyPart;
+import org.glassfish.jersey.media.multipart.FormDataParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import edu.orgresource.extended.domain.ResourceType;
+import edu.orgresource.extended.api.C1ApiException;
 import edu.orgresource.extended.identity.C1HttpResponses;
 import edu.orgresource.extended.service.CpxCatalogService;
 import edu.orgresource.extended.service.CpxCatalogService.DepartmentChange;
 import edu.orgresource.extended.service.CpxCatalogService.LifecycleChange;
 import edu.orgresource.extended.service.CpxCatalogService.MetadataChange;
 import edu.orgresource.extended.service.InventoryService;
+import edu.orgresource.extended.service.ResourceImageSupport;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DefaultValue;
@@ -39,6 +45,33 @@ public class CpxCatalogResource {
             @QueryParam("includeArchived") boolean includeArchived, @DefaultValue("50") @QueryParam("limit") int limit,
             @QueryParam("cursor") String cursor, @Context HttpServletRequest request) {
         return C1HttpResponses.envelope(200, catalog.catalog(org, department, search, type, includeArchived, limit, cursor), request, true);
+    }
+
+    @GET @Path("/catalog/{resourceId}")
+    public Response detail(@PathParam("organizationId") UUID org, @PathParam("resourceId") UUID resource,
+            @Context HttpServletRequest request) {
+        return C1HttpResponses.envelope(200, catalog.detail(org, resource), request, true);
+    }
+
+    @GET @Path("/catalog/{resourceId}/image") @Produces({"image/png", "image/jpeg"})
+    public Response image(@PathParam("organizationId") UUID org, @PathParam("resourceId") UUID resource) {
+        var image = catalog.image(org, resource);
+        return Response.ok(image.bytes(), image.contentType()).header("Cache-Control", "no-store")
+                .header("X-Content-Type-Options", "nosniff").build();
+    }
+
+    @POST @Path("/resources/{resourceId}/image") @Consumes(MediaType.MULTIPART_FORM_DATA)
+    public Response uploadImage(@PathParam("organizationId") UUID org, @PathParam("resourceId") UUID resource,
+            @HeaderParam("If-Match") String version, @FormDataParam("file") FormDataBodyPart file,
+            @Context HttpServletRequest request) {
+        if (file == null) throw new C1ApiException(400, "INVALID_IMAGE", "Include a PNG or JPEG file.");
+        try (InputStream input = file.getValueAs(InputStream.class)) {
+            if (input == null) throw new C1ApiException(400, "INVALID_IMAGE", "Include a PNG or JPEG file.");
+            var result = catalog.uploadImage(org, resource, ResourceImageSupport.readBounded(input), file.getMediaType().toString(), version);
+            return versioned(result, result.version(), request);
+        } catch (IOException failed) {
+            throw new C1ApiException(400, "INVALID_IMAGE", "The image upload could not be read.");
+        }
     }
 
     @GET @Path("/my-department")
@@ -103,7 +136,9 @@ public class CpxCatalogResource {
     }
 
     static Response operation(InventoryService.OperationResponse result, String requestId) {
-        return Response.status(result.status()).type(MediaType.APPLICATION_JSON_TYPE).entity(result.json())
-                .header("X-Request-ID", requestId).header("Cache-Control", "no-store").header("ETag", result.etag()).build();
+        var response = Response.status(result.status()).type(MediaType.APPLICATION_JSON_TYPE).entity(result.json())
+                .header("X-Request-ID", requestId).header("Cache-Control", "no-store");
+        if (result.etag() != null) response.header("ETag", result.etag());
+        return response.build();
     }
 }

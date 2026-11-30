@@ -50,6 +50,7 @@ import edu.orgresource.extended.identity.UserAccountRepository;
 import edu.orgresource.extended.repository.AllocationRepository;
 import edu.orgresource.extended.repository.ProjectRepository;
 import edu.orgresource.extended.repository.ResourceRepository;
+import edu.orgresource.extended.repository.StockCustodySql;
 import edu.orgresource.extended.repository.ResourceRequirementRepository;
 import edu.orgresource.extended.security.C1OrganizationContext;
 
@@ -455,8 +456,8 @@ public class InventoryService {
                 + "JOIN resource_requirement q ON q.id=a.requirement_id AND q.organization_id=a.organization_id "
                 + "JOIN project p ON p.id=q.project_id AND p.organization_id=q.organization_id "
                 + "WHERE a.organization_id=? AND a.status='APPROVED' AND p.end_at>? GROUP BY a.resource_id) h ON h.resource_id=r.id "
-                + "LEFT JOIN (SELECT resource_id,SUM(quantity) quantity FROM allocation "
-                + "WHERE organization_id=? AND status='ISSUED' GROUP BY resource_id) i ON i.resource_id=r.id "
+                + "LEFT JOIN (SELECT a.resource_id,SUM(" + StockCustodySql.OUTSTANDING + ") quantity FROM allocation a "
+                + "WHERE a.organization_id=? AND a.status='ISSUED' GROUP BY a.resource_id) i ON i.resource_id=r.id "
                 + "WHERE r.organization_id=? AND r.id>? ORDER BY r.id LIMIT ?",
                 (rs, index) -> new ResourcePageRow(UUID.fromString(rs.getString(1)), rs.getString(2), rs.getString(3),
                         rs.getInt(4), rs.getLong(5), rs.getLong(6), rs.getLong(7), rs.getLong(8), rs.getLong(9), rs.getLong(10)),
@@ -877,6 +878,10 @@ public class InventoryService {
             case RETURN -> {
                 requireState(allocation, AllocationStatus.ISSUED);
                 requireType(resource, ResourceType.REUSABLE);
+                if (catalogPolicy.enabled() && Boolean.TRUE.equals(jdbc.queryForObject(
+                        "SELECT EXISTS(SELECT 1 FROM stock_movement WHERE organization_id=? AND allocation_id=? AND kind IN "
+                        + StockCustodySql.PARTIAL_MOVEMENTS + ")", Boolean.class, actor.organization.id, allocation.id)))
+                    throw new C1ApiException(409, "PARTIAL_SETTLEMENT_STARTED", "Finish this allocation through settlement.");
                 allocation.status = AllocationStatus.RETURNED;
                 allocation.returnedAt = now;
                 allocations.saveAndFlush(allocation);
@@ -928,7 +933,7 @@ public class InventoryService {
                 requireProjectWriter(actor.membership, project);
             }
             case "self-request", "self-cancel" -> { } // Only the original active actor can recover their own response.
-            case "archive", "unarchive", "metadata" -> requireStockRole(actor.membership);
+            case "archive", "unarchive", "metadata", "csv-import" -> requireStockRole(actor.membership);
             default -> throw notFound();
         }
     }
@@ -967,8 +972,11 @@ public class InventoryService {
         if (catalogPolicy.enabled() && Boolean.TRUE.equals(jdbc.queryForObject("""
                 SELECT EXISTS(SELECT 1 FROM allocation
                     WHERE organization_id=? AND self_request_operation_id=UUID_TO_BIN(?,0))
-                """, Boolean.class, actor.organization.id, operationId.toString())))
-            throw new C1ApiException(409, "OPERATION_ID_REUSED", "This operation is already bound to a self-request.");
+                 OR EXISTS(SELECT 1 FROM cpx_resource_import
+                    WHERE org_id=? AND operation_public_id=UUID_TO_BIN(?,0))
+                """, Boolean.class, actor.organization.id, operationId.toString(),
+                actor.organization.id, operationId.toString())))
+            throw new C1ApiException(409, "OPERATION_ID_REUSED", "This operation is already committed.");
         byte[] keyHash = fingerprint(suppliedKey);
         LocalDateTime created = utcNow();
         int inserted = jdbc.update("INSERT IGNORE INTO idempotency_key(organization_id,actor_user_id,route_fingerprint,key_hash,body_hash,"
@@ -1032,7 +1040,7 @@ public class InventoryService {
         return null;
     }
 
-    private Optional<MovementFact> findMovementByOperation(long organizationId, UUID operationId) {
+    Optional<MovementFact> findMovementByOperation(long organizationId, UUID operationId) {
         return jdbc.query("SELECT BIN_TO_UUID(m.operation_public_id,0),BIN_TO_UUID(r.public_id,0),"
                 + "CASE WHEN a.public_id IS NULL THEN NULL ELSE BIN_TO_UUID(a.public_id,0) END,"
                 + "m.kind,m.quantity,m.delta_total,m.delta_issued,m.occurred_at,m.request_fingerprint,actor.user_id "
@@ -1047,7 +1055,7 @@ public class InventoryService {
                 organizationId, operationId.toString());
     }
 
-    private OperationResponse durableMovementResponse(MovementFact fact, String requestId) {
+    OperationResponse durableMovementResponse(MovementFact fact, String requestId) {
         InventoryDtos.MovementReceipt view = new InventoryDtos.MovementReceipt(fact.operationId,
                 fact.resourceId, fact.allocationId, fact.kind, fact.quantity, fact.deltaTotal,
                 fact.deltaIssued, fact.occurredAt.toString());
@@ -1080,7 +1088,7 @@ public class InventoryService {
                 + "ON q.id=a.requirement_id AND q.organization_id=a.organization_id JOIN project p "
                 + "ON p.id=q.project_id AND p.organization_id=q.organization_id WHERE a.organization_id=? AND a.resource_id=? "
                 + "AND a.status='APPROVED' AND p.end_at>? ),0), "
-                + "COALESCE((SELECT SUM(a.quantity) FROM allocation a WHERE a.organization_id=? AND a.resource_id=? "
+                + "COALESCE((SELECT SUM(" + StockCustodySql.OUTSTANDING + ") FROM allocation a WHERE a.organization_id=? AND a.resource_id=? "
                 + "AND a.status='ISSUED'),0)",
                 (rs, row) -> new Balance(rs.getLong(1), rs.getLong(2), rs.getLong(3), rs.getLong(4)),
                 resource.organizationId, resource.id, resource.organizationId, resource.id,
@@ -1118,7 +1126,7 @@ public class InventoryService {
                 Math.toIntExact(available), row.version);
     }
 
-    private void insertMovement(Resource resource, Allocation allocation, long actorMembershipId,
+    void insertMovement(Resource resource, Allocation allocation, long actorMembershipId,
             UUID operationId, byte[] requestFingerprint, String kind, int quantity,
             long deltaTotal, long deltaIssued, LocalDateTime occurredAt) {
         try {
@@ -1143,13 +1151,13 @@ public class InventoryService {
         if (!javaxValidator.validate(resource).isEmpty()) throw new C1ValidationException();
     }
 
-    private static void validateIdempotencyKey(String suppliedKey) {
+    static void validateIdempotencyKey(String suppliedKey) {
         if (suppliedKey == null || suppliedKey.length() < 22 || suppliedKey.length() > 200
                 || !suppliedKey.matches("[A-Za-z0-9_-]+"))
             throw new C1ApiException(400, "IDEMPOTENCY_KEY_REQUIRED", "Supply a random Idempotency-Key with at least 128 bits of entropy.");
     }
 
-    private static String normalizeName(String value) {
+    static String normalizeName(String value) {
         if (value == null) throw new C1ApiException(400, "VALIDATION_FAILED", "name is required.");
         String name = value.trim().replaceAll("\\s+", " ");
         if (name.isEmpty() || name.length() > 100)
@@ -1268,7 +1276,7 @@ public class InventoryService {
                            long actorUserId, String route) {
         OperationResponse response() { return new OperationResponse(status, responseJson, etag); }
     }
-    private record MovementFact(UUID operationId, UUID resourceId, UUID allocationId, String kind,
+    record MovementFact(UUID operationId, UUID resourceId, UUID allocationId, String kind,
                                 int quantity, long deltaTotal, long deltaIssued,
                                 LocalDateTime occurredAt, byte[] requestFingerprint, long actorUserId) { }
 }

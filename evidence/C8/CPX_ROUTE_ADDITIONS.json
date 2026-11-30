@@ -1,8 +1,74 @@
 {
   "schema_version": 1,
   "baseline_route_count": 93,
-  "expected_route_count": 110,
+  "expected_route_count": 121,
   "routes": [
+    {
+      "verb": "GET",
+      "path": "/api/v2/orgs/{organizationId}/catalog/{resourceId}",
+      "java_class": "CpxCatalogResource",
+      "java_method": "detail"
+    },
+    {
+      "verb": "GET",
+      "path": "/api/v2/orgs/{organizationId}/catalog/{resourceId}/image",
+      "java_class": "CpxCatalogResource",
+      "java_method": "image"
+    },
+    {
+      "verb": "POST",
+      "path": "/api/v2/orgs/{organizationId}/resources/{resourceId}/image",
+      "java_class": "CpxCatalogResource",
+      "java_method": "uploadImage"
+    },
+    {
+      "verb": "GET",
+      "path": "/api/v2/orgs/{organizationId}/inbox",
+      "java_class": "CpxRequestResource",
+      "java_method": "inbox"
+    },
+    {
+      "verb": "GET",
+      "path": "/api/v2/orgs/{organizationId}/resources/{resourceId}/reservation-forecast",
+      "java_class": "CpxForecastResource",
+      "java_method": "forecast"
+    },
+    {
+      "verb": "GET",
+      "path": "/api/v2/orgs/{organizationId}/allocations/{allocationId}/settlements",
+      "java_class": "CpxSettlementResource",
+      "java_method": "custody"
+    },
+    {
+      "verb": "POST",
+      "path": "/api/v2/orgs/{organizationId}/allocations/{allocationId}/settlements",
+      "java_class": "CpxSettlementResource",
+      "java_method": "settle"
+    },
+    {
+      "verb": "POST",
+      "path": "/api/v2/orgs/{organizationId}/reports/export",
+      "java_class": "CpxReportsResource",
+      "java_method": "export"
+    },
+    {
+      "verb": "POST",
+      "path": "/api/v2/orgs/{organizationId}/resource-imports/preview",
+      "java_class": "CpxResourceImportResource",
+      "java_method": "preview"
+    },
+    {
+      "verb": "POST",
+      "path": "/api/v2/orgs/{organizationId}/resource-imports",
+      "java_class": "CpxResourceImportResource",
+      "java_method": "commit"
+    },
+    {
+      "verb": "GET",
+      "path": "/api/v2/orgs/{organizationId}/resource-imports/{operationId}",
+      "java_class": "CpxResourceImportResource",
+      "java_method": "receipt"
+    },
     {
       "verb": "GET",
       "path": "/api/v2/orgs/{organizationId}/members/{membershipId}/department",

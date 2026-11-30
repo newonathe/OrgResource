@@ -72,7 +72,12 @@ public class C3ReminderService {
             if (resourceName.isEmpty()) resourceName = "Reusable resource";
             if (resourceName.codePointCount(0, resourceName.length()) > 100)
                 resourceName = resourceName.substring(0, resourceName.offsetByCodePoints(0, 99)) + "…";
-            String body = "OrgResource: " + allocation.quantity + " × " + resourceName + " due "
+            Integer outstanding = allocations.outstandingCustody(allocation.organizationId, allocation.id);
+            if (outstanding == null || outstanding < 1 || outstanding > allocation.quantity) {
+                suppressClaim(allocation);
+                return null;
+            }
+            String body = "OrgResource: " + outstanding + " × " + resourceName + " due "
                     + MESSAGE_DATE.format(dueAt) + " PHT. Coordinate return with your organization.";
             return new ReminderDispatch(destination, body);
         } catch (C1ApiException unavailableOrCorrupt) {

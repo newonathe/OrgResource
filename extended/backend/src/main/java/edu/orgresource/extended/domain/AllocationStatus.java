@@ -6,5 +6,6 @@ public enum AllocationStatus {
     ISSUED,
     RETURNED,
     CONSUMED,
-    CANCELLED
+    CANCELLED,
+    SETTLED_WITH_LOSS
 }

@@ -115,6 +115,39 @@ public class CpxRequestService {
         return page.result(rows, RequestRow::rowId, RequestRow::view);
     }
 
+    public Inbox inbox(UUID orgId) {
+        Actor actor = actor(orgId, false);
+        long org = actor.organization().id;
+        policy.requireSelected(org);
+        long member = actor.membership().id;
+        int self = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM allocation
+                 WHERE organization_id=? AND requested_by_membership_id=? AND borrower_membership_id=?
+                   AND self_request_operation_id IS NOT NULL AND status='PENDING'
+                """, Integer.class, org, member, member);
+        var role = actor.membership().role;
+        if (role == Membership.Role.MEMBER) return new Inbox(self, null, null, null, null);
+        Long assignedLead = role == Membership.Role.LEAD ? member : null;
+        Timestamp sample = Timestamp.valueOf(now());
+        return jdbc.queryForObject("""
+                SELECT COALESCE(SUM(a.status='PENDING' AND p.end_at>?),0),
+                       COALESCE(SUM(a.status='ISSUED'),0),
+                       COALESCE(SUM(a.status='ISSUED' AND p.end_at<=?),0),
+                       (SELECT COUNT(*) FROM resource_requirement q2
+                          JOIN project p2 ON p2.id=q2.project_id AND p2.organization_id=q2.organization_id
+                         WHERE q2.organization_id=? AND p2.end_at>?
+                           AND (? IS NULL OR p2.lead_membership_id=?)
+                           AND q2.quantity>COALESCE((SELECT SUM(a2.quantity) FROM allocation a2
+                                  WHERE a2.organization_id=q2.organization_id AND a2.requirement_id=q2.id
+                                    AND a2.status IN ('APPROVED','ISSUED','RETURNED','CONSUMED','SETTLED_WITH_LOSS')),0))
+                  FROM allocation a
+                  JOIN resource_requirement q ON q.id=a.requirement_id AND q.organization_id=a.organization_id
+                  JOIN project p ON p.id=q.project_id AND p.organization_id=a.organization_id
+                 WHERE a.organization_id=? AND (? IS NULL OR p.lead_membership_id=?)
+                """, (rs, index) -> new Inbox(self, rs.getInt(1), rs.getInt(2), rs.getInt(3), rs.getInt(4)),
+                sample, sample, org, sample, assignedLead, assignedLead, org, assignedLead, assignedLead);
+    }
+
     public RequestEntitlement entitlement(UUID orgId, UUID projectId, UUID memberId) {
         if (memberId == null) throw new C1ApiException(400, "VALIDATION_FAILED", "membershipId is required.");
         Actor actor = actor(orgId, false);
@@ -147,7 +180,7 @@ public class CpxRequestService {
                 org, project.id, project.version) != 1)
             throw new C1ApiException(412, "STALE_VERSION", "The project changed. Reload it before trying again.");
         audit.append(org, actor.userId(), body.granted() ? "REQUEST_ENTITLEMENT_GRANTED" : "REQUEST_ENTITLEMENT_REVOKED",
-                "project_membership", project.publicId + "/" + grantee.publicId);
+                "project_membership", project.publicId.toString().replace("-", "") + grantee.publicId.toString().replace("-", ""));
         long afterVersion = project.version + 1;
         return inventory.complete(claim, requestId, 200, new RequestEntitlement(project.publicId, grantee.publicId,
                 body.granted(), afterVersion), InventoryService.etag(afterVersion));
@@ -268,4 +301,6 @@ public class CpxRequestService {
     public record EntitlementChange(UUID operationId, UUID membershipId, Boolean granted) { }
     public record CreateRequest(UUID operationId, UUID requirementId, Integer quantity) { }
     public record CancelRequest(UUID operationId) { }
+    public record Inbox(int ownPendingRequests, Integer pendingApprovals, Integer issuedAllocations,
+                        Integer overdueAllocations, Integer shortageRequirements) { }
 }

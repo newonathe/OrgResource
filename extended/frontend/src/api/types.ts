@@ -1,5 +1,5 @@
 export type ResourceType = "REUSABLE" | "CONSUMABLE";
-export type AllocationStatus = "PENDING" | "APPROVED" | "ISSUED" | "RETURNED" | "CONSUMED" | "CANCELLED";
+export type AllocationStatus = "PENDING" | "APPROVED" | "ISSUED" | "RETURNED" | "CONSUMED" | "CANCELLED" | "SETTLED_WITH_LOSS";
 export type ReminderOutcome = "NONE" | "CLAIMED" | "DISPATCHING" | "KEY_UNAVAILABLE" | "INVALID_CONTACT" | "SUPPRESSED" | "SIMULATED" | "PROVIDER_ACCEPTED" | "REJECTED" | "UNKNOWN";
 export type CancellationReason = "USER_REQUEST" | "EXPIRED";
 

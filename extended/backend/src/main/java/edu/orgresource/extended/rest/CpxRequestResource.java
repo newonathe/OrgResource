@@ -50,6 +50,11 @@ public class CpxRequestResource {
         return C1HttpResponses.envelope(200, requests.myRequests(org, limit, cursor), request, true);
     }
 
+    @GET @Path("/inbox")
+    public Response inbox(@PathParam("organizationId") UUID org, @Context HttpServletRequest request) {
+        return C1HttpResponses.envelope(200, requests.inbox(org), request, true);
+    }
+
     @GET @Path("/projects/{projectId}/request-membership")
     public Response entitlement(@PathParam("organizationId") UUID org, @PathParam("projectId") UUID project,
             @QueryParam("membershipId") UUID member, @Context HttpServletRequest request) {

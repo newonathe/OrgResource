@@ -197,13 +197,17 @@ public interface AllocationRepository extends JpaRepository<Allocation, Long> {
     String INVENTORY_BALANCE_PROJECTION = "SELECT r.id AS resource_id, COALESCE(l.ledger_total,0) AS ledger_total, "
             + "COALESCE(l.ledger_issued,0) AS ledger_issued, COALESCE(c.holds,0) AS holds, "
             + "COALESCE(c.issued,0) AS issued FROM resource r ";
+
+    @Query(value = "SELECT " + StockCustodySql.OUTSTANDING
+            + " FROM allocation a WHERE a.organization_id=:org AND a.id=:id AND a.status='ISSUED'", nativeQuery = true)
+    Integer outstandingCustody(@Param("org") long org, @Param("id") long id);
     String INVENTORY_LEDGER_AGGREGATE = "LEFT JOIN (SELECT organization_id,resource_id,SUM(delta_total) AS ledger_total,"
             + "SUM(delta_issued) AS ledger_issued FROM stock_movement WHERE organization_id=:organizationId ";
     String INVENTORY_LEDGER_JOIN = "GROUP BY organization_id,resource_id) l "
             + "ON l.organization_id=r.organization_id AND l.resource_id=r.id ";
     String INVENTORY_CUSTODY_AGGREGATE = "LEFT JOIN (SELECT q.organization_id,q.resource_id,"
             + "SUM(CASE WHEN a.status='APPROVED' AND p.end_at>:sampledNow THEN a.quantity ELSE 0 END) AS holds,"
-            + "SUM(CASE WHEN a.status='ISSUED' THEN a.quantity ELSE 0 END) AS issued "
+            + "SUM(CASE WHEN a.status='ISSUED' THEN " + StockCustodySql.OUTSTANDING + " ELSE 0 END) AS issued "
             + "FROM allocation a JOIN resource_requirement q ON q.id=a.requirement_id AND q.organization_id=a.organization_id "
             + "JOIN project p ON p.id=q.project_id AND p.organization_id=q.organization_id "
             + "WHERE a.organization_id=:organizationId ";
