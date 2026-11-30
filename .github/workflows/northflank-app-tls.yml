@@ -1,0 +1,636 @@
+name: Fictional application TLS dual-capped runtime-only V11
+
+on:
+  push:
+    branches: [verify/northflank-app-tls-20261201]
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify actual application TLS startup and scoped runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          product=2ea228ab2218d13c58db87e403297fc739f96437
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --no-tags --depth=1 origin "$product"
+          test "$(git rev-parse FETCH_HEAD)" = "$product"
+          test "$(git diff --name-only "$product" HEAD)" = .github/workflows/northflank-app-tls.yml
+          echo "CAPACITY_PRODUCT=$product"
+          work=$(mktemp -d "$RUNNER_TEMP/orgresource-image.XXXXXX")
+          chmod 700 "$work"
+          app=
+          db=
+          probe_image=node:24-bookworm-slim@sha256:e0e989b967dacc279681ed81774b2ce9eeebbb0efb8e0c427573235bebf1eda1
+          mysql_image=mysql:8.0.46@sha256:62fb722c78b24245ddff1796a0fcee4a49cc5b87e0aaaf20c92d1da9e0a2497b
+          image="orgresource-candidate:$product"
+          cleanup() {
+            local status=0
+            if [[ -n "$app" ]]; then docker rm -f "$app" >/dev/null || status=1; fi
+            if [[ -n "$db" ]]; then docker rm -fv "$db" >/dev/null || status=1; fi
+            return "$status"
+          }
+          trap 'rc=$?; if [[ "$rc" != 0 && -n "$db" ]]; then docker inspect "$db" --format "CAPACITY_DB_FAILURE_STATE running={{.State.Running}} oom={{.State.OOMKilled}} exit={{.State.ExitCode}} restart={{.RestartCount}}" || true; docker exec "$db" sh -c "cat /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.events /sys/fs/cgroup/cpu.stat" || true; fi; if [[ "$rc" != 0 && -n "$app" ]]; then docker inspect "$app" --format "CAPACITY_FAILURE_STATE running={{.State.Running}} oom={{.State.OOMKilled}} exit={{.State.ExitCode}} restart={{.RestartCount}}" || true; docker exec "$app" sh -c "cat /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.events /sys/fs/cgroup/cpu.stat; grep -E \"^(anon|file|inactive_file) \" /sys/fs/cgroup/memory.stat" || true; fi; cleanup || rc=1; rm -rf -- "$work"; exit "$rc"' EXIT
+          mkdir "$work/context"
+          git archive "$product" -- extended/backend/pom.xml extended/backend/src \
+            extended/frontend/package.json extended/frontend/package-lock.json \
+            extended/frontend/index.html extended/frontend/eslint.config.js extended/frontend/NOTICE-qrcode-generator.txt \
+            extended/frontend/playwright.config.ts extended/frontend/tsconfig.json \
+            extended/frontend/vite.config.ts extended/frontend/src extended/frontend/e2e \
+            | tar -xf - -C "$work/context"
+          test -z "$(find "$work/context" -type l -print -quit)"
+          docker build --platform linux/amd64 --build-arg "SOURCE_COMMIT=$product" \
+            --iidfile "$work/image.id" -f deployment/northflank/Dockerfile -t "$image" "$work/context"
+          test "$(docker image inspect "$image" --format '{{.Config.User}}')" = 10001:10001
+          test "$(docker image inspect "$image" --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}')" = "$product"
+          printf 'ORGRESOURCE_IMAGE_BUILT:%s\n' "$(cat "$work/image.id")"
+
+          app=$(docker create --network none "$image")
+          docker cp "$app:/app/app.jar" "$work/app.jar"
+          docker rm "$app" >/dev/null
+          app=
+          python3 - "$work/app.jar" "$work/context" <<'PY'
+          from pathlib import Path
+          import hashlib
+          import sys
+          import zipfile
+          jar = Path(sys.argv[1])
+          src = Path(sys.argv[2]) / "extended/backend/src/main/resources/db/migration"
+          with zipfile.ZipFile(jar) as archive:
+              prefix = "BOOT-INF/classes/db/migration/"
+              expected = {prefix + p.name: p for p in src.glob("V*.sql")}
+              actual = [name for name in archive.namelist() if name.startswith(prefix) and name.endswith(".sql")]
+              assert len(actual) == len(expected) == 7 and set(actual) == set(expected)
+              for name, path in expected.items():
+                  assert archive.read(name) == path.read_bytes()
+              candidate = src.parent / "cpx-migration"
+              prefix = "BOOT-INF/classes/db/cpx-migration/"
+              additive = {prefix + p.name: p for p in candidate.glob("V*.sql")}
+              packaged = {name for name in archive.namelist() if name.startswith(prefix) and name.endswith(".sql")}
+              assert packaged == set(additive)
+              for name, path in additive.items():
+                  assert archive.read(name) == path.read_bytes()
+              assert "BOOT-INF/classes/static/index.html" in archive.namelist()
+          print("ORGRESOURCE_IMAGE_JAR_SHA256:" + hashlib.sha256(jar.read_bytes()).hexdigest())
+          PY
+
+          # All material is freshly generated fictional fixture data; no public ports.
+          umask 077
+          mkdir "$work/ca" "$work/server-tls" "$work/tls-probe"
+          chmod 755 "$work/server-tls" "$work/tls-probe"
+          openssl req -x509 -newkey rsa:2048 -nodes -days 2 -sha256 \
+            -subj /CN=OrgResourceFictionalCA -addext basicConstraints=critical,CA:TRUE \
+            -addext keyUsage=critical,keyCertSign,cRLSign \
+            -keyout "$work/ca/ca.key" -out "$work/server-tls/ca.pem" > /dev/null 2>&1
+          openssl req -newkey rsa:2048 -nodes -sha256 -subj /CN=localhost \
+            -keyout "$work/server-tls/server.key" -out "$work/ca/server.csr" > /dev/null 2>&1
+          printf '%s\n' 'basicConstraints=critical,CA:FALSE' 'keyUsage=critical,digitalSignature,keyEncipherment' \
+            'extendedKeyUsage=serverAuth' 'subjectAltName=DNS:localhost' > "$work/ca/server.ext"
+          openssl x509 -req -days 2 -sha256 -in "$work/ca/server.csr" \
+            -CA "$work/server-tls/ca.pem" -CAkey "$work/ca/ca.key" -CAcreateserial \
+            -extfile "$work/ca/server.ext" -out "$work/server-tls/server.pem" > /dev/null 2>&1
+          openssl verify -CAfile "$work/server-tls/ca.pem" -verify_hostname localhost "$work/server-tls/server.pem"
+          if openssl verify -CAfile "$work/server-tls/ca.pem" -verify_ip 127.0.0.1 "$work/server-tls/server.pem" > /dev/null 2>&1; then
+            echo TLS_CERT_NEGATIVE_ORACLE_INVALID; exit 1
+          fi
+          openssl req -x509 -newkey rsa:2048 -nodes -days 2 -sha256 \
+            -subj /CN=OrgResourceUnrelatedCA -addext basicConstraints=critical,CA:TRUE \
+            -keyout "$work/ca/unrelated.key" -out "$work/tls-probe/unrelated.pem" > /dev/null 2>&1
+          cp "$work/server-tls/ca.pem" "$work/tls-probe/ca.pem"
+          chmod 644 "$work/server-tls/ca.pem" "$work/server-tls/server.pem" "$work/server-tls/server.key"
+          # The temporary server key is readable only through the isolated container mount
+          # and the mode-700 parent directory on the disposable runner.
+          # Truststores contain public CA certificates only. Passwords are fictional.
+          trust_password=$(openssl rand -hex 24)
+          jdk=maven:3.9-eclipse-temurin-21@sha256:80034909d9a9f0b89d3d2c583f07f3b7650309bc4e6b886ad5b860b9e1bfa439
+          for item in ca unrelated; do
+            store=trust
+            if [[ "$item" == unrelated ]]; then store=unrelated; fi
+            docker run --rm --network none --user "$(id -u):$(id -g)" --mount "type=bind,source=$work/tls-probe,target=/probe" \
+              --entrypoint keytool "$jdk" -importcert -noprompt -alias fixtureca -file "/probe/$item.pem" \
+              -keystore "/probe/$store.p12" -storetype PKCS12 -storepass "$trust_password"
+          done
+          chmod 644 "$work/tls-probe/"*.p12
+          root_password=$(openssl rand -hex 24)
+          migration_password=$(openssl rand -hex 24)
+          app_password=$(openssl rand -hex 24)
+          printf '%s\n' "MYSQL_ROOT_PASSWORD=$root_password" > "$work/mysql.env"
+          chmod 600 "$work/mysql.env"
+          db=$(docker run -d --network none --env-file "$work/mysql.env" \
+               --mount "type=bind,source=$work/server-tls,target=/fixture-tls,readonly" \
+               --memory=512000000 --memory-swap=512000000 --cpus=0.2 "$mysql_image" \
+               --bind-address=127.0.0.1 --mysqlx=0 --skip-log-bin --innodb-buffer-pool-size=32M \
+               --require-secure-transport=ON --ssl-ca=/fixture-tls/ca.pem --ssl-cert=/fixture-tls/server.pem --ssl-key=/fixture-tls/server.key)
+          test "$(docker inspect "$db" --format '{{.HostConfig.Memory}} {{.HostConfig.MemorySwap}} {{.HostConfig.NanoCpus}}')" = "512000000 512000000 200000000"
+          test "$(docker exec "$db" cat /sys/fs/cgroup/memory.max)" = 512000000
+          test "$(docker exec "$db" cat /sys/fs/cgroup/memory.swap.max)" = 0
+          docker exec "$db" cat /sys/fs/cgroup/cpu.max | awk 'NF==2 && $1*5==$2 {ok=1} END{exit !ok}'
+          echo CAPACITY_DB_LIMITS_CONFIRMED
+          sql() {
+            docker exec -i -e "MYSQL_PWD=$root_password" "$db" \
+              mysql --protocol=tcp --host=127.0.0.1 --ssl-mode=REQUIRED --user=root --batch --skip-column-names --connect-timeout=2
+          }
+          for attempt in $(seq 1 60); do
+            if [[ "$(printf 'SELECT 1;\n' | sql 2>/dev/null)" == 1 ]]; then break; fi
+            sleep 1
+          done
+          test "$(printf 'SELECT 1;\n' | sql)" = 1
+          test "$(printf 'SELECT @@GLOBAL.innodb_buffer_pool_size;\n' | sql)" = 33554432
+          echo CAPACITY_DB_BUFFER_POOL_BYTES=33554432
+          test "$(printf 'SELECT @@GLOBAL.require_secure_transport;\n' | sql)" = 1
+          test "$(printf 'SELECT @@GLOBAL.ssl_cert;\n' | sql)" = /fixture-tls/server.pem
+          test "$(printf 'SELECT @@GLOBAL.performance_schema;\n' | sql)" = 1
+          test "$(docker inspect "$db" --format '{{len .HostConfig.PortBindings}}')" = 0
+          echo APP_TLS_SERVER_ENFORCEMENT_CONFIRMED
+          sql <<SQL
+          CREATE DATABASE orgresource_cpx_1a2b3c4d5e6f;
+          CREATE USER 'image_migrator'@'127.0.0.1' IDENTIFIED BY '$migration_password' REQUIRE SSL;
+          CREATE USER 'image_runtime'@'127.0.0.1' IDENTIFIED BY '$app_password' REQUIRE SSL;
+          SQL
+          sql <<'SQL'
+          GRANT ALL PRIVILEGES ON `orgresource\_cpx\_1a2b3c4d5e6f`.* TO 'image_migrator'@'127.0.0.1';
+          SQL
+          url='jdbc:mysql://127.0.0.1:3306/orgresource_cpx_1a2b3c4d5e6f'
+          cat > "$work/app.env" <<ENV
+          EXT_DB_URL=$url
+          EXT_DB_USER=image_runtime
+          EXT_DB_PASSWORD=$app_password
+          EXT_DB_MIGRATION_URL=$url
+          EXT_DB_MIGRATION_USER=image_migrator
+          EXT_DB_MIGRATION_PASSWORD=$migration_password
+          EXT_SMS_ENABLED=false
+          EXT_REMINDER_MODE=DISABLED
+          ENV
+          chmod 600 "$work/app.env"
+          # Offline bootstrap and guarded loopback migration use their unchanged URL;
+          # only candidate runtime is qualified for VERIFY_IDENTITY here.
+          tls_query="sslMode=VERIFY_IDENTITY&trustCertificateKeyStoreUrl=file:/fixture-trust/trust.p12&trustCertificateKeyStoreType=PKCS12&trustCertificateKeyStorePassword=$trust_password&fallbackToSystemTrustStore=false"
+          tls_url="jdbc:mysql://localhost:3306/orgresource_cpx_1a2b3c4d5e6f?$tls_query"
+          awk -v u="$tls_url" '!/^EXT_DB_MIGRATION_/ {if(/^EXT_DB_URL=/) print "EXT_DB_URL=" u; else print}' "$work/app.env" > "$work/runtime.env"
+          chmod 600 "$work/runtime.env"
+          test "$(cut -d= -f1 "$work/runtime.env" | sort)" = "$(printf '%s\n' EXT_DB_URL EXT_DB_USER EXT_DB_PASSWORD EXT_SMS_ENABLED EXT_REMINDER_MODE | sort)"
+          assert_runtime_env() {
+            docker inspect "$app" --format '{{range .Config.Env}}{{println .}}{{end}}' | cut -d= -f1 > "$work/container-keys.txt"
+            if grep -Eq '^(EXT_DB_MIGRATION_|CPX_MIGRATION_|EXT_BOOTSTRAP_|MYSQL_ROOT_PASSWORD|SPRING_FLYWAY_(USER|PASSWORD|URL)|.*ADMIN.*)' "$work/container-keys.txt"; then
+              echo RUNTIME_PRIVILEGED_ENV_PRESENT; return 1
+            fi
+            test "$(grep -c '^EXT_DB_USER$' "$work/container-keys.txt")" = 1
+            echo RUNTIME_PRIVILEGED_ENV_ABSENT
+          }
+          assert_runtime_sessions() {
+            sessions=$(sql <<'SQL'
+          SELECT COUNT(*) FROM information_schema.PROCESSLIST WHERE USER='image_runtime' AND DB='orgresource_cpx_1a2b3c4d5e6f';
+          SELECT COUNT(*) FROM information_schema.PROCESSLIST WHERE USER='image_migrator';
+          SQL
+            )
+            test "$(printf '%s\n' "$sessions" | tail -n 1)" = 0
+            test "$(printf '%s\n' "$sessions" | head -n 1)" -ge 1
+            echo RUNTIME_SQL_SESSIONS_CONFIRMED
+            # Inspect every current runtime foreground thread's negotiated TLS status.
+            tls_counts=$(sql <<'SQL'
+          SELECT COUNT(*), COALESCE(SUM(CASE WHEN cipher.VARIABLE_VALUE <> ''
+                AND ver.VARIABLE_VALUE IN ('TLSv1.2','TLSv1.3') THEN 1 ELSE 0 END),0)
+          FROM performance_schema.threads t
+          LEFT JOIN performance_schema.status_by_thread cipher
+            ON cipher.THREAD_ID=t.THREAD_ID AND cipher.VARIABLE_NAME='Ssl_cipher'
+          LEFT JOIN performance_schema.status_by_thread ver
+            ON ver.THREAD_ID=t.THREAD_ID AND ver.VARIABLE_NAME='Ssl_version'
+          WHERE t.PROCESSLIST_USER='image_runtime' AND t.PROCESSLIST_DB='orgresource_cpx_1a2b3c4d5e6f';
+          SQL
+            )
+            read -r total encrypted <<< "$tls_counts"
+            [[ "$total" =~ ^[0-9]+$ && "$encrypted" =~ ^[0-9]+$ ]]
+            test "$total" -ge 1
+            test "$total" = "$encrypted"
+            echo "APP_TLS_RUNTIME_SESSIONS total=$total encrypted=$encrypted"
+          }
+          umask 077
+          cat > "$work/bootstrap.env" <<ENV
+          EXT_BOOTSTRAP_SLUG=image-smoke-fixture
+          EXT_BOOTSTRAP_ORG_NAME=Fictional image smoke workspace
+          EXT_BOOTSTRAP_USERNAME=image-smoke-owner
+          EXT_BOOTSTRAP_DISPLAY_NAME=Fictional Owner
+          EXT_BOOTSTRAP_PASSWORD=$(openssl rand -hex 24)
+          EXT_DB_USER=image_migrator
+          EXT_DB_PASSWORD=$migration_password
+          ENV
+          app=$(docker create --network "container:$db" --env-file "$work/app.env" --env-file "$work/bootstrap.env" "$image" --bootstrap)
+          docker start -a "$app" > "$work/bootstrap.log" 2>&1
+          test "$(docker inspect "$app" --format '{{.State.ExitCode}}')" = 0
+          docker rm "$app" >/dev/null
+          app=
+          actual=$(printf 'SELECT version FROM orgresource_cpx_1a2b3c4d5e6f.flyway_schema_history WHERE success=1 AND version IS NOT NULL ORDER BY installed_rank;\n' | sql | paste -sd ,)
+          test "$actual" = 1,2,3,4,5,6,7
+          tables=$(printf 'SHOW TABLES IN orgresource_cpx_1a2b3c4d5e6f;\n' | sql)
+          test -n "$tables"
+          for table in $tables; do
+            [[ "$table" =~ ^[[:alnum:]_]+$ ]]
+            case "$table" in
+              flyway_schema_history) access='SELECT' ;;
+              stock_movement|audit_event) access='SELECT, INSERT' ;;
+              *) access='SELECT, INSERT, UPDATE, DELETE' ;;
+            esac
+            printf "GRANT %s ON orgresource_cpx_1a2b3c4d5e6f.%s TO 'image_runtime'@'127.0.0.1';\n" "$access" "$table" | sql
+          done
+          # The non-published isolated network namespace contains the app, database, and HTTP probe.
+          app=$(docker run -d --network "container:$db" --env-file "$work/app.env" "$image")
+          docker run --rm --network "container:$db" "$probe_image" node -e '
+          const base = "http://127.0.0.1:8085";
+          async function main() {
+            let response;
+            for (let i = 0; i < 60; i++) {
+              response = await fetch(base, { headers: { Accept: "text/html" }, signal: AbortSignal.timeout(2000) }).catch(() => undefined);
+              if (response?.ok) break;
+              await new Promise((resolve) => setTimeout(resolve, 1000));
+            }
+            if (!response?.ok) throw new Error("Packaged HTML unavailable");
+            const asset = (await response.text()).match(/\/assets\/index-[\w-]+\.js/);
+            if (!asset) throw new Error("Generated JavaScript entry missing");
+            const js = await fetch(base + asset[0]);
+            if (!js.ok || (await js.arrayBuffer()).byteLength < 1000) throw new Error("Generated JavaScript unavailable");
+            const denied = await fetch(base + "/api/departments", { headers: { Accept: "application/json" } });
+            if (denied.status !== 401) throw new Error("Anonymous department request was not refused");
+            console.log("ORGRESOURCE_IMAGE_PACKAGED_STARTUP_OK");
+          }
+          main().catch((error) => { console.error(error.message); process.exitCode = 1; });
+          '
+          echo "ORGRESOURCE_IMAGE_FLYWAY_OK:$actual"
+          test "$(docker inspect "$db" --format '{{.HostConfig.NetworkMode}}')" = none
+          test "$(docker inspect "$app" --format '{{.HostConfig.NetworkMode}}')" = "container:$db"
+          if [[ -d "$work/context/extended/backend/src/main/resources/db/cpx-migration" ]]; then
+            docker rm -f "$app" >/dev/null
+            app=
+            server_uuid=$(printf 'SELECT @@server_uuid;\n' | sql)
+            cat > "$work/cpx-migrate.env" <<ENV
+          CPX_MIGRATION_URL=$url
+          CPX_MIGRATION_USER=image_migrator
+          CPX_MIGRATION_PASSWORD=$migration_password
+          CPX_MIGRATION_SERVER_UUID=$server_uuid
+          CPX_MIGRATION_CONFIRM=MIGRATE FICTIONAL orgresource_cpx_1a2b3c4d5e6f
+          ENV
+            app=$(docker create --network "container:$db" --env-file "$work/cpx-migrate.env" "$image" --migrate-cpx-candidate)
+            docker start -a "$app" > "$work/cpx-migrate.log" 2>&1
+            test "$(docker inspect "$app" --format '{{.State.ExitCode}}')" = 0
+            docker rm "$app" >/dev/null
+            app=
+            actual=$(printf 'SELECT version FROM orgresource_cpx_1a2b3c4d5e6f.flyway_schema_history WHERE success=1 AND version IS NOT NULL ORDER BY installed_rank;\n' | sql | paste -sd ,)
+            test "$actual" = 1,2,3,4,5,6,7,8,9,10,11
+            sql <<'SQL'
+          GRANT SELECT, INSERT, DELETE ON orgresource_cpx_1a2b3c4d5e6f.project_request_member TO 'image_runtime'@'127.0.0.1';
+          GRANT SELECT, INSERT ON orgresource_cpx_1a2b3c4d5e6f.cpx_resource_import TO 'image_runtime'@'127.0.0.1';
+          SQL
+            # Reject invalid TLS settings before successful candidate startup.
+            # Compare exact stable logical dumps before/after (fictional only).
+            dump_owned() {
+              docker exec -e "MYSQL_PWD=$root_password" "$db" mysqldump \
+                --protocol=tcp --host=127.0.0.1 --ssl-mode=REQUIRED --user=root \
+                --single-transaction --skip-comments --skip-dump-date --no-tablespaces \
+                --set-gtid-purged=OFF --order-by-primary orgresource_cpx_1a2b3c4d5e6f
+            }
+            dump_owned > "$work/tls-before.sql"
+            refuse_app_tls() {
+              local label="$1" bad_url="$2" bad_env="$work/bad.env"
+              awk -v u="$bad_url" '{if(/^EXT_DB_URL=/) print "EXT_DB_URL=" u; else print}' "$work/runtime.env" > "$bad_env"
+              app=$(docker run -d --network "container:$db" --env-file "$bad_env" \
+                --mount "type=bind,source=$work/tls-probe,target=/fixture-trust,readonly" \
+                -e 'JAVA_TOOL_OPTIONS=-Xms64m -Xmx192m -XX:+UseSerialGC -Djava.net.preferIPv4Stack=true' \
+                -e SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE=2 \
+                -e SPRING_JERSEY_SERVLET_LOAD_ON_STARTUP=1 \
+                -e SPRING_PROFILES_ACTIVE=cpx-candidate -e C1_OPS_HEALTH_ENABLED=true "$image")
+              assert_runtime_env
+              result=$(timeout 90 docker wait "$app")
+              test "$result" = 1
+              test "$(docker inspect "$app" --format '{{.State.OOMKilled}} {{.RestartCount}}')" = 'false 0'
+              docker logs "$app" > "$work/negative.log" 2>&1
+              grep -Eiq 'SSLHandshakeException|CertificateException|SSLPeerUnverifiedException|PKIX path building failed|Server identity verification failed' "$work/negative.log"
+              grep -Eiq 'flyway|Flyway' "$work/negative.log"
+              docker rm "$app" >/dev/null
+              app=
+              dump_owned > "$work/tls-after.sql"
+              cmp -s "$work/tls-before.sql" "$work/tls-after.sql"
+              echo "APP_TLS_NEGATIVE_REFUSED=$label"
+            }
+            refuse_app_tls WRONG_HOST "jdbc:mysql://127.0.0.1:3306/orgresource_cpx_1a2b3c4d5e6f?$tls_query"
+            bad_ca_query=$(printf '%s' "$tls_query" | sed 's@/trust.p12@/unrelated.p12@')
+            test "$bad_ca_query" != "$tls_query"
+            refuse_app_tls WRONG_CA "jdbc:mysql://localhost:3306/orgresource_cpx_1a2b3c4d5e6f?$bad_ca_query"
+            app=$(docker run -d --network "container:$db" --env-file "$work/runtime.env" \
+              --mount "type=bind,source=$work/tls-probe,target=/fixture-trust,readonly" \
+              --memory=512000000 --memory-swap=512000000 --cpus=0.2 \
+              -e 'JAVA_TOOL_OPTIONS=-Xms64m -Xmx192m -XX:+UseSerialGC -Djava.net.preferIPv4Stack=true' \
+              -e SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE=2 \
+              -e SPRING_JERSEY_SERVLET_LOAD_ON_STARTUP=1 \
+              -e SPRING_PROFILES_ACTIVE=cpx-candidate -e C1_OPS_HEALTH_ENABLED=true "$image")
+            test "$(docker inspect "$app" --format '{{.HostConfig.Memory}} {{.HostConfig.MemorySwap}} {{.HostConfig.NanoCpus}}')" = "512000000 512000000 200000000"
+            test "$(docker inspect "$app" --format '{{.HostConfig.NetworkMode}}')" = "container:$db"
+            test "$(docker exec "$app" cat /sys/fs/cgroup/memory.max)" = 512000000
+            test "$(docker exec "$app" cat /sys/fs/cgroup/memory.swap.max)" = 0
+            docker exec "$app" cat /sys/fs/cgroup/cpu.max | awk 'NF==2 && $1*5==$2 {ok=1} END{exit !ok}'
+            test "$(docker exec "$app" id -u)" = 10001
+            echo CAPACITY_LIMITS_CONFIRMED
+            assert_runtime_env
+            sample() {
+              docker exec "$app" sh -c 'cat /sys/fs/cgroup/memory.current; cat /sys/fs/cgroup/memory.stat; cat /sys/fs/cgroup/memory.events; cat /sys/fs/cgroup/cpu.stat' > "$work/sample.txt"
+              python3 - "$work/sample.txt" "$1" <<'PY'
+          import sys
+          lines=open(sys.argv[1]).read().splitlines()
+          current=int(lines[0])
+          fields=dict((k,int(v)) for k,v in (line.split() for line in lines[1:]))
+          working=max(0,current-fields["inactive_file"])
+          print("CAPACITY_SAMPLE",sys.argv[2],"current",current,"working_estimate",working,
+                "anon",fields["anon"],"file",fields["file"],"max_events",fields["max"],
+                "oom",fields["oom"],"oom_kill",fields["oom_kill"],
+                "nr_throttled",fields["nr_throttled"],"throttled_usec",fields["throttled_usec"])
+          assert fields["oom"]==fields["oom_kill"]==0
+          if sys.argv[2] != "startup":
+              assert working <= 435200000, "Proposed 15 percent working-set headroom unmet"
+          PY
+            }
+            probe_ready() {
+            docker run --rm --network "container:$db" "$probe_image" node -e '
+              const origin = "http://127.0.0.1:8085";
+              async function get(path) { return fetch(origin + path, {signal: AbortSignal.timeout(4000)}).catch(() => undefined); }
+              async function verify() {
+                for (let attempt = 0; attempt < 180; attempt++) {
+                  const ready = await get("/internal/health/ready");
+                  if (ready?.status === 200) {
+                    if (await ready.text() !== "" || ready.headers.get("cache-control") !== "no-store")
+                      throw new Error("Readiness returned unexpected content");
+                    const start=performance.now();
+                    let metadata;
+                    try {
+                      metadata=await fetch(origin+"/api/v2/demo/metadata",{signal:AbortSignal.timeout(4000)});
+                    } catch (e) {
+                      console.error("CAPACITY_METADATA_TRANSPORT="+e.name+" ELAPSED_MS="+Math.round(performance.now()-start));
+                      if(e.name==="TimeoutError") {
+                        // Diagnostic only: cold failure stays fatal even if warm read passes.
+                        await new Promise(resolve=>setTimeout(resolve,30000));
+                        const warmStart=performance.now();
+                        try {
+                          const warm=await fetch(origin+"/api/v2/demo/metadata",{signal:AbortSignal.timeout(4000)});
+                          const status=warm.status;
+                          const valid=warm.ok && (await warm.json())?.data?.catalogEnabled===true;
+                          console.log("CAPACITY_WARM_DIAGNOSTIC status="+status+" valid="+valid+" elapsed_ms="+Math.round(performance.now()-warmStart));
+                        } catch(warmError) {
+                          console.log("CAPACITY_WARM_DIAGNOSTIC transport="+warmError.name+" elapsed_ms="+Math.round(performance.now()-warmStart));
+                        }
+                      }
+                      throw new Error("CPX candidate metadata is unavailable");
+                    }
+                    console.log("CAPACITY_METADATA_STATUS="+metadata.status+" ELAPSED_MS="+Math.round(performance.now()-start));
+                    if (!metadata.ok) throw new Error("CPX candidate metadata is unavailable");
+                    const data=await metadata.json();
+                    if (data?.data?.catalogEnabled !== true)
+                      throw new Error("CPX candidate metadata is unavailable");
+                    console.log("ORGRESOURCE_CPX_CONTAINER_READY");
+                    return;
+                  }
+                  await new Promise(resolve => setTimeout(resolve, 1000));
+                }
+                throw new Error("CPX container did not become ready");
+              }
+              verify().catch(error => { console.error(error.message); process.exitCode = 1; });
+            '
+            }
+            probe_ready
+            assert_runtime_sessions
+            sample startup
+            sleep 10
+            sample idle
+            docker run --rm --network "container:$db" "$probe_image" node -e '
+              const base="http://127.0.0.1:8085";
+              async function run() {
+                const times=[];
+                async function check(path,status) {
+                  const t=performance.now();
+                  const r=await fetch(base+path,{signal:AbortSignal.timeout(15000)});
+                  if(r.status!==status) throw Error("Unexpected status "+r.status);
+                  await r.arrayBuffer();
+                  times.push(performance.now()-t);
+                }
+                for(let i=0;i<10;i++) {
+                  await Promise.all([check("/api/v2/demo/metadata",200),check("/api/departments",401)]);
+                }
+                times.sort((a,b)=>a-b);
+                console.log("CAPACITY_READ_SMOKE_COUNT="+times.length+" P95_MS="+Math.round(times[Math.ceil(times.length*.95)-1]));
+              }
+              run().catch(e=>{console.error(e.message);process.exitCode=1});
+            '
+            sample postread
+            sample_db() {
+            docker exec "$db" sh -c 'cat /sys/fs/cgroup/memory.current; cat /sys/fs/cgroup/memory.stat; cat /sys/fs/cgroup/memory.events; cat /sys/fs/cgroup/cpu.stat' > "$work/db-sample.txt"
+            python3 - "$work/db-sample.txt" "$1" <<'PY'
+          import sys
+          lines=open(sys.argv[1]).read().splitlines()
+          current=int(lines[0])
+          fields=dict((k,int(v)) for k,v in (line.split() for line in lines[1:]))
+          print("CAPACITY_DB_SAMPLE", sys.argv[2], "current",current,"working_estimate",max(0,current-fields["inactive_file"]),
+                "anon",fields["anon"],"file",fields["file"],"max_events",fields["max"],
+                "oom",fields["oom"],"oom_kill",fields["oom_kill"],"nr_throttled",fields["nr_throttled"])
+          assert fields["oom"]==fields["oom_kill"]==0
+          assert max(0,current-fields["inactive_file"]) <= 435200000, "Proposed DB working-set headroom unmet"
+          PY
+            }
+            sample_db postread
+            test "$(docker inspect "$db" --format '{{.State.Running}} {{.State.OOMKilled}} {{.RestartCount}}')" = 'true false 0'
+            test "$(docker inspect "$app" --format '{{.State.Running}} {{.State.OOMKilled}} {{.RestartCount}}')" = 'true false 0'
+            echo "ORGRESOURCE_CPX_CONTAINER_FLYWAY_OK:$actual"
+            echo CAPACITY_CAPPED_READ_SMOKE_COMPLETE
+            # New directed authenticated workload: exact existing two-row fictional CSV,
+            # same operation/key replay before and after app-only restart; no live input.
+            mkdir -m 700 "$work/probe"
+            git show "$product:postman/fixtures/cpx-resource-import.csv" > "$work/probe/fixture.csv"
+            grep -E '^EXT_BOOTSTRAP_(USERNAME|PASSWORD)=' "$work/bootstrap.env" > "$work/probe.env"
+            test "$(wc -l < "$work/probe.env")" = 2
+            chmod 600 "$work/probe.env"
+            cat > "$work/probe/workload.mjs" <<'JS'
+          import {readFileSync,writeFileSync} from "node:fs";
+          import {randomUUID,randomBytes} from "node:crypto";
+          const origin="http://127.0.0.1:8085";
+          const mode=process.argv[2];
+          let cookie="",csrf="";
+          function must(ok,label){if(!ok) throw Error(label);}
+          const uuid=v=>typeof v==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(v);
+          const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+          async function call(label,path,status,{body,headers={},method="GET"}={}){
+            must(path.startsWith("/api/")&&!path.startsWith("//"),"Probe path refused");
+            const h={Accept:"application/json",...headers};
+            if(cookie) h.Cookie=cookie;
+            if(method==="POST"){
+              must(typeof csrf==="string"&&csrf.length>0,"Missing CSRF");
+              h.Origin=origin; h["X-CSRF-TOKEN"]=csrf;
+              if(!(body instanceof FormData)){
+                h["Content-Type"]="application/json";body=JSON.stringify(body);
+              }
+            }
+            const r=await fetch(origin+path,{method,headers:h,body,redirect:"error",signal:AbortSignal.timeout(15000)});
+            must(r.status===status,label+" unexpected HTTP "+r.status);
+            for(const value of r.headers.getSetCookie()){
+              if(value.startsWith("__Host-ORGSESSION=")){
+                // Explicit protocol client on isolated HTTP loopback. No browser/TLS claim.
+                must(/;\s*Secure(?:;|$)/i.test(value)&&/;\s*HttpOnly(?:;|$)/i.test(value),"Session cookie flags");
+                cookie=value.split(";")[0];
+              }
+            }
+            const result=await r.json();
+            return result;
+          }
+          async function login(){
+            const first=await call("initial csrf","/api/v2/auth/csrf",200);
+            csrf=first.data?.csrfToken;
+            must(cookie&&csrf,"Anonymous session missing");
+            const before=cookie;
+            const login=await call("login","/api/v2/auth/login",200,{method:"POST",body:{
+              username:process.env.EXT_BOOTSTRAP_USERNAME,password:process.env.EXT_BOOTSTRAP_PASSWORD}});
+            must(login.data?.session?.activeOrgId===null&&uuid(login.data?.session?.accountId),"Login contract");
+            must(cookie!==before,"Login session not rotated");
+            csrf=login.data?.csrfToken;
+            const orgs=(await call("organizations","/api/v2/orgs",200)).data;
+            must(Array.isArray(orgs)&&orgs.length===1,"Dedicated organization count");
+            const selected=orgs[0];
+            must(selected.slug==="image-smoke-fixture"&&selected.role==="OWNER"&&uuid(selected.id),"Dedicated workspace/role");
+            const prior=cookie;
+            const session=await call("select","/api/v2/session/active-org",200,{method:"POST",body:{organizationId:selected.id}});
+            must(session.data?.activeOrgId===selected.id&&cookie!==prior,"Workspace session rotation");
+            csrf=(await call("refresh csrf","/api/v2/auth/csrf",200)).data?.csrfToken;
+            must(typeof csrf==="string"&&csrf.length>0,"Refreshed CSRF missing");
+            return selected.id;
+          }
+          function form(state){
+            const f=new FormData();
+            f.append("file",new Blob([readFileSync("/probe/fixture.csv")],{type:"text/csv"}),"fixture.csv");
+            if(state){f.append("operationId",state.operation);f.append("previewDigest",state.digest);}
+            return f;
+          }
+          async function commit(base,state){
+            const r=await call("CSV commit/replay",base,201,{method:"POST",body:form(state),
+                headers:{"Idempotency-Key":state.key}});
+            const d=r.data;
+            must(d?.operationId===state.operation&&d.createdCount===2&&Array.isArray(d.resourceIds)&&
+                d.resourceIds.length===2&&d.resourceIds.every(uuid)&&new Set(d.resourceIds).size===2,"Import receipt contract");
+            return d.resourceIds;
+          }
+          async function receipt(base,state){
+            const d=(await call("durable receipt",base+"/"+state.operation,200)).data;
+            must(d?.createdCount===2&&d.operationId===state.operation&&same(d.resourceIds,state.ids),"Durable receipt differs");
+          }
+          async function workload(state){
+            const resources=await call("resource list","/api/resources",200);
+            must(Array.isArray(resources)&&resources.length===2,"Resource list count");
+            const expected=[["CPX CSV storage trays","REUSABLE",3],["CPX CSV sample cards","CONSUMABLE",8]];
+            const rows=expected.map(([name,type,quantity])=>{
+              const row=resources.find(x=>x.name===name);
+              must(row&&Number.isSafeInteger(row.id)&&row.id>0&&state.ids.includes(row.publicId)&&row.type===type&&
+                  row.totalQuantity===quantity&&row.availableQuantity===quantity,"Imported resource quantity/identity");
+              return row;
+            });
+            must(new Set(rows.map(x=>x.id)).size===2,"Distinct imported records");
+            const times=[];
+            async function availability(row){
+              const t=performance.now();
+              const d=await call("availability","/api/resources/"+row.id+"/availability",200);
+              must(d.resourceId===row.id&&d.availableQuantity===row.totalQuantity,"Availability changed");
+              times.push(performance.now()-t);
+            }
+            // Exactly 20 checked requests per phase, concurrency 2; this is a small smoke, not load qualification.
+            for(let i=0;i<10;i++) await Promise.all(rows.map(availability));
+            times.sort((a,b)=>a-b);
+            const p95=Math.round(times[Math.ceil(times.length*.95)-1]);
+            console.log("CAPACITY_AUTH_READ_PHASE="+mode+" COUNT="+times.length+" P95_MS="+p95);
+            must(p95<=4000,"Proposed authenticated read p95 limit unmet");
+          }
+          async function main(){
+            must(mode==="before"||mode==="after","Mode");
+            const org=await login(),base="/api/v2/orgs/"+org+"/resource-imports";
+            let state;
+            if(mode==="before"){
+              const d=(await call("CSV preview",base+"/preview",200,{method:"POST",body:form()})).data;
+              must(d?.valid===true&&d.rowCount===2&&d.validCount===2&&/^[a-f0-9]{64}$/.test(d.normalizedDigest),"CSV preview invalid");
+              state={org,operation:randomUUID(),key:randomBytes(24).toString("hex"),digest:d.normalizedDigest};
+              state.ids=await commit(base,state);
+              await receipt(base,state);
+              must(same(await commit(base,state),state.ids),"Same-operation replay differs");
+              await workload(state);
+              writeFileSync("/probe/state.json",JSON.stringify(state),{mode:0o600,flag:"wx"});
+            }else{
+              state=JSON.parse(readFileSync("/probe/state.json","utf8"));
+              must(org===state.org&&uuid(state.operation)&&Array.isArray(state.ids)&&state.ids.length===2,"Restart state mismatch");
+              await receipt(base,state);
+              must(same(await commit(base,state),state.ids),"Postrestart replay differs");
+              await workload(state);
+            }
+            console.log("CAPACITY_AUTH_REPLAY_"+mode.toUpperCase()+"_COMPLETE");
+          }
+          main().catch(e=>{console.error("CAPACITY_AUTH_FAILURE "+e.message);process.exitCode=1});
+          JS
+            # No private input; credentials are generated only in this owned fixture.
+            docker run --rm --network none --mount "type=bind,source=$work/probe,target=/probe,readonly" "$probe_image" node --check /probe/workload.mjs
+            probe_auth() {
+              docker run --rm --network "container:$db" --env-file "$work/probe.env" \
+                --mount "type=bind,source=$work/probe,target=/probe" "$probe_image" node /probe/workload.mjs "$1"
+            }
+            counts() {
+              sql <<'SQL'
+          USE orgresource_cpx_1a2b3c4d5e6f;
+          SELECT COUNT(*) FROM resource;
+          SELECT COUNT(*) FROM stock_movement;
+          SELECT COUNT(*) FROM cpx_resource_import;
+          SQL
+            }
+            stock_oracle() {
+              test "$(counts)" = "$(printf '2\n2\n1')"
+              result=$(sql <<'SQL'
+          USE orgresource_cpx_1a2b3c4d5e6f;
+          SELECT CONCAT(r.type,':',r.total_quantity,':',COUNT(m.id),':',SUM(m.delta_total),':',SUM(m.delta_issued))
+            FROM resource r JOIN stock_movement m
+              ON m.organization_id=r.organization_id AND m.resource_id=r.id
+            WHERE m.kind='INITIAL'
+            GROUP BY r.id,r.type,r.total_quantity ORDER BY r.type;
+          SELECT created_count FROM cpx_resource_import;
+          SQL
+          )
+              # Sort just the two deterministic resource tuples; MySQL ENUM ordering is irrelevant.
+              test "$(printf '%s\n' "$result" | sort)" = "$(printf '2\nCONSUMABLE:8:1:8:0\nREUSABLE:3:1:3:0' | sort)"
+              echo "CAPACITY_STOCK_RECEIPT_ORACLE=$1"
+            }
+            test "$(counts)" = "$(printf '0\n0\n0')"
+            probe_auth before
+            stock_oracle before
+            sample postauth
+            sample_db postauth
+            test "$(docker inspect "$app" --format '{{.State.Running}} {{.State.OOMKilled}} {{.RestartCount}}')" = 'true false 0'
+            test "$(docker inspect "$db" --format '{{.State.Running}} {{.State.OOMKilled}} {{.RestartCount}}')" = 'true false 0'
+            # Restart the same owned app only. DB remains up, and the same receipt must survive.
+            docker stop --time 30 "$app" >/dev/null
+            test "$(docker inspect "$app" --format '{{.State.Running}} {{.State.OOMKilled}}')" = 'false false'
+            docker start "$app" >/dev/null
+            probe_ready
+            assert_runtime_env
+            assert_runtime_sessions
+            sample restart
+            sample_db restart
+            probe_auth after
+            stock_oracle after
+            sample postrestart
+            sample_db postrestart
+            test "$(docker inspect "$app" --format '{{.State.Running}} {{.State.OOMKilled}} {{.RestartCount}}')" = 'true false 0'
+            test "$(docker inspect "$db" --format '{{.State.Running}} {{.State.OOMKilled}} {{.RestartCount}}')" = 'true false 0'
+            test "$(printf 'SELECT version FROM orgresource_cpx_1a2b3c4d5e6f.flyway_schema_history WHERE success=1 AND version IS NOT NULL ORDER BY installed_rank;\n' | sql | paste -sd ,)" = 1,2,3,4,5,6,7,8,9,10,11
+            assert_runtime_env
+            assert_runtime_sessions
+            echo CAPACITY_AUTHENTICATED_REPLAY_RESTART_COMPLETE
+            echo COMBINED_CAPPED_RUNTIME_ONLY_COMPLETE
+            echo APP_TLS_CAPPED_RUNTIME_COMPLETE
+          fi
+          cleanup
+          app=
+          db=
+          echo ORGRESOURCE_IMAGE_OWNED_CONTAINERS_REMOVED
