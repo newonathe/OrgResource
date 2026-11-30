@@ -22,6 +22,9 @@ Q = chr(96)
 IDENT = re.compile(r"[A-Za-z0-9_]{1,64}\Z")
 CORE = {"department", "project", "resource", "resource_requirement",
         "allocation", "flyway_schema_history"}
+V7_TABLES = CORE | {"organization", "user_account", "local_credential",
+    "account_recovery_code", "membership", "invitation", "ownership_transfer",
+    "idempotency_key", "spring_session", "spring_session_attributes", "audit_event", "stock_movement"}
 CAP = 32 * 1024 * 1024
 
 
@@ -65,6 +68,35 @@ def dump_markers(dump):
             "SYSTEM_SCHEMA_REFUSED")
     require(not create or create == use == {schema}, "UNSUPPORTED_CREATE_DATABASE_HEADER")
     return tables, schema, create
+
+
+def normalized_names(names, mode):
+    require(mode in (0, 1, 2), "UNSUPPORTED_IDENTIFIER_CASE_MODE")
+    for name in names:
+        ident(name)
+    normalized = {name if mode == 0 else name.lower() for name in names}
+    require(len(normalized) == len(names), "IDENTIFIER_CASE_COLLISION")
+    return normalized
+
+
+def table_set_self_test():
+    expected = {"resource", "SPRING_SESSION", "SPRING_SESSION_ATTRIBUTES"}
+    actual = {"resource", "spring_session", "spring_session_attributes"}
+    require(normalized_names(expected, 1) == normalized_names(actual, 1),
+            "SELF_TEST_WINDOWS_CASE_EQUIVALENCE")
+    require(normalized_names(expected, 0) != normalized_names(actual, 0),
+            "SELF_TEST_CASE_SENSITIVE_MISMATCH")
+    require(normalized_names(expected, 1) != normalized_names(actual - {"resource"}, 1),
+            "SELF_TEST_MISSING_TABLE_NOT_DETECTED")
+    require(normalized_names(expected, 1) != normalized_names(actual | {"extra"}, 1),
+            "SELF_TEST_EXTRA_TABLE_NOT_DETECTED")
+    try:
+        normalized_names({"resource", "RESOURCE"}, 1)
+    except Stop as exc:
+        require(str(exc) == "IDENTIFIER_CASE_COLLISION", "SELF_TEST_COLLISION_REASON")
+    else:
+        raise Stop("SELF_TEST_COLLISION_NOT_DETECTED")
+    print("TABLE_CASE_SELF_TEST=PASS", flush=True)
 
 
 def marker_self_test():
@@ -119,7 +151,9 @@ def run():
     require(len(dump) <= CAP, "UNCOMPRESSED_SIZE_LIMIT")
     print("BACKUP_BYTES_VERIFIED=PASS", flush=True)
     marker_self_test()
+    table_set_self_test()
     tables, schema, create = dump_markers(dump)
+    require(normalized_names(tables, 1) == V7_TABLES, "DUMP_V7_TABLE_INVENTORY_MISMATCH")
     print("DUMP_MARKER_PREFLIGHT=PASS", flush=True)
     home = Path(r"C:\Program Files\MySQL\MySQL Server 8.0").resolve(strict=True)
     mysqld, mysql = home / "bin/mysqld.exe", home / "bin/mysql.exe"
@@ -257,14 +291,17 @@ def run():
         stage = "VERIFY_OWNED_SERVER_IDENTITY"
         p = client(control_file, b"SELECT @@server_uuid, @@datadir, @@port, VERSION(), "
                    b"@@bind_address, @@global.local_infile, @@global.event_scheduler, "
-                   b"@@global.partial_revokes;")
+                   b"@@global.partial_revokes, @@lower_case_table_names;")
         require(p.returncode == 0, "SERVER_AUTH_OR_IDENTITY_FAILED")
         fields = p.stdout.decode("utf-8").strip().split("\t")
-        require(len(fields) == 8 and fields[0].lower() == server_uuid
+        require(len(fields) == 9 and fields[0].lower() == server_uuid
                 and Path(fields[1]).resolve() == data_dir.resolve()
                 and fields[2] == str(port) and fields[3] == "8.0.46"
                 and fields[4] == "127.0.0.1" and fields[5] == "0"
                 and fields[6] == "OFF" and fields[7] == "1", "SERVER_IDENTITY_MISMATCH")
+        require(fields[8] == "1", "UNEXPECTED_WINDOWS_IDENTIFIER_CASE_MODE")
+        case_mode = int(fields[8])
+        print("LOWER_CASE_TABLE_NAMES=" + fields[8], flush=True)
         init_file.unlink()
         print("OWNED_LOOPBACK_IDENTITY=PASS", flush=True)
         stage = "VERIFY_RESTORE_ACCOUNT"
@@ -286,7 +323,17 @@ def run():
         stage = "SCHEMA_AND_FLYWAY"
         restored = set(query("SELECT table_name FROM information_schema.tables "
                              "WHERE table_schema=DATABASE() AND table_type='BASE TABLE';"))
-        require(restored == tables, "RESTORED_TABLE_SET_MISMATCH")
+        expected_names = normalized_names(tables, case_mode)
+        actual_names = normalized_names(restored, case_mode)
+        print("RAW_TABLE_SET_MATCH=" + ("YES" if restored == tables else "NO"))
+        print("RESTORED_TABLE_COUNT_OBSERVED=" + str(len(restored)))
+        print("MISSING_EXPECTED_TABLES=" + ",".join(sorted(expected_names - actual_names)))
+        print("UNEXPECTED_TABLE_COUNT=" + str(len(actual_names - expected_names)))
+        require(actual_names == expected_names == V7_TABLES and len(restored) == 18,
+                "RESTORED_TABLE_SET_MISMATCH")
+        # Continue using actual server-returned identifiers, not invented aliases.
+        tables = restored
+        print("WINDOWS_IDENTIFIER_TABLE_SET_MATCH=PASS", flush=True)
         require(query("SELECT COUNT(*) FROM information_schema.tables WHERE "
                       "table_schema=DATABASE() AND table_type<>'BASE TABLE';") == ["0"],
                 "UNEXPECTED_NONBASE_OBJECT")
@@ -326,7 +373,7 @@ def run():
             values = row.split("\t")
             require(len(values) == 6, "FK_METADATA_INVALID")
             child, constraint, col, ref_schema, parent_name, ref_col = values
-            require(ref_schema == schema and child in tables and parent_name in tables,
+            require(ref_schema.lower() == schema.lower() and child in tables and parent_name in tables,
                     "EXTERNAL_FK_REFUSED")
             groups.setdefault((child, constraint, parent_name), []).append((col, ref_col))
         for (child, _, parent_name), pairs in groups.items():
