@@ -1,5 +1,9 @@
 # OrgResource — read first in every project chat
 
+## Latest cross-harness supplement — Report262
+
+[Report262](docs/handoffs/claude-local-execution-2026-11-24/262_CROSS_HARNESS_EFFICIENCY_AND_RESUME_AUDIT.md) supplements Report261 (operational dispatch) and Report260 (technical/authority). Read only this header first; stale phase/launch pointers below are historical where superseded. 0 planned pre-handoff passes. Owner explicitly selects and starts one eligible local executor; no automatic Claude switch, no execution from docs-only checkout, no L06 or hosted/private migration. Preserve actual state and checkpoints, use relevant source ranges and measure usage only when exposed. No guaranteed autonomy/usage savings. Document generation separate; student and independent gates remain open.
+
 ## Latest execution dispatch — Report261
 
 [Report261](docs/handoffs/claude-local-execution-2026-11-24/261_AUTONOMOUS_RESUME_AND_TOKEN_BUDGET_DISPATCH.md) is the current compact autonomous Codex entry point. Read only this header and Report261 first; never load this accumulated history wholesale. It supersedes Report260 dispatch mechanics, not technical scope/authority. Dependency queue, failed-test recovery, checkpoint/resume, budget controls and approval boundaries explicit. 0 planned pre-Codex passes; owner starts eligible local work. No automatic restart, guaranteed completion or expanded authority. Document generation separate; external gates open.

@@ -2600,5 +2600,13 @@
     "report_ref": "c790f19483a796844cdeab38df3365621e81445f",
     "report_blob": "e0e044a496c6cca29dc84f4dda9adfd233a4b257",
     "scope": "DISPATCH_MECHANICS_REFINED_NO_RUNTIME_OR_USAGE_MEASUREMENT"
+  },
+  "pre_final_20261201_cross_harness_audit": {
+    "observed_date": "2026-12-01 PHT",
+    "product_sha": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/262_CROSS_HARNESS_EFFICIENCY_AND_RESUME_AUDIT.md",
+    "report_ref": "642452a62790f8694f6d764608a24e2f58ae2ecb",
+    "report_blob": "575455b474f8c0fae9d228423cd2ecd5c4ce6a7e",
+    "scope": "CROSS_HARNESS_DISPATCH_AUDIT_NO_NATIVE_EXECUTION_OR_TOKEN_MEASUREMENT"
   }
 }

@@ -1,5 +1,9 @@
 # OrgResource — local execution only (handoff branch)
 
+## Latest cross-harness supplement — Report262
+
+[Report262](docs/handoffs/claude-local-execution-2026-11-24/262_CROSS_HARNESS_EFFICIENCY_AND_RESUME_AUDIT.md) supplements Report261 (operational dispatch) and Report260 (technical/authority). Read only this header first; stale phase/launch pointers below are historical where superseded. 0 planned pre-handoff passes. Owner explicitly selects and starts one eligible local executor; no automatic Claude switch, no execution from docs-only checkout, no L06 or hosted/private migration. Preserve actual state and checkpoints, use relevant source ranges and measure usage only when exposed. No guaranteed autonomy/usage savings. Document generation separate; student and independent gates remain open.
+
 > **SUPERSEDING CHECKPOINT (2026-11-25 PHT): CONDITIONAL PREPARATION ONLY — L06 HOLD.** The Report52 launch/resume language and POSIX/WSL recipe below are historical, not current permission. Owner paused Claude pending consolidated handoff. Read live issue #50 and root PROJECT_CONTEXT_START_HERE.md, then graph12 and Reports56–66, especially 59_ORCHESTRATOR_EXECUTION_CONTRACT.md, 61_NEXT_RUN_MANIFEST.json and Report62/64/66. Main exact CI45576702774 verified bounded; local L03 receipt reported and reconciled in Report56, not reason to rerun. Current manifest ready_to_launch_all=false. Do not initiate local execution until the owner explicitly starts the accepted next-run scope; no L06 before corrected accepted harness, private retention/transfer decision and direct owner challenge. No WSL, hosted access, protected edits, new phase, merge or deployment inferred. Preserve historical text below only as provenance.
 
 ## Historical Report52 snapshot (superseded for execution)
