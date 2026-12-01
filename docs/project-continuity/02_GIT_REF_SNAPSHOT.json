@@ -2662,5 +2662,17 @@
     "candidate_custody_run": 46612172515,
     "candidate_platform_manifest": "sha256:a41001ebacc8180f4e60ed4f68588de924ec984c3f2f91358ccad3c7fe99fd2e",
     "scope": "READ_ONLY_CONTROL_PLANE_AND_VERIFIED_PRIVATE_CANDIDATE_OCI"
+  },
+  "hosted_h2_and_recovery_decision": {
+    "observed_date": "2026-12-01 PHT",
+    "product_sha": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "active_staging_source": "32a4687bd745bfd37b547867e5a72ae1ea623794",
+    "handoff_parent": "6d0b6a240f4b17250bc0e7e8d65b776e107d7ce1",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/268_HOSTED_H2_AND_RECOVERY_DECISION.md",
+    "report_blob": "b24138f0e154e5eb0278c54716709ae2c43c10cb",
+    "candidate_custody_ci_ref": "f3aea2aa649f921efd1ff3a9e36cc4b1e23e146e",
+    "candidate_custody_run": 46612172515,
+    "fixture_migration_ref": "b22dc7b38cb64e2aa6d681aa5f50a08664c70cc9",
+    "scope": "VERIFIED_HOSTED_H2_AND_SCOPED_ACCOUNT_CLEANUP_NO_BUSINESS_DATA_MUTATION"
   }
 }

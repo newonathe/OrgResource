@@ -5713,5 +5713,29 @@
       "Immutable prior image and fresh V7 recovery verification",
       "Independently reviewed hosted migration and separately approved H3–H5"
     ]
+  },
+  "hosted_h2_and_recovery_decision": {
+    "date": "2026-12-01 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/268_HOSTED_H2_AND_RECOVERY_DECISION.md",
+    "blob": "b24138f0e154e5eb0278c54716709ae2c43c10cb",
+    "product": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "state": "BLOCKED",
+    "tasks": [
+      "ACD214-08",
+      "ACD214-10",
+      "ACD214-11"
+    ],
+    "next": "Recover exact staging image with already approved scoped token, and await qualified durable private recovery within authorized cost. H3-H5 and independent live acceptance remain gated.",
+    "verified": [
+      "Hosted TLS 1.3 scoped H2 verified V7 schema and runtime settings",
+      "Temporary reader removed and absence verified",
+      "Independent final source review and isolated MySQL migration helper acceptance"
+    ],
+    "open": [
+      "Exact deployed rollback registry image and verified old-app V7 restart",
+      "Project-specific zero-cost durable target or separately approved funding and recovery trial",
+      "Managed-settings capacity qualification and target-sealed migration review",
+      "Authorized H3-H5 and independent hosted acceptance"
+    ]
   }
 }

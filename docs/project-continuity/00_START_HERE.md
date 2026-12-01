@@ -1,5 +1,9 @@
 # OrgResource — universal project context entry point
 
+## Latest execution receipt — Report268
+
+[Report268](../handoffs/claude-local-execution-2026-11-24/268_HOSTED_H2_AND_RECOVERY_DECISION.md) verifies hosted H2 and temporary reader cleanup. Continue the already authorized scoped staging image copy when a compliant token is available. Durable recovery and H3–H5 still require accepted gates and separate authority.
+
 ## Latest execution receipt — Report267
 
 [Report267](../handoffs/claude-local-execution-2026-11-24/267_CANDIDATE_IMAGE_AND_HOSTED_QUALIFICATION.md) verifies private candidate image custody and current staging. Hosted H2 requires a verified existing SELECT-only identity with TLS. H3–H5 require a qualified zero-cost durable private recovery target and separate gates.

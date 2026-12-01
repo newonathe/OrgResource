@@ -769,3 +769,7 @@ Owner requests consolidated remaining technical execution. Supersede Report264 s
 ## PC-20261201-337 — Hosted H2 authorization and durable recovery evidence
 
 Owner billing evidence and the reset amendment supersede earlier generic permission requests. H2 may use an existing verified SELECT-only account with verified TLS server identity. Project-specific zero-cost standalone storage remains unverified, so the spare service is a candidate pending entitlement evidence. The product's fictional migration guard remains intact. H3–H5 still need explicitly approved operations and independent recovery evidence. See [Report267](../handoffs/claude-local-execution-2026-11-24/267_CANDIDATE_IMAGE_AND_HOSTED_QUALIFICATION.md).
+
+## PC-20261201-338 — Hosted H2 and recovery boundary
+
+Owner approved two $0 credential actions. H2 passed through a temporary TLS-only metadata reader and verified removal. Existing Northflank session could not supply a project-scoped registry token. Owner form shows $0.90/month storage at 6 GB before adjustments. No cost-qualified durable recovery target or spending authority exists. Keep cutover blocked. See [Report268](../handoffs/claude-local-execution-2026-11-24/268_HOSTED_H2_AND_RECOVERY_DECISION.md).
