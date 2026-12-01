@@ -2697,5 +2697,16 @@
     "candidate_custody_ci_ref": "f3aea2aa649f921efd1ff3a9e36cc4b1e23e146e",
     "candidate_custody_run": 46612172515,
     "scope": "FULL_CANDIDATE_INTERIM_QUALIFICATION_NO_HOSTED_MUTATION"
+  },
+  "recipient_isolation_and_candidate_delivery": {
+    "observed_date": "2026-12-01 PHT",
+    "product_sha": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "active_staging_source": "32a4687bd745bfd37b547867e5a72ae1ea623794",
+    "handoff_parent": "7f8bde453773d3403dc75b5e610b1535a402cd8e",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/271_RECIPIENT_ISOLATION_AND_ZERO_COST_DELIVERY.md",
+    "report_blob": "cdb35a4529656d9090a66e59c5353c9b4d2faf0a",
+    "candidate_custody_ci_ref": "f3aea2aa649f921efd1ff3a9e36cc4b1e23e146e",
+    "candidate_custody_run": 46612172515,
+    "scope": "RECIPIENT_ONLY_CHANGE_AND_DELIVERY_GATES"
   }
 }

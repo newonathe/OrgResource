@@ -7679,5 +7679,35 @@
       "T16_CLAUDE_RESEARCH_AND_HANDOFF",
       "T18_QUALITY_AND_GOVERNANCE"
     ]
+  },
+  "recipient_isolation_and_candidate_delivery": {
+    "date": "2026-12-01 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/271_RECIPIENT_ISOLATION_AND_ZERO_COST_DELIVERY.md",
+    "blob": "cdb35a4529656d9090a66e59c5353c9b4d2faf0a",
+    "product": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "state": "BLOCKED",
+    "tasks": [
+      "ACD214-08",
+      "ACD214-10",
+      "ACD214-11"
+    ],
+    "next": "Reuse restricted legacy secret group, retained OCI and reviewed local bootstrap. Use a supported private image route only with verified $0 account coverage and satisfied shared-addon gates. Preserve the live V7 service and independent H3–H5 requirements.",
+    "verified": [
+      "Recipient-only patch applied and authenticated readback preserves intended service and job",
+      "Build-specific pull command correlated to exact active staging build, no denied retry",
+      "Exact source and Dockerfile verified, current and historical billing readback bounded",
+      "Documented $0 private GHCR storage and bandwidth, missing Packages scope verified"
+    ],
+    "open": [
+      "Exact old registry path confirmed, prior scoped refusal still prevents rollback bytes",
+      "Northflank account $0 incremental import or build coverage unverified, external registry Packages access unavailable",
+      "Hosted isolated candidate schema/TLS/grant/capacity checks, runtime and hosted functionality pending",
+      "Original private durable recovery is unqualified and H4/H5 remain dependent"
+    ],
+    "topic_ids": [
+      "T12_HOSTING_AND_SYNTHETIC_DATA",
+      "T16_CLAUDE_RESEARCH_AND_HANDOFF",
+      "T18_QUALITY_AND_GOVERNANCE"
+    ]
   }
 }

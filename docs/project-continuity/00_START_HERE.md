@@ -1,5 +1,9 @@
 # OrgResource — universal project context entry point
 
+## Latest execution receipt — Report271
+
+[Report271](../handoffs/claude-local-execution-2026-11-24/271_RECIPIENT_ISOLATION_AND_ZERO_COST_DELIVERY.md) verifies the live recipient-only credential isolation and staging build pull mapping. Candidate delivery remains gated by $0 evidence and scoped access. Full hosted acceptance and independent recovery remain open.
+
 ## Latest execution receipt — Report270
 
 [Report270](../handoffs/claude-local-execution-2026-11-24/270_SEPARATE_FULL_CANDIDATE_QUALIFICATION.md) verifies fresh local full-candidate bootstrap and the hosted secret-isolation blocker. Exact old build pull instructions, account-specific $0 and gated authority are pending. The complete hosted and production objectives remain in force.
