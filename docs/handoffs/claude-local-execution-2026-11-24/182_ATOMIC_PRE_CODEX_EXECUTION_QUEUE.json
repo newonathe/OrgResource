@@ -1,0 +1,1574 @@
+{
+  "schema": "orgresource.advisory.pre-codex.atomic-queue.v1",
+  "date": "2026-11-29 PHT",
+  "authority": "Report181 and owner request for atomic tasks; existing Report124/180; canonical graph unchanged",
+  "intake": "091f997d041b58e595605603abf509c96a426f33",
+  "counts": {
+    "CHAT_GITHUB_SOURCE": 54,
+    "CHAT_GITHUB_GUARDED_CI": 12,
+    "CHAT_ARTIFACT_RUNTIME_CONDITIONAL": 3
+  },
+  "tasks": [
+    {
+      "id": "I01",
+      "group": "I",
+      "title": "Compare exact live main and PR58/59/60 ancestry and file inventory",
+      "depends_on": [],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Verified shared base and per-file delta; recheck live heads before write.",
+      "canonical": [
+        "R00",
+        "R09"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+        "blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
+        "scope": "Exact source and deterministic comparison"
+      }
+    },
+    {
+      "id": "I02",
+      "group": "I",
+      "title": "Compare all overlapping verification workflow hunks",
+      "depends_on": [
+        "I01"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "PR58 outage and PR59 guard compatibility, exact conflict map and no weakened checks.",
+      "canonical": [
+        "R00",
+        "R09"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+        "blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
+        "scope": "Exact source and deterministic comparison"
+      }
+    },
+    {
+      "id": "I03",
+      "group": "I",
+      "title": "Compare PR59/60 migration-package guard implementations",
+      "depends_on": [
+        "I01"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Unique vs duplicate functions/tests; adopt only justified changes.",
+      "canonical": [
+        "R00",
+        "R09"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+        "blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
+        "scope": "Exact source and deterministic comparison"
+      }
+    },
+    {
+      "id": "I04",
+      "group": "I",
+      "title": "Verify protected Course A blobs and V1–V7 across candidate inputs",
+      "depends_on": [
+        "I01"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Exact path/blob equality and refusal on unauthorized changes.",
+      "canonical": [
+        "R00",
+        "R09"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+        "blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
+        "scope": "Exact source and deterministic comparison"
+      }
+    },
+    {
+      "id": "I05",
+      "group": "I",
+      "title": "Inspect transitive dependencies and AGENTS/quality rules for combined changes",
+      "depends_on": [
+        "I02",
+        "I03",
+        "I04"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Bounded reviewed source and test plan, no harness mixing.",
+      "canonical": [
+        "R00",
+        "R09"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+        "blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
+        "scope": "Scoped integration review plus exact prior evidence; not independent review"
+      }
+    },
+    {
+      "id": "I06",
+      "group": "I",
+      "title": "Create minimal combined verification/packaging feature candidate",
+      "depends_on": [
+        "I05"
+      ],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "New dedicated branch/draft PR, expected-base and non-force, no main merge.",
+      "canonical": [
+        "R00",
+        "R09"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+        "blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
+        "scope": "Remote draft PR61 candidate created; runtime not accepted"
+      }
+    },
+    {
+      "id": "I07",
+      "group": "I",
+      "title": "Run focused migration/package and guard regressions on combined candidate",
+      "depends_on": [
+        "I06"
+      ],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Actual exact-head CI results including refusal cases, not staged assertions.",
+      "canonical": [
+        "R00",
+        "R09"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md",
+        "blob": "544cc90eb1a0033b43a211516a4d936c72332808",
+        "scope": "Actual exact-head Windows guard success; full owner native package not run"
+      }
+    },
+    {
+      "id": "I08",
+      "group": "I",
+      "title": "Run combined Java8/Java21/MySQL/React/Newman/Playwright acceptance",
+      "depends_on": [
+        "I07"
+      ],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Actual required jobs, exact source, real isolated DB, failures/cleanup; no unnecessary repeat.",
+      "canonical": [
+        "R00",
+        "R09"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/185_COMBINED_TERMINAL_RECEIPT_AND_A_REPOSITORY_CATALOG.md",
+        "blob": "be57c6da56cf188ad03d2e717fd1364e3b3c59cb",
+        "scope": "Actual terminal combined four-job receipt, no merge/release/native approval",
+        "sha": "677e98f01e6d067350c1198790210925b2bb1e6f",
+        "run": 46176848139
+      }
+    },
+    {
+      "id": "I09",
+      "group": "I",
+      "title": "Review candidate diff and resolve observed failures",
+      "depends_on": [
+        "I07",
+        "I08"
+      ],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Smallest necessary correction with focused retest; protected source invariant.",
+      "canonical": [
+        "R00",
+        "R09"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/185_COMBINED_TERMINAL_RECEIPT_AND_A_REPOSITORY_CATALOG.md",
+        "blob": "be57c6da56cf188ad03d2e717fd1364e3b3c59cb",
+        "scope": "Exact nine-path scope, no observed failure requiring correction; prior semantic review reused",
+        "sha": "677e98f01e6d067350c1198790210925b2bb1e6f",
+        "run": 46176848139
+      }
+    },
+    {
+      "id": "I10",
+      "group": "I",
+      "title": "Record accepted bounded integration pin and supersession map",
+      "depends_on": [
+        "I09"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Exact commit/run/jobs and residual limits; no release/merge approval.",
+      "canonical": [
+        "R00",
+        "R09"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/185_COMBINED_TERMINAL_RECEIPT_AND_A_REPOSITORY_CATALOG.md",
+        "blob": "be57c6da56cf188ad03d2e717fd1364e3b3c59cb",
+        "scope": "Actual terminal combined four-job receipt, no merge/release/native approval",
+        "sha": "677e98f01e6d067350c1198790210925b2bb1e6f",
+        "run": 46176848139
+      }
+    },
+    {
+      "id": "A01",
+      "group": "A",
+      "title": "Reconcile assignment, syllabus and original proposal into requirement rows",
+      "depends_on": [],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Actual source pages and terminology, required vs optional vs interpretation; no invented requirements.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+        "blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
+        "scope": "Source authority and format checklist; actual Canvas not verified"
+      }
+    },
+    {
+      "id": "A02",
+      "group": "A",
+      "title": "Map original lecture slides, lab instructions/examples and available transcript text to relevant concepts",
+      "depends_on": [
+        "A01"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Reuse prior course corpus; targeted original-source verification, distinguish unreviewed video.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md",
+        "blob": "544cc90eb1a0033b43a211516a4d936c72332808",
+        "scope": "12 original deck extracted texts, lab source excerpts and targeted ASR; not full video/visual/archive audit"
+      }
+    },
+    {
+      "id": "A03",
+      "group": "A",
+      "title": "Reconcile every CLO1–10 against exact Course A mechanisms",
+      "depends_on": [
+        "A01",
+        "A02"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Concrete source/function and demo/evidence/gap per outcome.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md",
+        "blob": "544cc90eb1a0033b43a211516a4d936c72332808",
+        "scope": "CLO1–10 exact A source and evidence mapping; local/student gates open"
+      }
+    },
+    {
+      "id": "A04",
+      "group": "A",
+      "title": "Reconcile exact C routes and features with course concepts",
+      "depends_on": [
+        "A03"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Actual live route/source inventory, core relevance vs beyond-course extension; no proposed features presented as delivered.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/186_PROPOSAL_AND_EXTENDED_ROUTE_CROSSWALK.md",
+        "blob": "4a7473ca531bb5e3154f76c85b8bdacc896f1c22",
+        "scope": "93 unique source routes, 15 registered resources, pedagogical classification CSV"
+      }
+    },
+    {
+      "id": "A05",
+      "group": "A",
+      "title": "Map original proposal operation and model differences",
+      "depends_on": [
+        "A03"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "25 original vs A28, current fields/rules and C differences; source-supported.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/186_PROPOSAL_AND_EXTENDED_ROUTE_CROSSWALK.md",
+        "blob": "4a7473ca531bb5e3154f76c85b8bdacc896f1c22",
+        "scope": "25 proposal to A28, C compatibility and actual field/rule differences; detailed G04/G07/G11 separate"
+      }
+    },
+    {
+      "id": "A06",
+      "group": "A",
+      "title": "Resolve written rubric and delivery requirement checklist",
+      "depends_on": [
+        "A01"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Printed deadline, actual video/COA/peer/UI conditions, Canvas/Twilio interpretation unverified.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/183_INTEGRATION_CANDIDATE_AND_COURSE_EXPORT_CONTRACT.md",
+        "blob": "63f5f8d917d42228f2d9184e4573e46e213d71a7",
+        "scope": "Source authority and format checklist; actual Canvas not verified"
+      }
+    },
+    {
+      "id": "A07",
+      "group": "A",
+      "title": "Produce one crosswalk for guide/demo/software",
+      "depends_on": [
+        "A04",
+        "A05",
+        "A06"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Every applicable course concept traceable to file, operation, proof and demo scene.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/187_SETUP_DATA_DICTIONARY_AND_ACADEMIC_TRACEABILITY.md",
+        "blob": "19fbca5890933db4d82fda5672960b04277af023",
+        "scope": "CLO1–10 and assignment to exact source, operation, receipt, guide/demo/software routing"
+      }
+    },
+    {
+      "id": "S01",
+      "group": "S",
+      "title": "Inventory exact buildable A and C source trees",
+      "depends_on": [
+        "I04",
+        "A03"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Module/file types, build entrypoints, IDE and runtime dependencies; actual tree not invented.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/184_COURSE_SOURCE_MAP_AND_COMBINED_PARTIAL_CI_RECEIPTS.md",
+        "blob": "544cc90eb1a0033b43a211516a4d936c72332808",
+        "scope": "Exact tracked module inventory docs/handoffs/claude-local-execution-2026-11-24/184_BUILDABLE_SOURCE_INVENTORY.json"
+      }
+    },
+    {
+      "id": "S02",
+      "group": "S",
+      "title": "Define course-first navigable layout and separate edition boundaries",
+      "depends_on": [
+        "S01",
+        "A07"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "One software folder, explicit starting path, no package rename or shared DB.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/187_SETUP_DATA_DICTIONARY_AND_ACADEMIC_TRACEABILITY.md",
+        "blob": "19fbca5890933db4d82fda5672960b04277af023",
+        "scope": "Proposed separate edition navigation and layout preserving module paths; artifact not built"
+      }
+    },
+    {
+      "id": "S03",
+      "group": "S",
+      "title": "Produce allowlist/exclusion manifest with required assets",
+      "depends_on": [
+        "S02"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Source/build/DB/IDE/UI/Postman/simulator/launcher/test assets and required notices; private/internal material excluded.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/189_PROFESSOR_SOFTWARE_PROJECTION_AND_COMMENT_AUDIT.md",
+        "blob": "9f2e9eb9180649bdb882375b0cc94b07b72f7a0a",
+        "scope": "Exact recursive tree dispositions and selected dependency review; candidate manifest, no build or rights clearance"
+      }
+    },
+    {
+      "id": "S04",
+      "group": "S",
+      "title": "Classify source comments by optional, functional, licensed and protected",
+      "depends_on": [
+        "S01"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Language-aware sample/actual findings; no frozen or third-party edits, no attribution removal.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/189_PROFESSOR_SOFTWARE_PROJECTION_AND_COMMENT_AUDIT.md",
+        "blob": "9f2e9eb9180649bdb882375b0cc94b07b72f7a0a",
+        "scope": "Language-aware actual comment and directive samples; conservative preservation, no edits; full lexical audit not claimed"
+      }
+    },
+    {
+      "id": "S05",
+      "group": "S",
+      "title": "Prepare permitted clean presentation projection and packaging checks",
+      "depends_on": [
+        "S03",
+        "S04",
+        "I10"
+      ],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Exact source trace, three-item layout candidate, required notices preserved, no final distribution.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/196_EPHEMERAL_PROJECTION_ARCHIVE_RECEIPT.md",
+        "blob": "28ddb465af0b576d5803708ead78b829ee4c48dc",
+        "scope": "Actual ephemeral CI projection/archive; 291 bytes/modes,12 refusals and cleanup",
+        "run": 46189852594,
+        "job": 141117931461,
+        "sha": "c9b85bc7ef77521429b1b568980b4ee938cc6c6f"
+      }
+    },
+    {
+      "id": "S06",
+      "group": "S",
+      "title": "Validate package manifest, zip path/duplicate/member safety and source hashes",
+      "depends_on": [
+        "S05"
+      ],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Actual archive or verified candidate inspection, no protected-content mutation.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/196_EPHEMERAL_PROJECTION_ARCHIVE_RECEIPT.md",
+        "blob": "28ddb465af0b576d5803708ead78b829ee4c48dc",
+        "scope": "Actual ephemeral CI projection/archive; 291 bytes/modes,12 refusals and cleanup",
+        "run": 46189852594,
+        "job": 141117931461,
+        "sha": "c9b85bc7ef77521429b1b568980b4ee938cc6c6f"
+      }
+    },
+    {
+      "id": "S07",
+      "group": "S",
+      "title": "Check clean A and C build and executable smoke from packaged candidate",
+      "depends_on": [
+        "S06"
+      ],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Guarded actual runtime tests, distinct DBs/JDKs, no local Windows acceptance inference.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/199_EXTRACTED_EDITION_BUILD_AND_RUNTIME_SMOKE_RECEIPT.md",
+        "blob": "d45e33027167e4d2a8f089864403d0c0bb204d01",
+        "scope": "Actual exact extracted builds, served UI bytes, isolated MySQL HTTP smoke, C explicit bootstrap/auth/7 migrations, cleanup; not full regression",
+        "run": 46190773330,
+        "jobs": [
+          141120810391,
+          141120809980
+        ],
+        "sha": "a63151498e3be70e77499998f2dcdd6f526a9082"
+      }
+    },
+    {
+      "id": "S08",
+      "group": "S",
+      "title": "Reconcile actual package tree with guide path map",
+      "depends_on": [
+        "S07",
+        "G01"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "All documented paths exist in candidate; final rights/native acceptance still separate.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/200_PACKAGE_PATH_RECONCILIATION_AND_AUTOMATIC_RECEIPTS.md",
+        "blob": "7c3280695064dd72e7215f64fe27274992f0228c",
+        "scope": "42 edition-specific path checks,54 explicit path forms classified, A28/C93/40 shots retained; actual previous projection/build receipts; no retained final artifact"
+      }
+    },
+    {
+      "id": "G01",
+      "group": "G",
+      "title": "Write quick start and actual folder/navigation map",
+      "depends_on": [
+        "S03"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Exact candidate paths, course-compatible start and extension distinction.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/190_BUSINESS_RULES_DEMONSTRATION_FIXTURE_AND_QUICK_START.md",
+        "blob": "405b4bc35298073a3ad252c7223215f1b03cf343",
+        "scope": "Exact manifest candidate folder navigation, edition boundaries and startup sequence; no materialized package"
+      }
+    },
+    {
+      "id": "G02",
+      "group": "G",
+      "title": "Write installation, dependency, Eclipse import, startup and shutdown instructions",
+      "depends_on": [
+        "S01"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Actual scripts and configs; mark local/IDE commands unverified if no receipt.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/187_SETUP_DATA_DICTIONARY_AND_ACADEMIC_TRACEABILITY.md",
+        "blob": "19fbca5890933db4d82fda5672960b04277af023",
+        "scope": "Source-derived setup/build/import/start/stop manuscript; native IDE/launcher not executed"
+      }
+    },
+    {
+      "id": "G03",
+      "group": "G",
+      "title": "Write architecture and one controller-to-database request trace",
+      "depends_on": [
+        "A07",
+        "S01"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Actual class/method chain, Jersey registration, JSON and Autowired; course terminology.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/187_SETUP_DATA_DICTIONARY_AND_ACADEMIC_TRACEABILITY.md",
+        "blob": "19fbca5890933db4d82fda5672960b04277af023",
+        "scope": "Exact A requirement create/read controller/component/repository/DTO trace; new demo not run"
+      }
+    },
+    {
+      "id": "G04",
+      "group": "G",
+      "title": "Build A five-entity ERD and complete data dictionary",
+      "depends_on": [
+        "A05"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Actual fields, Java types, nullable/unique/FK, cardinality and derived values.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/187_SETUP_DATA_DICTIONARY_AND_ACADEMIC_TRACEABILITY.md",
+        "blob": "19fbca5890933db4d82fda5672960b04277af023",
+        "scope": "All five frozen entities and 37 mapped fields, four FKs, enum and derived field inventory; physical SQL schema not newly inspected"
+      }
+    },
+    {
+      "id": "G05",
+      "group": "G",
+      "title": "Build A repository/query/JPQL catalog",
+      "depends_on": [
+        "A03"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "All custom method signatures, inputs, purpose, actual predicates; no invented query.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/185_COMBINED_TERMINAL_RECEIPT_AND_A_REPOSITORY_CATALOG.md",
+        "blob": "be57c6da56cf188ad03d2e717fd1364e3b3c59cb",
+        "scope": "All five frozen A repositories, 28 custom declarations; full source",
+        "sha": "7f8c0746da18fd54b47f430ac1435ac36e605d67"
+      }
+    },
+    {
+      "id": "G06",
+      "group": "G",
+      "title": "Write A28 operation reference",
+      "depends_on": [
+        "A05",
+        "G03"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Each method/URL/body/filter/output/error/delegated method; verified source and Postman mapping.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/188_COURSE_A_API_SCHEDULING_IMAGE_AND_DEBUG_GUIDE.md",
+        "blob": "84147fa79fefeb696fcb97b26d7b416b7b2da212",
+        "scope": "All 28 actual controller/DTO/Postman operation mappings and error boundaries"
+      }
+    },
+    {
+      "id": "G07",
+      "group": "G",
+      "title": "Write component and business-rule reference",
+      "depends_on": [
+        "G04",
+        "G05",
+        "G06"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Important method steps, transactions, stock math, lifecycle/guards, expiry/consent.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/190_BUSINESS_RULES_DEMONSTRATION_FIXTURE_AND_QUICK_START.md",
+        "blob": "405b4bc35298073a3ad252c7223215f1b03cf343",
+        "scope": "Actual component methods, transaction/locking/stock/lifecycle and guard rules, exact prior CI results"
+      }
+    },
+    {
+      "id": "G08",
+      "group": "G",
+      "title": "Write scheduler, Retrofit/Gson and Twilio-compatible workflow",
+      "depends_on": [
+        "A03",
+        "G03"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Actual configuration, local call, response/outcome and no live delivery claim.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/188_COURSE_A_API_SCHEDULING_IMAGE_AND_DEBUG_GUIDE.md",
+        "blob": "84147fa79fefeb696fcb97b26d7b416b7b2da212",
+        "scope": "Actual scheduler/Retrofit/Gson/consent workflow; protocol test versus mocked lifecycle distinguished; standalone simulator unverified"
+      }
+    },
+    {
+      "id": "G09",
+      "group": "G",
+      "title": "Write image HTTP and persistence workflow",
+      "depends_on": [
+        "A03",
+        "G04"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Actual media/body/storage/retrieval/validation, no invented UI upload.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/188_COURSE_A_API_SCHEDULING_IMAGE_AND_DEBUG_GUIDE.md",
+        "blob": "84147fa79fefeb696fcb97b26d7b416b7b2da212",
+        "scope": "Actual bounded multipart, BLOB persistence and binary retrieval/hash verification workflow"
+      }
+    },
+    {
+      "id": "G10",
+      "group": "G",
+      "title": "Write complete UI navigation and practical workflow",
+      "depends_on": [
+        "A04",
+        "G07"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Actual screens/actions and state, separate A/C; screenshots only actual.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/192_UI_NAVIGATION_CRUD_AND_IMAGE_DEMONSTRATION.md",
+        "blob": "5d7f84d19f9ea166634d3abbe7c854fb5c6bbc0e",
+        "scope": "A and C actual routed pages, shell, controls, role gates and receipt workflows; source-only, no fresh UI run"
+      }
+    },
+    {
+      "id": "G11",
+      "group": "G",
+      "title": "Write C extension reference and instructor-facing endpoint coverage",
+      "depends_on": [
+        "A04"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Actual C entities/routes/auth/roles and limits; all relevant API calls defined, safe operator exclusion.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/193_EXTENDED_C_ENDPOINT_CONTRACTS_AND_POSTMAN_EVALUATION.md",
+        "blob": "617ddcc07ba81061f6b2f4976401e8666e42ba3a",
+        "scope": "All 93 exact method/path contracts grouped with request/response, role/scope, cursor and version semantics; source bounded, independent authorization review pending"
+      }
+    },
+    {
+      "id": "G12",
+      "group": "G",
+      "title": "Write safe Postman setup, ordered evaluation and fixtures",
+      "depends_on": [
+        "G06",
+        "G11"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Variable values/IDs from actual replies, correct GET/POST and C differences; real collection paths.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/193_EXTENDED_C_ENDPOINT_CONTRACTS_AND_POSTMAN_EVALUATION.md",
+        "blob": "617ddcc07ba81061f6b2f4976401e8666e42ba3a",
+        "scope": "Actual C48+12 ordered request collections, variable and session setup, safe A/C separation and prior Newman receipts; no new execution"
+      }
+    },
+    {
+      "id": "G13",
+      "group": "G",
+      "title": "Write database verification, breakpoint/debug and restart walkthrough",
+      "depends_on": [
+        "G02",
+        "G03",
+        "G05"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Read-only SQL, exact breakpoint and expected observed state; native/manual checks labelled.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/188_COURSE_A_API_SCHEDULING_IMAGE_AND_DEBUG_GUIDE.md",
+        "blob": "84147fa79fefeb696fcb97b26d7b416b7b2da212",
+        "scope": "Read-only DB/debug/restart manuscript; local execution not observed"
+      }
+    },
+    {
+      "id": "G14",
+      "group": "G",
+      "title": "Write troubleshooting and honest limitations/acknowledgment instructions",
+      "depends_on": [
+        "G02",
+        "G08",
+        "G09",
+        "G11"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Known errors and safe fixes; no fictitious student certification.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md",
+        "blob": "f75c54fc4cc029cc8cdfa944f03a553ac7fae1f4",
+        "scope": "Troubleshooting/limitations/authorship instructions, explicit remaining gates"
+      }
+    },
+    {
+      "id": "G15",
+      "group": "G",
+      "title": "Assemble one complete guide manuscript and editorial cross-check",
+      "depends_on": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "All applicable items covered, consistent vocabulary, no textbook filler or internal research.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/195_COMPLETE_GUIDE_ASSEMBLY_AND_EDITORIAL_CHECK.md",
+        "blob": "0d11acfb5c2a225a49e3baa4ed538d77ab6d8cf3",
+        "scope": "Source-bound assembled manuscript; 14 sections, A28/C93 deterministic coverage; no render"
+      }
+    },
+    {
+      "id": "G16",
+      "group": "G",
+      "title": "Render searchable guide PDF with bookmarks/TOC/legible diagrams",
+      "depends_on": [
+        "G15",
+        "S08"
+      ],
+      "executor": "CHAT_ARTIFACT_RUNTIME_CONDITIONAL",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Actual file rendered and page-inspected if runtime available; otherwise manuscript ready, rendering blocked.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/210_CODEX_NATIVE_ARTIFACT_AND_CONTAINER_RECEIPT.md",
+        "blob": "49ea4d9523f9a2328db030080881fb6972f3ec1f",
+        "scope": "Actual searchable 34-page PDF, all-page render review, 19 section bookmarks and internal TOC links, 308 body rows and ERD. Internal candidate."
+      }
+    },
+    {
+      "id": "D01",
+      "group": "D",
+      "title": "Choose one coherent fictional E2E scenario and valid date-state fixture",
+      "depends_on": [
+        "A07",
+        "G07"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Actual project timing and IDs, stock/shortage expected values; avoid future-create/immediate-issue flaw.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/190_BUSINESS_RULES_DEMONSTRATION_FIXTURE_AND_QUICK_START.md",
+        "blob": "405b4bc35298073a3ad252c7223215f1b03cf343",
+        "scope": "Coherent proposed fictional scenario; 11 computed state rows, active-period and negative fixtures; no rehearsal"
+      }
+    },
+    {
+      "id": "D02",
+      "group": "D",
+      "title": "Write Eclipse/project/dependency/startup/debug scene",
+      "depends_on": [
+        "D01",
+        "G02",
+        "G13"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Exact screen/action/narration/expected observation; course concepts shown without CLO recitation.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/191_COURSE_DEMONSTRATION_SCENES_AND_CONTINUITY_RECONCILIATION.md",
+        "blob": "c6159f759dd98291507beac0510db7fe2e60b2e1",
+        "scope": "Eclipse/import/build/startup/debug/restart scene, actual source and expected observations; no native rehearsal"
+      }
+    },
+    {
+      "id": "D03",
+      "group": "D",
+      "title": "Write entity/cardinality/MySQL and repository/JPQL scene",
+      "depends_on": [
+        "D01",
+        "G04",
+        "G05"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Actual files, tables, relations and query results.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/191_COURSE_DEMONSTRATION_SCENES_AND_CONTINUITY_RECONCILIATION.md",
+        "blob": "c6159f759dd98291507beac0510db7fe2e60b2e1",
+        "scope": "Entity/cardinality/MySQL/repository/JPQL scene with source-linked stock/coverage observations; no new execution"
+      }
+    },
+    {
+      "id": "D04",
+      "group": "D",
+      "title": "Write controller/component/JSON/Postman/validation scene",
+      "depends_on": [
+        "D01",
+        "G03",
+        "G06",
+        "G12"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Real request/response, Autowired boundary and invalid input refusal.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md",
+        "blob": "f75c54fc4cc029cc8cdfa944f03a553ac7fae1f4",
+        "scope": "Five request/validation/JSON/Postman scene shots, exact source; rehearsal pending"
+      }
+    },
+    {
+      "id": "D05",
+      "group": "D",
+      "title": "Write CRUD, reusable and consumable lifecycle scene",
+      "depends_on": [
+        "D01",
+        "G07",
+        "G10"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "All five domains, physical eligible delete/refusal, exact stock/coverage and persistence.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/192_UI_NAVIGATION_CRUD_AND_IMAGE_DEMONSTRATION.md",
+        "blob": "5d7f84d19f9ea166634d3abbe7c854fb5c6bbc0e",
+        "scope": "Eight CRUD/lifecycle shots aligned to actual UI and 11 calculated state rows; rehearsal pending"
+      }
+    },
+    {
+      "id": "D06",
+      "group": "D",
+      "title": "Write scheduling and actual external HTTP scene",
+      "depends_on": [
+        "D01",
+        "G08"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Safe simulator/protocol, scheduled outcome/consent, no handset-delivery claim.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/191_COURSE_DEMONSTRATION_SCENES_AND_CONTINUITY_RECONCILIATION.md",
+        "blob": "c6159f759dd98291507beac0510db7fe2e60b2e1",
+        "scope": "Scheduling/actual loopback HTTP test scene and separate mock lifecycle evidence; no real SMS or standalone integration proof"
+      }
+    },
+    {
+      "id": "D07",
+      "group": "D",
+      "title": "Write image upload/store/serve and UI scene",
+      "depends_on": [
+        "D01",
+        "G09",
+        "G10"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Actual bytes/media, visible UI operation; no invented screenshot.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/192_UI_NAVIGATION_CRUD_AND_IMAGE_DEMONSTRATION.md",
+        "blob": "5d7f84d19f9ea166634d3abbe7c854fb5c6bbc0e",
+        "scope": "Six image demonstration shots, A Postman and separate C image UI; prior HTTP evidence, no footage"
+      }
+    },
+    {
+      "id": "D08",
+      "group": "D",
+      "title": "Write brief C extension and E2E closing scene",
+      "depends_on": [
+        "D01",
+        "G11"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Actual beyond-course features and limitations; no production claims.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md",
+        "blob": "f75c54fc4cc029cc8cdfa944f03a553ac7fae1f4",
+        "scope": "Five separate C extension and closing shots, actual stock/receipt/security scope; rehearsal pending"
+      }
+    },
+    {
+      "id": "D09",
+      "group": "D",
+      "title": "Map every scene to all course outcomes and assignment requirements",
+      "depends_on": [
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "A07"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "No missing CLO/required concept, no repeated lecture or gratuitous enterprise detail.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md",
+        "blob": "f75c54fc4cc029cc8cdfa944f03a553ac7fae1f4",
+        "scope": "Original assignment pp1–3, syllabus CLO1–10 mapped to all scenes and 28 definitions; no student acceptance"
+      }
+    },
+    {
+      "id": "D10",
+      "group": "D",
+      "title": "Add rehearsal order, recovery cues and pace, assemble script manuscript",
+      "depends_on": [
+        "D09"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Spoken vs action text distinct, no unverified time limit; no fabricated recording.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/194_FINAL_DEMONSTRATION_COVERAGE_AND_TROUBLESHOOTING.md",
+        "blob": "f75c54fc4cc029cc8cdfa944f03a553ac7fae1f4",
+        "scope": "40 shot blocks in dependency-aware rehearsal order; expected and observed separated; manuscript only",
+        "manuscript": "docs/handoffs/claude-local-execution-2026-11-24/194_DEMONSTRATION_SCRIPT_MANUSCRIPT.md",
+        "manuscript_blob": "a90562d8e68fb9e3093b2d0a36f1e1ed73618f5e"
+      }
+    },
+    {
+      "id": "D11",
+      "group": "D",
+      "title": "Render and inspect editable demonstration DOCX",
+      "depends_on": [
+        "D10",
+        "S08"
+      ],
+      "executor": "CHAT_ARTIFACT_RUNTIME_CONDITIONAL",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Actual paginated DOCX if runtime available; otherwise complete manuscript and explicit render block.",
+      "canonical": [
+        "R04",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/210_CODEX_NATIVE_ARTIFACT_AND_CONTAINER_RECEIPT.md",
+        "blob": "49ea4d9523f9a2328db030080881fb6972f3ec1f",
+        "scope": "Actual editable 13-page DOCX, all-page render review, body text and all 40 shot/observation blocks preserved. No student recording or submission."
+      }
+    },
+    {
+      "id": "L01",
+      "group": "L",
+      "title": "Resolve exact Connector/J 9.7.0 packaged LICENSE byte difference",
+      "depends_on": [],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Report178 exact JAR/member hashes; actual byte diff, failure retained if unresolved.",
+      "canonical": [
+        "R04",
+        "G01",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/201_CONNECTOR_J_EXACT_DIFF_AND_SPRING_SESSION_PUBLISHING.md",
+        "blob": "7bdfb8cf1a8adccb13560c3fd537be3e9dd69eaa",
+        "scope": "Actual exact hash and edit replay; date only, rights blocked"
+      }
+    },
+    {
+      "id": "L02",
+      "group": "L",
+      "title": "Trace Spring Session 4.1.1 publishing metadata conflict",
+      "depends_on": [],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Exact source/build/POM evidence; rightsholder decision remains external if unresolved.",
+      "canonical": [
+        "R04",
+        "G01",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/201_CONNECTOR_J_EXACT_DIFF_AND_SPRING_SESSION_PUBLISHING.md",
+        "blob": "7bdfb8cf1a8adccb13560c3fd537be3e9dd69eaa",
+        "scope": "Exact publishing source trace; rights blocked"
+      }
+    },
+    {
+      "id": "L03",
+      "group": "L",
+      "title": "Reconcile Jersey embedded classes and third-party notice scopes",
+      "depends_on": [],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Exact classes/source versions and applicable notices; Guava three references not conflated.",
+      "canonical": [
+        "R04",
+        "G01",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/203_EMBEDDED_PROVENANCE_RECEIPTS.md",
+        "blob": "9cae368495ca379aa05225531f973e4cbc87d654",
+        "scope": "Exact Jersey release source fork, actual scoped class/source counts and component-specific notices; attribution not complete original equivalence; rights unresolved",
+        "runs": [
+          46195057433,
+          46195220455
+        ],
+        "jobs": [
+          141134260533,
+          141134260785,
+          141134775863
+        ],
+        "candidate": "17279db61e83420364819d5a5c720651f0c0163e",
+        "evidence": "docs/handoffs/claude-local-execution-2026-11-24/203_EMBEDDED_PROVENANCE_MARKERS.jsonl",
+        "evidence_blob": "ef78c4b25a3dcb6c10e1d2a589d31e8bbd67b439"
+      }
+    },
+    {
+      "id": "L04",
+      "group": "L",
+      "title": "Reconcile historical DOM4J/ANTLR/OSGi source terms",
+      "depends_on": [],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Exact release sources, conflicting labels and open legal interpretation; no guessed license.",
+      "canonical": [
+        "R04",
+        "G01",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/202_HISTORICAL_DEPENDENCY_SOURCE_AND_LICENSE_RECEIPTS.md",
+        "blob": "8b7fc6cf749c5dfa27b9bedd2e9ca5bd9a46d7cc",
+        "scope": "Exact three historical JAR/source archive/path receipts and unresolved license terms, no bytecode equivalence or rights clearance",
+        "run": 46194064015,
+        "jobs": [
+          141131163488,
+          141131163712,
+          141131163681
+        ],
+        "sha": "2c66984c0140d748a914f7dd0b9d0622089bd123"
+      }
+    },
+    {
+      "id": "L05",
+      "group": "L",
+      "title": "Resolve ASM/HK2/Byte Buddy/AspectJ/AOP and SnakeYAML embedded provenance",
+      "depends_on": [],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Focused class/source/build comparisons, no blind byte equivalence after relocation.",
+      "canonical": [
+        "R04",
+        "G01",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/203_EMBEDDED_PROVENANCE_RECEIPTS.md",
+        "blob": "9cae368495ca379aa05225531f973e4cbc87d654",
+        "scope": "Actual focused class/source/build comparisons and origin-specific raw/relocation outcomes; nonmatches and other origin gaps retained for notice/security rights review",
+        "runs": [
+          46195057433,
+          46195220455
+        ],
+        "jobs": [
+          141134260533,
+          141134260785,
+          141134775863
+        ],
+        "candidate": "17279db61e83420364819d5a5c720651f0c0163e",
+        "evidence": "docs/handoffs/claude-local-execution-2026-11-24/203_EMBEDDED_PROVENANCE_MARKERS.jsonl",
+        "evidence_blob": "ef78c4b25a3dcb6c10e1d2a589d31e8bbd67b439"
+      }
+    },
+    {
+      "id": "L06",
+      "group": "L",
+      "title": "Reconcile complete actual candidate notice register",
+      "depends_on": [
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "L05"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Use existing 223 exact inventories and 249 candidate members; precise obligations/conflicts, not legal clearance.",
+      "canonical": [
+        "R04",
+        "G01",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/204_SECURITY_SCREEN_AND_NOTICE_REGISTER.md",
+        "blob": "77c09c01ae0d10c5e165cf7896ffbe8dea42389a",
+        "scope": "223 exact JAR/POM digest joins and 249 member register with explicit prior correspondence/remaining evidence gaps; all rights BLOCKED",
+        "evidence": "docs/handoffs/claude-local-execution-2026-11-24/204_DEPENDENCY_NOTICE_REGISTER.jsonl",
+        "evidence_blob": "79444fc8bb88e3f7310f1c078b5b0fabb59d1f3d"
+      }
+    },
+    {
+      "id": "L07",
+      "group": "L",
+      "title": "Screen exact dependency versions for applicable security advisories",
+      "depends_on": [
+        "S01"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Primary advisory databases, version/applicability, severity and evidence; no unauthorized upgrades.",
+      "canonical": [
+        "R04",
+        "G01",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/204_SECURITY_SCREEN_AND_NOTICE_REGISTER.md",
+        "blob": "77c09c01ae0d10c5e165cf7896ffbe8dea42389a",
+        "scope": "Exact version OSV query and advisory metadata screen for 223 Maven JARs, 544 lock entries, 21 embedded origin hypotheses; four actual jobs, runtime applicability/independent security release acceptance NOT_RUN",
+        "evidence": "docs/handoffs/claude-local-execution-2026-11-24/204_ADVISORY_SCREEN_MARKERS.jsonl",
+        "evidence_blob": "1371ddc96fd2a93e6edc41e684258e65aa5c3f3b",
+        "run": 46196188808,
+        "jobs": [
+          141137794277,
+          141137794510,
+          141137794525,
+          141137794545
+        ],
+        "sha": "dd1bdd86a858e191879cf426d16f98aa004cf5f5"
+      }
+    },
+    {
+      "id": "L08",
+      "group": "L",
+      "title": "Review existing 13 privacy flags and actual package exclusions",
+      "depends_on": [
+        "S03"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Exact safe remediation options, private custody, no public raw data.",
+      "canonical": [
+        "R04",
+        "G01",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/197_EXTRACTED_BUILD_FAILURES_TARGETED_RETRIES_AND_PRIVACY_EXCLUSIONS.md",
+        "blob": "ae0b093d5f630434a9e599c54d7c954ec30bed86",
+        "scope": "13 exact flagged blobs excluded C, absent A; historical remediation/rights open"
+      }
+    },
+    {
+      "id": "L09",
+      "group": "L",
+      "title": "Implement authorized public-safe package exclusion fixes only",
+      "depends_on": [
+        "L08",
+        "S05"
+      ],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Focused changed paths and negative scanner tests, no history rewrite.",
+      "canonical": [
+        "R04",
+        "G01",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/205_EXCLUSION_GUARD_AND_OWNER_DECISIONS.md",
+        "blob": "2b3c8c1718ddd3f8ae766556284c5b3c06a1764e",
+        "scope": "Exact metadata-only projection exclusion guard with actual 12 mutation and 7 path refusals; no source or membership change; prior archive/build retained",
+        "sha": "5764568554273bdb57d13339f02d785a200975ee",
+        "run": 46197291095,
+        "job": 141141268816,
+        "script": "docs/handoffs/claude-local-execution-2026-11-24/205_VERIFY_PROJECTION_EXCLUSIONS.py",
+        "script_blob": "de3eae9d204e3581056a1e0366aa30d71e18d661"
+      }
+    },
+    {
+      "id": "L10",
+      "group": "L",
+      "title": "Prepare rights/security/independent owner decision packet",
+      "depends_on": [
+        "L06",
+        "L07",
+        "L08"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Precise unresolved obligations and actual decisions needed; no self-approval.",
+      "canonical": [
+        "R04",
+        "G01",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/205_EXCLUSION_GUARD_AND_OWNER_DECISIONS.md",
+        "blob": "2b3c8c1718ddd3f8ae766556284c5b3c06a1764e",
+        "scope": "15 explicit owner decision records and evidence/approval gates, no approval or legal/security clearance",
+        "packet": "docs/handoffs/claude-local-execution-2026-11-24/205_OWNER_DECISION_PACKET.md",
+        "packet_blob": "1160c59c26019c00c9ac2675831cdd03894a2d94"
+      }
+    },
+    {
+      "id": "H01",
+      "group": "H",
+      "title": "Reconcile CPX01–10 contracts with live source and existing P0 gates",
+      "depends_on": [
+        "I10",
+        "A04"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Identify actual vs proposal, exact dependency and acceptance oracles, no unauthorized V8/implementation.",
+      "canonical": [
+        "R09",
+        "G06",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/206_CPX_RECONCILIATION_AND_PORTABLE_DISPOSAL_RECEIPT.md",
+        "blob": "a344196d4db5662a0c22077f2d830fef90e87591",
+        "scope": "Exact PR61 source/CPX reconciliation; all new feature tests NOT_RUN, no implementation approval",
+        "candidate": "677e98f01e6d067350c1198790210925b2bb1e6f"
+      }
+    },
+    {
+      "id": "H02",
+      "group": "H",
+      "title": "Reconcile portable fixture status and run only genuinely unrun eligible pure checks",
+      "depends_on": [],
+      "executor": "CHAT_GITHUB_GUARDED_CI",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Exact blobs, observed results, no native/ConPTY/private claims.",
+      "canonical": [
+        "R09",
+        "G06",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/206_CPX_RECONCILIATION_AND_PORTABLE_DISPOSAL_RECEIPT.md",
+        "blob": "a344196d4db5662a0c22077f2d830fef90e87591",
+        "scope": "Two actual fictional PS fixtures after original failure; correction candidate not accepted native harness",
+        "run": 46198689546,
+        "job": 141145659925,
+        "failed_run": 46198562633,
+        "failed_job": 141145272153,
+        "harness": "62417864f54ce5ad9a5561a29553f41cfd090f20"
+      }
+    },
+    {
+      "id": "H03",
+      "group": "H",
+      "title": "Build task-specific source/evidence/test selection and permission map",
+      "depends_on": [
+        "I10",
+        "A07",
+        "H01",
+        "H02"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Minimal context slices and one writer, precise permissions/owner gates; reuse existing graph.",
+      "canonical": [
+        "R09",
+        "G06",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
+        "blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
+        "scope": "11-lane exact task source/test/evidence/permission map and 16 native pins; no native acceptance",
+        "map": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_SPECIFIC_CODEX_DISPATCH.json",
+        "map_blob": "6b68cb2f15e7ad108ea3a89556e449f560af615d"
+      }
+    },
+    {
+      "id": "H04",
+      "group": "H",
+      "title": "Validate final guide/script/package candidate cross-reference consistency",
+      "depends_on": [
+        "S08",
+        "G15",
+        "D10",
+        "L10"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Exact paths/feature claims and source version, verify every referenced item.",
+      "canonical": [
+        "R09",
+        "G06",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
+        "blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
+        "scope": "42 exact path counts,28 A/93 C route identities,40 shots and unobserved placeholders,136 refs; source-only, no render"
+      }
+    },
+    {
+      "id": "H05",
+      "group": "H",
+      "title": "Check any rendered candidate files and actual three-item layout",
+      "depends_on": [
+        "G16",
+        "D11",
+        "S07",
+        "H04"
+      ],
+      "executor": "CHAT_ARTIFACT_RUNTIME_CONDITIONAL",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Actual page/file/manifest validation; pending rights/native/student gates retained.",
+      "canonical": [
+        "R09",
+        "G06",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/210_CODEX_NATIVE_ARTIFACT_AND_CONTAINER_RECEIPT.md",
+        "blob": "49ea4d9523f9a2328db030080881fb6972f3ec1f",
+        "scope": "Actual three items, 293 files, exact 291 A/C source blobs, 13 exclusions, two held scripts, all member SHA-256 hashes. Rights and final distribution remain gated."
+      }
+    },
+    {
+      "id": "H06",
+      "group": "H",
+      "title": "Consume all new CI receipts and reconcile blockers, refs, ledgers and issue50",
+      "depends_on": [
+        "I09",
+        "S07",
+        "L09",
+        "H02",
+        "H04"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "No pending eligible receipt ignored; failures/unrun recorded; actual final refs.",
+      "canonical": [
+        "R09",
+        "G06",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
+        "blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
+        "scope": "30 recent terminal metadata at cutoff, actual older failure/later repeat, existing PR61 correction and actual restore; no new runtime",
+        "failed_run": 46198984542,
+        "failed_job": 141146654331,
+        "actual_run": 46199086858,
+        "actual_job": 141146991575
+      }
+    },
+    {
+      "id": "H07",
+      "group": "H",
+      "title": "Update one current Codex launch with only true residuals",
+      "depends_on": [
+        "H03",
+        "H06",
+        "H04"
+      ],
+      "executor": "CHAT_GITHUB_SOURCE",
+      "state": "VERIFIED_BOUNDED",
+      "acceptance": "Exact dispatch, remaining native/private/reviewer/local artifact/rights/student actions; no stale refs or inflated completion.",
+      "canonical": [
+        "R09",
+        "G06",
+        "G07"
+      ],
+      "receipt": {
+        "report": "docs/handoffs/claude-local-execution-2026-11-24/207_TASK_DISPATCH_CROSS_REFERENCE_AND_CI_RECONCILIATION.md",
+        "blob": "6871802a0d71841a0218f2947a5a069c0ebad131",
+        "scope": "Current manual launch exact source and residuals; owner initiation NOT_RUN",
+        "launch": "docs/handoffs/claude-local-execution-2026-11-24/208_CURRENT_CODEX_MASTER_LAUNCH.md",
+        "launch_blob": "3dc877958d82e5016e2f33f8d6829474497764e8"
+      }
+    }
+  ],
+  "limits": "READ tasks finish source-bound technical outputs not external sign-off. GIT_CI needs authorized safe runner and exact receipt; RENDER requires actual artifact runtime and inspection. Container ClientError at intake. No final distribution or student certification. No duplicate verified work. If no material gap stop.",
+  "next": "G16/D11/H05 native artifacts verified for the internal candidate; Windows A/C and six fictional fixtures checked. Resume Report210 and Report120/66 at the first eligible unperformed native row. Obtain independent IR4/harness and rights/security review, exact host runtime/CD evidence and student Canvas confirmation. L06 HOLD; genuine L07, P0, formal C9, CPX/V8 and C10/C11 remain gated.",
+  "latest_checkpoint": {
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/210_CODEX_NATIVE_ARTIFACT_AND_CONTAINER_RECEIPT.md",
+    "blob": "49ea4d9523f9a2328db030080881fb6972f3ec1f",
+    "completed": 69,
+    "in_progress": 0,
+    "open": 0,
+    "candidate": "677e98f01e6d067350c1198790210925b2bb1e6f",
+    "run": 46267793151,
+    "scope": "Advisory preparation complete. Windows academic, private, rights, production acceptance and distributor/student gates remain distinct."
+  }
+}

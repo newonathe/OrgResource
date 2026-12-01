@@ -1,0 +1,43 @@
+# 218 — Owner-approved complementary execution and CPX recovery review
+2026-11-30 PHT. Owner explicitly accepted the division of work and ordered recording and continuation. Product source `d3b5aa746ef6052d63e075a52b80559ccff5386f`; handoff intake `e612ad67b007525d8ed3aed4df4f7aa850bf33ee`; Report214 sole Extended C delivery contract and Report217 checkpoint govern. No new phase authorization, no hosted or private mutation, no change to formal acceptance. Deadline owner-reported Dec 4 23:59 PHT. Codex usage unavailable at intake; exact reset and unpublished local state not independently observable.
+
+## Execution division and order (USER_DECISION / CURRENT)
+ChatGPT advances feasible complementary work now: (1) critical software audit and bounded verification/confirmed corrections; (2) academic requirements and source traceability; (3) guide content against exact source; (4) recording script and exact scene/SQL/operation mapping; (5) deployment configuration/readiness and rollback source audit; (6) minimal remaining local queue. Work disjoint lanes when blocked; reuse prior evidence with exact applicability. Codex handles native Java/MySQL, Eclipse export/reimport/debugger, QR/packaged browser, private local artifacts and approved host operations. Student records/submits; owner approves consequential actions and supplies target access. Use fresh bounded session, standard speed/Sol Medium initially, inline default; escalate only actual high-risk slice. User explicitly approved this work division; model/effort is recommendation, not an executed switch. Prior 217 and issue50 audit remain. No need to repeat generic plans.
+
+## Actual complementary source audit — exact product SHA above
+Scope: CPX03 import and replay, CPX06 forecast, settlement recovery follow-up, relevant caller/policy. Source reading only; no local Java/MySQL/browser execution or independent review. Prior native fixture receipt is REPORTED_ONLY here; no invalidation of positive controls except specific residuals.
+| Path relative to extended/backend/src/main/java/edu/orgresource/extended unless otherwise specified | Exact blob | Review depth/range |
+|---|---|---|
+| service/CpxResourceImportService.java | a9f3f31b4970580a8b0af7c96ca2cd5fc50547d0 | FULL 1–220 |
+| service/CpxCsvInput.java | d0ca2d5508ed5ba21f9dc33b04bfe662b29800c0 | FULL 1–100 |
+| service/CpxForecastService.java | 6def19e61bd6f1cc636a1a9dcc2eb403f756a0df | FULL 1–126 |
+| ../../../../../../../resources/db/cpx-migration/V10__durable_resource_import.sql (canonical path extended/backend/src/main/resources/db/cpx-migration/V10__durable_resource_import.sql) | 6433963f56e6830f42fe251bcde81bf99109ff29 | FULL 1–19 |
+| rest/CpxResourceImportResource.java | a3a2958e095d31c46b23e4fd5d9efe571c857091 | FULL 1–50 |
+| rest/DepartmentResource.java | 5c208241b38bf7e1e6a3a18adf6ef9047d314fa3 | FULL 1–35 |
+| rest/V2DepartmentResource.java | c919d3cfc5d2b9395523fd347d5dd9cc95193d8a | FULL 1–39 |
+| service/C1Component.java | 21c8c61562a99809a7d24179da6776c4f2764a8d | RELEVANT_RANGES 36–65 |
+| service/C1Service.java | 1db907daa084d0d586a8b65890c0b851cc2b1bc2 | RELEVANT_RANGES 77–109 |
+| service/InventoryService.java | 3b2b6e65cac7f6c22d96e37a86c84137ec121a58 | RELEVANT_RANGES 112–131,135–170,174–194,941–968; previous turn 970–1081 |
+| service/CpxCatalogService.java | 8fedfcc754389a4251cb705fe3e019f9263afa60 | RELEVANT_RANGES 298–302; earlier selected ranges |
+| service/CpxCatalogPolicy.java | a49f359cc8ab2f4c39538e1f689f4e685060abe0 | FULL 1–48 |
+| security/C1OrganizationContext.java | 7946d4ee5ee539c412da338603b7b33dd6bbb567 | FULL 1–116 |
+| security/C1SecurityConfiguration.java | 9cfd7c2ff04f9e29f92d99aa36230f4dbf571b8c | FULL 1–112 |
+| extended/backend/src/test/java/edu/orgresource/extended/service/CpxCsvInputTest.java | 3f16c8a925e237e4bab34eda6c294f7137c10fbb | FULL 1–39 |
+| scripts/verify-cpx-candidate-windows.py | 1e5530583ccca15c170541570db4fa69440d8e64 | RELEVANT_RANGES 305–344,349–391 from prior turn |
+| extended/frontend/src/pages/ResourceImportPanel.tsx | 69fb67100bba8dd8c9011962883285a6c091ed08 | FULL 1–98 |
+
+### CPX03 — source-established recovery edge; runtime NOT_RUN
+Import preview and commit use strict UTF-8/8-column CSV, 1 MiB/1000 row bounds, normalized typed digest, tenant-scoped name/department lookup, organization lock, role/frozen checks, transaction with resource/initial movement/audit and durable import receipt. V10 stores unique org+operation and org+actor+key, format1, normalized digest, count and IDs. Existing fixture 317–338 covers malformed UTF8, in-file duplicate, changed preview, two-resource commit including zero stock, replay after transient receipt deletion, actor GET receipt and denied outsider. Report217 reports pass; do not duplicate those solely for this audit.
+
+New residual: service lines74–81 loads prior durable receipt, then parses input even when prior exists; lines148–171 and188–193 still resolve the CSV department by *current* name. DepartmentResource:27–30 -> C1Component:38 -> C1Service:78–89 permits scoped authorized rename. If the original import includes department Old and it is renamed New, unchanged old CSV now produces DEPARTMENT_NOT_FOUND during parse (assuming Old is not recreated), and commit returns 409 CSV_PREVIEW_CHANGED before returning the durable receipt. If Old is reassigned to a different department ID, normalized digest can change as well. This is a deterministic source path under stated conditions, not executed red. GET receipt (112–118) checks same active stock actor and does not parse file, so committed data/receipt remains recoverable. No evidence of duplicate resource creation or data loss. UI 41–65,70–95 offers both retry and receipt lookup after uncertain outcome; it can resolve via GET while operation identity is retained in component state.
+
+Directed owned-MySQL test: commit one fictional scoped row with department Old, capture resource/movement/audit/import rows and ID; rename department through real authorized route; POST same bytes/digest/op/key; observe exact response and no writes, GET same operation returns identical IDs/count. Try changed content with same op/key (must refuse), actor mismatch and unchanged tenant. Decide whether contract requires identical POST replay after mutable lookup changes or GET receipt recovery suffices. Prefer documenting/using GET-first recovery or a small UI correction if adequate; stable original input fingerprint would need a reviewed compatible storage/format contract, not a silent new migration or weakened digest check. Do not accept arbitrary changed input with stale supplied digest. Preserve V1–V7; no auto migration activation.
+
+### CPX06 — bounded source review, no defect established
+Forecast service lines43–88 enforces enabled profile, stock role, explicit selected workspace, active resource, future half-open 90-day window, bounded 10000 overlapping commitments, ledger availability, current issued custody including overdue, scheduled peak and conservative min with current availability. Peak sweep lines91–107 groups coincident endpoints using signed deltas and exact arithmetic; no promised returns or replenishment, guaranteed=false. Existing fixture covers simple current/partial-return result and outsider refusal. Remaining directed coverage where not already evidenced: touching intervals, overdue custody outside requested interval, consumables, cap/invalid range, exact no-change SQL rows. Do not introduce reservation mutation or claim date-specific capacity guarantee.
+
+### CPX05 — previous residual retained
+Issue50 comment 7265616214, cursor prior e612ad67: settlement durable movement first bypasses live idempotency receipt/ETag and may bypass key bound to another operation. Source only; prior native conservation, legacy-return refusal and post-pruning replay retained. Check immediate same operation/key, mismatched already-bound key, body/actor and exact rows; reconcile actual receipt contract before patch. No source edit or test execution in this turn.
+
+## Next
+ChatGPT continue targeted recovery/restore compatibility and academic source traceability; use Report214, exact course attachments and final source. Codex only after allowance available, recover actual pending native state then targeted QR/export/runtime/debugger, directed unresolved CPX residuals and final rendered artifacts. No production/independent/private/host/student acceptance claimed. Report and cursor carry active task pointers; no duplicate broad reruns or new feature scope.

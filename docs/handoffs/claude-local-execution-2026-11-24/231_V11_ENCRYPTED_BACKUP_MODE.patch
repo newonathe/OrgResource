@@ -1,0 +1,159 @@
+diff --git a/scripts/extended-c-backup.ps1 b/scripts/extended-c-backup.ps1
+--- a/scripts/extended-c-backup.ps1
++++ b/scripts/extended-c-backup.ps1
+@@ -18,3 +18,5 @@
+     [Parameter(Mandatory, ParameterSetName = 'LocalMixedAcceptance')]
+-    [switch] $LocalMixedAcceptance
++    [switch] $LocalMixedAcceptance,
++    [Parameter(Mandatory, ParameterSetName = 'CpxDisposableAcceptance')]
++    [switch] $CpxDisposableAcceptance
+ )
+@@ -23,3 +25,4 @@
+ $maxSqlBytes = 64MB
+ $header = [Text.Encoding]::ASCII.GetBytes('ORGRESOURCE-C5-AES256GCM-1')
++if ($CpxDisposableAcceptance) { $header = [Text.Encoding]::ASCII.GetBytes('ORGRESOURCE-CPX-V11-AES256GCM-1') }
+ $nonceOffset = $header.Length
+@@ -34,3 +37,59 @@
+ $disposable = $DisposableAcceptance -or $DisposableDemoAcceptance -or $CiIntermediateAcceptance -or $localTransport
+ $dockerTransport = $CiIntermediateAcceptance -or $localTransport
++# Separate fictional-only Windows transport; never a protected-login option.
++if ($CpxDisposableAcceptance) {
++    $disposable = $true
++    if (-not $IsWindows -or $env:GITHUB_ACTIONS -eq 'true' -or $Port -lt 1024 -or
++            $Schema -cnotmatch '^orgresource_cpx_[a-f0-9]{12}$' -or
++            $env:CPX_BACKUP_CONFIRM -cne "$Mode FICTIONAL $Schema") {
++        throw 'CPX_BACKUP_FIXTURE_REQUIRED'
++    }
++    $uuidPattern = '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
++    if ($env:CPX_BACKUP_SERVER_UUID -cnotmatch $uuidPattern -or
++            $env:CPX_BACKUP_OTHER_UUID -cnotmatch $uuidPattern -or
++            $env:CPX_BACKUP_SERVER_UUID -ceq $env:CPX_BACKUP_OTHER_UUID -or
++            $env:CPX_BACKUP_PID -notmatch '^[1-9][0-9]{0,9}$' -or
++            -not $env:CPX_BACKUP_WORKDIR -or -not $env:CPX_BACKUP_DATADIR -or -not $env:MYSQL_HOME) {
++        throw 'CPX_BACKUP_IDENTITY_REQUIRED'
++    }
++    $cpxWork = Get-Item -LiteralPath $env:CPX_BACKUP_WORKDIR
++    $cpxData = Get-Item -LiteralPath $env:CPX_BACKUP_DATADIR
++    $cpxMysql = Get-Item -LiteralPath $env:MYSQL_HOME
++    $cpxTarget = [IO.Path]::GetFullPath((Join-Path (Split-Path -Parent $PSScriptRoot) 'extended/backend/target'))
++    if (-not $cpxWork.PSIsContainer -or -not $cpxData.PSIsContainer -or -not $cpxMysql.PSIsContainer -or
++            $cpxWork.Name -cnotmatch '^cpx-(catalog|recovery)-[A-Za-z0-9_-]+$' -or
++            $cpxWork.Parent.FullName -ine $cpxTarget -or
++            $cpxData.Name -cne $(if ($Mode -eq 'Backup') { 'data' } else { 'restore-data' }) -or
++            $cpxData.Parent.FullName -ine $cpxWork.FullName -or
++            (Split-Path -Parent $archivePath) -ine $cpxWork.FullName -or (Split-Path -Leaf $archivePath) -cnotmatch '^[A-Za-z0-9_-]+\.aesgcm$' -or
++            $cpxWork.FullName.StartsWith('\\') -or $cpxData.FullName.StartsWith('\\') -or
++            $cpxMysql.FullName.StartsWith('\\')) {
++        throw 'CPX_BACKUP_PRIVATE_PATH_REQUIRED'
++    }
++    foreach ($item in @($cpxWork,$cpxData,$cpxMysql)) {
++        for ($parent = $item; $null -ne $parent; $parent = $parent.Parent) {
++            if ($parent.Attributes -band [IO.FileAttributes]::ReparsePoint) {
++                throw 'CPX_BACKUP_REPARSE_PATH_REFUSED'
++            }
++        }
++    }
++    if ([IO.File]::Exists($archivePath) -and
++            ((Get-Item -LiteralPath $archivePath).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
++        throw 'CPX_BACKUP_REPARSE_PATH_REFUSED'
++    }
++    if ($env:MYSQL_TEST_LOGIN_FILE -ine (Join-Path $cpxWork.FullName 'absent-login.cnf') -or
++            (Test-Path -LiteralPath $env:MYSQL_TEST_LOGIN_FILE)) {
++        throw 'CPX_BACKUP_LOGIN_FILE_REFUSED'
++    }
++    $expectedMysql = Join-Path $cpxMysql.FullName 'bin/mysqld.exe'
++    foreach ($tool in @('mysql.exe','mysqldump.exe','mysqld.exe')) {
++        $file = Get-Item -LiteralPath (Join-Path $cpxMysql.FullName "bin/$tool")
++        if ($file.PSIsContainer -or ($file.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
++                ($file.Directory.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
++            throw 'CPX_BACKUP_TOOL_REQUIRED'
++        }
++    }
++    $cpxPid = [int]$env:CPX_BACKUP_PID
++    $requiredTables += @('cpx_resource_import','project_request_member')
++}
+ # Full approved data must never be processed in public CI, including Restore.
+@@ -291,3 +350,7 @@
+     }
++    if ($CpxDisposableAcceptance) {
++        Assert-CpxBackupListener
++        $info.Environment['MYSQL_TEST_LOGIN_FILE'] = $env:MYSQL_TEST_LOGIN_FILE
++    }
+     $process = [Diagnostics.Process]::Start($info)
+     $output = [IO.MemoryStream]::new()
+@@ -349,3 +412,54 @@
+ 
++function Assert-CpxBackupListener {
++    if (-not $CpxDisposableAcceptance) { return }
++    $process = Get-Process -Id $cpxPid -ErrorAction Stop
++    if ($process.Path -ine $expectedMysql) { throw 'CPX_BACKUP_PROCESS_REFUSED' }
++    $listeners = @(Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction Stop)
++    if ($listeners.Count -ne 1 -or $listeners[0].LocalAddress -cne '127.0.0.1' -or
++            $listeners[0].OwningProcess -ne $cpxPid) {
++        throw 'CPX_BACKUP_LISTENER_REFUSED'
++    }
++}
++
++function Assert-CpxBackupIdentity {
++    if (-not $CpxDisposableAcceptance) { return }
++    Assert-CpxBackupListener
++    $identity = ([Text.Encoding]::UTF8.GetString((Invoke-BackupMysql 'mysql' @('--batch','--raw','--skip-column-names',"--database=$Schema","--execute=SELECT CONCAT_WS('|',DATABASE(),@@server_uuid,VERSION(),@@datadir)") $null 4096)).Trim()) -split '\|'
++    if ($identity.Count -ne 4 -or $identity[0] -cne $Schema -or
++            $identity[1] -cne $env:CPX_BACKUP_SERVER_UUID -or $identity[2] -cnotmatch '^8\.0\.[0-9]+$' -or
++            [IO.Path]::GetFullPath($identity[3]).TrimEnd([char[]]@('\','/')) -ine $cpxData.FullName.TrimEnd([char[]]@('\','/'))) {
++        throw 'CPX_BACKUP_MYSQL_IDENTITY_REFUSED'
++    }
++}
++
++function Assert-CpxBackupHistory {
++    if (-not $CpxDisposableAcceptance) { return }
++    $expected = @(
++        '1|1|SQL|V1__extended_c1_baseline.sql|487101009|1',
++        '2|2|SQL|V2__spring_session_jdbc_mysql.sql|1612800101|1',
++        '3|3|SQL|V3__atomic_inventory_ledger.sql|333923465|1',
++        '4|4|SQL|V4__c3_contact_images_and_reminders.sql|-624773265|1',
++        '5|5|SQL|V5__c4_reminder_dispatch_boundary.sql|-1988611187|1',
++        '6|6|SQL|V6__c8_project_leads_and_linked_borrowers.sql|1805794784|1',
++        '7|7|SQL|V7__c8_local_demo_provenance.sql|-437190484|1',
++        '8|8|SQL|V8__catalog_and_department_affiliation.sql|-95515825|1',
++        '9|9|SQL|V9__self_request_identity.sql|-2087600430|1',
++        '10|10|SQL|V10__durable_resource_import.sql|290369751|1',
++        '11|11|SQL|V11__repeatable_stock_settlements.sql|-23050668|1'
++    )
++    $actual = (Read-BackupSqlScalar "SELECT CONCAT_WS('|',installed_rank,version,type,script,checksum,success) FROM flyway_schema_history ORDER BY installed_rank") -split '\r?\n'
++    if ($actual.Count -ne $expected.Count) { throw 'CPX_BACKUP_HISTORY_REFUSED' }
++    for ($i = 0; $i -lt $expected.Count; $i++) {
++        if ($actual[$i] -cne $expected[$i]) { throw 'CPX_BACKUP_HISTORY_REFUSED' }
++    }
++    if ((Read-BackupSqlScalar "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_type<>'BASE TABLE'") -cne '0' -or
++            (Read-BackupSqlScalar "SELECT COUNT(*) FROM organization WHERE demo_dataset_id IS NOT NULL OR demo_plan_sha IS NOT NULL") -cne '0') {
++        throw 'CPX_BACKUP_NONFICTIONAL_OR_VIEW_REFUSED'
++    }
++    if ((Read-BackupSqlScalar "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='stock_movement' AND column_name='singleton_kind' AND extra LIKE '%STORED GENERATED%'") -cne '1') {
++        throw 'CPX_BACKUP_SCHEMA_REFUSED'
++    }
++}
++
+ function Assert-BackupSchema {
+     $tables = (Read-BackupSqlScalar 'SELECT LOWER(table_name) FROM information_schema.tables WHERE table_schema=DATABASE() ORDER BY LOWER(table_name)') -split '\r?\n'
+@@ -352,4 +466,5 @@
+     if (@(Compare-Object $requiredTables $tables).Count -ne 0) {
+         throw 'Schema inventory differs from the supported Extended schema, or metadata is hidden by insufficient privileges.'
+     }
++    if ($CpxDisposableAcceptance) { Assert-CpxBackupIdentity; Assert-CpxBackupHistory }
+     if ($DisposableDemoAcceptance -and (Read-BackupSqlScalar 'SELECT COUNT(*) FROM organization WHERE demo_plan_sha IS NOT NULL') -ne '96') {
+@@ -434,3 +549,4 @@
+     if ($Mode -eq 'Backup') {
++        if ($CpxDisposableAcceptance) { Assert-CpxBackupIdentity }
+         if ([IO.File]::Exists($archivePath)) { throw 'Choose a new archive path.' }
+         Assert-BackupSchema
+@@ -486,4 +602,9 @@
+         try {
++            if ($CpxDisposableAcceptance) { Assert-CpxBackupIdentity }
+             $null = Invoke-BackupMysql 'mysql' @('--batch', '--binary-mode', "--database=$Schema") $sql 1024
+             Assert-BackupSchema
++            if ($CpxDisposableAcceptance -and ((Read-BackupSqlScalar 'SELECT COUNT(*) FROM SPRING_SESSION') -cne '0' -or
++                    (Read-BackupSqlScalar 'SELECT COUNT(*) FROM SPRING_SESSION_ATTRIBUTES') -cne '0')) {
++                throw 'CPX_BACKUP_SESSION_RESTORE_REFUSED'
++            }
+         } catch {

@@ -1,0 +1,24 @@
+name: Professor projection ephemeral verification
+on:
+  push:
+    branches: [docs/claude-local-execution-handoff-2026-11-24]
+    paths:
+      - 'docs/handoffs/claude-local-execution-2026-11-24/196_VERIFY_PROFESSOR_PROJECTION.py'
+      - '.github/workflows/professor-projection-ephemeral.yml'
+permissions:
+  contents: read
+jobs:
+  projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Fetch exact existing public source commits (no checkout of protected editions)
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 7f8c0746da18fd54b47f430ac1435ac36e605d67 677e98f01e6d067350c1198790210925b2bb1e6f
+      - name: Materialize and inspect temporary archive, no artifact upload
+        run: python3 'docs/handoffs/claude-local-execution-2026-11-24/196_VERIFY_PROFESSOR_PROJECTION.py'

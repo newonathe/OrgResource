@@ -1,0 +1,254 @@
+diff --git a/scripts/verify-cpx-candidate-windows.py b/scripts/verify-cpx-candidate-windows.py
+--- a/scripts/verify-cpx-candidate-windows.py
++++ b/scripts/verify-cpx-candidate-windows.py
+@@ -25,2 +25,3 @@
++    parser.add_argument("--v11-recovery", action="store_true")
+     options = parser.parse_args()
+     repo = Path(__file__).resolve().parents[1]
+@@ -36,3 +37,14 @@
+                                                capture_output=True, check=True).stderr
+     work = Path(tempfile.mkdtemp(prefix="cpx-catalog-", dir=target))
++    if options.v11_recovery:
++        # Read-only check; never silently change Windows access permissions.
++        acl_env = dict(os.environ, CPX_PRIVATE_WORKDIR=str(work))
++        acl = subprocess.run(["pwsh", "-NoProfile", "-NonInteractive", "-Command",
++            "$a=Get-Acl -LiteralPath $env:CPX_PRIVATE_WORKDIR; "
++            "$me=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value; "
++            "$allowed=@($me,'S-1-5-18','S-1-5-32-544'); "
++            "foreach($r in $a.Access){if($r.AccessControlType -eq 'Allow'){"
++            "$sid=$r.IdentityReference.Translate([Security.Principal.SecurityIdentifier]).Value;"
++            "if($sid -notin $allowed){exit 17}}}; exit 0"], env=acl_env, capture_output=True, timeout=20)
++        assert acl.returncode == 0, "Private fixture ACL not established; use a private local worktree"
+     data = work / "data"
+@@ -301,3 +313,4 @@
+             assert outsider.send(selection)["items"][0]["id"] == requirement_id
+             request = outsider.mutation(path + "/self-requests", request_body, 0, 201, operation)
++            self_operation = operation
+             assert request["status"] == "PENDING" and request["quantity"] == 1
+@@ -417,3 +430,226 @@
+             client.login(owner, owner_password)
+             assert client.send(metadata)["version"] == uploaded["version"]
++            if options.v11_recovery:
++                # The baseline fixture revoked the grant; restore a real active grant
++                # so V8 table data and the original self-request replay are exercised.
++                current = client.send(access + "?membershipId=" + member_id)
++                assert not current["granted"]
++                assert client.mutation(access, {"membershipId": member_id, "granted": True},
++                                       current["version"])["granted"]
++                source_stock_available = client.send(stock)["availableQuantity"]
++                old_http = client.http
++                assert client.send("/api/v2/session")["activeOrgId"] == path.rsplit("/", 1)[-1]
++        if options.v11_recovery:
++            from base64 import b64encode
++            from hashlib import sha256
++            import re
++            import shutil
++
++            backup_script = repo / "scripts/extended-c-backup.ps1"
++            oracle = repo / "docs/handoffs/claude-local-execution-2026-11-24/230_VERIFY_V11_RESTORE.mjs"
++            assert backup_script.is_file() and oracle.is_file()
++            assert "CpxDisposableAcceptance" in backup_script.read_text(encoding="utf-8-sig")
++            product_sha = "d3b5aa746ef6052d63e075a52b80559ccff5386f"
++            assert subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip() == product_sha
++            assert subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "extended/backend/src",
++                                   "extended/frontend/src"], cwd=repo).returncode == 0
++            restore_data = work / "restore-data"
++            restore_schema = "orgresource_cpx_" + secrets.token_hex(6)
++            assert restore_schema != schema and not restore_data.exists()
++            restore_port = free_port()
++            while restore_port in (db_port, app_port):
++                restore_port = free_port()
++            restore_args = [str(mysqld), "--no-defaults", f"--basedir={mysql_home}",
++                            f"--datadir={restore_data}", "--console"]
++            run(restore_args + ["--initialize-insecure"], env, "restore-init")
++
++            def raw_sql(process, port, statement, database=None, user="root", password=None, success=True):
++                owned(process, port)
++                args = [str(mysql), "--no-defaults", "--protocol=TCP", "--host=127.0.0.1", f"--port={port}",
++                        "--user=" + user, "--connect-timeout=2", "--batch", "--raw", "--skip-column-names",
++                        "--default-character-set=utf8mb4"]
++                settings_sql = dict(env)
++                if password is None:
++                    args.append("--skip-password")
++                else:
++                    settings_sql["MYSQL_PWD"] = password
++                if database:
++                    assert re.fullmatch(r"orgresource_cpx_[a-f0-9]{12}", database)
++                    args.append("--database=" + database)
++                result = subprocess.run(args, input=("SET time_zone='+00:00';\n" + statement + "\n").encode("utf-8"),
++                                        capture_output=True, env=settings_sql, timeout=60)
++                if success:
++                    assert result.returncode == 0 and len(result.stdout) <= 64 * 1024 * 1024, "Fixture SQL failed or oversized"
++                else:
++                    assert result.returncode != 0 and b"ERROR 1142" in result.stderr, "Expected grant refusal"
++                return result.stdout.rstrip(b"\r\n")
++
++            def identity(process, port, database, datadir):
++                fields = raw_sql(process, port, "SELECT CONCAT_WS('|',DATABASE(),@@server_uuid,VERSION(),@@datadir)", database).decode().split("|")
++                assert len(fields) == 4 and fields[0] == database and Path(fields[3]).resolve() == datadir.resolve()
++                assert re.fullmatch(r"[a-f0-9-]{36}", fields[1]) and re.fullmatch(r"8\.0\.\d+", fields[2])
++                return fields[1], fields[2]
++
++            def quote(name):
++                assert re.fullmatch(r"[A-Za-z0-9_]+", name)
++                return chr(96) + name + chr(96)
++
++            def capture(process, port, database, datadir):
++                def read(statement):
++                    return raw_sql(process, port, statement, database)
++                server_uuid, mysql_version = identity(process, port, database, datadir)
++                history = []
++                for row in read("SELECT installed_rank,version,type,script,checksum,success FROM flyway_schema_history ORDER BY installed_rank").decode().splitlines():
++                    rank, version, typ, script, checksum, success = row.split("\t")
++                    history.append([int(rank), version, typ, script, int(checksum), int(success)])
++                tables = []
++                for row in read("SELECT table_name,table_type FROM information_schema.tables WHERE table_schema=DATABASE() ORDER BY table_name").decode().splitlines():
++                    name, typ = row.split("\t")
++                    assert typ == "BASE TABLE"
++                    table = quote(name)
++                    columns = read("SELECT column_name FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='" +
++                                   name + "' ORDER BY ordinal_position").decode().splitlines()
++                    assert columns
++                    expression = ",".join("HEX(CAST(" + quote(col) + " AS BINARY))" for col in columns)
++                    rows = sorted(read("SELECT JSON_ARRAY(" + expression + ") FROM " + table).splitlines())
++                    count = int(read("SELECT COUNT(*) FROM " + table))
++                    assert len(rows) == count
++                    ddl = read("SHOW CREATE TABLE " + table).split(b"\t", 1)
++                    assert len(ddl) == 2 and ddl[0].decode() == name
++                    tables.append({"name": name, "type": typ, "rows": count,
++                                   "ddlSha256": sha256(ddl[1]).hexdigest(),
++                                   "rowsSha256": sha256(b"\n".join(rows)).hexdigest()})
++                return {"serverUuid": server_uuid, "mysqlVersion": mysql_version, "schema": database,
++                        "history": history, "tables": tables}
++
++            archive_file = work / "fictional-v11.aesgcm"
++            private_manifest = work / "v11-private-manifest.json"
++            key_bytes = b64encode(secrets.token_bytes(32)).decode("ascii")
++            def invoke_backup(mode, process, port, db_name, datadir, selected_uuid, other_uuid,
++                              archive=archive_file, expected=None, overrides=None):
++                owned(process, port)
++                setting = dict(env, MYSQL_HOME=str(mysql_home), EXT_BACKUP_KEY=key_bytes,
++                               CPX_BACKUP_CONFIRM=mode + " FICTIONAL " + db_name,
++                               CPX_BACKUP_SERVER_UUID=selected_uuid, CPX_BACKUP_OTHER_UUID=other_uuid,
++                               CPX_BACKUP_PID=str(process.pid), CPX_BACKUP_WORKDIR=str(work),
++                               CPX_BACKUP_DATADIR=str(datadir))
++                setting.update(overrides or {})
++                started = time.monotonic()
++                result = subprocess.run(["pwsh", "-NoProfile", "-NonInteractive", "-File", str(backup_script),
++                    "-Mode", mode, "-Schema", db_name, "-Port", str(port), "-Archive", str(archive),
++                    "-CpxDisposableAcceptance"], cwd=repo, env=setting, capture_output=True, timeout=300)
++                if expected:
++                    assert result.returncode != 0 and expected.encode() in result.stderr + result.stdout, "Wrong backup refusal"
++                else:
++                    assert result.returncode == 0, "Backup command failed; inspect private execution separately"
++                return round((time.monotonic() - started) * 1000)
++
++            restore_flags = [f"--port={restore_port}", "--bind-address=127.0.0.1", "--mysqlx=0",
++                             "--no-monitor", "--skip-log-bin"]
++            with service(restore_args + restore_flags, env, "restore-mysql", restore_port) as restorer:
++                raw_sql(restorer, restore_port, f"CREATE DATABASE {restore_schema} CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;")
++                source_uuid, source_version = identity(db, db_port, schema, data)
++                restore_uuid, restore_version = identity(restorer, restore_port, restore_schema, restore_data)
++                assert source_uuid != restore_uuid and source_version == restore_version
++                assert not listeners(app_port)
++                def empty():
++                    return raw_sql(restorer, restore_port,
++                        "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE()", restore_schema) == b"0"
++                def backup(mode, **kw):
++                    if mode == "Backup":
++                        return invoke_backup(mode, db, db_port, schema, data, source_uuid, restore_uuid, **kw)
++                    return invoke_backup(mode, restorer, restore_port, restore_schema, restore_data, restore_uuid, source_uuid, **kw)
++                assert empty()
++                before = capture(db, db_port, schema, data)
++                assert next(t for t in before["tables"] if t["name"].lower() == "spring_session")["rows"] > 0
++                assert next(t for t in before["tables"] if t["name"].lower() == "spring_session_attributes")["rows"] > 0
++                backup("Backup", expected="CPX_BACKUP_FIXTURE_REQUIRED", overrides={"CPX_BACKUP_CONFIRM": "wrong"})
++                backup("Backup", expected="CPX_BACKUP_MYSQL_IDENTITY_REFUSED",
++                       overrides={"CPX_BACKUP_SERVER_UUID": str(uuid4())})
++                assert not archive_file.exists() and capture(db, db_port, schema, data) == before
++                backup_ms = backup("Backup")
++                assert archive_file.is_file()
++                archive_bytes = archive_file.read_bytes()
++                archive_sha = sha256(archive_bytes).hexdigest()
++                marker = b"ORGRESOURCE-CPX-V11-AES256GCM-1"
++                assert archive_bytes.startswith(marker) and len(archive_bytes) > len(marker) + 28
++                backup("Backup", expected="Choose a new archive path.")
++                assert sha256(archive_file.read_bytes()).hexdigest() == archive_sha
++                backup("Restore", expected="Backup authentication failed.", overrides={
++                    "EXT_BACKUP_KEY": b64encode(secrets.token_bytes(32)).decode("ascii")})
++                assert empty()
++                for label, offset in (("header", 0), ("nonce", len(marker)),
++                                      ("tag", len(marker) + 12), ("ciphertext", len(archive_bytes) - 1)):
++                    bad = work / ("tamper-" + label + ".aesgcm")
++                    changed = bytearray(archive_bytes)
++                    changed[offset] ^= 1
++                    with bad.open("xb") as stream:
++                        stream.write(changed)
++                    backup("Restore", archive=bad, expected="Backup container header is invalid." if label == "header"
++                           else "Backup authentication failed.")
++                    assert empty()
++                    bad.unlink()
++                bad = work / "truncated.aesgcm"
++                with bad.open("xb") as stream:
++                    stream.write(archive_bytes[:-1])
++                backup("Restore", archive=bad, expected="Backup authentication failed.")
++                assert empty()
++                bad.unlink()
++                restore_ms = backup("Restore")
++                after = capture(db, db_port, schema, data)
++                restored = capture(restorer, restore_port, restore_schema, restore_data)
++                bundle = {"format": 1, "sourceSha": product_sha, "jarSha256": sha256(jar.read_bytes()).hexdigest(),
++                          "archiveSha256": archive_sha, "sourceBefore": before, "sourceAfter": after, "restored": restored}
++                with private_manifest.open("x", encoding="utf-8") as stream:
++                    json.dump(bundle, stream)
++                run(["node", str(oracle), "--self-test"], env, "restore-oracle-self-test")
++                run(["node", str(oracle), str(private_manifest)], env, "restore-oracle")
++                backup("Restore", expected="Restore requires a newly created empty schema.")
++                assert capture(restorer, restore_port, restore_schema, restore_data) == restored
++                assert capture(db, db_port, schema, data) == before
++                raw_sql(restorer, restore_port, f"CREATE USER 'fixture_app'@'127.0.0.1' IDENTIFIED BY '{app_password}';"
++                        f"CREATE USER 'fixture_ddl'@'127.0.0.1' IDENTIFIED BY '{ddl_password}';"
++                        f"GRANT ALL PRIVILEGES ON {restore_schema}.* TO 'fixture_ddl'@'127.0.0.1';")
++                for table in restored["tables"]:
++                    name = table["name"]
++                    rights = {"flyway_schema_history": "SELECT", "stock_movement": "SELECT,INSERT",
++                              "audit_event": "SELECT,INSERT", "project_request_member": "SELECT,INSERT,DELETE",
++                              "cpx_resource_import": "SELECT,INSERT"}.get(name.lower(), "SELECT,INSERT,UPDATE,DELETE")
++                    raw_sql(restorer, restore_port, f"GRANT {rights} ON {restore_schema}.{quote(name)} TO 'fixture_app'@'127.0.0.1';")
++                for statement in ("UPDATE stock_movement SET quantity=quantity WHERE 1=0",
++                                  "DELETE FROM audit_event WHERE 1=0", "UPDATE cpx_resource_import SET created_count=created_count WHERE 1=0"):
++                    raw_sql(restorer, restore_port, statement, restore_schema, "fixture_app", app_password, success=False)
++                restored_url = f"jdbc:mysql://127.0.0.1:{restore_port}/{restore_schema}"
++                restore_settings = dict(candidate, EXT_DB_URL=restored_url, EXT_DB_MIGRATION_URL=restored_url)
++                with service(command, restore_settings, "restored-app", app_port) as server:
++                    stale = Session(server)
++                    stale.http = old_http
++                    stale.send("/api/v2/session", status=401)
++                    client = Session(server)
++                    assert client.login(owner, owner_password) == path
++                    member_client = Session(server)
++                    assert member_client.login(member, member_password) == path
++                    def durable():
++                        return {t["name"].lower(): (t["rows"], t["rowsSha256"]) for t in
++                                capture(restorer, restore_port, restore_schema, restore_data)["tables"]
++                                if not t["name"].lower().startswith("spring_session")}
++                    replay_before = durable()
++                    assert client.send(uploads + "/" + fields["operationId"]) == imported
++                    assert client.csv(uploads, content, 201, fields, key) == imported
++                    assert member_client.send(receipt_path + self_operation[0])["id"] == request["id"]
++                    assert member_client.mutation(path + "/self-requests", request_body, 0, 201, self_operation)["id"] == request["id"]
++                    assert client.mutation(settlement, usable, issued["version"], token=event)["operationId"] == event[0]
++                    assert client.send(settlement)["outstandingQuantity"] == 0
++                    assert client.send(stock)["availableQuantity"] == source_stock_available
++                    assert durable() == replay_before
++                assert capture(db, db_port, schema, data) == before
++                print(json.dumps({"probe": "V11_RESTORE_OBSERVATIONS_COMPLETE", "archiveBytes": len(archive_bytes),
++                                  "archiveSha256": archive_sha, "backupMs": backup_ms, "restoreMs": restore_ms,
++                                  "independentServers": True, "manifestMatch": True}), flush=True)
++            assert not listeners(restore_port) and not listeners(app_port)
++            # Only the exact owned restore directory is removed, after process exit.
++            assert restore_data.parent == work and restore_data.name == "restore-data"
++            shutil.rmtree(restore_data)
++            archive_file.unlink()
++            private_manifest.unlink()
+     assert not listeners(db_port) and not listeners(app_port)
