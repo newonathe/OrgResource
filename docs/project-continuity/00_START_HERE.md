@@ -1,5 +1,9 @@
 # OrgResource — universal project context entry point
 
+## CURRENT — Report274 documentation-only resume (read first)
+
+[Report274](../handoffs/claude-local-execution-2026-11-24/274_FINAL_HOSTED_ACCEPTANCE_AND_DOCUMENTATION_HANDOFF.md) is the current cross-chat handoff. Report273 hosted acceptance VERIFIED_BOUNDED, exact product 2ea228a, zero observed charges, old staging preserved. Stop Codex technical/deployment cycles unless material defect/drift/new authority. Owner scope supersession removes DR/old image/in-place V7/enterprise gates; older contradictory OPEN/BLOCKED pointers below are historical. Next: recover Report248 private manuscripts and generate actual final Guide PDF + Script DOCX, align with Reports263/272/273, verify exact artifacts and student tasks. Keep private evaluator access and pull credential safe through evaluation. No recording/submission claimed.
+
 ## Latest execution receipt — Report273
 
 [Report273](../handoffs/claude-local-execution-2026-11-24/273_HOSTED_EVALUATOR_ACCEPTANCE.md) records the live exact candidate and bounded evaluator acceptance, including five roles, browser, REST/Postman, persistence and functional restart. Use the privately supplied evaluator URL and access file. Staging and the frozen course baseline remain preserved.

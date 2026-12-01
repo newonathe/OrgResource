@@ -7776,5 +7776,41 @@
       "T16_CLAUDE_RESEARCH_AND_HANDOFF",
       "T18_QUALITY_AND_GOVERNANCE"
     ]
+  },
+  "final_hosted_acceptance_documentation_handoff": {
+    "date": "2026-12-02 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/274_FINAL_HOSTED_ACCEPTANCE_AND_DOCUMENTATION_HANDOFF.md",
+    "blob": "41cf11a15a23f815a59608ebefcdde53fde4ef78",
+    "product": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "state": "OPEN",
+    "tasks": [
+      "ACD214-09",
+      "ACD214-10",
+      "ACD214-11",
+      "A241-02",
+      "A241-04",
+      "A241-05"
+    ],
+    "next": "ChatGPT retrieve/reconstruct Report248 private manuscripts, update with Reports272/273, generate actual Guide PDF and Script DOCX, verify pages/package; student records/submits. No more Codex technical cycles absent demonstrated defect/drift/new authority.",
+    "hosted": "VERIFIED_BOUNDED per Report273; no new execution",
+    "scope_authority": "Issue #50 comment 7314688612",
+    "open": [
+      "Exact final revised document bytes, visual/source/privacy QA and supplied-guide rehearsal",
+      "Academic distribution/rights as applicable; student Canvas/authorship/recording/peer review/submission"
+    ],
+    "outside_current_delivery": [
+      "Independent disaster recovery",
+      "Old image archival",
+      "In-place V7 migration",
+      "Enterprise failover/production certification"
+    ],
+    "prior": "Report273, 249b01d22f7b6a14f0b7d0a22fa512890dfe46ea",
+    "topic_ids": [
+      "T04_ACADEMIC_CANONICAL_REQUIREMENTS",
+      "T05_ACADEMIC_EXECUTION_AND_AGENT_PLAN",
+      "T12_HOSTING_AND_SYNTHETIC_DATA",
+      "T16_CLAUDE_RESEARCH_AND_HANDOFF",
+      "T18_QUALITY_AND_GOVERNANCE"
+    ]
   }
 }

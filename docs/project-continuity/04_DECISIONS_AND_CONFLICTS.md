@@ -793,3 +793,7 @@ The [owner scope correction](https://github.com/newonathe/OrgResource/issues/50#
 ## PC-20261201-343 — Hosted evaluator verification
 
 The [final delivery scope](https://github.com/newonathe/OrgResource/issues/50#issuecomment-7314688612) is satisfied for the exercised hosted workflow surface. Earlier recovery and enterprise objectives remain out of scope. See [Report273](../handoffs/claude-local-execution-2026-11-24/273_HOSTED_EVALUATOR_ACCEPTANCE.md).
+
+## PC-20261202-344 — Hosted acceptance closeout and documentation-only continuation
+
+[Report274](../handoffs/claude-local-execution-2026-11-24/274_FINAL_HOSTED_ACCEPTANCE_AND_DOCUMENTATION_HANDOFF.md) preserves the owner final scope and actual Report273 acceptance. Stop removed production gates and repeated Codex cycles. Retain course/implemented functionality, security and $0; next exact revised Guide/Script and final QA, student tasks only. Historical reports retained and superseded where inconsistent. No new test or deployment. Private evidence remains in authorized custody.

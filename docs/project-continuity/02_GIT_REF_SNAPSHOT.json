@@ -2726,5 +2726,15 @@
     "report_path": "docs/handoffs/claude-local-execution-2026-11-24/273_HOSTED_EVALUATOR_ACCEPTANCE.md",
     "report_blob": "5f73d83fe8df008014d9c6711a3358e4cf60a51b",
     "scope": "FINAL_HOSTED_EVALUATOR_ACCEPTANCE"
+  },
+  "final_hosted_acceptance_documentation_handoff": {
+    "observed_date": "2026-12-02 PHT",
+    "product_sha": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "active_staging_source": "32a4687bd745bfd37b547867e5a72ae1ea623794",
+    "handoff_parent": "249b01d22f7b6a14f0b7d0a22fa512890dfe46ea",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/274_FINAL_HOSTED_ACCEPTANCE_AND_DOCUMENTATION_HANDOFF.md",
+    "report_blob": "41cf11a15a23f815a59608ebefcdde53fde4ef78",
+    "accepted_hosted_image": "sha256:a41001ebacc8180f4e60ed4f68588de924ec984c3f2f91358ccad3c7fe99fd2e",
+    "scope": "FINAL_DOCUMENTATION_HANDOFF"
   }
 }
