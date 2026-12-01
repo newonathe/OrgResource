@@ -5577,8 +5577,8 @@
   },
   "pre_final_codex_remote_completion_20261201": {
     "date": "2026-12-01 PHT",
-    "report": "docs/handoffs/claude-local-execution-2026-11-24/260_FINAL_CONDITIONAL_CODEX_HANDOFF_AND_MIGRATION_ROLLBACK.md",
-    "blob": "3b6a5aea9a336d90c06db88ff6526a71dc856ea1",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/261_AUTONOMOUS_RESUME_AND_TOKEN_BUDGET_DISPATCH.md",
+    "blob": "e0e044a496c6cca29dc84f4dda9adfd233a4b257",
     "product": "2ea228ab2218d13c58db87e403297fc739f96437",
     "state": "OPEN",
     "tasks": [
@@ -5588,9 +5588,9 @@
       "ACD214-10",
       "ACD214-11"
     ],
-    "next": "0 further planned pre-Codex ChatGPT passes; conditional handoff ready, owner manually initiates Report260 section4. Preserve original local package, recover exact state, focused clean-export evaluator rehearsal and artifact QA when supplied; document generation separate unless explicitly assigned. Hosted/private migration remains blocked by H1–H5/provider/owner/independent gates; no duplicate CI, no hosted action or automatic dispatch. Re-estimate if new material evidence/authorization arrives; student-only duties remain.",
+    "next": "0 planned pre-Codex ChatGPT passes; Report261 compact autonomous dispatch controls execution mechanics, Report260 exact technical/authorization scope retained. Owner starts eligible local work; dependency queue, anti-loop recovery, interruption checkpoints and targeted context reads. Document generation separate; hosted/private migration, independent/off-host and student gates remain open. No guaranteed completion or token saving; re-estimate on new evidence.",
     "verified_run": 46531020119,
-    "report_ref": "277215c51d61c6bbb2430c71d997295252489431",
+    "report_ref": "c790f19483a796844cdeab38df3365621e81445f",
     "verified_job": 142244633968,
     "tls_verified_run": 46533471558,
     "tls_verified_job": 142253183173,

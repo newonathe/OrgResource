@@ -1,5 +1,9 @@
 # OrgResource — universal project context entry point
 
+## Latest execution dispatch — Report261
+
+[Report261](../handoffs/claude-local-execution-2026-11-24/261_AUTONOMOUS_RESUME_AND_TOKEN_BUDGET_DISPATCH.md) is the current compact autonomous Codex entry point. Read only this header and Report261 first; never load this accumulated history wholesale. It supersedes Report260 dispatch mechanics, not technical scope/authority. Dependency queue, failed-test recovery, checkpoint/resume, budget controls and approval boundaries explicit. 0 planned pre-Codex passes; owner starts eligible local work. No automatic restart, guaranteed completion or expanded authority. Document generation separate; external gates open.
+
 ## Latest conditional handoff — Report260
 
 [Report260](../handoffs/claude-local-execution-2026-11-24/260_FINAL_CONDITIONAL_CODEX_HANDOFF_AND_MIGRATION_ROLLBACK.md) section 4 is the current copy-ready local Codex dispatch. 0 planned pre-Codex ChatGPT passes, conditional; owner manually initiates eligible local work. Native document generation remains separate. Hosted/private migration, rollback, independent/off-host and student gates open. No change of product or new authority. Use active cursor first; prior historical execution instructions remain evidence only where superseded.

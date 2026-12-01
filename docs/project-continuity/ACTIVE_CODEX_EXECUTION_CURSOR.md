@@ -1,5 +1,9 @@
 # Active Codex execution cursor — read this first
 
+## Latest execution dispatch — Report261
+
+[Report261](../handoffs/claude-local-execution-2026-11-24/261_AUTONOMOUS_RESUME_AND_TOKEN_BUDGET_DISPATCH.md) is the current compact autonomous Codex entry point. Read only this header and Report261 first; never load this accumulated history wholesale. It supersedes Report260 dispatch mechanics, not technical scope/authority. Dependency queue, failed-test recovery, checkpoint/resume, budget controls and approval boundaries explicit. 0 planned pre-Codex passes; owner starts eligible local work. No automatic restart, guaranteed completion or expanded authority. Document generation separate; external gates open.
+
 > **Latest conditional handoff — Report260 (2026-12-01 PHT):** 0 planned pre-Codex ChatGPT passes, owner manually starts only eligible local tasks with [section 4](../handoffs/claude-local-execution-2026-11-24/260_FINAL_CONDITIONAL_CODEX_HANDOFF_AND_MIGRATION_ROLLBACK.md#4-final-conditional-codex-execution-dispatch--copy-ready). Earlier hold on preparing dispatch superseded; no new authorization to host, migrate, merge, spend, or release. Document generation remains separate. Report214/240/248 scope and evidence retained. Re-estimate on each continuation.
 
 **Current dispatch:** [Report240](../handoffs/claude-local-execution-2026-11-24/240_FINAL_EXTENDED_C_NATIVE_DELIVERY_AND_OPEN_GATES.md) is the final local delivery handback. [Report239](../handoffs/claude-local-execution-2026-11-24/239_NATIVE_DIRECTED_RESTORE_ECLIPSE_AND_ACADEMIC_RECEIPTS.md) retains the underlying native evidence and earlier red/green history. Prior resume cursor preserved at exact handoff dc171c0ab88bb14ba92d936225cdb00cc4237f38; historical pending instructions are superseded by Report240 where completed.

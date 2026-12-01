@@ -2590,5 +2590,15 @@
     "report_ref": "277215c51d61c6bbb2430c71d997295252489431",
     "report_blob": "3b6a5aea9a336d90c06db88ff6526a71dc856ea1",
     "scope": "CONDITIONAL_HANDOFF_READY_SOURCE_ONLY_NO_NATIVE_OR_HOSTED_ACCEPTANCE"
+  },
+  "pre_final_codex_remote_20261201_autonomous_dispatch": {
+    "observed_date": "2026-12-01 PHT",
+    "product_sha": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "main_sha": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+    "staging_sha": "32a4687bd745bfd37b547867e5a72ae1ea623794",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/261_AUTONOMOUS_RESUME_AND_TOKEN_BUDGET_DISPATCH.md",
+    "report_ref": "c790f19483a796844cdeab38df3365621e81445f",
+    "report_blob": "e0e044a496c6cca29dc84f4dda9adfd233a4b257",
+    "scope": "DISPATCH_MECHANICS_REFINED_NO_RUNTIME_OR_USAGE_MEASUREMENT"
   }
 }
