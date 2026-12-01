@@ -5737,5 +5737,30 @@
       "Managed-settings capacity qualification and target-sealed migration review",
       "Authorized H3-H5 and independent hosted acceptance"
     ]
+  },
+  "zero_cost_hosted_qualification_closeout": {
+    "date": "2026-12-01 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/269_ZERO_COST_HOSTED_QUALIFICATION_CLOSEOUT.md",
+    "blob": "3a06f3307c3070b55b894851d0fa41f779dbc3da",
+    "product": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "state": "BLOCKED",
+    "tasks": [
+      "ACD214-08",
+      "ACD214-10",
+      "ACD214-11"
+    ],
+    "next": "Keep staging unchanged under absolute $0. Resume the original rollback image only when the provider exposes a supported exact mapping, and H3-H5 only after a separate qualified durable private zero-cost target and approvals.",
+    "verified": [
+      "Verified project-only rollback token permissions; provider refusal captured; verified token revoked/local file and auth cache absent",
+      "Existing exact candidate archive digest verified",
+      "Private target and release pins reconciled",
+      "Actual Windows managed-profile fixture passed readiness, TLS refusals, scoped runtime, original 20-request phases (593/611 ms p95), stock and durable replay after app restart, and owned process cleanup. Linux and sustained hosted capacity remain unrun."
+    ],
+    "open": [
+      "Provider registry mapping denies immutable staging image custody",
+      "No qualifying zero-cost separate durable private recovery target",
+      "Linux cgroup and sustained hosted capacity qualification",
+      "Target-sealed hosted migration, separate restore and H3-H5 remain gated"
+    ]
   }
 }

@@ -1,5 +1,9 @@
 # OrgResource — universal project context entry point
 
+## Latest execution receipt — Report269
+
+[Report269](../handoffs/claude-local-execution-2026-11-24/269_ZERO_COST_HOSTED_QUALIFICATION_CLOSEOUT.md) records scoped rollback registry refusal and verified token cleanup, the managed-profile verification lane and the binding $0 recovery decision. Staging remains unchanged. H3–H5 require a qualifying separate zero-cost durable private recovery target and approved gates.
+
 ## Latest execution receipt — Report268
 
 [Report268](../handoffs/claude-local-execution-2026-11-24/268_HOSTED_H2_AND_RECOVERY_DECISION.md) verifies hosted H2 and temporary reader cleanup. Continue the already authorized scoped staging image copy when a compliant token is available. Durable recovery and H3–H5 still require accepted gates and separate authority.

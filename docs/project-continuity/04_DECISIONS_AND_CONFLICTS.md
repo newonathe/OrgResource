@@ -773,3 +773,7 @@ Owner billing evidence and the reset amendment supersede earlier generic permiss
 ## PC-20261201-338 — Hosted H2 and recovery boundary
 
 Owner approved two $0 credential actions. H2 passed through a temporary TLS-only metadata reader and verified removal. Existing Northflank session could not supply a project-scoped registry token. Owner form shows $0.90/month storage at 6 GB before adjustments. No cost-qualified durable recovery target or spending authority exists. Keep cutover blocked. See [Report268](../handoffs/claude-local-execution-2026-11-24/268_HOSTED_H2_AND_RECOVERY_DECISION.md).
+
+## PC-20261201-339 — Absolute zero-spend hosted decision
+
+The binding owner amendment excludes all incremental spend and supersedes further consideration of the priced recovery service. No qualifying zero-cost durable private failover target exists in checked evidence. Staging remains on the older image, provider image-path mapping denied the authorized scoped pull, and token revocation/file cleanup were verified. See [Report269](../handoffs/claude-local-execution-2026-11-24/269_ZERO_COST_HOSTED_QUALIFICATION_CLOSEOUT.md).

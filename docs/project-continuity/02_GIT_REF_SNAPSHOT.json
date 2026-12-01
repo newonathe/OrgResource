@@ -2674,5 +2674,17 @@
     "candidate_custody_run": 46612172515,
     "fixture_migration_ref": "b22dc7b38cb64e2aa6d681aa5f50a08664c70cc9",
     "scope": "VERIFIED_HOSTED_H2_AND_SCOPED_ACCOUNT_CLEANUP_NO_BUSINESS_DATA_MUTATION"
+  },
+  "zero_cost_hosted_qualification_closeout": {
+    "observed_date": "2026-12-01 PHT",
+    "product_sha": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "active_staging_source": "32a4687bd745bfd37b547867e5a72ae1ea623794",
+    "handoff_parent": "a93571f75bc8a94d58284948132b7fa130a06287",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/269_ZERO_COST_HOSTED_QUALIFICATION_CLOSEOUT.md",
+    "report_blob": "3a06f3307c3070b55b894851d0fa41f779dbc3da",
+    "candidate_custody_ci_ref": "f3aea2aa649f921efd1ff3a9e36cc4b1e23e146e",
+    "candidate_custody_run": 46612172515,
+    "fixture_migration_ref": "b22dc7b38cb64e2aa6d681aa5f50a08664c70cc9",
+    "scope": "SCOPED_REGISTRY_DENIAL_AND_REVOCATION_WITH_ZERO_COST_MANAGED_PROFILE_FIXTURE"
   }
 }
