@@ -1,5 +1,9 @@
 # OrgResource — read first in every project chat
 
+## Latest execution receipt — Report273
+
+[Report273](docs/handoffs/claude-local-execution-2026-11-24/273_HOSTED_EVALUATOR_ACCEPTANCE.md) records the live exact candidate and bounded evaluator acceptance, including five roles, browser, REST/Postman, persistence and functional restart. Use the privately supplied evaluator URL and access file. Staging and the frozen course baseline remain preserved.
+
 ## Latest execution receipt — Report272
 
 [Report272](docs/handoffs/claude-local-execution-2026-11-24/272_FINAL_HOSTED_DEMONSTRATION_DELIVERY.md) applies the owner's final hosted demonstration scope. The free service and new hosted V11 schema are configured. Historical rollback, disaster recovery and enterprise qualification are outside this delivery. Actual hosted candidate image, evaluator checks and restart remain the active completion path.

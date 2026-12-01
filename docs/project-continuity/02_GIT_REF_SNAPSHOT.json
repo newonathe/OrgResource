@@ -2717,5 +2717,14 @@
     "report_path": "docs/handoffs/claude-local-execution-2026-11-24/272_FINAL_HOSTED_DEMONSTRATION_DELIVERY.md",
     "report_blob": "a1bd9041306759f5a7fa0672fa43cfbb9c9f08b9",
     "scope": "FINAL_COURSE_HOSTED_DEMO"
+  },
+  "hosted_evaluator_acceptance": {
+    "observed_date": "2026-12-01 PHT",
+    "product_sha": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "active_staging_source": "32a4687bd745bfd37b547867e5a72ae1ea623794",
+    "handoff_parent": "2b10ed4c62b17b7f89eb69208991adb0d7cb8ce9",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/273_HOSTED_EVALUATOR_ACCEPTANCE.md",
+    "report_blob": "5f73d83fe8df008014d9c6711a3358e4cf60a51b",
+    "scope": "FINAL_HOSTED_EVALUATOR_ACCEPTANCE"
   }
 }

@@ -789,3 +789,7 @@ The owner authorized the full isolated hosted candidate under the existing $0 co
 ## PC-20261201-342 — Final hosted demonstration scope
 
 The [owner scope correction](https://github.com/newonathe/OrgResource/issues/50#issuecomment-7314688612) supersedes Report260's mandatory H3–H5 recovery and cutover requirements for this delivery. Retain the full app and course scope, real hosted evaluator acceptance, fresh fictional V11 data, basic security and $0. See [Report272](../handoffs/claude-local-execution-2026-11-24/272_FINAL_HOSTED_DEMONSTRATION_DELIVERY.md).
+
+## PC-20261201-343 — Hosted evaluator verification
+
+The [final delivery scope](https://github.com/newonathe/OrgResource/issues/50#issuecomment-7314688612) is satisfied for the exercised hosted workflow surface. Earlier recovery and enterprise objectives remain out of scope. See [Report273](../handoffs/claude-local-execution-2026-11-24/273_HOSTED_EVALUATOR_ACCEPTANCE.md).

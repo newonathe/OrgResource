@@ -7749,5 +7749,32 @@
       "T16_CLAUDE_RESEARCH_AND_HANDOFF",
       "T18_QUALITY_AND_GOVERNANCE"
     ]
+  },
+  "hosted_evaluator_acceptance": {
+    "date": "2026-12-01 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/273_HOSTED_EVALUATOR_ACCEPTANCE.md",
+    "blob": "5f73d83fe8df008014d9c6711a3358e4cf60a51b",
+    "product": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "state": "VERIFIED_BOUNDED",
+    "tasks": [
+      "ACD214-08",
+      "ACD214-10",
+      "ACD214-11"
+    ],
+    "next": "Use the accepted hosted endpoint for the evaluator walkthrough and share role-specific access privately. Keep the scoped pull credential active through the evaluation period.",
+    "verified": [
+      "Private original OCI digest, nine exact blobs and revoked publisher credential",
+      "Exact supported Sandbox deployment, served bytes and HTTPS readiness",
+      "Five scoped roles, browser flows, Newman 7 assertions and hosted REST",
+      "Actual replacement container, persisted API records and exact SQL ledger facts",
+      "Observed zero usage charges and preserved staging"
+    ],
+    "open": [],
+    "scope_authority": "Issue #50 7314688612",
+    "topic_ids": [
+      "T12_HOSTING_AND_SYNTHETIC_DATA",
+      "T16_CLAUDE_RESEARCH_AND_HANDOFF",
+      "T18_QUALITY_AND_GOVERNANCE"
+    ]
   }
 }
