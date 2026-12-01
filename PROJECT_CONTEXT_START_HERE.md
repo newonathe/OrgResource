@@ -1,5 +1,9 @@
 # OrgResource — read first in every project chat
 
+## Latest conditional handoff — Report260
+
+[Report260](docs/handoffs/claude-local-execution-2026-11-24/260_FINAL_CONDITIONAL_CODEX_HANDOFF_AND_MIGRATION_ROLLBACK.md) section 4 is the current copy-ready local Codex dispatch. 0 planned pre-Codex ChatGPT passes, conditional; owner manually initiates eligible local work. Native document generation remains separate. Hosted/private migration, rollback, independent/off-host and student gates open. No change of product or new authority. Use active cursor first; prior historical execution instructions remain evidence only where superseded.
+
 ## Current — bounded execution intake (read before historical context)
 
 [ACTIVE_CODEX_EXECUTION_CURSOR.md](docs/project-continuity/ACTIVE_CODEX_EXECUTION_CURSOR.md) is the small resume cursor, now integrating GOAT, local Superpowers and risk-scaled resource-efficient execution. Owner reports rapid Codex usage exhaustion; exact local cause unknown. Read this header and cursor, then only active task sections, not these accumulated entry files or complete graph/ledger/topic/events. Report240 controls the current local delivery handback; Report214 controls scope and Report215 retains historical prompt context. Local Extended C package and native qualification reported complete at 2ea228a; student review/recording/submission and external production gates remain. Scope, evidence and permissions unchanged.

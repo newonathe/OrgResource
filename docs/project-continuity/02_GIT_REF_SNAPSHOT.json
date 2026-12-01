@@ -2579,5 +2579,16 @@
     "report_ref": "be685503285ad18cf4e81a60f9fec551b7dfd014",
     "report_blob": "23319b4607bcfafc116019cccbf9320e08efc6cb",
     "scope": "SOURCE_ONLY_PROVIDER_CAPABILITY_DIFFERENCES_NO_LIVE_ACCEPTANCE"
+  },
+  "pre_final_codex_remote_20261201_conditional_dispatch": {
+    "observed_date": "2026-12-01 PHT",
+    "product_sha": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "main_sha": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+    "staging_sha": "32a4687bd745bfd37b547867e5a72ae1ea623794",
+    "draft_pr47_base": "ec8600f5fdb58b7ea8bdafa42b109b1c41c4f306",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/260_FINAL_CONDITIONAL_CODEX_HANDOFF_AND_MIGRATION_ROLLBACK.md",
+    "report_ref": "277215c51d61c6bbb2430c71d997295252489431",
+    "report_blob": "3b6a5aea9a336d90c06db88ff6526a71dc856ea1",
+    "scope": "CONDITIONAL_HANDOFF_READY_SOURCE_ONLY_NO_NATIVE_OR_HOSTED_ACCEPTANCE"
   }
 }
