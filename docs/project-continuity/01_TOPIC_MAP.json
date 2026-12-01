@@ -3331,7 +3331,7 @@
         }
       ],
       "authority": "P0 issue26 live import not run; exact private plan/IR4 owner-local; historical provider claims need current verification.",
-      "next": "Owner confirms hosting remains agreed final scope; authenticated CLI reported, read-only H1 intake per Report264 next. Reuse private clone PASS_BOUNDED and Report263; no hosted mutation or repeated tests. Exact revised manuscript input remains missing. 1 CLI intake + conditional 2–4 hosting technical batches; local document prep 1–2 and native QA 1, parallel when eligible.",
+      "next": "One conditional consolidated Codex hosting session per Report265, 3–5 internal checkpoints, H1 read-only then eligible preparation; separate explicit live authority and Report260 gates mandatory. Documents separate. External dependencies may require resume.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/121_CODEX_MASTER_COMPLETION_PROGRAM.md",
@@ -3458,6 +3458,14 @@
           "blob": "bb86d58291248f59cbcbca6acd5dc841aad2c6d8",
           "ref": "319837be9dfc40efbdd17d5e52aac6333aed89c5",
           "review": "FULL scope/CLI preflight reconciliation; no actual hosted command"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/265_CONDITIONAL_ONE_SESSION_HOSTED_COMPLETION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "4387cf21f2d0feb6b58a9d9f4a75893cdb4a8c52",
+          "ref": "b8ad7764c1bf16c60a85a4a52992988a134fa2e9",
+          "review": "FULL consolidated conditional execution contract; no actual hosted command"
         }
       ]
     },
@@ -6137,7 +6145,7 @@
         }
       ],
       "authority": "Read exact current policy, user's latest request; no merge/deploy/host/later-phase without consent.",
-      "next": "Owner confirms hosting remains agreed final scope; authenticated CLI reported, read-only H1 intake per Report264 next. Reuse private clone PASS_BOUNDED and Report263; no hosted mutation or repeated tests. Exact revised manuscript input remains missing. 1 CLI intake + conditional 2–4 hosting technical batches; local document prep 1–2 and native QA 1, parallel when eligible.",
+      "next": "One conditional consolidated Codex hosting session per Report265, 3–5 internal checkpoints, H1 read-only then eligible preparation; separate explicit live authority and Report260 gates mandatory. Documents separate. External dependencies may require resume.",
       "latest_sources": [
         {
           "path": "docs/handoffs/claude-local-execution-2026-11-24/72_STRUCTURED_PRIVACY_AND_CONTINUITY_INTEGRITY.md",
@@ -7256,6 +7264,14 @@
           "blob": "bb86d58291248f59cbcbca6acd5dc841aad2c6d8",
           "ref": "319837be9dfc40efbdd17d5e52aac6333aed89c5",
           "review": "FULL scope/CLI preflight reconciliation; no actual hosted command"
+        },
+        {
+          "path": "docs/handoffs/claude-local-execution-2026-11-24/265_CONDITIONAL_ONE_SESSION_HOSTED_COMPLETION.md",
+          "kind": "file",
+          "count": 1,
+          "blob": "4387cf21f2d0feb6b58a9d9f4a75893cdb4a8c52",
+          "ref": "b8ad7764c1bf16c60a85a4a52992988a134fa2e9",
+          "review": "FULL consolidated conditional execution contract; no actual hosted command"
         }
       ]
     }

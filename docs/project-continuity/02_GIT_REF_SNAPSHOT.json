@@ -2628,5 +2628,15 @@
     "report_ref": "319837be9dfc40efbdd17d5e52aac6333aed89c5",
     "report_blob": "bb86d58291248f59cbcbca6acd5dc841aad2c6d8",
     "scope": "OWNER_REPORTED_CLI_LOGIN_NO_HOSTED_COMMAND_OR_CHANGE"
+  },
+  "conditional_one_session_hosted_completion": {
+    "observed_date": "2026-12-01 PHT",
+    "product_sha": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "staging_sha": "32a4687bd745bfd37b547867e5a72ae1ea623794",
+    "handoff_parent": "7a9cf8163221429a601cf04bb75b250e24da1117",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/265_CONDITIONAL_ONE_SESSION_HOSTED_COMPLETION.md",
+    "report_ref": "b8ad7764c1bf16c60a85a4a52992988a134fa2e9",
+    "report_blob": "4387cf21f2d0feb6b58a9d9f4a75893cdb4a8c52",
+    "scope": "CONSOLIDATED_CONDITIONAL_DISPATCH_NO_HOSTED_COMMAND_OR_CHANGE"
   }
 }

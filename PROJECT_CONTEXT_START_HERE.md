@@ -1,5 +1,9 @@
 # OrgResource — read first in every project chat
 
+## Latest — Report265 conditional one-session hosted completion
+
+[Report265](docs/handoffs/claude-local-execution-2026-11-24/265_CONDITIONAL_ONE_SESSION_HOSTED_COMPLETION.md) consolidates the remaining hosted technical work into one conditional Codex session, with 3–5 internal checkpoints. Supersedes Report264's stop-after-intake session rule only; keep read-only H1 first and Report260 authorization/recovery gates. Continue all eligible preparation; no inferred live mutation authority. Documents separate. No guaranteed completion if external blockers remain.
+
 ## Latest — Report264 hosting scope and authenticated CLI intake
 
 [Report264](docs/handoffs/claude-local-execution-2026-11-24/264_HOSTING_SCOPE_AND_AUTHENTICATED_CLI_PREFLIGHT.md) reconfirms hosted deployment in agreed final scope and supplies the bounded read-only Northflank CLI dispatch. Owner reports logged in; actual CLI not yet observed. Private isolated V7–V11 clone PASS_BOUNDED receipt retained, no repeat. Report263 local source rehearsal complete; exact revised docs unavailable. Hosting H1 read-only intake next; no hosted mutation or credential exposure. Report260 H2–H5 and independent/off-host/rights/student gates remain. Distinguish course submission from agreed full project completion.

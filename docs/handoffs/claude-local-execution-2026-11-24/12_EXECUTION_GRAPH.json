@@ -5646,7 +5646,7 @@
       "ACD214-10",
       "ACD214-11"
     ],
-    "next": "Hosted deployment remains agreed final OrgResource scope (ACD214-08/10/11), not independently confirmed printed assignment requirement. Owner reports authenticated local Northflank CLI; execute Report264 read-only H1 intake with safe whitelist, no credential disclosure/mutations. Private V7–V11 clone receipt PASS_BOUNDED; do not repeat. Local Report263 source rehearsal retained; revised document lane blocked on exact manuscripts. 1 CLI intake then conditional 2–4 hosting technical batches after actual provider/owner/independent prerequisites; local document prep 1–2 and final native QA 1, parallel when eligible.",
+    "next": "One consolidated conditional Codex hosting session per Report265, 3–5 internal technical checkpoints rather than separate prompts; Report264 read-only H1 first, continue eligible preparation after H1, actual mutations only with specific authorization and Report260 gates. No guaranteed one-shot completion when external dependencies unavailable. Document generation separate.",
     "cli_status": "OWNER_REPORTED_LOGGED_IN_NOT_RUN",
     "private_clone_receipt": "cbde809ae66ffd33c6e91b42964ec4e485e0d391",
     "source_rehearsal_receipt": "92299c625a291870b9015a5d9261fd64dcd0d7ee",
@@ -5658,6 +5658,14 @@
     "tentative_hosting_batches_after_intake": [
       2,
       4
-    ]
+    ],
+    "session_dispatch": "docs/handoffs/claude-local-execution-2026-11-24/265_CONDITIONAL_ONE_SESSION_HOSTED_COMPLETION.md",
+    "session_dispatch_ref": "b8ad7764c1bf16c60a85a4a52992988a134fa2e9",
+    "session_dispatch_blob": "4387cf21f2d0feb6b58a9d9f4a75893cdb4a8c52",
+    "tentative_internal_checkpoints": [
+      3,
+      5
+    ],
+    "planned_consolidated_sessions": 1
   }
 }

@@ -761,3 +761,7 @@ Report262 supplements Report261 dispatch and Report260 authority. Historical Cla
 ## Current — final hosted deployment scope and CLI access (PC-20261201-334)
 
 Owner reconfirms ACD214-08/10/11 hosting deliverable. Printed academic submission and complete agreed project are distinct; no new live-write permission. Private local clone actual PASS_BOUNDED supersedes prior unrun text, not hosted migration. Owner confirms hosting remains agreed final scope; authenticated CLI reported, read-only H1 intake per Report264 next. Reuse private clone PASS_BOUNDED and Report263; no hosted mutation or repeated tests. Exact revised manuscript input remains missing. 1 CLI intake + conditional 2–4 hosting technical batches; local document prep 1–2 and native QA 1, parallel when eligible.
+
+## Current — conditional one-session hosted completion (PC-20261201-335)
+
+Owner requests consolidated remaining technical execution. Supersede Report264 stop-after-intake rule only; do not supersede H1 read-only scope or Report260 authorization/rollback gates. One conditional consolidated Codex hosting session per Report265, 3–5 internal checkpoints, H1 read-only then eligible preparation; separate explicit live authority and Report260 gates mandatory. Documents separate. External dependencies may require resume.
