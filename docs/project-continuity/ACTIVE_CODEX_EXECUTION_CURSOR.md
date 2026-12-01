@@ -1,5 +1,9 @@
 # Active Codex execution cursor — read this first
 
+## Latest hosted technical receipt — Report266
+
+[Report266](../handoffs/claude-local-execution-2026-11-24/266_NORTHFLANK_READBACK_AND_SANDBOX_RECOVERY.md) records actual Northflank staging readback, local verifier and isolated Sandbox comparison. Qualify an account-confirmed zero-cost, durable and private recovery target and obtain explicit authority for the next scoped hosted action. H2–H5 and live E2E remain gated. Reuse the exact local verifier and capacity receipts.
+
 ## Latest — Report265 conditional one-session hosted completion
 
 [Report265](../handoffs/claude-local-execution-2026-11-24/265_CONDITIONAL_ONE_SESSION_HOSTED_COMPLETION.md) consolidates the remaining hosted technical work into one conditional Codex session, with 3–5 internal checkpoints. Supersedes Report264's stop-after-intake session rule only; keep read-only H1 first and Report260 authorization/recovery gates. Continue all eligible preparation; no inferred live mutation authority. Documents separate. No guaranteed completion if external blockers remain.

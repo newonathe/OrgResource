@@ -7534,5 +7534,32 @@
       "T16_CLAUDE_RESEARCH_AND_HANDOFF",
       "T18_QUALITY_AND_GOVERNANCE"
     ]
+  },
+  "northflank_readback_and_sandbox_recovery": {
+    "date": "2026-12-01 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/266_NORTHFLANK_READBACK_AND_SANDBOX_RECOVERY.md",
+    "blob": "54ffec420bf84ad149c309eba765eabb5282f324",
+    "product": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "state": "BLOCKED",
+    "tasks": [
+      "ACD214-08"
+    ],
+    "next": "Qualify an account-confirmed zero-cost, durable and private recovery target and obtain explicit authority for the next scoped hosted action. H2–H5 and live E2E remain gated. Reuse the exact local verifier and capacity receipts.",
+    "verified": [
+      "H1 CLI readback and public staging smoke",
+      "fictional offline receipt verifier",
+      "Sandbox capacity comparison"
+    ],
+    "open": [
+      "actual MySQL settings and roles",
+      "zero-cost durable safe failover target",
+      "fresh recovered V7 old-app readiness",
+      "approved independently reviewed hosted migration and E2E"
+    ],
+    "topic_ids": [
+      "T12_HOSTING_AND_SYNTHETIC_DATA",
+      "T16_CLAUDE_RESEARCH_AND_HANDOFF",
+      "T18_QUALITY_AND_GOVERNANCE"
+    ]
   }
 }

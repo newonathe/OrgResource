@@ -2638,5 +2638,17 @@
     "report_ref": "b8ad7764c1bf16c60a85a4a52992988a134fa2e9",
     "report_blob": "4387cf21f2d0feb6b58a9d9f4a75893cdb4a8c52",
     "scope": "CONSOLIDATED_CONDITIONAL_DISPATCH_NO_HOSTED_COMMAND_OR_CHANGE"
+  },
+  "northflank_readback_and_sandbox_recovery": {
+    "observed_date": "2026-12-01 PHT",
+    "product_sha": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "handoff_parent": "bc5e009e6d807544c52312c2bd2516879ed518e5",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/266_NORTHFLANK_READBACK_AND_SANDBOX_RECOVERY.md",
+    "report_blob": "54ffec420bf84ad149c309eba765eabb5282f324",
+    "active_staging_source": "32a4687bd745bfd37b547867e5a72ae1ea623794",
+    "fictional_verifier_ref": "1f108c6a54469a18fcbebb5c3d1f71ae12095b4c",
+    "capacity_compare_ref": "348dc7c85b2b4a219f5687df74d5c2a29076b0dd",
+    "capacity_run": 46560237161,
+    "scope": "READ_ONLY_H1_AND_FICTIONAL_VERIFICATION_NO_HOSTED_MUTATION"
   }
 }
