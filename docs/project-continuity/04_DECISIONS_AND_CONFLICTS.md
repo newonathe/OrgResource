@@ -785,3 +785,7 @@ Owner reaffirmed full hosted functionality and production qualification at absol
 ## PC-20261201-341 — Restrict legacy recipients and preserve the $0 gate
 
 The owner authorized the full isolated hosted candidate under the existing $0 conditions. Recipient isolation passed actual provider readback. The exact old build command confirmed the same previously denied mapping. Northflank image import and build remain gated by incremental cost evidence. Private GHCR removes managed registry and build charges from the proposed path, with Packages access and hosting allowance still required. See [Report271](../handoffs/claude-local-execution-2026-11-24/271_RECIPIENT_ISOLATION_AND_ZERO_COST_DELIVERY.md).
+
+## PC-20261201-342 — Final hosted demonstration scope
+
+The [owner scope correction](https://github.com/newonathe/OrgResource/issues/50#issuecomment-7314688612) supersedes Report260's mandatory H3–H5 recovery and cutover requirements for this delivery. Retain the full app and course scope, real hosted evaluator acceptance, fresh fictional V11 data, basic security and $0. See [Report272](../handoffs/claude-local-execution-2026-11-24/272_FINAL_HOSTED_DEMONSTRATION_DELIVERY.md).

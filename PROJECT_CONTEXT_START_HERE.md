@@ -1,5 +1,9 @@
 # OrgResource — read first in every project chat
 
+## Latest execution receipt — Report272
+
+[Report272](docs/handoffs/claude-local-execution-2026-11-24/272_FINAL_HOSTED_DEMONSTRATION_DELIVERY.md) applies the owner's final hosted demonstration scope. The free service and new hosted V11 schema are configured. Historical rollback, disaster recovery and enterprise qualification are outside this delivery. Actual hosted candidate image, evaluator checks and restart remain the active completion path.
+
 ## Latest execution receipt — Report271
 
 [Report271](docs/handoffs/claude-local-execution-2026-11-24/271_RECIPIENT_ISOLATION_AND_ZERO_COST_DELIVERY.md) verifies the live recipient-only credential isolation and staging build pull mapping. Candidate delivery remains gated by $0 evidence and scoped access. Full hosted acceptance and independent recovery remain open.

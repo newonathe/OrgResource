@@ -5812,5 +5812,40 @@
       "Hosted isolated candidate schema/TLS/grant/capacity checks, runtime and hosted functionality pending",
       "Original private durable recovery is unqualified and H4/H5 remain dependent"
     ]
+  },
+  "final_hosted_demonstration_delivery": {
+    "date": "2026-12-01 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/272_FINAL_HOSTED_DEMONSTRATION_DELIVERY.md",
+    "blob": "a1bd9041306759f5a7fa0672fa43cfbb9c9f08b9",
+    "product": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "state": "BLOCKED",
+    "tasks": [
+      "ACD214-08",
+      "ACD214-10",
+      "ACD214-11"
+    ],
+    "next": "Verify two minimal Packages credentials, publish verified Linux OCI manifest and blobs privately, bind exact digest to the verified empty Northflank service, then run live evaluator and restart checks.",
+    "verified": [
+      "Exact candidate OCI and nine image blobs verified locally",
+      "Second free Sandbox deployment service created and effective runtime environment exactly read back",
+      "Fresh hosted fictional V11 schema verified with 11 migrations, 20 tables, locked initializer and scoped runtime accounts",
+      "Fictional role and workflow records checked via candidate REST and hosted MySQL readback"
+    ],
+    "open": [
+      "Scoped private GHCR credential availability and first deployment of exact candidate",
+      "Hosted HTTPS evaluator UI and REST, Postman demonstration, functional restart and persistence"
+    ],
+    "scope_authority": "Issue #50 comment 7314688612",
+    "outside_current_delivery": [
+      "Independent disaster recovery and separate physical recovery database",
+      "Historical staging image retrieval and original V7 in-place migration",
+      "Enterprise failover, sustained production load, formal production certification and redundant infrastructure review"
+    ],
+    "acceptance": [
+      "Deployed exact full candidate and fictional database",
+      "Actual hosted evaluator UI, REST and Postman checks",
+      "Basic security, tenant isolation, validation, stock, scheduling, audit, persistence and functional restart",
+      "Frozen Course A and old V7 staging preserved with zero additional spending"
+    ]
   }
 }
