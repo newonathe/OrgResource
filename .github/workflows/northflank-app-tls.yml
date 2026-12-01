@@ -1,8 +1,8 @@
-name: Fictional application TLS dual-capped runtime-only V11
+name: Fictional Sandbox 32-connection application TLS and capacity
 
 on:
   push:
-    branches: [verify/northflank-app-tls-20261201]
+    branches: [verify/northflank-sandbox-limit32-20261201]
 
 permissions:
   contents: read
@@ -127,7 +127,7 @@ jobs:
           db=$(docker run -d --network none --env-file "$work/mysql.env" \
                --mount "type=bind,source=$work/server-tls,target=/fixture-tls,readonly" \
                --memory=512000000 --memory-swap=512000000 --cpus=0.2 "$mysql_image" \
-               --bind-address=127.0.0.1 --mysqlx=0 --skip-log-bin --innodb-buffer-pool-size=32M --max-connections=20 --performance-schema-digests-size=2000 \
+               --bind-address=127.0.0.1 --mysqlx=0 --skip-log-bin --innodb-buffer-pool-size=32M --max-connections=32 --performance-schema-digests-size=2000 \
                --require-secure-transport=ON --ssl-ca=/fixture-tls/ca.pem --ssl-cert=/fixture-tls/server.pem --ssl-key=/fixture-tls/server.key)
           test "$(docker inspect "$db" --format '{{.HostConfig.Memory}} {{.HostConfig.MemorySwap}} {{.HostConfig.NanoCpus}}')" = "512000000 512000000 200000000"
           test "$(docker exec "$db" cat /sys/fs/cgroup/memory.max)" = 512000000
@@ -145,8 +145,8 @@ jobs:
           test "$(printf 'SELECT 1;\n' | sql)" = 1
           test "$(printf 'SELECT @@GLOBAL.innodb_buffer_pool_size;\n' | sql)" = 33554432
           echo CAPACITY_DB_BUFFER_POOL_BYTES=33554432
-          test "$(printf 'SELECT @@GLOBAL.max_connections;\n' | sql)" = 20
-          echo APP_TLS_DB_MAX_CONNECTIONS=20
+          test "$(printf 'SELECT @@GLOBAL.max_connections;\n' | sql)" = 32
+          echo APP_TLS_DB_MAX_CONNECTIONS=32
           test "$(printf 'SELECT @@GLOBAL.performance_schema_digests_size;\n' | sql)" = 2000
           echo APP_TLS_DB_DIGEST_SLOTS=2000
           db_diagnostics() {
