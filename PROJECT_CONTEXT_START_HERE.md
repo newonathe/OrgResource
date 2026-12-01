@@ -1,5 +1,9 @@
 # OrgResource — read first in every project chat
 
+## Latest execution receipt — Report267
+
+[Report267](docs/handoffs/claude-local-execution-2026-11-24/267_CANDIDATE_IMAGE_AND_HOSTED_QUALIFICATION.md) verifies private candidate image custody and current staging. Hosted H2 requires a verified existing SELECT-only identity with TLS. H3–H5 require a qualified zero-cost durable private recovery target and separate gates.
+
 ## Latest hosted technical receipt — Report266
 
 [Report266](docs/handoffs/claude-local-execution-2026-11-24/266_NORTHFLANK_READBACK_AND_SANDBOX_RECOVERY.md) records actual Northflank staging readback, local verifier and isolated Sandbox comparison. Qualify an account-confirmed zero-cost, durable and private recovery target and obtain explicit authority for the next scoped hosted action. H2–H5 and live E2E remain gated. Reuse the exact local verifier and capacity receipts.

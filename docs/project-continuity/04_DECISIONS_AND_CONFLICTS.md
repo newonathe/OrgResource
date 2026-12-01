@@ -765,3 +765,7 @@ Owner reconfirms ACD214-08/10/11 hosting deliverable. Printed academic submissio
 ## Current — conditional one-session hosted completion (PC-20261201-335)
 
 Owner requests consolidated remaining technical execution. Supersede Report264 stop-after-intake rule only; do not supersede H1 read-only scope or Report260 authorization/rollback gates. One conditional consolidated Codex hosting session per Report265, 3–5 internal checkpoints, H1 read-only then eligible preparation; separate explicit live authority and Report260 gates mandatory. Documents separate. External dependencies may require resume.
+
+## PC-20261201-337 — Hosted H2 authorization and durable recovery evidence
+
+Owner billing evidence and the reset amendment supersede earlier generic permission requests. H2 may use an existing verified SELECT-only account with verified TLS server identity. Project-specific zero-cost standalone storage remains unverified, so the spare service is a candidate pending entitlement evidence. The product's fictional migration guard remains intact. H3–H5 still need explicitly approved operations and independent recovery evidence. See [Report267](../handoffs/claude-local-execution-2026-11-24/267_CANDIDATE_IMAGE_AND_HOSTED_QUALIFICATION.md).

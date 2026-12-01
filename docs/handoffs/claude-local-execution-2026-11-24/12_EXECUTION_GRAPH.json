@@ -5689,5 +5689,29 @@
       "fresh recovered V7 old-app readiness",
       "approved independently reviewed hosted migration and E2E"
     ]
+  },
+  "candidate_image_and_hosted_qualification": {
+    "date": "2026-12-01 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/267_CANDIDATE_IMAGE_AND_HOSTED_QUALIFICATION.md",
+    "blob": "ff524c3283f7d48a86f08e046d1c66f3c329433b",
+    "product": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "state": "BLOCKED",
+    "tasks": [
+      "ACD214-08",
+      "ACD214-10",
+      "ACD214-11"
+    ],
+    "next": "Independently obtain existing SELECT-only/TLS access and account-specific $0 durable private target evidence. H3–H5 remain separately gated. Reuse retained OCI and released local receipts.",
+    "verified": [
+      "Live authenticated staging SHA readback",
+      "Linux OCI archive retained privately and digest/SQL bytes verified",
+      "Fictional CA wrapper handoff and refusals"
+    ],
+    "open": [
+      "Existing verified SELECT-only account and hosted TLS identity",
+      "Account-specific zero-cost durable private recovery target",
+      "Immutable prior image and fresh V7 recovery verification",
+      "Independently reviewed hosted migration and separately approved H3–H5"
+    ]
   }
 }
