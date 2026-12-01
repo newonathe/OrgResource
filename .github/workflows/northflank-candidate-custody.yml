@@ -1,0 +1,62 @@
+name: Retain encrypted Northflank candidate
+
+on:
+  push:
+    branches: [verify/northflank-candidate-custody-20261201]
+    paths:
+      - .github/workflows/northflank-candidate-custody.yml
+      - .github/custody/northflank-candidate-recipient.pem
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      CANDIDATE: 2ea228ab2218d13c58db87e403297fc739f96437
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: 2ea228ab2218d13c58db87e403297fc739f96437
+          path: product
+          persist-credentials: false
+      - name: Build and seal the exact Linux image
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d "$RUNNER_TEMP/orgresource-custody.XXXXXX")
+          sealed="$RUNNER_TEMP/orgresource-candidate.cms"
+          cert="$GITHUB_WORKSPACE/.github/custody/northflank-candidate-recipient.pem"
+          builder="orgresource-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          test "$(git -C product rev-parse HEAD)" = "$CANDIDATE"
+          test -z "$(git -C product status --porcelain)"
+          test "$(git -C product rev-parse HEAD:deployment/northflank/Dockerfile)" = 1fa6b4763052d69b294b61e10487d63983481035
+          test "$(openssl x509 -in "$cert" -noout -fingerprint -sha256 | cut -d= -f2)" = C3:09:51:52:66:91:12:91:DB:18:3C:34:12:6A:8C:8C:14:43:32:8E:ED:01:AB:1E:C9:A5:19:67:41:DB:53:A6
+          docker buildx create --name "$builder" --driver docker-container
+          trap 'docker buildx rm "$builder" >/dev/null; rm -f -- "$work/candidate.oci.tar" "$work/build.json"; rmdir -- "$work"' EXIT
+          docker buildx build --builder "$builder" --platform linux/amd64 \
+            --build-arg "SOURCE_COMMIT=$CANDIDATE" --provenance=mode=min --sbom=false \
+            --metadata-file "$work/build.json" \
+            -f product/deployment/northflank/Dockerfile \
+            --output "type=oci,dest=$work/candidate.oci.tar" product
+          jq -e '."containerimage.digest" | test("^sha256:[a-f0-9]{64}$")' "$work/build.json"
+          jq -c '{manifest_index: ."containerimage.digest", image_config: ."containerimage.config.digest"}' "$work/build.json"
+          sha256sum "$work/candidate.oci.tar" | cut -d' ' -f1
+          openssl cms -encrypt -binary -stream -aes-256-gcm -outform DER \
+            -in "$work/candidate.oci.tar" -out "$sealed" -recip "$cert" \
+            -keyopt rsa_padding_mode:oaep -keyopt rsa_oaep_md:sha256
+          test -s "$sealed"
+          sha256sum "$sealed" | cut -d' ' -f1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: orgresource-candidate-encrypted
+          path: ${{ runner.temp }}/orgresource-candidate.cms
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
