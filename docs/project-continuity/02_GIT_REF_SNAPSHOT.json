@@ -2618,5 +2618,15 @@
     "main_sha": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
     "staging_sha": "32a4687bd745bfd37b547867e5a72ae1ea623794",
     "scope": "BOUNDED_FICTIONAL_LOOPBACK_EVALUATOR_RECEIPT"
+  },
+  "hosting_scope_authenticated_cli_preflight": {
+    "observed_date": "2026-12-01 PHT",
+    "product_sha": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "staging_sha": "32a4687bd745bfd37b547867e5a72ae1ea623794",
+    "handoff_parent": "9f034589014081e307779e57dbec035390faf7e8",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/264_HOSTING_SCOPE_AND_AUTHENTICATED_CLI_PREFLIGHT.md",
+    "report_ref": "319837be9dfc40efbdd17d5e52aac6333aed89c5",
+    "report_blob": "bb86d58291248f59cbcbca6acd5dc841aad2c6d8",
+    "scope": "OWNER_REPORTED_CLI_LOGIN_NO_HOSTED_COMMAND_OR_CHANGE"
   }
 }

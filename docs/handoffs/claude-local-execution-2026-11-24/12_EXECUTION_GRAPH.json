@@ -5633,5 +5633,31 @@
       "independent/off-host",
       "student-only A241-05"
     ]
+  },
+  "hosting_scope_authenticated_cli_preflight": {
+    "date": "2026-12-01 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/264_HOSTING_SCOPE_AND_AUTHENTICATED_CLI_PREFLIGHT.md",
+    "report_ref": "319837be9dfc40efbdd17d5e52aac6333aed89c5",
+    "blob": "bb86d58291248f59cbcbca6acd5dc841aad2c6d8",
+    "product": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "state": "OPEN",
+    "tasks": [
+      "ACD214-08",
+      "ACD214-10",
+      "ACD214-11"
+    ],
+    "next": "Hosted deployment remains agreed final OrgResource scope (ACD214-08/10/11), not independently confirmed printed assignment requirement. Owner reports authenticated local Northflank CLI; execute Report264 read-only H1 intake with safe whitelist, no credential disclosure/mutations. Private V7–V11 clone receipt PASS_BOUNDED; do not repeat. Local Report263 source rehearsal retained; revised document lane blocked on exact manuscripts. 1 CLI intake then conditional 2–4 hosting technical batches after actual provider/owner/independent prerequisites; local document prep 1–2 and final native QA 1, parallel when eligible.",
+    "cli_status": "OWNER_REPORTED_LOGGED_IN_NOT_RUN",
+    "private_clone_receipt": "cbde809ae66ffd33c6e91b42964ec4e485e0d391",
+    "source_rehearsal_receipt": "92299c625a291870b9015a5d9261fd64dcd0d7ee",
+    "blocked": [
+      "H2–H5 authorization and target/recovery qualification",
+      "Revised Report248 document bytes",
+      "Independent/off-host/rights/student gates"
+    ],
+    "tentative_hosting_batches_after_intake": [
+      2,
+      4
+    ]
   }
 }

@@ -1,5 +1,9 @@
 # Active Codex execution cursor — read this first
 
+## Latest — Report264 hosting scope and authenticated CLI intake
+
+[Report264](../handoffs/claude-local-execution-2026-11-24/264_HOSTING_SCOPE_AND_AUTHENTICATED_CLI_PREFLIGHT.md) reconfirms hosted deployment in agreed final scope and supplies the bounded read-only Northflank CLI dispatch. Owner reports logged in; actual CLI not yet observed. Private isolated V7–V11 clone PASS_BOUNDED receipt retained, no repeat. Report263 local source rehearsal complete; exact revised docs unavailable. Hosting H1 read-only intake next; no hosted mutation or credential exposure. Report260 H2–H5 and independent/off-host/rights/student gates remain. Distinguish course submission from agreed full project completion.
+
 ## Latest local evaluator receipt — Report263
 
 [Report263](../handoffs/claude-local-execution-2026-11-24/263_CLEAN_EXPORT_EVALUATOR_REHEARSAL.md) records the verified clean export, bounded fictional MySQL rehearsal and exact resume point. Verify and rehearse the exact revised Report248 PDF/DOCX when supplied locally. Preserve original artifacts and reuse the verified source-based evaluator rehearsal. Report260 H1–H5, independent/off-host, rights and student gates remain.
