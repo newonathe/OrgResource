@@ -777,3 +777,7 @@ Owner approved two $0 credential actions. H2 passed through a temporary TLS-only
 ## PC-20261201-339 — Absolute zero-spend hosted decision
 
 The binding owner amendment excludes all incremental spend and supersedes further consideration of the priced recovery service. No qualifying zero-cost durable private failover target exists in checked evidence. Staging remains on the older image, provider image-path mapping denied the authorized scoped pull, and token revocation/file cleanup were verified. See [Report269](../handoffs/claude-local-execution-2026-11-24/269_ZERO_COST_HOSTED_QUALIFICATION_CLOSEOUT.md).
+
+## PC-20261201-340 — Full hosted scope and separate candidate path
+
+Owner reaffirmed full hosted functionality and production qualification at absolute zero additional spend. Separate deployment into a fresh logically isolated schema may unlock hosted acceptance if credential isolation, verified cost and bounded authority pass. Original rollback and separate durable recovery remain required for H3–H5. Existing unrestricted addon environment group must exclude the candidate before runtime. See [Report270](../handoffs/claude-local-execution-2026-11-24/270_SEPARATE_FULL_CANDIDATE_QUALIFICATION.md).

@@ -7649,5 +7649,35 @@
       "T16_CLAUDE_RESEARCH_AND_HANDOFF",
       "T18_QUALITY_AND_GOVERNANCE"
     ]
+  },
+  "separate_full_candidate_qualification": {
+    "date": "2026-12-01 PHT",
+    "report": "docs/handoffs/claude-local-execution-2026-11-24/270_SEPARATE_FULL_CANDIDATE_QUALIFICATION.md",
+    "blob": "3f335d4d50da1b8b7cbe7cbc7b752d6bf80a1fa2",
+    "product": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "state": "BLOCKED",
+    "tasks": [
+      "ACD214-08",
+      "ACD214-10",
+      "ACD214-11"
+    ],
+    "next": "Obtain exact build-specific pull reference and account-specific $0 evidence plus gated rights/approval. Before new service startup, exclude inherited privileged legacy secret group and verify its current recipients. Continue full hosted acceptance when those gates pass.",
+    "verified": [
+      "Exact old build and 16 built record metadata checked, no rollback transfer",
+      "Direct OCI format and provider import permissions verified",
+      "Unrestricted secret inheritance with administrative metadata observed, recipient-only change prepared",
+      "Fresh local V1-V11 bootstrap and scoped refusals independently reviewed"
+    ],
+    "open": [
+      "Build-specific supported mapping and immutable old image custody",
+      "Account-specific zero-cost OCI import/storage and spare service, bounded owner and rights authorization",
+      "Privileged inherited secret exclusion and hosted schema/coexistence verification",
+      "Original independent durable private $0 recovery and H3-H5 remain open"
+    ],
+    "topic_ids": [
+      "T12_HOSTING_AND_SYNTHETIC_DATA",
+      "T16_CLAUDE_RESEARCH_AND_HANDOFF",
+      "T18_QUALITY_AND_GOVERNANCE"
+    ]
   }
 }

@@ -1,5 +1,9 @@
 # OrgResource — read first in every project chat
 
+## Latest execution receipt — Report270
+
+[Report270](docs/handoffs/claude-local-execution-2026-11-24/270_SEPARATE_FULL_CANDIDATE_QUALIFICATION.md) verifies fresh local full-candidate bootstrap and the hosted secret-isolation blocker. Exact old build pull instructions, account-specific $0 and gated authority are pending. The complete hosted and production objectives remain in force.
+
 ## Latest execution receipt — Report269
 
 [Report269](docs/handoffs/claude-local-execution-2026-11-24/269_ZERO_COST_HOSTED_QUALIFICATION_CLOSEOUT.md) records scoped rollback registry refusal and verified token cleanup, the managed-profile verification lane and the binding $0 recovery decision. Staging remains unchanged. H3–H5 require a qualifying separate zero-cost durable private recovery target and approved gates.
