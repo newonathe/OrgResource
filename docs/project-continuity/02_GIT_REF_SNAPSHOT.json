@@ -2608,5 +2608,15 @@
     "report_ref": "642452a62790f8694f6d764608a24e2f58ae2ecb",
     "report_blob": "575455b474f8c0fae9d228423cd2ecd5c4ce6a7e",
     "scope": "CROSS_HARNESS_DISPATCH_AUDIT_NO_NATIVE_EXECUTION_OR_TOKEN_MEASUREMENT"
+  },
+  "clean_export_evaluator_rehearsal": {
+    "observed_date": "2026-12-01 PHT",
+    "product_sha": "2ea228ab2218d13c58db87e403297fc739f96437",
+    "handoff_parent": "68e7b38ffe6dbb69951ea4079e7c1deed8e72ed1",
+    "report_path": "docs/handoffs/claude-local-execution-2026-11-24/263_CLEAN_EXPORT_EVALUATOR_REHEARSAL.md",
+    "report_blob": "92299c625a291870b9015a5d9261fd64dcd0d7ee",
+    "main_sha": "96741bbd295a2d1e7b4bbf6a75cb558a793b09bd",
+    "staging_sha": "32a4687bd745bfd37b547867e5a72ae1ea623794",
+    "scope": "BOUNDED_FICTIONAL_LOOPBACK_EVALUATOR_RECEIPT"
   }
 }

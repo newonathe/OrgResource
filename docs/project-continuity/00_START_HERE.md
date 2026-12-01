@@ -1,5 +1,9 @@
 # OrgResource — universal project context entry point
 
+## Latest local evaluator receipt — Report263
+
+[Report263](../handoffs/claude-local-execution-2026-11-24/263_CLEAN_EXPORT_EVALUATOR_REHEARSAL.md) records the verified clean export, bounded fictional MySQL rehearsal and exact resume point. Verify and rehearse the exact revised Report248 PDF/DOCX when supplied locally. Preserve original artifacts and reuse the verified source-based evaluator rehearsal. Report260 H1–H5, independent/off-host, rights and student gates remain.
+
 ## Latest cross-harness supplement — Report262
 
 [Report262](../handoffs/claude-local-execution-2026-11-24/262_CROSS_HARNESS_EFFICIENCY_AND_RESUME_AUDIT.md) supplements Report261 (operational dispatch) and Report260 (technical/authority). Read only this header first; stale phase/launch pointers below are historical where superseded. 0 planned pre-handoff passes. Owner explicitly selects and starts one eligible local executor; no automatic Claude switch, no execution from docs-only checkout, no L06 or hosted/private migration. Preserve actual state and checkpoints, use relevant source ranges and measure usage only when exposed. No guaranteed autonomy/usage savings. Document generation separate; student and independent gates remain open.
